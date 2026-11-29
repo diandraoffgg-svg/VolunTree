@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>VolunTree Admin Test</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>VolunTree Admin Dashboard</h1>
+
+        <p id="auth-status">Checking administrator access...</p>
+
+        <a href="./login-test.html" id="login-link" hidden>
+            Go to Login
+        </a>
+
+        <button id="logout-btn" hidden>
+            Logout
+        </button>
+    </header>
+
+    <main>
+
+        <!-- ACCESS DENIED -->
+
+        <section id="access-denied" hidden>
+            <h2>Access Denied</h2>
+
+            <p>
+                You must be an administrator to access this page.
+            </p>
+
+            <a href="../index.html">Return to Homepage</a>
+        </section>
+
+
+        <!-- ADMIN DASHBOARD -->
+
+        <section id="admin-dashboard" hidden>
+
+            <hr>
+
+            <nav aria-label="Admin navigation">
+
+                <button data-panel="statistics-panel">
+                    Dashboard
+                </button>
+
+                <button data-panel="volunteer-panel">
+                    Volunteer Opportunities
+                </button>
+
+                <button data-panel="experience-panel">
+                    Experience Sharing
+                </button>
+
+                <button data-panel="logs-panel">
+                    Moderation Logs
+                </button>
+
+                <button data-panel="categories-panel">
+                    Categories
+                </button>
+
+            </nav>
+
+            <p id="admin-message" role="status"></p>
+
+            <button id="refresh-btn">
+                Refresh Data
+            </button>
+
+
+            <!-- STATISTICS -->
+
+            <section id="statistics-panel" class="admin-panel">
+
+                <h2>Dashboard Statistics</h2>
+
+                <h3>Volunteer Opportunities</h3>
+
+                <ul>
+                    <li>Total: <span id="volunteer-total">0</span></li>
+                    <li>Pending: <span id="volunteer-pending">0</span></li>
+                    <li>Approved: <span id="volunteer-approved">0</span></li>
+                    <li>Rejected: <span id="volunteer-rejected">0</span></li>
+                </ul>
+
+                <h3>Experience Posts</h3>
+
+                <ul>
+                    <li>Total: <span id="experience-total">0</span></li>
+                    <li>Pending: <span id="experience-pending">0</span></li>
+                    <li>Approved: <span id="experience-approved">0</span></li>
+                    <li>Rejected: <span id="experience-rejected">0</span></li>
+                </ul>
+
+                <h3>Other Statistics</h3>
+
+                <ul>
+                    <li>Categories: <span id="category-total">0</span></li>
+                    <li>Moderation Logs: <span id="log-total">0</span></li>
+                </ul>
+
+            </section>
+
+
+            <!-- VOLUNTEER MANAGEMENT -->
+
+            <section id="volunteer-panel"
+                     class="admin-panel"
+                     hidden>
+
+                <h2>Volunteer Opportunities</h2>
+
+                <label for="volunteer-filter">
+                    Filter by Status
+                </label>
+
+                <select id="volunteer-filter">
+                    <option value="all">All</option>
+                    <option value="pending" selected>Pending</option>
+                    <option value="approved">Approved</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+
+                <p id="volunteer-count"></p>
+
+                <section id="volunteer-list"></section>
+
+            </section>
+
+
+            <!-- EXPERIENCE MANAGEMENT -->
+
+            <section id="experience-panel"
+                     class="admin-panel"
+                     hidden>
+
+                <h2>Experience Sharing</h2>
+
+                <label for="experience-filter">
+                    Filter by Status
+                </label>
+
+                <select id="experience-filter">
+                    <option value="all">All</option>
+                    <option value="pending" selected>Pending</option>
+                    <option value="approved">Approved</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+
+                <p id="experience-count"></p>
+
+                <section id="experience-list"></section>
+
+            </section>
+
+
+            <!-- MODERATION LOGS -->
+
+            <section id="logs-panel"
+                     class="admin-panel"
+                     hidden>
+
+                <h2>Moderation History</h2>
+
+                <p id="logs-count"></p>
+
+                <section id="logs-list"></section>
+
+            </section>
+
+
+            <!-- CATEGORY MANAGEMENT -->
+
+            <section id="categories-panel"
+                     class="admin-panel"
+                     hidden>
+
+                <h2>Category Management</h2>
+
+                <form id="category-form">
+
+                    <h3 id="category-form-title">
+                        Create Category
+                    </h3>
+
+                    <input type="hidden" name="id">
+
+                    <p>
+                        <label for="category-slug">Slug</label><br>
+
+                        <input
+                            id="category-slug"
+                            name="slug"
+                            placeholder="example-category"
+                            required
+                        >
+                    </p>
+
+                    <p>
+                        <label for="category-name-en">
+                            English Name
+                        </label><br>
+
+                        <input
+                            id="category-name-en"
+                            name="name_en"
+                            required
+                        >
+                    </p>
+
+                    <p>
+                        <label for="category-name-id">
+                            Indonesian Name
+                        </label><br>
+
+                        <input
+                            id="category-name-id"
+                            name="name_id"
+                            required
+                        >
+                    </p>
+
+                    <p>
+                        <label for="category-description-en">
+                            English Description
+                        </label><br>
+
+                        <textarea
+                            id="category-description-en"
+                            name="description_en"
+                        ></textarea>
+                    </p>
+
+                    <p>
+                        <label for="category-description-id">
+                            Indonesian Description
+                        </label><br>
+
+                        <textarea
+                            id="category-description-id"
+                            name="description_id"
+                        ></textarea>
+                    </p>
+
+                    <button type="submit">
+                        Save Category
+                    </button>
+
+                    <button type="button" id="cancel-category-edit">
+                        Cancel
+                    </button>
+
+                </form>
+
+                <hr>
+
+                <p id="category-count"></p>
+
+                <section id="category-list"></section>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- ADMIN DASHBOARD JAVASCRIPT -->
+
+    <script type="module">
+
+        import { supabase } from '../js/supabase.js';
+
+        import {
+            checkAdminAccess,
+            getAdminVolunteers,
+            getAdminExperiences,
+            reviewVolunteer,
+            reviewExperience,
+            getModerationLogs,
+            getAdminStatistics,
+            getAdminCategories,
+            createCategory,
+            updateCategory,
+            deleteCategory
+        } from '../js/admin.js';
+
+
+        // ==========================================
+        // 1. DOM REFERENCES
+        // ==========================================
+
+        const $ = (id) => document.getElementById(id);
+
+        const authStatus = $('auth-status');
+        const adminDashboard = $('admin-dashboard');
+        const accessDenied = $('access-denied');
+        const adminMessage = $('admin-message');
+
+        const volunteerFilter = $('volunteer-filter');
+        const experienceFilter = $('experience-filter');
+
+        const categoryForm = $('category-form');
+
+        let currentPanel = 'statistics-panel';
+        let isBusy = false;
+
+
+        // ==========================================
+        // 2. GENERAL UTILITIES
+        // ==========================================
+
+        function setMessage(message = '') {
+            adminMessage.textContent = message;
+        }
+
+
+        function createElement(tag, text = '') {
+            const element = document.createElement(tag);
+            element.textContent = text;
+
+            return element;
+        }
+
+
+        function appendField(parent, label, value) {
+            const paragraph = document.createElement('p');
+
+            const strong = createElement(
+                'strong',
+                `${label}: `
+            );
+
+            paragraph.append(
+                strong,
+                document.createTextNode(
+                    String(value ?? '-')
+                )
+            );
+
+            parent.append(paragraph);
+        }
+
+
+        function formatDate(value) {
+            if (!value) return '-';
+
+            return new Date(value).toLocaleString();
+        }
+
+
+        function createButton(label, handler) {
+            const button = createElement('button', label);
+
+            button.type = 'button';
+            button.addEventListener('click', handler);
+
+            return button;
+        }
+
+
+        async function runAction(action) {
+            if (isBusy) return;
+
+            isBusy = true;
+
+            adminDashboard.inert = true;
+
+            try {
+                await action();
+            } catch (error) {
+                console.error(error);
+
+                setMessage(
+                    `Error: ${error.message || 'Unknown error'}`
+                );
+            } finally {
+                isBusy = false;
+                adminDashboard.inert = false;
+            }
+        }
+
+
+        // ==========================================
+        // 3. ADMIN ACCESS
+        // ==========================================
+
+        async function initializeAdmin() {
+
+            adminDashboard.hidden = true;
+            accessDenied.hidden = true;
+
+            try {
+                const access = await checkAdminAccess();
+
+                $('login-link').hidden =
+                    access.isAuthenticated;
+
+                $('logout-btn').hidden =
+                    !access.isAuthenticated;
+
+                if (!access.isAuthenticated) {
+
+                    authStatus.textContent =
+                        'You are not logged in.';
+
+                    accessDenied.hidden = false;
+
+                    return;
+                }
+
+                if (!access.isAdmin) {
+
+                    authStatus.textContent =
+                        'Logged in as a regular user.';
+
+                    accessDenied.hidden = false;
+
+                    return;
+                }
+
+                authStatus.textContent =
+                    `Administrator: ${
+                        access.user.user_metadata?.full_name
+                        || access.user.email
+                        || 'Admin'
+                    }`;
+
+                adminDashboard.hidden = false;
+
+                await showPanel('statistics-panel');
+
+            } catch (error) {
+
+                console.error(error);
+
+                adminDashboard.hidden = true;
+                accessDenied.hidden = false;
+
+                authStatus.textContent =
+                    `Access check failed: ${error.message}`;
+
+            }
+        }
+
+
+        // ==========================================
+        // 4. DASHBOARD NAVIGATION
+        // ==========================================
+
+        async function showPanel(panelId) {
+
+            currentPanel = panelId;
+
+            document.querySelectorAll('.admin-panel')
+                .forEach((panel) => {
+
+                    panel.hidden = panel.id !== panelId;
+
+                });
+
+            await refreshCurrentPanel();
+        }
+
+
+        async function refreshCurrentPanel() {
+
+            switch (currentPanel) {
+
+                case 'statistics-panel':
+                    await loadStatistics();
+                    break;
+
+                case 'volunteer-panel':
+                    await loadVolunteers();
+                    break;
+
+                case 'experience-panel':
+                    await loadExperiences();
+                    break;
+
+                case 'logs-panel':
+                    await loadModerationLogs();
+                    break;
+
+                case 'categories-panel':
+                    await loadCategories();
+                    break;
+            }
+        }
+
+
+        document.querySelectorAll('[data-panel]')
+            .forEach((button) => {
+
+                button.addEventListener('click', () => {
+
+                    runAction(async () => {
+                        setMessage('');
+                        await showPanel(button.dataset.panel);
+                    });
+
+                });
+
+            });
+
+
+        $('refresh-btn').addEventListener('click', () => {
+
+            runAction(async () => {
+                await refreshCurrentPanel();
+                setMessage('Data refreshed successfully.');
+            });
+
+        });
+
+
+        // ==========================================
+        // 5. DASHBOARD STATISTICS
+        // ==========================================
+
+        async function loadStatistics() {
+
+            const statistics = await getAdminStatistics();
+
+            $('volunteer-total').textContent =
+                statistics.volunteers.total;
+
+            $('volunteer-pending').textContent =
+                statistics.volunteers.pending;
+
+            $('volunteer-approved').textContent =
+                statistics.volunteers.approved;
+
+            $('volunteer-rejected').textContent =
+                statistics.volunteers.rejected;
+
+            $('experience-total').textContent =
+                statistics.experiences.total;
+
+            $('experience-pending').textContent =
+                statistics.experiences.pending;
+
+            $('experience-approved').textContent =
+                statistics.experiences.approved;
+
+            $('experience-rejected').textContent =
+                statistics.experiences.rejected;
+
+            $('category-total').textContent =
+                statistics.categories.total;
+
+            $('log-total').textContent =
+                statistics.moderationLogs.total;
+        }
+
+
+        // ==========================================
+        // 6. MODERATION ACTIONS
+        // ==========================================
+
+        function moderateItem(type, id, status) {
+
+            const reason = window.prompt(
+                `Enter the reason for ${status}:`,
+                ''
+            );
+
+            if (reason === null) return;
+
+            const confirmed = window.confirm(
+                `Are you sure you want to mark this item as ${status}?`
+            );
+
+            if (!confirmed) return;
+
+            runAction(async () => {
+
+                if (type === 'volunteer') {
+
+                    await reviewVolunteer(
+                        id,
+                        status,
+                        reason
+                    );
+
+                } else {
+
+                    await reviewExperience(
+                        id,
+                        status,
+                        reason
+                    );
+                }
+
+                setMessage(
+                    `Moderation successful: ${status}.`
+                );
+
+                try {
+                    await refreshCurrentPanel();
+                } catch (error) {
+                    setMessage(
+                        `Moderation saved, but refresh failed: ${error.message}`
+                    );
+                }
+
+            });
+        }
+
+
+        function appendModerationButtons(
+            article,
+            type,
+            item
+        ) {
+
+            if (item.status !== 'pending') return;
+
+            article.append(
+
+                createButton('Approve', () => {
+                    moderateItem(type, item.id, 'approved');
+                }),
+
+                document.createTextNode(' '),
+
+                createButton('Reject', () => {
+                    moderateItem(type, item.id, 'rejected');
+                })
+
+            );
+        }
+
+
+        // ==========================================
+        // 7. VOLUNTEER MANAGEMENT
+        // ==========================================
+
+        async function loadVolunteers() {
+
+            const volunteers = await getAdminVolunteers(
+                volunteerFilter.value
+            );
+
+            const list = $('volunteer-list');
+
+            list.replaceChildren();
+
+            $('volunteer-count').textContent =
+                `${volunteers.length} opportunities loaded`;
+
+            if (volunteers.length === 0) {
+
+                list.append(
+                    createElement('p', 'No opportunities found.')
+                );
+
+                return;
+            }
+
+            volunteers.forEach((item) => {
+
+                const article = document.createElement('article');
+
+                article.append(
+                    createElement('h3', item.title)
+                );
+
+                appendField(
+                    article,
+                    'Organization',
+                    item.organization_name
+                );
+
+                appendField(
+                    article,
+                    'Category',
+                    item.volunteer_categories?.name_en
+                );
+
+                appendField(article, 'Location', item.location);
+                appendField(article, 'Scope', item.scope);
+                appendField(article, 'Status', item.status);
+                appendField(article, 'Source', item.source_type);
+
+                const details = document.createElement('details');
+
+                details.append(
+                    createElement('summary', 'View Details')
+                );
+
+                const fields = {
+                    'ID': item.id,
+                    'Description': item.description,
+                    'Country': item.country_code,
+                    'Participation Mode': item.participation_mode,
+                    'Minimum Age': item.minimum_age,
+                    'Maximum Age': item.maximum_age,
+                    'Funding Type': item.funding_type,
+                    'Cost': item.cost_amount,
+                    'Currency': item.currency_code,
+                    'Start Date': item.start_date,
+                    'End Date': item.end_date,
+                    'Registration Deadline': item.registration_deadline,
+                    'Registration URL': item.registration_url,
+                    'Image URL': item.image_url,
+                    'Submitted By': item.submitted_by,
+                    'Reviewed By': item.reviewed_by,
+                    'Reviewed At': formatDate(item.reviewed_at),
+                    'Created At': formatDate(item.created_at)
+                };
+
+                Object.entries(fields).forEach(([label, value]) => {
+                    appendField(details, label, value);
+                });
+
+                article.append(details);
+
+                appendModerationButtons(
+                    article,
+                    'volunteer',
+                    item
+                );
+
+                article.append(document.createElement('hr'));
+
+                list.append(article);
+
+            });
+        }
+
+
+        volunteerFilter.addEventListener('change', () => {
+            runAction(loadVolunteers);
+        });
+
+
+        // ==========================================
+        // 8. EXPERIENCE MANAGEMENT
+        // ==========================================
+
+        async function loadExperiences() {
+
+            const experiences = await getAdminExperiences(
+                experienceFilter.value
+            );
+
+            const list = $('experience-list');
+
+            list.replaceChildren();
+
+            $('experience-count').textContent =
+                `${experiences.length} posts loaded`;
+
+            if (experiences.length === 0) {
+
+                list.append(
+                    createElement('p', 'No experience posts found.')
+                );
+
+                return;
+            }
+
+            experiences.forEach((item) => {
+
+                const article = document.createElement('article');
+
+                article.append(
+                    createElement('h3', item.title)
+                );
+
+                appendField(article, 'Post Type', item.post_type);
+
+                appendField(
+                    article,
+                    'Category',
+                    item.volunteer_categories?.name_en
+                );
+
+                appendField(article, 'Status', item.status);
+
+                const details = document.createElement('details');
+
+                details.append(
+                    createElement('summary', 'View Details')
+                );
+
+                const fields = {
+                    'ID': item.id,
+                    'Content': item.content,
+                    'Image URL': item.image_url,
+                    'Author ID': item.author_id,
+                    'Reviewed By': item.reviewed_by,
+                    'Reviewed At': formatDate(item.reviewed_at),
+                    'Created At': formatDate(item.created_at)
+                };
+
+                Object.entries(fields).forEach(([label, value]) => {
+                    appendField(details, label, value);
+                });
+
+                article.append(details);
+
+                appendModerationButtons(
+                    article,
+                    'experience',
+                    item
+                );
+
+                article.append(document.createElement('hr'));
+
+                list.append(article);
+
+            });
+        }
+
+
+        experienceFilter.addEventListener('change', () => {
+            runAction(loadExperiences);
+        });
+
+
+        // ==========================================
+        // 9. MODERATION LOGS
+        // ==========================================
+
+        async function loadModerationLogs() {
+
+            const logs = await getModerationLogs();
+
+            const list = $('logs-list');
+
+            list.replaceChildren();
+
+            $('logs-count').textContent =
+                `${logs.length} moderation logs loaded`;
+
+            if (logs.length === 0) {
+
+                list.append(
+                    createElement('p', 'No moderation logs found.')
+                );
+
+                return;
+            }
+
+            logs.forEach((log) => {
+
+                const article = document.createElement('article');
+
+                article.append(
+                    createElement(
+                        'h3',
+                        `${log.target_type}: ${log.new_status}`
+                    )
+                );
+
+                appendField(article, 'Log ID', log.id);
+                appendField(article, 'Administrator', log.admin_id);
+                appendField(article, 'Target ID', log.target_id);
+                appendField(article, 'Previous Status', log.previous_status);
+                appendField(article, 'New Status', log.new_status);
+                appendField(article, 'Reason', log.reason);
+                appendField(article, 'Created At', formatDate(log.created_at));
+
+                article.append(document.createElement('hr'));
+
+                list.append(article);
+
+            });
+        }
+
+
+        // ==========================================
+        // 10. CATEGORY MANAGEMENT
+        // ==========================================
+
+        async function loadCategories() {
+
+            const categories = await getAdminCategories();
+
+            const list = $('category-list');
+
+            list.replaceChildren();
+
+            $('category-count').textContent =
+                `${categories.length} categories loaded`;
+
+            categories.forEach((category) => {
+
+                const article = document.createElement('article');
+
+                article.append(
+                    createElement('h3', category.name_en)
+                );
+
+                appendField(article, 'Indonesian Name', category.name_id);
+                appendField(article, 'Slug', category.slug);
+                appendField(article, 'English Description', category.description_en);
+                appendField(article, 'Indonesian Description', category.description_id);
+
+                article.append(
+
+                    createButton('Edit', () => {
+                        editCategory(category);
+                    }),
+
+                    document.createTextNode(' '),
+
+                    createButton('Delete', () => {
+                        removeCategory(category);
+                    })
+
+                );
+
+                article.append(document.createElement('hr'));
+
+                list.append(article);
+
+            });
+        }
+
+
+        function resetCategoryForm() {
+
+            categoryForm.reset();
+
+            categoryForm.elements.namedItem('id').value = '';
+
+            $('category-form-title').textContent =
+                'Create Category';
+        }
+
+
+        function editCategory(category) {
+
+            const fields = [
+                'id',
+                'slug',
+                'name_en',
+                'name_id',
+                'description_en',
+                'description_id'
+            ];
+
+            fields.forEach((field) => {
+
+                categoryForm.elements.namedItem(field).value =
+                    category[field] ?? '';
+
+            });
+
+            $('category-form-title').textContent =
+                'Edit Category';
+
+            categoryForm.scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+
+        function removeCategory(category) {
+
+            // Protect the five original categories in this test UI.
+
+            const originalCategories = [
+                'environment',
+                'education',
+                'health',
+                'animals',
+                'humanitarian'
+            ];
+
+            if (originalCategories.includes(category.slug)) {
+
+                setMessage(
+                    'Original categories are protected in this test page.'
+                );
+
+                return;
+            }
+
+            const confirmed = window.confirm(
+                `Delete category "${category.name_en}"?`
+            );
+
+            if (!confirmed) return;
+
+            runAction(async () => {
+
+                await deleteCategory(category.id);
+
+                resetCategoryForm();
+
+                setMessage('Category deleted successfully.');
+
+                try {
+                    await loadCategories();
+                } catch (error) {
+                    setMessage(
+                        `Category deleted, but refresh failed: ${error.message}`
+                    );
+                }
+
+            });
+        }
+
+
+        categoryForm.addEventListener('submit', (event) => {
+
+            event.preventDefault();
+
+            const formData = Object.fromEntries(
+                new FormData(categoryForm).entries()
+            );
+
+            runAction(async () => {
+
+                if (formData.id) {
+
+                    await updateCategory(
+                        formData.id,
+                        formData
+                    );
+
+                } else {
+
+                    await createCategory(formData);
+                }
+
+                resetCategoryForm();
+
+                setMessage('Category saved successfully.');
+
+                try {
+                    await loadCategories();
+                } catch (error) {
+                    setMessage(
+                        `Category saved, but refresh failed: ${error.message}`
+                    );
+                }
+
+            });
+
+        });
+
+
+        $('cancel-category-edit').addEventListener(
+            'click',
+            resetCategoryForm
+        );
+
+
+        // ==========================================
+        // 11. LOGOUT
+        // ==========================================
+
+        $('logout-btn').addEventListener('click', () => {
+
+            runAction(async () => {
+
+                const { error } = await supabase.auth.signOut();
+
+                if (error) throw error;
+
+                window.location.reload();
+
+            });
+
+        });
+
+
+        // ==========================================
+        // 12. INITIALIZATION
+        // ==========================================
+
+        initializeAdmin();
+
+    </script>
+
+</body>
+</html>
