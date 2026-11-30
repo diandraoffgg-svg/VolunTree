@@ -1,0 +1,614 @@
+import {
+    getDashboardOverview,
+    getVolunteerAnalytics
+} from "../analytics.js";
+
+import {
+    getActivityLogs
+} from "../services/system.js";
+
+import {
+    createElement,
+    createIcon,
+    createButton,
+    createLink,
+    showLoading,
+    showError,
+    refreshIcons
+} from "../utils/dom.js";
+
+import {
+    formatNumber,
+    formatDateTime,
+    formatLabel
+} from "../utils/formatters.js";
+
+/* ==========================================
+   STATISTIC CARD
+   ========================================== */
+
+function createStatCard(label, value, iconName, href) {
+    const card = createLink(
+        "",
+        href,
+        "card dashboard-stat"
+    );
+
+    const icon = createElement(
+        "span",
+        "dashboard-stat-icon"
+    );
+
+    icon.append(createIcon(iconName));
+
+    card.append(
+        icon,
+        createElement(
+            "strong",
+            "dashboard-stat-value",
+            formatNumber(value)
+        ),
+        createElement(
+            "p",
+            "dashboard-stat-label",
+            label
+        )
+    );
+
+    return card;
+}
+
+/* ==========================================
+   ATTENTION QUEUE
+   ========================================== */
+
+function createAttentionQueue(overview) {
+    const volunteers =
+        overview.volunteers.pending_review;
+
+    const experiences =
+        overview.experiences.pending;
+
+    const total = volunteers + experiences;
+
+    const section = createElement(
+        "section",
+        "dashboard-attention"
+    );
+
+    const content = createElement("article");
+
+    content.append(
+        createElement(
+            "p",
+            "dashboard-eyebrow",
+            "NEEDS YOUR ATTENTION"
+        ),
+
+        createElement(
+            "h2",
+            "",
+            total === 0
+                ? "You're all caught up."
+                : `${total} contribution${total === 1 ? "" : "s"} to review`
+        ),
+
+        createElement(
+            "p",
+            "",
+            `${volunteers} volunteer submissions · ${experiences} experience posts`
+        ),
+
+        createLink(
+            "Open review workspace",
+            "#review",
+            "btn btn-primary",
+            "clipboard-check"
+        )
+    );
+
+    const illustration = createElement(
+        "span",
+        "attention-icon"
+    );
+
+    illustration.append(
+        createIcon(
+            total === 0
+                ? "check-circle"
+                : "clipboard-list"
+        )
+    );
+
+    section.append(content, illustration);
+
+    return section;
+}
+
+/* ==========================================
+   ECOSYSTEM VISUALIZATION
+   ========================================== */
+
+function createEcosystem(categories) {
+    const section = createElement(
+        "section",
+        "card dashboard-panel"
+    );
+
+    section.append(
+        createElement(
+            "h2",
+            "dashboard-panel-title",
+            "Your growing ecosystem"
+        ),
+
+        createElement(
+            "p",
+            "dashboard-panel-description",
+            "Active opportunities across your categories."
+        )
+    );
+
+    const total = categories.reduce(
+        (sum, category) =>
+            sum + Number(category.active_volunteers || 0),
+        0
+    );
+
+    const summary = createElement(
+        "article",
+        "ecosystem-summary"
+    );
+
+    summary.append(
+        createIcon("sprout"),
+
+        createElement(
+            "strong",
+            "",
+            formatNumber(total)
+        ),
+
+        createElement(
+            "span",
+            "",
+            "Categorized active opportunities"
+        )
+    );
+
+    section.append(summary);
+
+    const list = createElement(
+        "section",
+        "ecosystem-list"
+    );
+
+    const max = Math.max(
+        1,
+        ...categories.map(
+            category =>
+                Number(category.active_volunteers || 0)
+        )
+    );
+
+    categories.forEach(category => {
+        const count =
+            Number(category.active_volunteers || 0);
+
+        const item = createElement(
+            "article",
+            "ecosystem-item"
+        );
+
+        const heading = createElement(
+            "header",
+            "ecosystem-item-header"
+        );
+
+        heading.append(
+            createElement(
+                "span",
+                "",
+                category.name_en || category.slug
+            ),
+
+            createElement(
+                "strong",
+                "",
+                formatNumber(count)
+            )
+        );
+
+        const track = createElement(
+            "span",
+            "ecosystem-track"
+        );
+
+        const bar = createElement(
+            "span",
+            "ecosystem-bar"
+        );
+
+        bar.style.width =
+            `${Math.min(100, count / max * 100)}%`;
+
+        track.append(bar);
+        item.append(heading, track);
+        list.append(item);
+    });
+
+    if (categories.length === 0) {
+        list.append(
+            createElement(
+                "p",
+                "",
+                "No categories available."
+            )
+        );
+    }
+
+    section.append(list);
+
+    return section;
+}
+
+/* ==========================================
+   QUICK ACTIONS
+   ========================================== */
+
+function createQuickActions() {
+    const section = createElement(
+        "section",
+        "card dashboard-panel"
+    );
+
+    section.append(
+        createElement(
+            "h2",
+            "dashboard-panel-title",
+            "Quick actions"
+        )
+    );
+
+    const actions = [
+        {
+            title: "Manage opportunities",
+            description: "Browse volunteer opportunities",
+            icon: "layers",
+            href: "#collections/volunteers"
+        },
+        {
+            title: "Review contributions",
+            description: "Moderate community submissions",
+            icon: "clipboard-check",
+            href: "#review"
+        },
+        {
+            title: "Explore insights",
+            description: "Understand community growth",
+            icon: "chart-no-axes-combined",
+            href: "#insights"
+        },
+        {
+            title: "Database health",
+            description: "Monitor your ecosystem",
+            icon: "shield-check",
+            href: "#system"
+        }
+    ];
+
+    const list = createElement(
+        "section",
+        "quick-actions"
+    );
+
+    actions.forEach(action => {
+        const link = createLink(
+            "",
+            action.href,
+            "quick-action"
+        );
+
+        const icon = createElement(
+            "span",
+            "quick-action-icon"
+        );
+
+        icon.append(createIcon(action.icon));
+
+        const content = createElement("span");
+
+        content.append(
+            createElement(
+                "strong",
+                "",
+                action.title
+            ),
+
+            createElement(
+                "small",
+                "",
+                action.description
+            )
+        );
+
+        link.append(
+            icon,
+            content,
+            createIcon("chevron-right")
+        );
+
+        list.append(link);
+    });
+
+    section.append(list);
+
+    return section;
+}
+
+/* ==========================================
+   RECENT ACTIVITY
+   ========================================== */
+
+function createRecentActivity(logs) {
+    const section = createElement(
+        "section",
+        "card dashboard-panel"
+    );
+
+    const header = createElement(
+        "header",
+        "dashboard-panel-header"
+    );
+
+    header.append(
+        createElement(
+            "h2",
+            "dashboard-panel-title",
+            "Recent activity"
+        ),
+
+        createLink(
+            "View system",
+            "#system",
+            "dashboard-text-link"
+        )
+    );
+
+    section.append(header);
+
+    if (logs.length === 0) {
+        const empty = createElement(
+            "article",
+            "dashboard-activity-empty"
+        );
+
+        empty.append(
+            createIcon("activity"),
+
+            createElement(
+                "h3",
+                "",
+                "A fresh start."
+            ),
+
+            createElement(
+                "p",
+                "",
+                "Administrator activity will appear here."
+            )
+        );
+
+        section.append(empty);
+
+        return section;
+    }
+
+    const list = createElement(
+        "section",
+        "activity-list"
+    );
+
+    logs.forEach(log => {
+        const item = createElement(
+            "article",
+            "activity-item"
+        );
+
+        const content = createElement("section");
+
+        content.append(
+            createElement(
+                "strong",
+                "",
+                `${formatLabel(log.action)} · ${log.target_label || formatLabel(log.target_type)}`
+            ),
+
+            createElement(
+                "p",
+                "",
+                log.admin_name || "Administrator"
+            )
+        );
+
+        item.append(
+            createIcon("activity"),
+            content,
+
+            createElement(
+                "time",
+                "",
+                formatDateTime(log.created_at)
+            )
+        );
+
+        list.append(item);
+    });
+
+    section.append(list);
+
+    return section;
+}
+
+/* ==========================================
+   MAIN WORKSPACE VIEW
+   ========================================== */
+
+export async function renderWorkspace(container) {
+    const header = createElement(
+        "header",
+        "page-header dashboard-header"
+    );
+
+    const heading = createElement("section");
+
+    heading.append(
+        createElement(
+            "p",
+            "breadcrumb",
+            "Habitat / Workspace"
+        ),
+
+        createElement(
+            "h1",
+            "page-title",
+            "Your ecosystem, at a glance."
+        ),
+
+        createElement(
+            "p",
+            "page-description",
+            "Here's what's growing in your community."
+        )
+    );
+
+    const refreshButton = createButton(
+        "Refresh",
+        "btn btn-outline",
+        "refresh-cw"
+    );
+
+    header.append(heading, refreshButton);
+
+    const content = createElement(
+        "section",
+        "dashboard-content"
+    );
+
+    container.replaceChildren(header, content);
+
+    let requestId = 0;
+
+    async function loadDashboard() {
+        const currentRequest = ++requestId;
+
+        refreshButton.disabled = true;
+
+        showLoading(
+            content,
+            "Gathering your ecosystem data..."
+        );
+
+        try {
+            const [overview, volunteers, logs] =
+                await Promise.all([
+                    getDashboardOverview(),
+                    getVolunteerAnalytics(),
+                    getActivityLogs({ limit: 5 })
+                ]);
+
+            if (
+                !content.isConnected ||
+                currentRequest !== requestId
+            ) return;
+
+            const stats = createElement(
+                "section",
+                "dashboard-stats"
+            );
+
+            stats.append(
+                createStatCard(
+                    "Community members",
+                    overview.users.members,
+                    "users",
+                    "#collections/users"
+                ),
+
+                createStatCard(
+                    "Active opportunities",
+                    overview.volunteers.active_approved,
+                    "hand-heart",
+                    "#collections/volunteers"
+                ),
+
+                createStatCard(
+                    "Experience posts",
+                    overview.experiences.total,
+                    "book-open",
+                    "#collections/experiences"
+                ),
+
+                createStatCard(
+                    "Bookmarks",
+                    overview.bookmarks.total,
+                    "bookmark",
+                    "#collections/bookmarks"
+                )
+            );
+
+            const grid = createElement(
+                "section",
+                "dashboard-grid"
+            );
+
+            grid.append(
+                createEcosystem(volunteers.categories),
+                createQuickActions()
+            );
+
+            content.replaceChildren(
+                createAttentionQueue(overview),
+                stats,
+                grid,
+                createRecentActivity(logs),
+
+                createElement(
+                    "p",
+                    "dashboard-updated",
+                    `Last updated: ${formatDateTime(new Date().toISOString())}`
+                )
+            );
+
+            refreshIcons();
+
+        } catch (error) {
+            console.error(error);
+
+            if (
+                !content.isConnected ||
+                currentRequest !== requestId
+            ) return;
+
+            showError(
+                content,
+                "Unable to load workspace data.",
+                loadDashboard
+            );
+
+        } finally {
+            if (currentRequest === requestId) {
+                refreshButton.disabled = false;
+            }
+        }
+    }
+
+    refreshButton.addEventListener(
+        "click",
+        loadDashboard
+    );
+
+    refreshIcons();
+
+    await loadDashboard();
+}

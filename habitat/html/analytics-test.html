@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>VolunTree Habitat - Analytics Test</title>
+
+</head>
+
+<body>
+
+    <header>
+
+        <h1>VolunTree Habitat</h1>
+
+        <p>Analytics Service Testing</p>
+
+        <p id="auth-status">
+            Checking authentication...
+        </p>
+
+        <button id="login-btn" hidden>
+            Sign in with Google
+        </button>
+
+        <button id="logout-btn" hidden>
+            Sign out
+        </button>
+
+    </header>
+
+    <hr>
+
+    <main>
+
+        <section id="access-denied" hidden>
+
+            <h2>Access Denied</h2>
+
+            <p>
+                Analytics are available to
+                administrators only.
+            </p>
+
+        </section>
+
+        <section id="analytics-panel" hidden>
+
+            <h2>Analytics Testing Panel</h2>
+
+            <label for="date-range">
+                Time-Series Range:
+            </label>
+
+            <select id="date-range">
+
+                <option value="7">
+                    Last 7 days
+                </option>
+
+                <option value="14">
+                    Last 14 days
+                </option>
+
+                <option value="30" selected>
+                    Last 30 days
+                </option>
+
+                <option value="90">
+                    Last 90 days
+                </option>
+
+                <option value="365">
+                    Last 365 days
+                </option>
+
+            </select>
+
+            <p>
+
+                <button data-test="overview">
+                    Dashboard Overview
+                </button>
+
+                <button data-test="volunteers">
+                    Volunteer Analytics
+                </button>
+
+                <button data-test="community">
+                    Community Analytics
+                </button>
+
+                <button data-test="engagement">
+                    Engagement Analytics
+                </button>
+
+                <button data-test="moderation">
+                    Moderation Analytics
+                </button>
+
+                <button data-test="timeSeries">
+                    Time-Series Analytics
+                </button>
+
+                <button data-test="databaseHealth">
+                    Database Health
+                </button>
+
+                <button data-test="all">
+                    Load All Analytics
+                </button>
+
+                <button data-test="invalidRange">
+                    Test Invalid Date Range
+                </button>
+
+            </p>
+
+        </section>
+
+        <section>
+
+            <h2>Test Result</h2>
+
+            <p
+                id="test-status"
+                role="status"
+                aria-live="polite"
+            >
+                Waiting for test...
+            </p>
+
+            <pre id="test-output"></pre>
+
+        </section>
+
+    </main>
+
+    <script type="module">
+
+        import {
+            supabase
+        } from "../../js/supabase.js";
+
+        import {
+            getDashboardOverview,
+            getVolunteerAnalytics,
+            getCommunityAnalytics,
+            getEngagementAnalytics,
+            getModerationAnalytics,
+            getTimeSeries,
+            getDatabaseHealth,
+            getAllAnalytics
+        } from "../js/analytics.js";
+
+        const authStatus =
+            document.getElementById("auth-status");
+
+        const loginButton =
+            document.getElementById("login-btn");
+
+        const logoutButton =
+            document.getElementById("logout-btn");
+
+        const accessDenied =
+            document.getElementById("access-denied");
+
+        const analyticsPanel =
+            document.getElementById("analytics-panel");
+
+        const dateRange =
+            document.getElementById("date-range");
+
+        const testStatus =
+            document.getElementById("test-status");
+
+        const testOutput =
+            document.getElementById("test-output");
+
+        const testButtons =
+            document.querySelectorAll("[data-test]");
+
+        let isBusy = false;
+
+        function setBusy(value) {
+
+            isBusy = value;
+
+            testButtons.forEach(button => {
+
+                button.disabled = value;
+
+            });
+
+            dateRange.disabled = value;
+
+            loginButton.disabled = value;
+
+            logoutButton.disabled = value;
+
+        }
+
+        function showResult(data) {
+
+            testOutput.textContent =
+                JSON.stringify(data, null, 2);
+
+        }
+
+        function showError(error) {
+
+            testStatus.textContent = "Test failed.";
+
+            showResult({
+
+                message: error.message,
+
+                code: error.code ?? null
+
+            });
+
+        }
+
+        async function initializeAnalytics() {
+
+            analyticsPanel.hidden = true;
+
+            accessDenied.hidden = true;
+
+            loginButton.hidden = true;
+
+            logoutButton.hidden = true;
+
+            testOutput.textContent = "";
+
+            try {
+
+                const {
+                    data: { session },
+                    error
+                } = await supabase.auth.getSession();
+
+                if (error) {
+                    throw error;
+                }
+
+                if (!session) {
+
+                    authStatus.textContent =
+                        "Guest mode";
+
+                    loginButton.hidden = false;
+
+                    accessDenied.hidden = false;
+
+                    return;
+
+                }
+
+                logoutButton.hidden = false;
+
+                const {
+                    data: isAdmin,
+                    error: adminError
+                } = await supabase.rpc("is_admin");
+
+                if (adminError) {
+                    throw adminError;
+                }
+
+                if (isAdmin !== true) {
+
+                    authStatus.textContent =
+                        "Signed in as member";
+
+                    accessDenied.hidden = false;
+
+                    return;
+
+                }
+
+                authStatus.textContent =
+                    "Signed in as administrator";
+
+                analyticsPanel.hidden = false;
+
+                testStatus.textContent =
+                    "Ready for analytics testing.";
+
+            } catch (error) {
+
+                authStatus.textContent =
+                    "Authentication check failed.";
+
+                showError(error);
+
+            }
+
+        }
+
+        async function testInvalidRanges() {
+
+            const invalidRanges = [
+
+                0,
+
+                -1,
+
+                366,
+
+                null,
+
+                "7",
+
+                1.5
+
+            ];
+
+            const results = [];
+
+            for (const value of invalidRanges) {
+
+                try {
+
+                    await getTimeSeries(value);
+
+                    results.push({
+
+                        value,
+
+                        passed: false
+
+                    });
+
+                } catch (error) {
+
+                    results.push({
+
+                        value,
+
+                        passed:
+                            error.message ===
+                            "Invalid date range"
+
+                    });
+
+                }
+
+            }
+
+            return {
+
+                totalTests: results.length,
+
+                passedTests: results.filter(
+                    item => item.passed
+                ).length,
+
+                allPassed: results.every(
+                    item => item.passed
+                ),
+
+                results
+
+            };
+
+        }
+
+        async function runTest(testName) {
+
+            if (isBusy) {
+                return;
+            }
+
+            setBusy(true);
+
+            testStatus.textContent =
+                `Running ${testName}...`;
+
+            testOutput.textContent = "";
+
+            const days = Number(dateRange.value);
+
+            const startTime = performance.now();
+
+            try {
+
+                const tests = {
+
+                    overview:
+                        getDashboardOverview,
+
+                    volunteers:
+                        getVolunteerAnalytics,
+
+                    community:
+                        getCommunityAnalytics,
+
+                    engagement:
+                        getEngagementAnalytics,
+
+                    moderation:
+                        getModerationAnalytics,
+
+                    timeSeries:
+                        () => getTimeSeries(days),
+
+                    databaseHealth:
+                        getDatabaseHealth,
+
+                    all:
+                        () => getAllAnalytics(days),
+
+                    invalidRange:
+                        testInvalidRanges
+
+                };
+
+                const test = tests[testName];
+
+                if (!test) {
+
+                    throw new Error(
+                        "Unknown analytics test."
+                    );
+
+                }
+
+                const result = await test();
+
+                if (
+                    testName === "invalidRange" &&
+                    !result.allPassed
+                ) {
+
+                    testStatus.textContent =
+                        "Invalid range test failed.";
+
+                    showResult(result);
+
+                    return;
+
+                }
+
+                const elapsed = (
+                    performance.now() - startTime
+                ).toFixed(2);
+
+                testStatus.textContent =
+                    `Success — ${elapsed} ms`;
+
+                showResult(result);
+
+            } catch (error) {
+
+                showError(error);
+
+            } finally {
+
+                setBusy(false);
+
+            }
+
+        }
+
+        testButtons.forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                runTest(button.dataset.test);
+
+            });
+
+        });
+
+        loginButton.addEventListener(
+            "click",
+            async () => {
+
+                setBusy(true);
+
+                try {
+
+                    const { error } =
+                        await supabase.auth.signInWithOAuth({
+
+                            provider: "google",
+
+                            options: {
+
+                                redirectTo:
+                                    window.location.origin +
+                                    window.location.pathname,
+
+                                queryParams: {
+
+                                    prompt: "select_account"
+
+                                }
+
+                            }
+
+                        });
+
+                    if (error) {
+                        throw error;
+                    }
+
+                } catch (error) {
+
+                    showError(error);
+
+                    setBusy(false);
+
+                }
+
+            }
+        );
+
+        logoutButton.addEventListener(
+            "click",
+            async () => {
+
+                setBusy(true);
+
+                try {
+
+                    const { error } =
+                        await supabase.auth.signOut();
+
+                    if (error) {
+                        throw error;
+                    }
+
+                    window.location.reload();
+
+                } catch (error) {
+
+                    showError(error);
+
+                    setBusy(false);
+
+                }
+
+            }
+        );
+
+        await initializeAnalytics();
+
+    </script>
+
+</body>
+
+</html>

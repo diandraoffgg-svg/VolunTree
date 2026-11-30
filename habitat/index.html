@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Workspace | VolunTree Habitat</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="./css/tokens.css">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
+    <link rel="stylesheet" href="./css/pages.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+
+    <script
+        src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+        defer>
+    </script>
+
+</head>
+
+<body>
+
+    <!-- AUTHENTICATION LOADING -->
+
+    <section id="app-loading"
+             class="app-loading"
+             aria-live="polite">
+
+        <span id="app-spinner"
+              class="spinner"
+              aria-hidden="true">
+        </span>
+
+        <h2>Preparing your workspace.</h2>
+
+        <p id="app-loading-message">
+            Verifying administrator access...
+        </p>
+
+        <a id="return-login"
+           href="./login.html"
+           class="btn btn-primary"
+           hidden>
+
+            Return to sign in
+
+        </a>
+
+    </section>
+
+    <!-- PROTECTED APPLICATION -->
+
+    <section id="app-shell"
+             class="app-shell"
+             hidden>
+
+        <a class="skip-link"
+           href="#main-content"
+           id="skip-to-content">
+
+            Skip to content
+
+        </a>
+
+        <header class="app-header">
+
+            <section class="header-inner">
+
+                <a href="#workspace"
+                   class="brand"
+                   aria-label="Habitat workspace">
+
+                    <i data-lucide="sprout"
+                       class="brand-icon">
+                    </i>
+
+                    <span class="brand-name">
+                        habitat.
+                    </span>
+
+                    <span class="brand-label">
+                        Data Management Workspace
+                    </span>
+
+                </a>
+
+                <section class="header-actions">
+
+                    <section class="admin-profile">
+
+                        <figure class="avatar"
+                                style="margin: 0">
+
+                            <img id="admin-avatar"
+                                 alt=""
+                                 hidden>
+
+                            <span id="admin-initials">
+                                A
+                            </span>
+
+                        </figure>
+
+                        <section class="admin-details">
+
+                            <p id="admin-name"
+                               class="admin-name">
+
+                                Administrator
+
+                            </p>
+
+                            <p class="admin-role">
+                                Administrator
+                            </p>
+
+                        </section>
+
+                    </section>
+
+                    <button id="logout-btn"
+                            class="header-logout"
+                            type="button"
+                            aria-label="Sign out"
+                            title="Sign out">
+
+                        <i data-lucide="log-out"></i>
+
+                    </button>
+
+                </section>
+
+            </section>
+
+            <nav class="app-navigation"
+                 aria-label="Main navigation">
+
+                <ul class="navigation-list">
+
+                    <li>
+                        <a href="#workspace"
+                           class="navigation-link"
+                           data-route="workspace">
+
+                            <i data-lucide="layout-dashboard"></i>
+                            Workspace
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#collections"
+                           class="navigation-link"
+                           data-route="collections">
+
+                            <i data-lucide="layers"></i>
+                            Collections
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#review"
+                           class="navigation-link"
+                           data-route="review">
+
+                            <i data-lucide="clipboard-check"></i>
+                            Review
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#insights"
+                           class="navigation-link"
+                           data-route="insights">
+
+                            <i data-lucide="chart-no-axes-combined"></i>
+                            Insights
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#system"
+                           class="navigation-link"
+                           data-route="system">
+
+                            <i data-lucide="server"></i>
+                            System
+
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </header>
+
+        <main id="main-content"
+              class="app-main"
+              tabindex="-1">
+
+            <!-- Dynamic workspace content -->
+
+        </main>
+
+        <footer class="app-footer">
+
+            VolunTree Habitat · Your data. Your ecosystem.
+
+        </footer>
+
+    </section>
+
+    <script type="module"
+            src="./js/main.js">
+    </script>
+
+</body>
+
+</html>

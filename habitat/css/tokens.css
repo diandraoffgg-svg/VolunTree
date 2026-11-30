@@ -1,0 +1,129 @@
+:root {
+    /* BRAND COLORS */
+
+    --color-forest: #193D30;
+    --color-lime: #E1F2B9;
+    --color-moss: #E5EBDD;
+    --color-canvas: #F4F5EF;
+    --color-olive: #E9E8D8;
+    --color-white: #FFFFFF;
+
+    /* TEXT COLORS */
+
+    --color-text-primary: #193D30;
+    --color-text-secondary: #52665A;
+    --color-text-muted: #64756A;
+    --color-text-inverse: #FFFFFF;
+
+    /* SURFACE COLORS */
+
+    --color-background: var(--color-canvas);
+    --color-surface: var(--color-white);
+    --color-surface-secondary: var(--color-moss);
+    --color-border: #D5DDD2;
+
+    /* STATUS COLORS */
+
+    --color-success: #287A50;
+    --color-success-soft: #E2F1E7;
+
+    --color-warning: #A66A13;
+    --color-warning-soft: #FFF0D5;
+
+    --color-danger: #B83C3C;
+    --color-danger-soft: #FBE6E6;
+
+    --color-info: #376C9E;
+    --color-info-soft: #E5EEF8;
+
+    /* TYPOGRAPHY */
+
+    --font-heading: "Plus Jakarta Sans", sans-serif;
+    --font-body: "Inter", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+
+    /* FONT SIZES */
+
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-md: 1.125rem;
+    --text-lg: 1.25rem;
+    --text-xl: 1.5rem;
+    --text-2xl: 2rem;
+    --text-3xl: 2.5rem;
+    --text-4xl: 3rem;
+
+    /* FONT WEIGHTS */
+
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+    --weight-extrabold: 800;
+
+    /* LINE HEIGHTS */
+
+    --leading-tight: 1.2;
+    --leading-normal: 1.5;
+    --leading-relaxed: 1.75;
+
+    /* SPACING */
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+
+    /* BORDER RADIUS */
+
+    --radius-xs: 4px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-2xl: 32px;
+    --radius-full: 9999px;
+
+    /* SHADOWS */
+
+    --shadow-sm: 0 2px 8px rgba(25, 61, 48, 0.05);
+    --shadow-md: 0 6px 20px rgba(25, 61, 48, 0.08);
+    --shadow-lg: 0 12px 40px rgba(25, 61, 48, 0.12);
+    --shadow-xl: 0 24px 64px rgba(25, 61, 48, 0.16);
+
+    /* APPLICATION DIMENSIONS */
+
+    --header-height: 76px;
+    --navigation-height: 52px;
+    --content-max-width: 1600px;
+    --inspector-width: 440px;
+    --modal-max-width: 560px;
+
+    /* TRANSITIONS */
+
+    --transition-fast: 120ms ease;
+    --transition-normal: 200ms ease;
+    --transition-slow: 320ms ease;
+
+    /* Z-INDEX */
+
+    --z-base: 1;
+    --z-sticky: 100;
+    --z-dropdown: 200;
+    --z-overlay: 300;
+    --z-inspector: 400;
+    --z-modal: 500;
+    --z-command: 600;
+    --z-toast: 700;
+
+    /* ACCESSIBILITY */
+
+    --focus-ring: 0 0 0 3px rgba(55, 108, 158, 0.45);
+}

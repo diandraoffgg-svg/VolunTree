@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Sign In | VolunTree Habitat</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="./css/tokens.css">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/components.css">
+    <link rel="stylesheet" href="./css/pages.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+
+    <script
+        src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+        defer>
+    </script>
+</head>
+
+<body>
+
+    <main class="login-page">
+
+        <section class="login-brand">
+
+            <header class="login-brand-logo">
+                <i data-lucide="sprout"></i>
+                <span>habitat.</span>
+            </header>
+
+            <article class="login-brand-content">
+
+                <p class="login-eyebrow">
+                    A VolunTree Workspace
+                </p>
+
+                <h1>
+                    Your data.<br>
+                    Your ecosystem.
+                </h1>
+
+                <p>
+                    Manage opportunities, nurture
+                    communities, and understand the
+                    impact behind every contribution.
+                </p>
+
+            </article>
+
+            <footer class="login-brand-footer">
+                VolunTree Habitat · Administrator Workspace
+            </footer>
+
+        </section>
+
+        <section class="login-content">
+
+            <article class="login-form">
+
+                <p class="login-eyebrow"
+                   style="color: var(--color-text-secondary)">
+                    Administrator Access
+                </p>
+
+                <h2>Welcome back.</h2>
+
+                <p class="login-description">
+                    Sign in to manage and nurture
+                    the VolunTree ecosystem.
+                </p>
+
+                <p id="login-status"
+                   class="status-message login-status"
+                   role="status"
+                   aria-live="polite"
+                   hidden>
+                </p>
+
+                <button
+                    id="google-login-btn"
+                    class="btn btn-outline btn-block google-button"
+                    type="button"
+                    disabled>
+
+                    <svg viewBox="0 0 48 48"
+                         aria-hidden="true">
+
+                        <path fill="#EA4335"
+                            d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+
+                        <path fill="#4285F4"
+                            d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6C44.4 38.03 46.98 31.86 46.98 24.55z"/>
+
+                        <path fill="#FBBC05"
+                            d="M10.53 28.59A14.41 14.41 0 0 1 9.5 24c0-1.59.36-3.12 1.03-4.59l-7.98-6.19A23.8 23.8 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"/>
+
+                        <path fill="#34A853"
+                            d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6C30.03 37.65 27.25 38.5 24 38.5c-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+
+                    </svg>
+
+                    Continue with Google
+
+                </button>
+
+                <section
+                    id="account-actions"
+                    class="login-account-actions"
+                    hidden>
+
+                    <button
+                        id="switch-account-btn"
+                        class="btn btn-primary btn-block"
+                        type="button">
+
+                        Sign out and switch account
+
+                    </button>
+
+                </section>
+
+                <aside class="login-notice">
+                    <i data-lucide="shield-check"></i>
+
+                    <p>
+                        This workspace is restricted to
+                        authorized VolunTree administrators.
+                    </p>
+                </aside>
+
+                <a href="../index.html"
+                   class="back-to-website">
+
+                    ← Back to VolunTree
+
+                </a>
+
+            </article>
+
+        </section>
+
+    </main>
+
+    <script type="module">
+
+        import {
+            checkAdminAccess,
+            signInWithGoogle,
+            signOut,
+            redirectToWorkspace
+        } from "./js/auth.js";
+
+        const loginButton =
+            document.getElementById("google-login-btn");
+
+        const switchButton =
+            document.getElementById("switch-account-btn");
+
+        const accountActions =
+            document.getElementById("account-actions");
+
+        const status =
+            document.getElementById("login-status");
+
+        function showStatus(message, type = "info") {
+            status.textContent = message;
+
+            status.className =
+                `status-message login-status status-${type}`;
+
+            status.hidden = false;
+        }
+
+        async function initializeLogin() {
+            loginButton.disabled = true;
+            accountActions.hidden = true;
+
+            showStatus("Checking authentication...");
+
+            try {
+                const access = await checkAdminAccess();
+
+                if (access.isAdmin) {
+                    redirectToWorkspace();
+                    return;
+                }
+
+                if (access.isAuthenticated) {
+                    showStatus(
+                        "Access denied. This account does not have administrator permissions.",
+                        "error"
+                    );
+
+                    accountActions.hidden = false;
+                    return;
+                }
+
+                status.hidden = true;
+                loginButton.disabled = false;
+
+            } catch (error) {
+                console.error(error);
+
+                showStatus(
+                    "Unable to verify authentication. Please refresh and try again.",
+                    "error"
+                );
+            }
+        }
+
+        loginButton.addEventListener("click", async () => {
+            loginButton.disabled = true;
+
+            showStatus("Connecting to Google...");
+
+            try {
+                await signInWithGoogle();
+
+            } catch (error) {
+                console.error(error);
+
+                showStatus(
+                    "Sign in failed. Please try again.",
+                    "error"
+                );
+
+                loginButton.disabled = false;
+            }
+        });
+
+        switchButton.addEventListener("click", async () => {
+            switchButton.disabled = true;
+
+            try {
+                await signOut();
+                await signInWithGoogle();
+
+            } catch (error) {
+                console.error(error);
+
+                await initializeLogin();
+
+                showStatus(
+                    "Unable to switch account. Please try again.",
+                    "error"
+                );
+
+            } finally {
+                switchButton.disabled = false;
+            }
+        });
+
+        window.addEventListener("load", () => {
+            window.lucide?.createIcons();
+        });
+
+        initializeLogin();
+
+    </script>
+
+</body>
+
+</html>

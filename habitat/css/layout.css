@@ -1,0 +1,291 @@
+/* ==========================================
+   APPLICATION SHELL
+   ========================================== */
+
+.app-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.app-header {
+    position: sticky;
+    top: 0;
+
+    z-index: var(--z-sticky);
+
+    background: var(--color-forest);
+    color: var(--color-white);
+}
+
+/* ==========================================
+   HEADER
+   ========================================== */
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+
+    max-width: var(--content-max-width);
+    min-height: var(--header-height);
+
+    margin: auto;
+    padding: 12px var(--space-8);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.brand-icon {
+    width: 32px;
+    height: 32px;
+    color: var(--color-lime);
+}
+
+.brand-name {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: var(--weight-extrabold);
+    letter-spacing: -0.05em;
+}
+
+.brand-label {
+    padding-left: var(--space-4);
+
+    border-left: 1px solid #527363;
+
+    color: #C8D9CC;
+    font-size: var(--text-xs);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+/* ==========================================
+   ADMINISTRATOR PROFILE
+   ========================================== */
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.admin-name {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+}
+
+.admin-role {
+    color: #C8D9CC;
+    font-size: var(--text-xs);
+}
+
+.header-logout {
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+
+    background: transparent;
+    color: var(--color-lime);
+
+    border: 1px solid #527363;
+    border-radius: var(--radius-md);
+}
+
+.header-logout:hover {
+    background: #305445;
+}
+
+/* ==========================================
+   MAIN NAVIGATION
+   ========================================== */
+
+.app-navigation {
+    max-width: var(--content-max-width);
+
+    margin: auto;
+    padding: 0 var(--space-8);
+}
+
+.navigation-list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+
+    min-height: var(--navigation-height);
+
+    overflow-x: auto;
+
+    list-style: none;
+    scrollbar-width: thin;
+}
+
+.navigation-link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+
+    padding: 10px 16px;
+
+    border-radius: var(--radius-sm);
+
+    color: #D8E6D8;
+
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    white-space: nowrap;
+
+    transition: background var(--transition-normal);
+}
+
+.navigation-link svg {
+    width: 18px;
+    height: 18px;
+}
+
+.navigation-link:hover {
+    background: #305445;
+}
+
+.navigation-link.is-active {
+    background: var(--color-lime);
+    color: var(--color-forest);
+}
+
+/* ==========================================
+   MAIN CONTENT
+   ========================================== */
+
+.app-main {
+    flex: 1;
+
+    width: 100%;
+    max-width: var(--content-max-width);
+
+    margin: 0 auto;
+    padding: var(--space-8);
+}
+
+.page-header {
+    margin-bottom: var(--space-8);
+}
+
+.breadcrumb {
+    margin-bottom: var(--space-3);
+
+    color: var(--color-text-muted);
+
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.page-title {
+    margin-bottom: var(--space-3);
+
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    letter-spacing: -0.04em;
+}
+
+.page-description {
+    color: var(--color-text-secondary);
+}
+
+/* ==========================================
+   APPLICATION FOOTER
+   ========================================== */
+
+.app-footer {
+    padding: var(--space-5) var(--space-8);
+
+    border-top: 1px solid var(--color-border);
+
+    color: var(--color-text-secondary);
+
+    font-size: var(--text-xs);
+    text-align: center;
+}
+
+/* ==========================================
+   APPLICATION LOADING
+   ========================================== */
+
+.app-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+
+    min-height: 100vh;
+
+    padding: var(--space-6);
+    text-align: center;
+}
+
+.app-loading p {
+    color: var(--color-text-secondary);
+}
+
+.skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+
+    z-index: 1000;
+
+    padding: 12px 16px;
+
+    background: var(--color-white);
+    color: var(--color-forest);
+
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+/* Prevent layout overflow */
+
+.app-shell {
+    width: 100%;
+    min-width: 0;
+}
+
+.app-header {
+    width: 100%;
+    min-width: 0;
+}
+
+.header-inner {
+    width: 100%;
+    min-width: 0;
+}
+
+.app-navigation {
+    width: 100%;
+    min-width: 0;
+}
+
+.app-main {
+    width: 100%;
+    min-width: 0;
+}
+
+.navigation-list {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+}
