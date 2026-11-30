@@ -1,5 +1,4 @@
 import { supabase } from "../../../js/supabase.js";
-
 import { requireAdmin } from "../auth.js";
 
 const BATCH_SIZE = 100;
@@ -84,7 +83,9 @@ async function fetchTable(config, offset) {
         .order(config.order, {
             ascending: config.order === "name_en"
         })
-        .order("id", { ascending: true })
+        .order("id", {
+            ascending: true
+        })
         .range(
             offset,
             offset + BATCH_SIZE - 1
@@ -128,11 +129,9 @@ export async function getCollectionRecords(key) {
     }
 
     const records = [];
-
     const maxRecords = 1000;
 
     let offset = 0;
-    let truncated = false;
 
     while (offset < maxRecords) {
         const batch = Object.hasOwn(TABLES, key)
@@ -155,32 +154,40 @@ export async function getCollectionRecords(key) {
         ? await fetchTable(TABLES[key], offset)
         : await fetchRPC(RPCS[key], offset);
 
-    truncated = extra.length > 0;
-
     return {
         records,
-        truncated
+        truncated: extra.length > 0
     };
 }
+
+/* ==========================================
+   SINGLE RECORD INSPECTOR
+   ========================================== */
+
 export async function getCollectionRecord(
     collection,
     record
 ) {
     await requireAdmin();
 
-    const tables = {
-        volunteers: "volunteer_opportunities",
-        experiences: "experience_posts",
-        categories: "volunteer_categories",
-        moderation: "moderation_logs"
-    };
+    if (
+        !Object.hasOwn(TABLES, collection) &&
+        !Object.hasOwn(RPCS, collection)
+    ) {
+        throw new Error("Invalid collection.");
+    }
 
-    if (!Object.hasOwn(tables, collection)) {
+    // RPC collections already contain their
+    // permitted record details.
+
+    if (Object.hasOwn(RPCS, collection)) {
         return record;
     }
 
+    // Retrieve complete details for table records.
+
     const { data, error } = await supabase
-        .from(tables[collection])
+        .from(TABLES[collection].table)
         .select("*")
         .eq("id", record.id)
         .single();

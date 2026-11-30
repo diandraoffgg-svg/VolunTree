@@ -881,3 +881,127 @@
 .app-main > .status-message {
     margin-bottom: var(--space-4);
 }
+/* ==========================================
+   REVIEW WORKSPACE
+   ========================================== */
+
+.review-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+    min-width: 0;
+}
+
+.review-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.review-queue-button {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-3);
+
+    color: var(--color-text-primary);
+    text-align: left;
+    min-width: 0;
+}
+
+.review-queue-button.is-active {
+    background: var(--color-lime);
+    border-color: var(--color-forest);
+}
+
+.review-queue-button strong {
+    font-family: var(--font-heading);
+    font-size: var(--text-3xl);
+}
+
+.review-queue-button span {
+    font-size: var(--text-sm);
+}
+
+.review-workspace {
+    display: grid;
+    grid-template-columns:
+        minmax(220px, 0.7fr)
+        minmax(0, 1.5fr);
+
+    align-items: start;
+    gap: var(--space-6);
+}
+
+.review-list,
+.review-preview {
+    display: grid;
+    gap: var(--space-4);
+    min-width: 0;
+}
+
+.review-list h2 {
+    font-size: var(--text-lg);
+}
+
+.review-list-item {
+    display: grid;
+    gap: var(--space-2);
+
+    width: 100%;
+    min-width: 0;
+
+    padding: var(--space-4);
+
+    background: var(--color-background);
+    color: var(--color-text-primary);
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.review-list-item.is-active {
+    background: var(--color-moss);
+    border-color: var(--color-forest);
+}
+
+.review-list-item small {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+}
+
+.review-preview h2 {
+    font-size: var(--text-xl);
+    overflow-wrap: anywhere;
+}
+
+.review-preview .inspector-details {
+    padding-block: var(--space-5);
+
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.review-pending-label {
+    color: var(--color-warning);
+
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+}
+
+.review-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-3);
+}
+
+.review-actions .btn {
+    flex: 1;
+}
+
+.app-main > .status-message {
+    margin-bottom: var(--space-4);
+}

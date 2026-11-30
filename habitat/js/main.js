@@ -36,6 +36,7 @@ import {
     closeInspector
 } from "./components/inspector.js";
 
+
 /* ==========================================
    DOM REFERENCES
    ========================================== */
@@ -243,6 +244,8 @@ function renderProfile(profile) {
 function setupRoutes() {
 
     registerRoute("workspace", async () => {
+        closeInspector();
+
         updateNavigation("workspace");
 
         document.title =
@@ -252,6 +255,8 @@ function setupRoutes() {
     });
 
     registerRoute("collections", async route => {
+        closeInspector();
+
         updateNavigation("collections");
 
         document.title =
@@ -263,24 +268,38 @@ function setupRoutes() {
         );
     });
 
-    ["review", "insights", "system"]
-        .forEach(route => {
-            registerRoute(
-                route,
-                renderWorkspace
-            );
-        });
-}
+    registerRoute("review", async () => {
+        closeInspector();
 
+        updateNavigation("review");
+
+        document.title =
+            "Review | VolunTree Habitat";
+
+        await renderReview(mainContent);
+    });
+
+    ["insights", "system"].forEach(route => {
+        registerRoute(route, currentRoute => {
+            closeInspector();
+
+            renderWorkspace(currentRoute);
+        });
+    });
+}
 /* ==========================================
    CLEAR PROTECTED CONTENT
    ========================================== */
 
 function clearApplication() {
+    closeInspector();
+
     appShell.hidden = true;
+
     mainContent.replaceChildren();
 
     destroyRouter();
+
     resetState();
 }
 
