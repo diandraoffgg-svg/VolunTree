@@ -28,14 +28,22 @@ import {
 import {
     renderCollections
 } from "./views/collections.js";
+
 import {
     renderReview
 } from "./views/review.js";
 
 import {
+    renderInsights
+} from "./views/insights.js";
+
+import {
+    renderSystem
+} from "./views/system.js";
+
+import {
     closeInspector
 } from "./components/inspector.js";
-
 
 /* ==========================================
    DOM REFERENCES
@@ -241,51 +249,104 @@ function renderProfile(profile) {
    REGISTER APPLICATION ROUTES
    ========================================== */
 
+
 function setupRoutes() {
 
-    registerRoute("workspace", async () => {
-        closeInspector();
+    /* WORKSPACE */
 
-        updateNavigation("workspace");
+    registerRoute(
+        "workspace",
+        async () => {
 
-        document.title =
-            "Workspace | VolunTree Habitat";
-
-        await renderWorkspaceDashboard(mainContent);
-    });
-
-    registerRoute("collections", async route => {
-        closeInspector();
-
-        updateNavigation("collections");
-
-        document.title =
-            "Collections | VolunTree Habitat";
-
-        await renderCollections(
-            mainContent,
-            route
-        );
-    });
-
-    registerRoute("review", async () => {
-        closeInspector();
-
-        updateNavigation("review");
-
-        document.title =
-            "Review | VolunTree Habitat";
-
-        await renderReview(mainContent);
-    });
-
-    ["insights", "system"].forEach(route => {
-        registerRoute(route, currentRoute => {
             closeInspector();
 
-            renderWorkspace(currentRoute);
-        });
-    });
+            updateNavigation("workspace");
+
+            document.title =
+                "Workspace | VolunTree Habitat";
+
+            await renderWorkspaceDashboard(
+                mainContent
+            );
+        }
+    );
+
+    /* COLLECTIONS */
+
+    registerRoute(
+        "collections",
+        async route => {
+
+            closeInspector();
+
+            updateNavigation("collections");
+
+            document.title =
+                "Collections | VolunTree Habitat";
+
+            await renderCollections(
+                mainContent,
+                route
+            );
+        }
+    );
+
+    /* REVIEW */
+
+    registerRoute(
+        "review",
+        async () => {
+
+            closeInspector();
+
+            updateNavigation("review");
+
+            document.title =
+                "Review | VolunTree Habitat";
+
+            await renderReview(
+                mainContent
+            );
+        }
+    );
+
+    /* INSIGHTS */
+
+    registerRoute(
+        "insights",
+        async () => {
+
+            closeInspector();
+
+            updateNavigation("insights");
+
+            document.title =
+                "Insights | VolunTree Habitat";
+
+            await renderInsights(
+                mainContent
+            );
+        }
+    );
+
+    /* SYSTEM */
+
+    registerRoute(
+        "system",
+        async () => {
+
+            closeInspector();
+
+            updateNavigation("system");
+
+            document.title =
+                "System | VolunTree Habitat";
+
+            await renderSystem(
+                mainContent
+            );
+        }
+    );
 }
 /* ==========================================
    CLEAR PROTECTED CONTENT
