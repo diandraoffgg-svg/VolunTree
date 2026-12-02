@@ -35,21 +35,32 @@ import {
 } from "../services/categories.js";
 
 import {
+    confirmAction
+} from "../components/modal.js";
+
+import {
+    toast
+} from "../components/toast.js";
+
+import {
+    reportError
+} from "../utils/errors.js";
+
+import {
     createElement,
     createButton,
     createLink,
     createIcon,
+    refreshIcons,
     showLoading,
-    showError,
-    refreshIcons
+    showError
 } from "../utils/dom.js";
 
 import {
-    formatLabel,
     formatNumber,
+    formatLabel,
     formatDateTime
 } from "../utils/formatters.js";
-
 
 /* ==========================================
    COLLECTION CONFIGURATION
@@ -59,269 +70,176 @@ const COLLECTIONS = {
 
     volunteers: {
         label: "Volunteers",
-        title: "Volunteer opportunities",
-        description: "Manage volunteer opportunities.",
-        statuses: [
-            "approved",
-            "pending",
-            "rejected"
-        ],
-
+        icon: "hand-heart",
         columns: [
-            {
-                key: "title",
-                label: "Title"
-            },
-            {
-                key: "organization_name",
-                label: "Organization"
-            },
-            {
-                key: "scope",
-                label: "Scope",
-                format: formatLabel
-            },
-            {
-                key: "funding_type",
-                label: "Funding",
-                format: formatLabel
-            },
-            {
-                key: "status",
-                label: "Status",
-                format: formatLabel,
-                status: true
-            },
-            {
-                key: "archived_at",
-                label: "Availability",
-                format: value =>
-                    value ? "Archived" : "Not archived"
-            },
-            {
-                key: "created_at",
-                label: "Created",
-                format: formatDateTime
-            }
+            { key: "title", label: "Title" },
+            { key: "organization_name", label: "Organization" },
+            { key: "scope", label: "Scope" },
+            { key: "funding_type", label: "Funding" },
+            { key: "status", label: "Status" },
+            { key: "archived_at", label: "Archived at" },
+            { key: "created_at", label: "Created at" }
         ]
     },
 
     experiences: {
         label: "Experiences",
-        title: "Experience posts",
-        description: "Explore community experiences.",
-        statuses: [
-            "approved",
-            "pending",
-            "rejected"
-        ],
-
+        icon: "book-open",
         columns: [
-            {
-                key: "title",
-                label: "Title"
-            },
-            {
-                key: "post_type",
-                label: "Post type",
-                format: formatLabel
-            },
-            {
-                key: "status",
-                label: "Status",
-                format: formatLabel,
-                status: true
-            },
-            {
-                key: "created_at",
-                label: "Created",
-                format: formatDateTime
-            }
+            { key: "title", label: "Title" },
+            { key: "post_type", label: "Type" },
+            { key: "status", label: "Status" },
+            { key: "created_at", label: "Created at" }
         ]
     },
 
     categories: {
         label: "Categories",
-        title: "Volunteer categories",
-        description: "Manage volunteer categories.",
-
+        icon: "layers",
         columns: [
-            {
-                key: "name_en",
-                label: "English name"
-            },
-            {
-                key: "name_id",
-                label: "Indonesian name"
-            },
-            {
-                key: "slug",
-                label: "Slug"
-            },
-            {
-                key: "is_protected",
-                label: "Protection",
-                format: value =>
-                    value ? "Protected" : "Custom"
-            }
+            { key: "name_en", label: "English name" },
+            { key: "name_id", label: "Indonesian name" },
+            { key: "slug", label: "Slug" },
+            { key: "is_protected", label: "Protected" }
         ]
     },
 
     users: {
         label: "Users",
-        title: "Community members",
-        description: "Explore community member statistics.",
-
+        icon: "users",
         columns: [
-            {
-                key: "display_name",
-                label: "Display name"
-            },
-            {
-                key: "role",
-                label: "Role",
-                format: formatLabel
-            },
-            {
-                key: "total_submissions",
-                label: "Submissions",
-                format: formatNumber
-            },
-            {
-                key: "total_experiences",
-                label: "Experiences",
-                format: formatNumber
-            },
-            {
-                key: "total_bookmarks",
-                label: "Bookmarks",
-                format: formatNumber
-            },
-            {
-                key: "joined_at",
-                label: "Joined",
-                format: formatDateTime
-            }
+            { key: "display_name", label: "Name" },
+            { key: "role", label: "Role" },
+            { key: "total_submissions", label: "Submissions" },
+            { key: "total_experiences", label: "Experiences" },
+            { key: "total_bookmarks", label: "Bookmarks" },
+            { key: "joined_at", label: "Joined at" }
         ]
     },
 
     bookmarks: {
         label: "Bookmarks",
-        title: "Bookmark statistics",
-        description: "Explore opportunity engagement.",
-        statuses: [
-            "approved",
-            "pending",
-            "rejected"
-        ],
-
+        icon: "bookmark",
         columns: [
-            {
-                key: "title",
-                label: "Opportunity"
-            },
-            {
-                key: "category_name",
-                label: "Category"
-            },
-            {
-                key: "scope",
-                label: "Scope",
-                format: formatLabel
-            },
-            {
-                key: "status",
-                label: "Status",
-                format: formatLabel,
-                status: true
-            },
-            {
-                key: "is_archived",
-                label: "Availability",
-                format: value =>
-                    value ? "Archived" : "Not archived"
-            },
-            {
-                key: "total_bookmarks",
-                label: "Bookmarks",
-                format: formatNumber
-            },
-            {
-                key: "latest_bookmark_at",
-                label: "Latest bookmark",
-                format: formatDateTime
-            }
+            { key: "title", label: "Opportunity" },
+            { key: "category_name", label: "Category" },
+            { key: "scope", label: "Scope" },
+            { key: "status", label: "Status" },
+            { key: "is_archived", label: "Archived" },
+            { key: "total_bookmarks", label: "Bookmarks" },
+            { key: "latest_bookmark_at", label: "Latest bookmark" }
         ]
     },
 
     moderation: {
         label: "Moderation",
-        title: "Moderation history",
-        description: "Explore previous moderation decisions.",
-
+        icon: "shield-check",
         columns: [
-            {
-                key: "target_type",
-                label: "Target",
-                format: formatLabel
-            },
-            {
-                key: "previous_status",
-                label: "Previous status",
-                format: formatLabel
-            },
-            {
-                key: "new_status",
-                label: "Decision",
-                format: formatLabel,
-                status: true
-            },
-            {
-                key: "reason",
-                label: "Reason"
-            },
-            {
-                key: "created_at",
-                label: "Reviewed",
-                format: formatDateTime
-            }
+            { key: "target_type", label: "Target" },
+            { key: "previous_status", label: "Previous status" },
+            { key: "new_status", label: "New status" },
+            { key: "reason", label: "Reason" },
+            { key: "created_at", label: "Created at" }
         ]
     },
 
     activity: {
         label: "Activity",
-        title: "Administrator activity",
-        description: "Monitor administrator actions.",
-
+        icon: "activity",
         columns: [
-            {
-                key: "target_label",
-                label: "Record"
-            },
-            {
-                key: "action",
-                label: "Action",
-                format: formatLabel
-            },
-            {
-                key: "admin_name",
-                label: "Administrator"
-            },
-            {
-                key: "target_type",
-                label: "Target type",
-                format: formatLabel
-            },
-            {
-                key: "created_at",
-                label: "Date",
-                format: formatDateTime
-            }
+            { key: "target_label", label: "Record" },
+            { key: "action", label: "Action" },
+            { key: "admin_name", label: "Administrator" },
+            { key: "target_type", label: "Target type" },
+            { key: "created_at", label: "Created at" }
         ]
     }
-
 };
 
+/* ==========================================
+   FORMATTING
+   ========================================== */
+
+function formatValue(value, key) {
+
+    if (value === null || value === undefined) {
+        return "—";
+    }
+
+    if (typeof value === "boolean") {
+        return value ? "Yes" : "No";
+    }
+
+    if (
+        key.endsWith("_at") ||
+        key === "joined_at"
+    ) {
+        return formatDateTime(value);
+    }
+
+    if (
+        typeof value === "number" ||
+        key.startsWith("total_")
+    ) {
+        return formatNumber(value);
+    }
+
+    if (
+        [
+            "status",
+            "scope",
+            "funding_type",
+            "post_type",
+            "role",
+            "action",
+            "target_type",
+            "previous_status",
+            "new_status"
+        ].includes(key)
+    ) {
+        return formatLabel(value);
+    }
+
+    return String(value);
+}
+
+function getRecordTitle(record) {
+
+    return (
+        record.title ||
+        record.name_en ||
+        record.display_name ||
+        record.target_label ||
+        formatLabel(record.target_type || "Record")
+    );
+}
+
+function createSelect(options, value, label) {
+
+    const select = createElement(
+        "select",
+        "form-select"
+    );
+
+    select.setAttribute("aria-label", label);
+
+    options.forEach(option => {
+
+        const element = createElement(
+            "option",
+            "",
+            option.label
+        );
+
+        element.value = option.value;
+
+        select.append(element);
+    });
+
+    select.value = String(value);
+
+    return select;
+}
 
 /* ==========================================
    COLLECTIONS VIEW
@@ -332,25 +250,24 @@ export async function renderCollections(
     route
 ) {
 
-    /* ======================================
-       COLLECTION ROUTING
-       ====================================== */
+    const requestedCollection =
+        route?.segments?.[0] || "volunteers";
 
-    const requestedKey = route?.segments?.[0];
-
-    const key = Object.hasOwn(
+    const collection = Object.hasOwn(
         COLLECTIONS,
-        requestedKey
+        requestedCollection
     )
-        ? requestedKey
+        ? requestedCollection
         : "volunteers";
 
-    const config = COLLECTIONS[key];
+    const config = COLLECTIONS[collection];
 
-
-    /* ======================================
-       COLLECTION STATE
-       ====================================== */
+    const columns = config.columns.map(column => ({
+        ...column,
+        sortable: true,
+        format: value =>
+            formatValue(value, column.key)
+    }));
 
     const state = {
         records: [],
@@ -365,7 +282,9 @@ export async function renderCollections(
     };
 
     let requestId = 0;
+    let loading = false;
 
+    container.replaceChildren();
 
     /* ======================================
        PAGE HEADER
@@ -376,26 +295,111 @@ export async function renderCollections(
         "page-header"
     );
 
-    header.append(
+    const headerText = createElement(
+        "div",
+        "page-header-text"
+    );
+
+    headerText.append(
         createElement(
             "p",
-            "breadcrumb",
+            "page-breadcrumb",
             "Habitat / Collections"
         ),
-
         createElement(
             "h1",
-            "page-title",
+            "",
             "Explore your collections."
         ),
-
         createElement(
             "p",
             "page-description",
-            "Manage the data behind your ecosystem."
+            "Browse, inspect and manage your ecosystem data."
         )
     );
 
+    const headerActions = createElement(
+        "div",
+        "page-header-actions"
+    );
+
+    const refreshButton = createButton(
+        "Refresh",
+        "btn btn-outline",
+        "refresh-cw"
+    );
+
+    refreshButton.addEventListener(
+        "click",
+        () => loadCollection(true)
+    );
+
+    headerActions.append(refreshButton);
+
+    if (collection === "volunteers") {
+
+        const newButton = createButton(
+            "New opportunity",
+            "btn btn-primary",
+            "plus"
+        );
+
+        newButton.addEventListener(
+            "click",
+            async () => {
+
+                try {
+                    await openVolunteerEditor(
+                        null,
+                        () => loadCollection()
+                    );
+
+                } catch (error) {
+                    toast.error(
+                        "Unable to open editor",
+                        reportError(error, "Volunteer Editor")
+                    );
+                }
+            }
+        );
+
+        headerActions.append(newButton);
+    }
+
+    if (collection === "categories") {
+
+        const newButton = createButton(
+            "New category",
+            "btn btn-primary",
+            "plus"
+        );
+
+        newButton.addEventListener(
+            "click",
+            async () => {
+
+                try {
+                    await openCategoryEditor(
+                        null,
+                        () => loadCollection()
+                    );
+
+                } catch (error) {
+                    toast.error(
+                        "Unable to open editor",
+                        reportError(error, "Category Editor")
+                    );
+                }
+            }
+        );
+
+        headerActions.append(newButton);
+    }
+
+    header.append(
+        headerText,
+        headerActions
+    );
 
     /* ======================================
        COLLECTION NAVIGATION
@@ -408,21 +412,22 @@ export async function renderCollections(
 
     tabs.setAttribute(
         "aria-label",
-        "Database collections"
+        "Data collections"
     );
 
     Object.entries(COLLECTIONS).forEach(
-        ([collectionKey, collection]) => {
+        ([key, item]) => {
 
             const link = createLink(
-                collection.label,
-                `#collections/${collectionKey}`,
-                "collection-tab"
+                item.label,
+                `#collections/${key}`,
+                key === collection
+                    ? "collection-tab active"
+                    : "collection-tab",
+                item.icon
             );
 
-            if (collectionKey === key) {
-                link.classList.add("is-active");
-
+            if (key === collection) {
                 link.setAttribute(
                     "aria-current",
                     "page"
@@ -433,7 +438,6 @@ export async function renderCollections(
         }
     );
 
-
     /* ======================================
        COLLECTION PANEL
        ====================================== */
@@ -443,12 +447,266 @@ export async function renderCollections(
         "card collection-panel"
     );
 
-    container.replaceChildren(
+    const panelHeader = createElement(
+        "header",
+        "collection-panel-header"
+    );
+
+    const panelTitle = createElement(
+        "div",
+        "collection-panel-title"
+    );
+
+    panelTitle.append(
+        createElement(
+            "h2",
+            "",
+            config.label
+        )
+    );
+
+    const recordCount = createElement(
+        "p",
+        "collection-record-count",
+        "Loading records..."
+    );
+
+    recordCount.setAttribute(
+        "aria-live",
+        "polite"
+    );
+
+    panelTitle.append(recordCount);
+
+    panelHeader.append(panelTitle);
+
+    /* ======================================
+       TOOLBAR
+       ====================================== */
+
+    const toolbar = createElement(
+        "div",
+        "collection-toolbar"
+    );
+
+    const searchWrapper = createElement(
+        "div",
+        "collection-search"
+    );
+
+    const searchInput = createElement(
+        "input",
+        "form-input"
+    );
+
+    searchInput.type = "search";
+
+    searchInput.placeholder =
+        `Search ${config.label.toLowerCase()}...`;
+
+    searchInput.setAttribute(
+        "aria-label",
+        `Search ${config.label}`
+    );
+
+    searchWrapper.append(
+        createIcon("search"),
+        searchInput
+    );
+
+    searchInput.addEventListener(
+        "input",
+        () => {
+
+            state.search =
+                searchInput.value.trim().toLowerCase();
+
+            state.page = 1;
+
+            renderResults();
+        }
+    );
+
+    toolbar.append(searchWrapper);
+
+    let statusSelect = null;
+
+    if (
+        ["volunteers", "experiences", "bookmarks"]
+            .includes(collection)
+    ) {
+
+        const statusOptions = [
+            { value: "all", label: "All statuses" },
+            { value: "approved", label: "Approved" },
+            { value: "pending", label: "Pending" },
+            { value: "rejected", label: "Rejected" }
+        ];
+
+        if (
+            collection === "volunteers" ||
+            collection === "bookmarks"
+        ) {
+            statusOptions.push(
+                { value: "archived", label: "Archived" },
+                { value: "active", label: "Not archived" }
+            );
+        }
+
+        statusSelect = createSelect(
+            statusOptions,
+            "all",
+            "Filter by status"
+        );
+
+        statusSelect.addEventListener(
+            "change",
+            () => {
+
+                state.status = statusSelect.value;
+
+                state.page = 1;
+
+                renderResults();
+            }
+        );
+
+        toolbar.append(statusSelect);
+    }
+
+    const pageSizeSelect = createSelect(
+        [
+            { value: "5", label: "5 per page" },
+            { value: "10", label: "10 per page" },
+            { value: "20", label: "20 per page" },
+            { value: "50", label: "50 per page" }
+        ],
+        state.pageSize,
+        "Records per page"
+    );
+
+    pageSizeSelect.addEventListener(
+        "change",
+        () => {
+
+            state.pageSize =
+                Number(pageSizeSelect.value);
+
+            state.page = 1;
+
+            renderResults();
+        }
+    );
+
+    toolbar.append(pageSizeSelect);
+
+    const viewSwitch = createElement(
+        "div",
+        "collection-view-switch"
+    );
+
+    const tableButton = createButton(
+        "Table",
+        "btn btn-outline active",
+        "table"
+    );
+
+    const cardButton = createButton(
+        "Cards",
+        "btn btn-outline",
+        "layout-grid"
+    );
+
+    function updateViewButtons() {
+
+        tableButton.classList.toggle(
+            "active",
+            state.view === "table"
+        );
+
+        cardButton.classList.toggle(
+            "active",
+            state.view === "cards"
+        );
+
+        tableButton.setAttribute(
+            "aria-pressed",
+            String(state.view === "table")
+        );
+
+        cardButton.setAttribute(
+            "aria-pressed",
+            String(state.view === "cards")
+        );
+    }
+
+    tableButton.addEventListener(
+        "click",
+        () => {
+
+            state.view = "table";
+
+            updateViewButtons();
+
+            renderResults();
+        }
+    );
+
+    cardButton.addEventListener(
+        "click",
+        () => {
+
+            state.view = "cards";
+
+            updateViewButtons();
+
+            renderResults();
+        }
+    );
+
+    viewSwitch.append(
+        tableButton,
+        cardButton
+    );
+
+    toolbar.append(viewSwitch);
+
+    updateViewButtons();
+
+    /* ======================================
+       RESULT CONTAINERS
+       ====================================== */
+
+    const notice = createElement(
+        "p",
+        "collection-notice"
+    );
+
+    notice.hidden = true;
+
+    const resultsContainer = createElement(
+        "div",
+        "collection-results"
+    );
+
+    const paginationContainer = createElement(
+        "div",
+        "collection-pagination"
+    );
+
+    panel.append(
+        panelHeader,
+        toolbar,
+        notice,
+        resultsContainer,
+        paginationContainer
+    );
+
+    container.append(
         header,
         tabs,
         panel
     );
-
 
     /* ======================================
        RECORD INSPECTOR
@@ -456,24 +714,22 @@ export async function renderCollections(
 
     async function inspectRecord(record) {
 
-        if (!panel.isConnected) return;
-
         const inspector = openInspector({
-            title:
-                record.title ||
-                record.name_en ||
-                record.display_name ||
-                record.target_label ||
-                config.title
+            title: getRecordTitle(record),
+            subtitle: config.label.toUpperCase()
         });
 
-        inspector.body.textContent =
-            "Loading record details...";
+        showLoading(
+            inspector.body,
+            "Loading record..."
+        );
+
+        let actionPending = false;
 
         try {
 
             const detail = await getCollectionRecord(
-                key,
+                collection,
                 record
             );
 
@@ -483,110 +739,141 @@ export async function renderCollections(
                 createRecordDetails(detail)
             );
 
-            const status = createElement(
+            const actionStatus = createElement(
                 "p",
-                "status-message status-error"
+                "editor-status"
             );
 
-            status.hidden = true;
-
-            status.setAttribute(
+            actionStatus.setAttribute(
                 "role",
-                "alert"
+                "status"
             );
 
-            inspector.body.append(status);
+            inspector.body.append(actionStatus);
 
-            let actionPending = false;
+            const buttons = [];
 
+            function setBusy(value) {
 
-            /* ==================================
-               RECORD ACTION HANDLER
-               ================================== */
+                actionPending = value;
 
-            async function runAction(action) {
+                buttons.forEach(button => {
+                    button.disabled = value;
+                });
+            }
+
+            async function performAction({
+                confirmation,
+                action,
+                successTitle,
+                successMessage
+            }) {
 
                 if (actionPending) return;
 
-                actionPending = true;
-                status.hidden = true;
-
-                const buttons =
-                    inspector.footer.querySelectorAll(
-                        "button"
-                    );
-
-                buttons.forEach(button => {
-                    button.disabled = true;
-                });
+                setBusy(true);
 
                 try {
 
+                    const confirmed =
+                        await confirmAction(
+                            confirmation
+                        );
+
+                    if (
+                        !confirmed ||
+                        !inspector.dialog.open ||
+                        !panel.isConnected
+                    ) {
+                        return;
+                    }
+
+                    actionStatus.textContent =
+                        "Processing action...";
+
                     await action();
+
+                    inspector.close();
+
+                    toast.success(
+                        successTitle,
+                        successMessage
+                    );
+
+                    await loadCollection();
 
                 } catch (error) {
 
-                    console.error(error);
+                    const message = reportError(
+                        error,
+                        "Collection Action"
+                    );
 
-                    actionPending = false;
+                    actionStatus.textContent = message;
 
-                    if (!inspector.dialog.open) return;
+                    toast.error(
+                        "Unable to complete action",
+                        message
+                    );
 
-                    status.textContent =
-                        error.message ||
-                        "Unable to complete the action.";
+                } finally {
 
-                    status.hidden = false;
-
-                    buttons.forEach(button => {
-                        button.disabled = false;
-                    });
-
-                    return;
-                }
-
-                if (inspector.dialog.open) {
-                    inspector.close();
-                }
-
-                if (panel.isConnected) {
-                    await loadCollection();
+                    setBusy(false);
                 }
             }
 
+            /* VOLUNTEER ACTIONS */
 
-            /* ==================================
-               VOLUNTEER ACTIONS
-               ================================== */
-
-            if (key === "volunteers") {
+            if (collection === "volunteers") {
 
                 const editButton = createButton(
-                    "Edit record",
+                    "Edit opportunity",
                     "btn btn-primary",
                     "pencil"
                 );
 
                 editButton.addEventListener(
                     "click",
-                    () => {
+                    async () => {
 
                         if (actionPending) return;
 
-                        openVolunteerEditor(
-                            detail,
-                            loadCollection
-                        );
+                        setBusy(true);
+
+                        try {
+
+                            await openVolunteerEditor(
+                                detail,
+                                () => loadCollection()
+                            );
+
+                        } catch (error) {
+
+                            toast.error(
+                                "Unable to open editor",
+                                reportError(
+                                    error,
+                                    "Volunteer Editor"
+                                )
+                            );
+
+                        } finally {
+
+                            setBusy(false);
+                        }
                     }
                 );
 
-                const archived = Boolean(
-                    detail.archived_at
-                );
+                const archived =
+                    Boolean(detail.archived_at);
 
                 const archiveButton = createButton(
-                    archived ? "Restore" : "Archive",
+                    archived
+                        ? "Restore"
+                        : "Archive",
+
                     "btn btn-outline",
+
                     archived
                         ? "archive-restore"
                         : "archive"
@@ -594,25 +881,43 @@ export async function renderCollections(
 
                 archiveButton.addEventListener(
                     "click",
-                    () => {
+                    () => performAction({
 
-                        if (actionPending) return;
-
-                        const confirmed = window.confirm(
-                            archived
+                        confirmation: {
+                            title: archived
                                 ? "Restore this opportunity?"
-                                : "Archive this opportunity?"
-                        );
+                                : "Archive this opportunity?",
 
-                        if (!confirmed) return;
+                            message: archived
+                                ? "Approved opportunities can appear on the public website again."
+                                : "This opportunity will be hidden from public browsing. You can restore it later.",
 
-                        runAction(
-                            () => setVolunteerArchive(
-                                detail.id,
-                                !archived
-                            )
-                        );
-                    }
+                            confirmText: archived
+                                ? "Restore opportunity"
+                                : "Archive opportunity",
+
+                            icon: archived
+                                ? "archive-restore"
+                                : "archive"
+                        },
+
+                        action: () => setVolunteerArchive(
+                            detail.id,
+                            !archived
+                        ),
+
+                        successTitle: archived
+                            ? "Opportunity restored"
+                            : "Opportunity archived",
+
+                        successMessage:
+                            "The archive status has been updated."
+                    })
+                );
+
+                buttons.push(
+                    editButton,
+                    archiveButton
                 );
 
                 inspector.footer.append(
@@ -621,12 +926,9 @@ export async function renderCollections(
                 );
             }
 
+            /* CATEGORY ACTIONS */
 
-            /* ==================================
-               CATEGORY ACTIONS
-               ================================== */
-
-            if (key === "categories") {
+            if (collection === "categories") {
 
                 const editButton = createButton(
                     "Edit category",
@@ -636,22 +938,54 @@ export async function renderCollections(
 
                 editButton.addEventListener(
                     "click",
-                    () => {
+                    async () => {
 
                         if (actionPending) return;
 
-                        openCategoryEditor(
-                            detail,
-                            loadCollection
-                        );
+                        setBusy(true);
+
+                        try {
+
+                            await openCategoryEditor(
+                                detail,
+                                () => loadCollection()
+                            );
+
+                        } catch (error) {
+
+                            toast.error(
+                                "Unable to open editor",
+                                reportError(
+                                    error,
+                                    "Category Editor"
+                                )
+                            );
+
+                        } finally {
+
+                            setBusy(false);
+                        }
                     }
                 );
 
-                inspector.footer.append(
-                    editButton
-                );
+                buttons.push(editButton);
 
-                if (!detail.is_protected) {
+                inspector.footer.append(editButton);
+
+                if (detail.is_protected) {
+
+                    const protectedNotice =
+                        createElement(
+                            "p",
+                            "collection-notice",
+                            "This is a protected core category. Its slug cannot be changed and it cannot be deleted."
+                        );
+
+                    inspector.body.append(
+                        protectedNotice
+                    );
+
+                } else {
 
                     const deleteButton = createButton(
                         "Delete category",
@@ -661,40 +995,37 @@ export async function renderCollections(
 
                     deleteButton.addEventListener(
                         "click",
-                        () => {
+                        () => performAction({
 
-                            if (actionPending) return;
+                            confirmation: {
+                                title: "Delete this category?",
 
-                            const confirmed =
-                                window.confirm(
-                                    "Permanently delete this category?"
-                                );
+                                message:
+                                    "This action cannot be undone. Categories connected to other records cannot be deleted.",
 
-                            if (!confirmed) return;
+                                confirmText:
+                                    "Delete category",
 
-                            runAction(
-                                () => deleteCategory(
-                                    detail.id
-                                )
-                            );
-                        }
+                                danger: true,
+
+                                icon: "trash-2"
+                            },
+
+                            action: () =>
+                                deleteCategory(detail.id),
+
+                            successTitle:
+                                "Category deleted",
+
+                            successMessage:
+                                "The category has been removed successfully."
+                        })
                     );
+
+                    buttons.push(deleteButton);
 
                     inspector.footer.append(
                         deleteButton
-                    );
-
-                } else {
-
-                    const protectedNotice =
-                        createElement(
-                            "p",
-                            "status-message status-info",
-                            "This is a protected category. Its slug cannot be changed and it cannot be deleted."
-                        );
-
-                    inspector.body.append(
-                        protectedNotice
                     );
                 }
             }
@@ -703,21 +1034,18 @@ export async function renderCollections(
 
         } catch (error) {
 
-            console.error(error);
-
             if (!inspector.dialog.open) return;
 
-            inspector.body.replaceChildren(
-                createElement(
-                    "p",
-                    "status-message status-error",
-                    error.message ||
-                    "Unable to load record details."
-                )
+            showError(
+                inspector.body,
+                reportError(
+                    error,
+                    "Record Inspector"
+                ),
+                () => inspectRecord(record)
             );
         }
     }
-
 
     /* ======================================
        FILTERING AND SORTING
@@ -727,777 +1055,369 @@ export async function renderCollections(
 
         let records = [...state.records];
 
-        const search = state.search
-            .trim()
-            .toLowerCase();
+        if (state.search) {
 
+            records = records.filter(record =>
 
-        /* SEARCH */
+                columns.some(column => {
 
-        if (search) {
-
-            records = records.filter(record => {
-
-                return config.columns.some(column => {
-
-                    const rawValue =
+                    const value =
                         record[column.key];
 
-                    const formattedValue =
-                        column.format
-                            ? column.format(
-                                rawValue,
-                                record
-                            )
-                            : rawValue;
+                    const raw = String(
+                        value ?? ""
+                    ).toLowerCase();
 
-                    return String(
-                        formattedValue ?? ""
-                    )
-                        .toLowerCase()
-                        .includes(search);
-                });
-            });
-        }
+                    const formatted = formatValue(
+                        value,
+                        column.key
+                    ).toLowerCase();
 
-
-        /* STATUS FILTER */
-
-        if (
-            config.statuses &&
-            state.status !== "all"
-        ) {
-
-            records = records.filter(
-                record =>
-                    record.status === state.status
+                    return raw.includes(state.search) ||
+                        formatted.includes(state.search);
+                })
             );
         }
 
+        if (state.status !== "all") {
 
-        /* SORTING */
+            records = records.filter(record => {
+
+                const archived = Boolean(
+                    record.archived_at ||
+                    record.is_archived
+                );
+
+                if (state.status === "archived") {
+                    return archived;
+                }
+
+                if (state.status === "active") {
+                    return !archived;
+                }
+
+                return record.status === state.status;
+            });
+        }
 
         if (state.sortKey) {
 
-            const direction =
-                state.sortDirection === "asc"
-                    ? 1
-                    : -1;
+            records.sort((first, second) => {
 
-            records.sort((a, b) => {
+                const a = first[state.sortKey];
 
-                const first = a[state.sortKey];
-                const second = b[state.sortKey];
+                const b = second[state.sortKey];
 
-                if (
-                    first == null &&
-                    second == null
-                ) {
-                    return 0;
-                }
+                if (a == null && b == null) return 0;
 
-                if (first == null) return 1;
-                if (second == null) return -1;
+                if (a == null) return 1;
+
+                if (b == null) return -1;
+
+                let comparison;
 
                 if (
-                    typeof first === "number" &&
-                    typeof second === "number"
+                    typeof a === "number" &&
+                    typeof b === "number"
                 ) {
-                    return (
-                        first - second
-                    ) * direction;
+
+                    comparison = a - b;
+
+                } else {
+
+                    comparison = String(a).localeCompare(
+                        String(b),
+                        undefined,
+                        {
+                            numeric: true,
+                            sensitivity: "base"
+                        }
+                    );
                 }
 
-                return String(first).localeCompare(
-                    String(second),
-                    undefined,
-                    {
-                        numeric: true,
-                        sensitivity: "base"
-                    }
-                ) * direction;
+                return state.sortDirection === "asc"
+                    ? comparison
+                    : -comparison;
             });
         }
 
         return records;
     }
 
+    function handleSort(key) {
 
-    /* ======================================
-       BUILD COLLECTION INTERFACE
-       ====================================== */
-
-    function buildInterface() {
-
-        /* ==================================
-           PANEL HEADER
-           ================================== */
-
-        const panelHeader = createElement(
-            "header",
-            "collection-panel-header"
-        );
-
-        const title = createElement(
-            "section"
-        );
-
-        const heading = createElement(
-            "h2",
-            "",
-            config.title
-        );
-
-        const count = createElement(
-            "p",
-            "collection-count"
-        );
-
-        count.setAttribute(
-            "aria-live",
-            "polite"
-        );
-
-        title.append(
-            heading,
-            count
-        );
-
-
-        /* ==================================
-           REFRESH BUTTON
-           ================================== */
-
-        const refreshButton = createButton(
-            "Refresh",
-            "btn btn-outline",
-            "refresh-cw"
-        );
-
-        refreshButton.addEventListener(
-            "click",
-            loadCollection
-        );
-
-
-        /* ==================================
-           HEADER ACTIONS
-           ================================== */
-
-        const headerActions = createElement(
-            "section",
-            "collection-header-actions"
-        );
-
-        headerActions.append(
-            refreshButton
-        );
-
-
-        /* ==================================
-           CREATE RECORD BUTTON
-           ================================== */
-
-        if (
-            key === "volunteers" ||
-            key === "categories"
-        ) {
-
-            const createButtonElement =
-                createButton(
-                    key === "volunteers"
-                        ? "New opportunity"
-                        : "New category",
-
-                    "btn btn-primary",
-                    "plus"
-                );
-
-            createButtonElement.addEventListener(
-                "click",
-                () => {
-
-                    if (key === "volunteers") {
-
-                        openVolunteerEditor(
-                            null,
-                            loadCollection
-                        );
-
-                    } else {
-
-                        openCategoryEditor(
-                            null,
-                            loadCollection
-                        );
-                    }
-                }
-            );
-
-            headerActions.append(
-                createButtonElement
-            );
+        if (!columns.some(column => column.key === key)) {
+            return;
         }
 
-        panelHeader.append(
-            title,
-            headerActions
-        );
+        if (state.sortKey === key) {
 
+            state.sortDirection =
+                state.sortDirection === "asc"
+                    ? "desc"
+                    : "asc";
 
-        /* ==================================
-           COLLECTION TOOLBAR
-           ================================== */
+        } else {
 
-        const toolbar = createElement(
-            "section",
-            "collection-toolbar"
-        );
+            state.sortKey = key;
 
-
-        /* ==================================
-           SEARCH INPUT
-           ================================== */
-
-        const searchInput =
-            document.createElement("input");
-
-        searchInput.type = "search";
-
-        searchInput.className =
-            "collection-input collection-search";
-
-        searchInput.placeholder =
-            "Search records...";
-
-        searchInput.value =
-            state.search;
-
-        searchInput.setAttribute(
-            "aria-label",
-            "Search collection records"
-        );
-
-        searchInput.addEventListener(
-            "input",
-            () => {
-
-                state.search =
-                    searchInput.value;
-
-                state.page = 1;
-
-                renderResults();
-            }
-        );
-
-        toolbar.append(
-            searchInput
-        );
-
-
-        /* ==================================
-           STATUS FILTER
-           ================================== */
-
-        if (config.statuses) {
-
-            const statusSelect =
-                document.createElement("select");
-
-            statusSelect.className =
-                "collection-input";
-
-            statusSelect.setAttribute(
-                "aria-label",
-                "Filter by status"
-            );
-
-            const allOption =
-                document.createElement("option");
-
-            allOption.value = "all";
-            allOption.textContent = "All statuses";
-
-            statusSelect.append(
-                allOption
-            );
-
-            config.statuses.forEach(status => {
-
-                const option =
-                    document.createElement("option");
-
-                option.value = status;
-
-                option.textContent =
-                    formatLabel(status);
-
-                statusSelect.append(option);
-            });
-
-            statusSelect.value =
-                state.status;
-
-            statusSelect.addEventListener(
-                "change",
-                () => {
-
-                    state.status =
-                        statusSelect.value;
-
-                    state.page = 1;
-
-                    renderResults();
-                }
-            );
-
-            toolbar.append(
-                statusSelect
-            );
+            state.sortDirection = "asc";
         }
 
-
-        /* ==================================
-           PAGE SIZE SELECTOR
-           ================================== */
-
-        const pageSizeSelect =
-            document.createElement("select");
-
-        pageSizeSelect.className =
-            "collection-input";
-
-        pageSizeSelect.setAttribute(
-            "aria-label",
-            "Records per page"
-        );
-
-        [5, 10, 20, 50].forEach(size => {
-
-            const option =
-                document.createElement("option");
-
-            option.value = String(size);
-
-            option.textContent =
-                `${size} per page`;
-
-            pageSizeSelect.append(option);
-        });
-
-        pageSizeSelect.value =
-            String(state.pageSize);
-
-        pageSizeSelect.addEventListener(
-            "change",
-            () => {
-
-                state.pageSize =
-                    Number(pageSizeSelect.value);
-
-                state.page = 1;
-
-                renderResults();
-            }
-        );
-
-        toolbar.append(
-            pageSizeSelect
-        );
-
-
-        /* ==================================
-           VIEW SWITCHER
-           ================================== */
-
-        const tableButton = createButton(
-            "Table",
-            "btn btn-outline",
-            "table"
-        );
-
-        const cardButton = createButton(
-            "Cards",
-            "btn btn-outline",
-            "layout-grid"
-        );
-
-
-        function updateViewButtons() {
-
-            const tableActive =
-                state.view === "table";
-
-            tableButton.classList.toggle(
-                "btn-primary",
-                tableActive
-            );
-
-            tableButton.classList.toggle(
-                "btn-outline",
-                !tableActive
-            );
-
-            cardButton.classList.toggle(
-                "btn-primary",
-                !tableActive
-            );
-
-            cardButton.classList.toggle(
-                "btn-outline",
-                tableActive
-            );
-
-            tableButton.setAttribute(
-                "aria-pressed",
-                String(tableActive)
-            );
-
-            cardButton.setAttribute(
-                "aria-pressed",
-                String(!tableActive)
-            );
-        }
-
-
-        tableButton.addEventListener(
-            "click",
-            () => {
-
-                state.view = "table";
-
-                updateViewButtons();
-
-                renderResults();
-            }
-        );
-
-        cardButton.addEventListener(
-            "click",
-            () => {
-
-                state.view = "cards";
-
-                updateViewButtons();
-
-                renderResults();
-            }
-        );
-
-        toolbar.append(
-            tableButton,
-            cardButton
-        );
-
-        updateViewButtons();
-
-
-        /* ==================================
-           RESULTS CONTAINER
-           ================================== */
-
-        const results = createElement(
-            "section",
-            "collection-results"
-        );
-
-        const pagination = createElement(
-            "section",
-            "collection-pagination-container"
-        );
-
-
-        /* ==================================
-           RENDER RESULTS
-           ================================== */
-
-        function renderResults() {
-
-            const records =
-                getFilteredRecords();
-
-            const totalPages = Math.max(
-                1,
-                Math.ceil(
-                    records.length /
-                    state.pageSize
-                )
-            );
-
-            state.page = Math.max(
-                1,
-                Math.min(
-                    state.page,
-                    totalPages
-                )
-            );
-
-            const start =
-                (state.page - 1) *
-                state.pageSize;
-
-            const visible = records.slice(
-                start,
-                start + state.pageSize
-            );
-
-            count.textContent =
-                `${formatNumber(records.length)} matching records · ` +
-                `${formatNumber(state.records.length)} loaded`;
-
-
-            /* EMPTY STATE */
-
-            if (!records.length) {
-
-                const empty = createElement(
-                    "section",
-                    "empty-state"
-                );
-
-                empty.append(
-                    createIcon(
-                        state.records.length
-                            ? "search"
-                            : "database"
-                    ),
-
-                    createElement(
-                        "h2",
-                        "",
-                        state.records.length
-                            ? "No matching records."
-                            : "No records yet."
-                    ),
-
-                    createElement(
-                        "p",
-                        "",
-                        state.records.length
-                            ? "Try adjusting your search or filters."
-                            : "Records will appear here when available."
-                    )
-                );
-
-                if (
-                    state.search ||
-                    state.status !== "all"
-                ) {
-
-                    const resetButton =
-                        createButton(
-                            "Clear filters",
-                            "btn btn-outline",
-                            "filter-x"
-                        );
-
-                    resetButton.addEventListener(
-                        "click",
-                        () => {
-
-                            state.search = "";
-                            state.status = "all";
-                            state.page = 1;
-
-                            buildInterface();
-                        }
-                    );
-
-                    empty.append(
-                        resetButton
-                    );
-                }
-
-                results.replaceChildren(
-                    empty
-                );
-
-                pagination.replaceChildren();
-
-                refreshIcons();
-
-                return;
-            }
-
-
-            /* TABLE VIEW */
-
-            if (state.view === "table") {
-
-                const table = createDataTable({
-                    records: visible,
-
-                    columns: config.columns,
-
-                    sortKey: state.sortKey,
-
-                    sortDirection:
-                        state.sortDirection,
-
-                    onInspect: inspectRecord,
-
-                    onSort(column) {
-
-                        if (
-                            state.sortKey === column
-                        ) {
-
-                            state.sortDirection =
-                                state.sortDirection === "asc"
-                                    ? "desc"
-                                    : "asc";
-
-                        } else {
-
-                            state.sortKey = column;
-
-                            state.sortDirection =
-                                "asc";
-                        }
-
-                        state.page = 1;
-
-                        renderResults();
-                    }
-                });
-
-                results.replaceChildren(
-                    table
-                );
-
-
-            /* CARD VIEW */
-
-            } else {
-
-                const cards = createDataCards(
-                    visible,
-                    config.columns,
-                    inspectRecord
-                );
-
-                results.replaceChildren(
-                    cards
-                );
-            }
-
-
-            /* PAGINATION */
-
-            pagination.replaceChildren(
-                createPagination({
-                    page: state.page,
-
-                    pageSize: state.pageSize,
-
-                    total: records.length,
-
-                    onChange(nextPage) {
-
-                        state.page = nextPage;
-
-                        renderResults();
-                    }
-                })
-            );
-
-            refreshIcons();
-        }
-
-
-        /* ==================================
-           ASSEMBLE INTERFACE
-           ================================== */
-
-        panel.replaceChildren(
-            panelHeader,
-            toolbar
-        );
-
-
-        /* DATA LIMIT WARNING */
-
-        if (state.truncated) {
-
-            const warning = createElement(
-                "p",
-                "status-message status-info",
-                "Only the first 1,000 records are loaded. Search, filters and sorting apply to the loaded records."
-            );
-
-            panel.append(warning);
-        }
-
-        panel.append(
-            results,
-            pagination
-        );
+        state.page = 1;
 
         renderResults();
     }
 
+    function clearFilters() {
+
+        state.search = "";
+
+        state.status = "all";
+
+        state.page = 1;
+
+        searchInput.value = "";
+
+        if (statusSelect) {
+            statusSelect.value = "all";
+        }
+
+        renderResults();
+    }
 
     /* ======================================
-       LOAD COLLECTION DATA
+       RENDER RESULTS
        ====================================== */
 
-    async function loadCollection() {
+    function renderResults() {
+
+        if (
+            !panel.isConnected ||
+            loading
+        ) {
+            return;
+        }
+
+        const filtered = getFilteredRecords();
+
+        const total = filtered.length;
+
+        const totalPages = Math.max(
+            1,
+            Math.ceil(total / state.pageSize)
+        );
+
+        state.page = Math.max(
+            1,
+            Math.min(state.page, totalPages)
+        );
+
+        const offset =
+            (state.page - 1) * state.pageSize;
+
+        const records = filtered.slice(
+            offset,
+            offset + state.pageSize
+        );
+
+        recordCount.textContent =
+            `${formatNumber(total)} of ${formatNumber(state.records.length)} records`;
+
+        resultsContainer.replaceChildren();
+
+        paginationContainer.replaceChildren();
+
+        if (!total) {
+
+            const empty = createElement(
+                "section",
+                "empty-state"
+            );
+
+            empty.append(
+                createIcon("inbox"),
+                createElement(
+                    "h3",
+                    "",
+                    "No records found"
+                ),
+                createElement(
+                    "p",
+                    "",
+                    "Try adjusting your search or filters."
+                )
+            );
+
+            if (
+                state.search ||
+                state.status !== "all"
+            ) {
+
+                const clearButton = createButton(
+                    "Clear filters",
+                    "btn btn-outline",
+                    "filter-x"
+                );
+
+                clearButton.addEventListener(
+                    "click",
+                    clearFilters
+                );
+
+                empty.append(clearButton);
+            }
+
+            resultsContainer.append(empty);
+
+            refreshIcons();
+
+            return;
+        }
+
+        if (state.view === "cards") {
+
+            resultsContainer.append(
+                createDataCards(
+                    records,
+                    columns,
+                    inspectRecord
+                )
+            );
+
+        } else {
+
+            resultsContainer.append(
+                createDataTable({
+                    records,
+                    columns,
+                    sortKey: state.sortKey,
+                    sortDirection: state.sortDirection,
+                    onSort: handleSort,
+                    onInspect: inspectRecord
+                })
+            );
+        }
+
+        paginationContainer.append(
+            createPagination({
+                page: state.page,
+                pageSize: state.pageSize,
+                total,
+                onChange: page => {
+
+                    state.page = page;
+
+                    renderResults();
+                }
+            })
+        );
+
+        refreshIcons();
+    }
+
+    /* ======================================
+       LOAD COLLECTION
+       ====================================== */
+
+    async function loadCollection(
+        notify = false
+    ) {
 
         if (!panel.isConnected) return;
 
-        const currentRequest =
-            ++requestId;
+        const currentRequest = ++requestId;
+
+        loading = true;
+
+        refreshButton.disabled = true;
+
+        recordCount.textContent =
+            "Loading records...";
+
+        notice.hidden = true;
+
+        paginationContainer.replaceChildren();
 
         showLoading(
-            panel,
-            `Loading ${config.label.toLowerCase()}...`
+            resultsContainer,
+            "Loading collection records..."
         );
 
         try {
 
-            const result =
-                await getCollectionRecords(key);
+            const data = await getCollectionRecords(
+                collection
+            );
 
             if (
-                !panel.isConnected ||
-                currentRequest !== requestId
+                currentRequest !== requestId ||
+                !panel.isConnected
             ) {
                 return;
             }
 
-            state.records =
-                result.records ?? [];
+            state.records = data.records ?? [];
 
             state.truncated =
-                Boolean(result.truncated);
+                Boolean(data.truncated);
 
-            buildInterface();
+            loading = false;
+
+            if (state.truncated) {
+
+                notice.textContent =
+                    "This collection exceeds the current retrieval limit. Search and filters apply only to the loaded records.";
+
+                notice.hidden = false;
+            }
+
+            renderResults();
+
+            if (notify) {
+
+                toast.success(
+                    "Collection refreshed",
+                    `${config.label} are up to date.`
+                );
+            }
 
         } catch (error) {
 
-            console.error(error);
-
             if (
-                !panel.isConnected ||
-                currentRequest !== requestId
+                currentRequest !== requestId ||
+                !panel.isConnected
             ) {
                 return;
             }
 
+            loading = false;
+
+            recordCount.textContent =
+                "Unable to load records";
+
             showError(
-                panel,
-                error.message ||
-                "Unable to load collection records.",
-                loadCollection
+                resultsContainer,
+                reportError(
+                    error,
+                    `Collection: ${collection}`
+                ),
+                () => loadCollection()
             );
+
+        } finally {
+
+            if (
+                currentRequest === requestId &&
+                panel.isConnected
+            ) {
+
+                loading = false;
+
+                refreshButton.disabled = false;
+            }
         }
     }
-
-
-    /* ======================================
-       INITIAL COLLECTION LOAD
-       ====================================== */
 
     refreshIcons();
 

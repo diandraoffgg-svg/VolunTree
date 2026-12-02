@@ -1,3 +1,5 @@
+import { showSkeleton } from "../components/skeleton.js";
+
 export function createElement(
     tag,
     className = "",
@@ -66,20 +68,34 @@ export function refreshIcons() {
     window.lucide?.createIcons();
 }
 
-export function showLoading(container, message) {
-    const section = createElement(
-        "section",
-        "card empty-state"
-    );
+export function showLoading(
+    container,
+    message = "Loading data..."
+) {
+    const text = String(message).toLowerCase();
 
-    section.setAttribute("role", "status");
+    let type = "generic";
 
-    section.append(
-        createElement("span", "spinner"),
-        createElement("p", "", message)
-    );
+    if (
+        text.includes("dashboard") ||
+        text.includes("workspace") ||
+        text.includes("analytics") ||
+        text.includes("health")
+    ) {
+        type = "dashboard";
 
-    container.replaceChildren(section);
+    } else if (
+        text.includes("collection") ||
+        text.includes("records") ||
+        text.includes("activity")
+    ) {
+        type = "table";
+    }
+
+    showSkeleton(container, {
+        type,
+        message
+    });
 }
 
 export function showError(container, message, retry) {

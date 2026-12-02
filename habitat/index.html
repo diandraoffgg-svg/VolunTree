@@ -28,6 +28,7 @@
       type="image/svg+xml"
       href="./assets/icons/favicon.svg">
 
+   
     <link rel="stylesheet" href="./css/tokens.css">
     <link rel="stylesheet" href="./css/base.css">
     <link rel="stylesheet" href="./css/layout.css">
@@ -35,6 +36,10 @@
     <link rel="stylesheet" href="./css/pages.css">
     <link rel="stylesheet" href="./css/responsive.css">
     <link rel="stylesheet" href="./css/analytics.css">
+    <link rel="stylesheet" href="./css/command-palette.css">
+    <link rel="stylesheet" href="./css/accessibility.css">
+    <link rel="stylesheet" href="./css/feedback.css">
+
 
     <script
         src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
@@ -110,6 +115,26 @@
                 </a>
 
                 <section class="header-actions">
+
+             <button
+                type="button"
+                id="command-palette-trigger"
+                class="command-trigger"
+                aria-label="Open command palette"
+                aria-haspopup="dialog"
+                aria-keyshortcuts="Control+K Meta+K"
+                title="Search Habitat (Ctrl + K)"
+            >
+                <i data-lucide="search" aria-hidden="true"></i>
+
+                <span class="command-trigger-label">
+                    Search
+                </span>
+
+                <kbd aria-hidden="true">
+                    Ctrl K
+                </kbd>
+            </button>
 
                     <section class="admin-profile">
 

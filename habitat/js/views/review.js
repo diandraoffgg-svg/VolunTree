@@ -1,177 +1,359 @@
+
 import {
     getPendingReviews,
     reviewSubmission
 } from "../services/moderation.js";
 
 import {
-    createElement,
-    createButton,
-    createIcon,
-    showLoading,
-    showError,
-    refreshIcons
-} from "../utils/dom.js";
+    confirmAction
+} from "../components/modal.js";
 
 import {
-    formatDateTime
-} from "../utils/formatters.js";
+    toast
+} from "../components/toast.js";
+
+import {
+    validateReview,
+    getFirstValidationError
+} from "../utils/validators.js";
+
+import {
+    reportError
+} from "../utils/errors.js";
 
 import {
     createRecordDetails
 } from "../components/inspector.js";
 
-export async function renderReview(container) {
-    const header = createElement(
-        "header",
-        "page-header dashboard-header"
+import {
+    createElement,
+    createButton,
+    createIcon,
+    refreshIcons,
+    showLoading,
+    showError
+} from "../utils/dom.js";
+
+import {
+    formatNumber,
+    formatLabel,
+    formatDateTime
+} from "../utils/formatters.js";
+
+/* ==========================================
+   REVIEW CONFIGURATION
+   ========================================== */
+
+const REVIEW_TYPES = {
+    volunteers: {
+        label: "Volunteer opportunities",
+        icon: "hand-heart"
+    },
+
+    experiences: {
+        label: "Experience posts",
+        icon: "book-open"
+    }
+};
+
+/* ==========================================
+   SUMMARY CARD
+   ========================================== */
+
+function createSummaryCard({
+    label,
+    value,
+    icon
+}) {
+
+    const card = createElement(
+        "article",
+        "card review-summary-card"
     );
 
-    const heading = createElement("section");
+    const iconWrapper = createElement(
+        "div",
+        "review-summary-icon"
+    );
 
-    heading.append(
+    iconWrapper.append(
+        createIcon(icon)
+    );
+
+    const content = createElement(
+        "div",
+        "review-summary-content"
+    );
+
+    content.append(
         createElement(
             "p",
-            "breadcrumb",
-            "Habitat / Review"
+            "review-summary-label",
+            label
         ),
-
         createElement(
-            "h1",
-            "page-title",
-            "Make every contribution count."
-        ),
-
-        createElement(
-            "p",
-            "page-description",
-            "Review and moderate community contributions."
+            "strong",
+            "review-summary-value",
+            formatNumber(value)
         )
     );
 
-    const refreshButton = createButton(
-        "Refresh",
-        "btn btn-outline",
-        "refresh-cw"
-    );
-
-    header.append(heading, refreshButton);
-
-    const content = createElement(
-        "section",
-        "review-content"
-    );
-
-    const notification = createElement(
-        "p",
-        "status-message status-success"
-    );
-
-    notification.hidden = true;
-    notification.setAttribute("role", "status");
-
-    container.replaceChildren(
-        header,
-        notification,
+    card.append(
+        iconWrapper,
         content
     );
+
+    return card;
+}
+
+/* ==========================================
+   REVIEW VIEW
+   ========================================== */
+
+export async function renderReview(container) {
 
     const state = {
         volunteers: [],
         experiences: [],
         type: "volunteers",
         selectedId: null,
-        busy: false
+        busy: false,
+        loading: false
     };
 
     let requestId = 0;
 
-    function createQueueButton(
-        type,
-        label,
-        icon
+    container.replaceChildren();
+
+    /* ======================================
+       PAGE HEADER
+       ====================================== */
+
+    const header = createElement(
+        "header",
+        "page-header"
+    );
+
+    const headerText = createElement(
+        "div",
+        "page-header-text"
+    );
+
+    headerText.append(
+        createElement(
+            "p",
+            "page-breadcrumb",
+            "Habitat / Review"
+        ),
+        createElement(
+            "h1",
+            "",
+            "Make every contribution count."
+        ),
+        createElement(
+            "p",
+            "page-description",
+            "Review community submissions and maintain a trustworthy volunteering ecosystem."
+        )
+    );
+
+    const refreshButton = createButton(
+        "Refresh queue",
+        "btn btn-outline",
+        "refresh-cw"
+    );
+
+    refreshButton.addEventListener(
+        "click",
+        () => loadReviews(true)
+    );
+
+    header.append(
+        headerText,
+        refreshButton
+    );
+
+    /* ======================================
+       PAGE CONTENT
+       ====================================== */
+
+    const content = createElement(
+        "div",
+        "review-content"
+    );
+
+    const notification = createElement(
+        "p",
+        "review-notification"
+    );
+
+    notification.setAttribute(
+        "role",
+        "status"
+    );
+
+    notification.hidden = true;
+
+    container.append(
+        header,
+        notification,
+        content
+    );
+
+    function showNotification(
+        message,
+        type = "success"
     ) {
-        const button = createElement(
-            "button",
-            "card review-queue-button"
-        );
 
-        button.type = "button";
-        button.disabled = state.busy;
+        notification.hidden = false;
 
-        button.classList.toggle(
-            "is-active",
-            state.type === type
-        );
+        notification.textContent = message;
 
-        button.setAttribute(
-            "aria-pressed",
-            String(state.type === type)
-        );
-
-        button.append(
-            createIcon(icon),
-
-            createElement(
-                "strong",
-                "",
-                state[type].length
-            ),
-
-            createElement(
-                "span",
-                "",
-                label
-            )
-        );
-
-        button.addEventListener("click", () => {
-            state.type = type;
-            state.selectedId = null;
-
-            renderQueue();
-        });
-
-        return button;
+        notification.dataset.type = type;
     }
 
-    function renderQueue() {
+    function clearNotification() {
+
+        notification.hidden = true;
+
+        notification.textContent = "";
+    }
+
+    /* ======================================
+       SELECTED RECORD
+       ====================================== */
+
+    function getSelectedRecord() {
+
+        return state[state.type].find(
+            record => record.id === state.selectedId
+        ) ?? null;
+    }
+
+    function ensureSelection() {
+
+        const records = state[state.type];
+
+        if (
+            !records.some(
+                record => record.id === state.selectedId
+            )
+        ) {
+
+            state.selectedId =
+                records[0]?.id ?? null;
+        }
+    }
+
+    /* ======================================
+       RENDER WORKSPACE
+       ====================================== */
+
+    function renderWorkspace() {
+
+        if (!content.isConnected) return;
+
+        ensureSelection();
+
+        content.replaceChildren();
+
+        /* SUMMARY */
+
         const summary = createElement(
             "section",
             "review-summary"
         );
 
         summary.append(
-            createQueueButton(
-                "volunteers",
-                "Volunteer submissions",
-                "hand-heart"
-            ),
+            createSummaryCard({
+                label: "Pending submissions",
+                value:
+                    state.volunteers.length +
+                    state.experiences.length,
+                icon: "clipboard-list"
+            }),
 
-            createQueueButton(
-                "experiences",
-                "Experience posts",
-                "book-open"
-            )
+            createSummaryCard({
+                label: "Volunteer opportunities",
+                value: state.volunteers.length,
+                icon: "hand-heart"
+            }),
+
+            createSummaryCard({
+                label: "Experience posts",
+                value: state.experiences.length,
+                icon: "book-open"
+            })
         );
 
-        const records = state[state.type];
+        /* QUEUE SWITCH */
 
-        const workspace = createElement(
+        const queueSwitch = createElement(
+            "nav",
+            "review-queue-switch"
+        );
+
+        queueSwitch.setAttribute(
+            "aria-label",
+            "Review queues"
+        );
+
+        Object.entries(REVIEW_TYPES).forEach(
+            ([type, config]) => {
+
+                const button = createButton(
+                    `${config.label} (${state[type].length})`,
+
+                    state.type === type
+                        ? "btn btn-primary"
+                        : "btn btn-outline",
+
+                    config.icon
+                );
+
+                button.disabled = state.busy;
+
+                button.setAttribute(
+                    "aria-pressed",
+                    String(state.type === type)
+                );
+
+                button.addEventListener(
+                    "click",
+                    () => {
+
+                        if (state.busy) return;
+
+                        state.type = type;
+
+                        state.selectedId = null;
+
+                        renderWorkspace();
+                    }
+                );
+
+                queueSwitch.append(button);
+            }
+        );
+
+        /* REVIEW GRID */
+
+        const grid = createElement(
+            "div",
+            "review-grid"
+        );
+
+        const queuePanel = createElement(
             "section",
-            "review-workspace"
+            "card review-queue"
         );
 
-        const list = createElement(
-            "section",
-            "card review-list"
+        const queueHeader = createElement(
+            "header",
+            "review-queue-header"
         );
 
-        const preview = createElement(
-            "section",
-            "card review-preview"
-        );
-
-        list.append(
+        queueHeader.append(
             createElement(
                 "h2",
                 "",
@@ -180,328 +362,591 @@ export async function renderReview(container) {
 
             createElement(
                 "p",
-                "collection-count",
-                `${records.length} loaded submissions`
+                "",
+                `${state[state.type].length} submissions awaiting review`
             )
         );
 
+        queuePanel.append(queueHeader);
+
+        const queueList = createElement(
+            "div",
+            "review-list"
+        );
+
+        const records = state[state.type];
+
         if (!records.length) {
+
             const empty = createElement(
-                "section",
+                "div",
                 "empty-state"
             );
 
             empty.append(
                 createIcon("check-circle"),
-
                 createElement(
-                    "h2",
+                    "h3",
                     "",
                     "You're all caught up."
                 ),
-
                 createElement(
                     "p",
                     "",
-                    "No pending submissions in this queue."
+                    "There are no pending submissions in this queue."
                 )
             );
 
-            content.replaceChildren(
-                summary,
-                empty
-            );
+            queueList.append(empty);
 
-            refreshIcons();
+        } else {
 
-            return;
-        }
+            records.forEach(record => {
 
-        const selected =
-            records.find(
-                record =>
+                const button = createElement(
+                    "button",
                     record.id === state.selectedId
-            ) || records[0];
-
-        state.selectedId = selected.id;
-
-        records.forEach(record => {
-            const button = createElement(
-                "button",
-                "review-list-item"
-            );
-
-            button.type = "button";
-            button.disabled = state.busy;
-
-            button.classList.toggle(
-                "is-active",
-                record.id === selected.id
-            );
-
-            button.setAttribute(
-                "aria-pressed",
-                String(record.id === selected.id)
-            );
-
-            button.append(
-                createElement(
-                    "strong",
-                    "",
-                    record.title
-                ),
-
-                createElement(
-                    "small",
-                    "",
-                    formatDateTime(record.created_at)
-                )
-            );
-
-            button.addEventListener("click", () => {
-                state.selectedId = record.id;
-
-                renderQueue();
-            });
-
-            list.append(button);
-        });
-
-        preview.append(
-            createElement(
-                "p",
-                "dashboard-eyebrow",
-                "COMMUNITY SUBMISSION"
-            ),
-
-            createElement(
-                "h2",
-                "",
-                selected.title
-            ),
-
-            createElement(
-                "p",
-                "review-pending-label",
-                "Pending review"
-            ),
-
-            createRecordDetails(selected)
-        );
-
-        const reasonLabel = createElement(
-            "label",
-            "editor-field"
-        );
-
-        const reason = document.createElement(
-            "textarea"
-        );
-
-        reason.rows = 4;
-        reason.className = "collection-input";
-        reason.placeholder = "Write your review notes...";
-
-        reasonLabel.append(
-            createElement(
-                "span",
-                "",
-                "Moderation reason (required for rejection)"
-            ),
-
-            reason
-        );
-
-        const errorMessage = createElement(
-            "p",
-            "status-message status-error"
-        );
-
-        errorMessage.hidden = true;
-        errorMessage.setAttribute("role", "alert");
-
-        const actions = createElement(
-            "section",
-            "review-actions"
-        );
-
-        const approve = createButton(
-            "Approve",
-            "btn btn-primary",
-            "check-circle"
-        );
-
-        const reject = createButton(
-            "Reject",
-            "btn btn-danger",
-            "x-circle"
-        );
-
-        async function submitReview(status) {
-            if (state.busy) return;
-
-            const notes = reason.value.trim();
-
-            errorMessage.hidden = true;
-
-            if (
-                status === "rejected" &&
-                !notes
-            ) {
-                errorMessage.textContent =
-                    "Please provide a rejection reason.";
-
-                errorMessage.hidden = false;
-                reason.focus();
-
-                return;
-            }
-
-            const confirmed = window.confirm(
-                status === "approved"
-                    ? "Approve this submission and make it eligible for public display?"
-                    : "Reject this submission?"
-            );
-
-            if (!confirmed) return;
-
-            state.busy = true;
-
-            content.querySelectorAll("button")
-                .forEach(button => {
-                    button.disabled = true;
-                });
-
-            refreshButton.disabled = true;
-            reason.disabled = true;
-
-            try {
-                await reviewSubmission(
-                    state.type,
-                    selected.id,
-                    status,
-                    notes
+                        ? "review-list-item active"
+                        : "review-list-item"
                 );
 
-            } catch (error) {
-                console.error(error);
+                button.type = "button";
 
-                state.busy = false;
+                button.disabled = state.busy;
 
-                if (!content.isConnected) return;
+                button.setAttribute(
+                    "aria-pressed",
+                    String(
+                        record.id === state.selectedId
+                    )
+                );
 
-                errorMessage.textContent =
-                    error.message ||
-                    "Unable to complete moderation.";
+                const icon = createElement(
+                    "span",
+                    "review-item-icon"
+                );
 
-                errorMessage.hidden = false;
+                icon.append(
+                    createIcon(
+                        REVIEW_TYPES[state.type].icon
+                    )
+                );
 
-                content.querySelectorAll("button")
-                    .forEach(button => {
-                        button.disabled = false;
-                    });
+                const itemContent = createElement(
+                    "span",
+                    "review-item-content"
+                );
 
-                refreshButton.disabled = false;
-                reason.disabled = false;
+                itemContent.append(
+                    createElement(
+                        "strong",
+                        "review-item-title",
+                        record.title || "Untitled submission"
+                    ),
 
-                return;
-            }
+                    createElement(
+                        "span",
+                        "review-item-description",
+                        state.type === "volunteers"
+                            ? record.organization_name ||
+                                "Volunteer opportunity"
+                            : formatLabel(
+                                record.post_type ||
+                                "experience"
+                            )
+                    ),
 
-            state.busy = false;
+                    createElement(
+                        "span",
+                        "review-item-date",
+                        formatDateTime(record.created_at)
+                    )
+                );
 
-            if (!content.isConnected) return;
+                button.append(
+                    icon,
+                    itemContent,
+                    createIcon("chevron-right")
+                );
 
-            notification.textContent =
-                `Submission ${status} successfully.`;
+                button.addEventListener(
+                    "click",
+                    () => {
 
-            notification.hidden = false;
+                        if (state.busy) return;
 
-            state.selectedId = null;
+                        state.selectedId = record.id;
 
-            await loadQueue();
+                        renderWorkspace();
+                    }
+                );
+
+                queueList.append(button);
+            });
         }
 
-        approve.addEventListener(
-            "click",
-            () => submitReview("approved")
+        queuePanel.append(queueList);
+
+        /* PREVIEW */
+
+        const preview = createElement(
+            "section",
+            "card review-preview"
         );
 
-        reject.addEventListener(
-            "click",
-            () => submitReview("rejected")
+        const selected = getSelectedRecord();
+
+        if (!selected) {
+
+            const empty = createElement(
+                "div",
+                "empty-state"
+            );
+
+            empty.append(
+                createIcon("clipboard-check"),
+                createElement(
+                    "h3",
+                    "",
+                    "No submission selected"
+                ),
+                createElement(
+                    "p",
+                    "",
+                    "Select a pending submission to review its details."
+                )
+            );
+
+            preview.append(empty);
+
+        } else {
+
+            const previewHeader = createElement(
+                "header",
+                "review-preview-header"
+            );
+
+            const status = createElement(
+                "span",
+                "status-badge",
+                "Pending review"
+            );
+
+            status.dataset.status = "pending";
+
+            previewHeader.append(
+                status,
+                createElement(
+                    "h2",
+                    "",
+                    selected.title ||
+                    "Untitled submission"
+                ),
+                createElement(
+                    "p",
+                    "",
+                    `Submitted ${formatDateTime(selected.created_at)}`
+                )
+            );
+
+            const details = createElement(
+                "div",
+                "review-preview-details"
+            );
+
+            details.append(
+                createRecordDetails(selected)
+            );
+
+            const reviewForm = createElement(
+                "section",
+                "review-form"
+            );
+
+            const reasonLabel = createElement(
+                "label",
+                "form-label",
+                "Review notes"
+            );
+
+            reasonLabel.htmlFor = "review-reason";
+
+            const reasonInput = createElement(
+                "textarea",
+                "form-textarea"
+            );
+
+            reasonInput.id = "review-reason";
+
+            reasonInput.rows = 4;
+
+            reasonInput.placeholder =
+                "Provide a reason or additional feedback...";
+
+            reasonInput.disabled = state.busy;
+
+            reasonInput.setAttribute(
+                "aria-describedby",
+                "review-reason-help"
+            );
+
+            const reasonHelp = createElement(
+                "p",
+                "form-help",
+                "A reason is required when rejecting a submission."
+            );
+
+            reasonHelp.id = "review-reason-help";
+
+            const actionStatus = createElement(
+                "p",
+                "review-action-status"
+            );
+
+            actionStatus.setAttribute(
+                "role",
+                "status"
+            );
+
+            const actions = createElement(
+                "div",
+                "review-actions"
+            );
+
+            const approveButton = createButton(
+                "Approve submission",
+                "btn btn-primary",
+                "check-circle"
+            );
+
+            const rejectButton = createButton(
+                "Reject submission",
+                "btn btn-danger",
+                "x-circle"
+            );
+
+            approveButton.disabled = state.busy;
+
+            rejectButton.disabled = state.busy;
+
+            function setBusy(value) {
+
+                state.busy = value;
+
+                approveButton.disabled = value;
+
+                rejectButton.disabled = value;
+
+                reasonInput.disabled = value;
+
+                refreshButton.disabled = value;
+
+                queueSwitch.querySelectorAll(
+                    "button"
+                ).forEach(button => {
+                    button.disabled = value;
+                });
+
+                queueList.querySelectorAll(
+                    "button"
+                ).forEach(button => {
+                    button.disabled = value;
+                });
+            }
+
+            async function handleReview(status) {
+
+                if (state.busy) return;
+
+                const reason =
+                    reasonInput.value.trim();
+
+                const validation = validateReview(
+                    status,
+                    reason
+                );
+
+                if (!validation.valid) {
+
+                    const message =
+                        getFirstValidationError(
+                            validation
+                        );
+
+                    actionStatus.textContent =
+                        message;
+
+                    reasonInput.setAttribute(
+                        "aria-invalid",
+                        "true"
+                    );
+
+                    reasonInput.focus();
+
+                    toast.warning(
+                        "Review incomplete",
+                        message
+                    );
+
+                    return;
+                }
+
+                reasonInput.removeAttribute(
+                    "aria-invalid"
+                );
+
+                const recordId = selected.id;
+
+                const reviewType =
+                    state.type === "volunteers"
+                        ? "volunteer"
+                        : "experience";
+
+                setBusy(true);
+
+                try {
+
+                    const approved =
+                        status === "approved";
+
+                    const confirmed =
+                        await confirmAction({
+
+                            title: approved
+                                ? "Approve this submission?"
+                                : "Reject this submission?",
+
+                            message: approved
+                                ? "This submission will be approved."
+                                : "This submission will be rejected with the provided reason.",
+
+                            confirmText: approved
+                                ? "Approve submission"
+                                : "Reject submission",
+
+                            danger: !approved,
+
+                            icon: approved
+                                ? "check-circle"
+                                : "x-circle"
+                        });
+
+                    if (
+                        !confirmed ||
+                        !preview.isConnected
+                    ) {
+                        return;
+                    }
+
+                    actionStatus.textContent =
+                        "Processing review...";
+
+                    await reviewSubmission(
+                        reviewType,
+                        recordId,
+                        status,
+                        reason || null
+                    );
+
+                    const message = approved
+                        ? "Submission approved successfully."
+                        : "Submission rejected successfully.";
+
+                    toast.success(
+                        approved
+                            ? "Submission approved"
+                            : "Submission rejected",
+
+                        "The moderation status has been updated."
+                    );
+
+                    if (!content.isConnected) return;
+
+                    showNotification(
+                        message,
+                        "success"
+                    );
+
+                    state.selectedId = null;
+
+                    setBusy(false);
+
+                    await loadReviews(
+                        false,
+                        true
+                    );
+
+                } catch (error) {
+
+                    const message = reportError(
+                        error,
+                        "Submission Review"
+                    );
+
+                    actionStatus.textContent =
+                        message;
+
+                    toast.error(
+                        "Unable to complete review",
+                        message
+                    );
+
+                } finally {
+
+                    setBusy(false);
+                }
+            }
+
+            reasonInput.addEventListener(
+                "input",
+                () => {
+
+                    reasonInput.removeAttribute(
+                        "aria-invalid"
+                    );
+
+                    actionStatus.textContent = "";
+                }
+            );
+
+            approveButton.addEventListener(
+                "click",
+                () => handleReview("approved")
+            );
+
+            rejectButton.addEventListener(
+                "click",
+                () => handleReview("rejected")
+            );
+
+            actions.append(
+                rejectButton,
+                approveButton
+            );
+
+            reviewForm.append(
+                reasonLabel,
+                reasonInput,
+                reasonHelp,
+                actionStatus,
+                actions
+            );
+
+            preview.append(
+                previewHeader,
+                details,
+                reviewForm
+            );
+        }
+
+        grid.append(
+            queuePanel,
+            preview
         );
 
-        actions.append(reject, approve);
-
-        preview.append(
-            reasonLabel,
-            errorMessage,
-            actions
-        );
-
-        workspace.append(list, preview);
-
-        content.replaceChildren(
+        content.append(
             summary,
-            workspace
+            queueSwitch,
+            grid
         );
 
         refreshIcons();
     }
 
-    async function loadQueue() {
-        if (state.busy) return;
+    /* ======================================
+       LOAD PENDING REVIEWS
+       ====================================== */
+
+    async function loadReviews(
+        notify = false,
+        preserveNotification = false
+    ) {
+
+        if (
+            state.busy ||
+            !content.isConnected
+        ) {
+            return;
+        }
 
         const currentRequest = ++requestId;
 
+        state.loading = true;
+
         refreshButton.disabled = true;
+
+        if (!preserveNotification) {
+            clearNotification();
+        }
 
         showLoading(
             content,
-            "Loading pending contributions..."
+            "Loading review queue..."
         );
 
         try {
-            const result = await getPendingReviews();
+
+            const data =
+                await getPendingReviews();
 
             if (
-                !content.isConnected ||
-                currentRequest !== requestId
-            ) return;
+                currentRequest !== requestId ||
+                !content.isConnected
+            ) {
+                return;
+            }
 
-            state.volunteers = result.volunteers;
-            state.experiences = result.experiences;
+            state.volunteers =
+                data.volunteers ?? [];
 
-            renderQueue();
+            state.experiences =
+                data.experiences ?? [];
+
+            ensureSelection();
+
+            renderWorkspace();
+
+            if (notify) {
+
+                toast.success(
+                    "Review queue refreshed",
+                    "Pending submissions are up to date."
+                );
+            }
 
         } catch (error) {
-            console.error(error);
 
             if (
-                !content.isConnected ||
-                currentRequest !== requestId
-            ) return;
+                currentRequest !== requestId ||
+                !content.isConnected
+            ) {
+                return;
+            }
 
             showError(
                 content,
-                "Unable to load the review queue.",
-                loadQueue
+                reportError(
+                    error,
+                    "Review Queue"
+                ),
+                () => loadReviews()
             );
 
         } finally {
-            if (currentRequest === requestId) {
-                refreshButton.disabled = false;
+
+            if (
+                currentRequest === requestId &&
+                content.isConnected
+            ) {
+
+                state.loading = false;
+
+                refreshButton.disabled = state.busy;
             }
         }
     }
 
-    refreshButton.addEventListener("click", () => {
-        notification.hidden = true;
-
-        loadQueue();
-    });
-
     refreshIcons();
 
-    await loadQueue();
+    await loadReviews();
 }

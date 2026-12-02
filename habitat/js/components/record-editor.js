@@ -19,6 +19,18 @@ import {
     updateVolunteer
 } from "../services/volunteers.js";
 
+import { toast } from "./toast.js";
+
+import {
+    reportError
+} from "../utils/errors.js";
+
+import {
+    validateVolunteer,
+    validateCategory,
+    getFirstValidationError
+} from "../utils/validators.js";
+
 /* ==========================================
    FORM FIELD
    ========================================== */
@@ -159,9 +171,15 @@ function renderEditor(
 
         try {
             await save(values);
+            toast.success(
+            "Changes saved",
+            "The record has been saved successfully."
+        );
 
         } catch (error) {
+            reportError(error, "Record Editor");
             console.error(error);
+            
 
             status.className =
                 "status-message status-error";
@@ -375,10 +393,18 @@ export async function openVolunteerEditor(
                     return updateVolunteer(
                         record.id,
                         values
+                        
                     );
                 }
 
                 return createVolunteer(values);
+                const validation = validateVolunteer(values);
+
+                if (!validation.valid) {
+                    throw new Error(
+                        getFirstValidationError(validation)
+                    );
+                }
             },
 
             onSaved
@@ -451,6 +477,13 @@ export function openCategoryEditor(
             }
 
             return createCategory(values);
+            const validation = validateCategory(values);
+
+            if (!validation.valid) {
+                throw new Error(
+                    getFirstValidationError(validation)
+                );
+            }
         },
 
         onSaved

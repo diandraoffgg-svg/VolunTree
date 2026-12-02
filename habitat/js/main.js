@@ -1,3 +1,4 @@
+
 import {
     checkAdminAccess,
     getAdminProfile,
@@ -44,6 +45,31 @@ import {
 import {
     closeInspector
 } from "./components/inspector.js";
+
+import {
+    initializeCommandPalette,
+    destroyCommandPalette,
+    closeCommandPalette
+} from "./components/command-palette.js";
+
+import {
+    initializeAccessibility,
+    destroyAccessibility,
+    handleRouteAccessibility
+} from "./utils/accessibility.js";
+
+import {
+    toast,
+    clearToasts
+} from "./components/toast.js";
+
+import {
+    closeConfirmation
+} from "./components/modal.js";
+
+import {
+    reportError
+} from "./utils/errors.js";
 
 /* ==========================================
    DOM REFERENCES
@@ -250,109 +276,88 @@ function renderProfile(profile) {
    ========================================== */
 
 
+
 function setupRoutes() {
 
-    /* WORKSPACE */
+    let routeRequestId = 0;
 
-    registerRoute(
-        "workspace",
-        async () => {
-
-            closeInspector();
-
-            updateNavigation("workspace");
-
-            document.title =
-                "Workspace | VolunTree Habitat";
-
-            await renderWorkspaceDashboard(
-                mainContent
-            );
+    const routes = [
+        {
+            key: "workspace",
+            title: "Workspace",
+            render: renderWorkspaceDashboard
+        },
+        {
+            key: "collections",
+            title: "Collections",
+            render: renderCollections
+        },
+        {
+            key: "review",
+            title: "Review",
+            render: renderReview
+        },
+        {
+            key: "insights",
+            title: "Insights",
+            render: renderInsights
+        },
+        {
+            key: "system",
+            title: "System",
+            render: renderSystem
         }
-    );
+    ];
 
-    /* COLLECTIONS */
+    routes.forEach(config => {
+        registerRoute(
+            config.key,
+            async route => {
+                const current = ++routeRequestId;
 
-    registerRoute(
-        "collections",
-        async route => {
+                closeCommandPalette();
+                closeInspector();
 
-            closeInspector();
+                updateNavigation(config.key);
 
-            updateNavigation("collections");
+                document.title =
+                    `${config.title} | VolunTree Habitat`;
 
-            document.title =
-                "Collections | VolunTree Habitat";
+                await config.render(
+                    mainContent,
+                    route
+                );
 
-            await renderCollections(
-                mainContent,
-                route
-            );
-        }
-    );
+                if (
+                    current !== routeRequestId ||
+                    mainContent.getClientRects().length === 0
+                ) {
+                    return;
+                }
 
-    /* REVIEW */
-
-    registerRoute(
-        "review",
-        async () => {
-
-            closeInspector();
-
-            updateNavigation("review");
-
-            document.title =
-                "Review | VolunTree Habitat";
-
-            await renderReview(
-                mainContent
-            );
-        }
-    );
-
-    /* INSIGHTS */
-
-    registerRoute(
-        "insights",
-        async () => {
-
-            closeInspector();
-
-            updateNavigation("insights");
-
-            document.title =
-                "Insights | VolunTree Habitat";
-
-            await renderInsights(
-                mainContent
-            );
-        }
-    );
-
-    /* SYSTEM */
-
-    registerRoute(
-        "system",
-        async () => {
-
-            closeInspector();
-
-            updateNavigation("system");
-
-            document.title =
-                "System | VolunTree Habitat";
-
-            await renderSystem(
-                mainContent
-            );
-        }
-    );
+                if (!document.querySelector("dialog[open]")) {
+                    handleRouteAccessibility({
+                        focus:
+                            document.activeElement === document.body ||
+                            document.activeElement === mainContent
+                    });
+                }
+            }
+        );
+    });
 }
 /* ==========================================
    CLEAR PROTECTED CONTENT
    ========================================== */
 
 function clearApplication() {
+    
+    closeConfirmation();
+    clearToasts();
+
+    destroyCommandPalette();
+    destroyAccessibility();
+
     closeInspector();
 
     appShell.hidden = true;
@@ -457,6 +462,10 @@ async function initializeApplication() {
 
     appLoading.hidden = true;
     appShell.hidden = false;
+
+    initializeAccessibility();
+
+    initializeCommandPalette();
 
     await initializeRouter();
 

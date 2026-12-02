@@ -1,0 +1,427 @@
+
+/* ==========================================
+   HABITAT ACCESSIBILITY
+   ========================================== */
+
+/* Screen reader only */
+
+.sr-only {
+    position: absolute !important;
+
+    width: 1px !important;
+    height: 1px !important;
+
+    padding: 0 !important;
+    margin: -1px !important;
+
+    overflow: hidden !important;
+
+    clip: rect(0, 0, 0, 0) !important;
+    clip-path: inset(50%) !important;
+
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* ==========================================
+   KEYBOARD FOCUS
+   ========================================== */
+
+:where(
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    summary,
+    [tabindex]
+):focus-visible {
+    outline: 3px solid #376C9E;
+    outline-offset: 3px;
+}
+
+.command-search-input:focus-visible {
+    outline-offset: 0;
+}
+
+#main-content:focus {
+    outline: none;
+}
+
+:where(
+    button,
+    a,
+    input,
+    select,
+    textarea,
+    summary
+) {
+    scroll-margin-block: 100px;
+}
+
+/* ==========================================
+   SKIP NAVIGATION
+   ========================================== */
+
+.skip-link,
+.skip-to-content {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+
+    z-index: 1000;
+
+    padding: 12px 18px;
+
+    border-radius: 8px;
+
+    background: #193D30;
+    color: #FFFFFF;
+
+    font-weight: 600;
+    text-decoration: none;
+
+    transform: translateY(-200%);
+}
+
+.skip-link:focus,
+.skip-to-content:focus {
+    transform: translateY(0);
+}
+
+/* ==========================================
+   TOUCH TARGETS
+   ========================================== */
+
+.btn,
+.command-trigger,
+.collection-tab,
+.navigation-list [data-route] {
+    min-height: 44px;
+}
+
+.collection-input,
+.editor-field input,
+.editor-field select {
+    min-height: 44px;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+    -webkit-tap-highlight-color:
+        rgba(25, 61, 48, 0.12);
+}
+
+/* ==========================================
+   TEXT READABILITY
+   ========================================== */
+
+.analytics-note,
+.analytics-updated,
+.analytics-empty,
+.analytics-metric-description,
+.command-status,
+.command-group-label,
+.system-detail-text {
+    color: #52665A;
+}
+
+.page-title,
+.page-description,
+.analytics-description,
+.inspector-details dd,
+.collection-data-card,
+.system-activity-information {
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   FLEX & GRID OVERFLOW PROTECTION
+   ========================================== */
+
+.app-shell,
+.app-header,
+.header-inner,
+.app-navigation,
+.app-main,
+#main-content {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.header-actions,
+.analytics-header-actions,
+.collection-header-actions,
+.review-actions,
+.inspector-footer {
+    min-width: 0;
+}
+
+.dashboard-content,
+.collection-panel,
+.collection-results,
+.review-content,
+.analytics-content,
+.analytics-card-body,
+.system-activity-results {
+    min-width: 0;
+    max-width: 100%;
+}
+
+img,
+video {
+    max-width: 100%;
+}
+
+.data-table-wrapper {
+    max-width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+/* ==========================================
+   NAVIGATION
+   ========================================== */
+
+.navigation-list {
+    max-width: 100%;
+    min-width: 0;
+
+    scrollbar-width: thin;
+    overscroll-behavior-x: contain;
+}
+
+.navigation-list [data-route] {
+    white-space: nowrap;
+}
+
+/* ==========================================
+   DIALOGS & INSPECTORS
+   ========================================== */
+
+.record-inspector,
+.command-palette {
+    max-height: 100dvh;
+}
+
+.inspector-body {
+    min-height: 0;
+    min-width: 0;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.inspector-footer {
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+
+.inspector-details dd {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.record-editor,
+.editor-field {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.editor-field input,
+.editor-field select,
+.editor-field textarea {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* ==========================================
+   TABLET
+   ========================================== */
+
+@media screen and (max-width: 1024px) {
+
+    .header-actions {
+        gap: 10px;
+    }
+
+    .command-trigger kbd {
+        display: none;
+    }
+
+    .analytics-metrics {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ==========================================
+   MOBILE
+   ========================================== */
+
+@media screen and (max-width: 768px) {
+
+    .header-inner {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .header-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+
+        max-width: 100%;
+        min-width: 0;
+        gap: 8px;
+    }
+
+    .app-navigation,
+    .navigation-list {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .navigation-list {
+        flex-wrap: nowrap;
+    }
+
+    .navigation-list > * {
+        flex-shrink: 0;
+    }
+
+    .dashboard-header,
+    .page-header {
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .collection-header-actions,
+    .analytics-header-actions {
+        flex-wrap: wrap;
+    }
+
+    .collection-input,
+    .editor-field input,
+    .editor-field select,
+    .editor-field textarea {
+        font-size: 16px;
+    }
+
+    .analytics-grid,
+    .dashboard-grid,
+    .review-workspace,
+    .collection-card-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .record-inspector {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .inspector-footer .btn {
+        flex: 1 1 auto;
+        min-width: 0;
+        white-space: normal;
+    }
+
+    .analytics-line-chart {
+        max-width: 100%;
+    }
+
+    .command-palette {
+        max-height: 85dvh;
+    }
+}
+
+/* ==========================================
+   SMALL MOBILE
+   ========================================== */
+
+@media screen and (max-width: 360px) {
+
+    .analytics-metrics,
+    .dashboard-stats {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .header-inner {
+        padding-inline: 12px;
+    }
+
+    .app-main {
+        padding-inline: 12px;
+    }
+
+    .collection-header-actions {
+        width: 100%;
+    }
+
+    .collection-header-actions .btn {
+        flex: 1 1 auto;
+    }
+
+    .review-actions {
+        flex-wrap: wrap;
+    }
+
+    .review-actions .btn {
+        flex: 1 1 auto;
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        animation-duration:
+            0.01ms !important;
+
+        animation-iteration-count:
+            1 !important;
+
+        transition-duration:
+            0.01ms !important;
+    }
+}
+
+/* ==========================================
+   HIGH CONTRAST MODE
+   ========================================== */
+
+@media (forced-colors: active) {
+
+    .command-option.is-active {
+        border: 2px solid Highlight;
+    }
+
+    .command-trigger,
+    .command-close-button,
+    .record-inspector,
+    .command-palette {
+        border: 1px solid ButtonText;
+    }
+
+    :focus-visible {
+        outline: 3px solid Highlight;
+    }
+}
