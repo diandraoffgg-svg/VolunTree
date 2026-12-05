@@ -34,7 +34,7 @@ export async function readOpportunities() {
     const size = 250;
     for (let offset = 0; ; offset += size) {
         const { data, error } = await client.from("volunteer_opportunities")
-            .select("id,title,description,scope,location,image_url,start_date,created_at,category_id,funding_type,min_age,max_age,organization_name,country_code,status")
+            .select("id,title,description,scope,location,image_url,start_date,created_at,category_id,funding_type,min_age:minimum_age,max_age:maximum_age,organization_name,country_code,status")
             .eq("status", "approved").order("id").range(offset, offset + size - 1);
         if (error) throw error;
         records.push(...data);
