@@ -1,0 +1,149 @@
+// Shared experiences carousel
+(() => {
+  const track = document.getElementById('experience-track');
+  const prev = document.getElementById('experience-prev');
+  const next = document.getElementById('experience-next');
+  const counter = document.getElementById('experience-counter');
+  if (!track || !prev || !next || !counter) return;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let demo = true;
+  let data = [['Alya Rahma', 'Volunteering taught me that even the smallest actions can create a meaningful impact. I also met amazing people who share the same passion.'], ['Dimas Pratama', 'I was nervous at first, but everyone welcomed me. Helping others showed me what we can accomplish together.'], ['Nadia Safira', 'Teaching children was an unforgettable experience. Their enthusiasm reminded me that learning goes both ways.'], ['Rafi Fadlan', 'Spending time at an animal shelter helped me become more responsible, patient, and compassionate.'], ['Sarah Amelia', 'You don’t need to have everything figured out to start volunteering. Just take that first step.']].map(([author_name, content]) => ({
+    author_name,
+    content
+  }));
+  let cards = [],
+    index = 0,
+    target = null,
+    dragging = false,
+    startX = 0,
+    startScroll = 0,
+    timer;
+  const position = i => cards[i] ? cards[i].offsetLeft - cards[0].offsetLeft : 0;
+  function updateCounter() {
+    counter.textContent = cards.length ? `${index + 1} / ${cards.length}` : '0 / 0';
+  }
+  function nearest() {
+    return cards.reduce((best, _, i) => Math.abs(track.scrollLeft - position(i)) < Math.abs(track.scrollLeft - position(best)) ? i : best, 0);
+  }
+  function go(i) {
+    if (!cards.length) return;
+    index = (i + cards.length) % cards.length;
+    target = index;
+    track.scrollTo({
+      left: position(index),
+      behavior: motion.matches ? 'instant' : 'smooth'
+    });
+    updateCounter();
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      target = null;
+      index = nearest();
+      updateCounter();
+    }, 800);
+  }
+  function createCard(item) {
+    const card = document.createElement('li');
+    card.className = 'experience-card';
+    card.innerHTML = '<header class="experience-profile"><figure class="experience-avatar"></figure><section class="experience-profile-info"><h3 class="experience-name"></h3><p class="experience-role"></p></section></header><span class="experience-quote" aria-hidden="true">“</span><blockquote class="experience-text"></blockquote>';
+    const name = String(item.author_name || 'Volunteer');
+    const avatar = card.querySelector('.experience-avatar');
+    avatar.textContent = name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map(word => word[0].toUpperCase()).join('') || 'V';
+    card.querySelector('.experience-name').textContent = name;
+    card.querySelector('.experience-role').textContent = demo ? 'Sample experience' : item.role || 'Community member';
+    card.querySelector('.experience-text').textContent = item.content || '';
+    if (item.avatar_url) {
+      try {
+        const url = new URL(item.avatar_url, document.baseURI);
+        if (['http:', 'https:'].includes(url.protocol)) {
+          const img = document.createElement('img');
+          img.src = url.href;
+          img.alt = '';
+          img.draggable = false;
+          img.addEventListener('error', () => img.remove(), {
+            once: true
+          });
+          avatar.append(img);
+        }
+      } catch {}
+    }
+    return card;
+  }
+  function render() {
+    clearTimeout(timer);
+    target = null;
+    index = 0;
+    dragging = false;
+    track.classList.remove('is-dragging');
+    cards = data.map(createCard);
+    track.replaceChildren(...cards);
+    track.classList.toggle('is-empty', !cards.length);
+    if (!cards.length) {
+      const empty = document.createElement('li');
+      empty.className = 'experience-empty';
+      empty.textContent = 'No shared experiences yet. Share your story!';
+      track.append(empty);
+    }
+    prev.disabled = next.disabled = cards.length <= 1;
+    track.scrollTo({
+      left: 0,
+      behavior: 'instant'
+    });
+    updateCounter();
+  }
+  prev.onclick = () => go(index - 1);
+  next.onclick = () => go(index + 1);
+  track.addEventListener('scroll', () => {
+    if (target === null) {
+      index = nearest();
+      updateCounter();
+    }
+  }, {
+    passive: true
+  });
+  function manual() {
+    clearTimeout(timer);
+    target = null;
+  }
+  track.addEventListener('wheel', manual, {
+    passive: true
+  });
+  track.addEventListener('touchstart', manual, {
+    passive: true
+  });
+  track.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || cards.length <= 1) return;
+    manual();
+    dragging = true;
+    startX = e.clientX;
+    startScroll = track.scrollLeft;
+    track.classList.add('is-dragging');
+    track.setPointerCapture(e.pointerId);
+  });
+  track.addEventListener('pointermove', e => {
+    if (dragging) track.scrollLeft = startScroll + startX - e.clientX;
+  });
+  function stop() {
+    if (!dragging) return;
+    dragging = false;
+    const i = nearest();
+    track.classList.remove('is-dragging');
+    go(i);
+  }
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(event => track.addEventListener(event, stop));
+  track.addEventListener('keydown', e => {
+    if (['ArrowLeft', 'ArrowRight'].includes(e.key)) {
+      e.preventDefault();
+      go(index + (e.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  window.addEventListener('resize', () => track.scrollTo({
+    left: position(index),
+    behavior: 'instant'
+  }));
+  window.setSharedExperiences = items => {
+    demo = false;
+    data = Array.isArray(items) ? items.filter(item => item && String(item.status).trim().toLowerCase() === 'approved') : [];
+    render();
+  };
+  render();
+})();

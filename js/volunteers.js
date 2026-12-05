@@ -1,0 +1,250 @@
+import { client, connectNavigation, readCategories, readOpportunities, scopeOf, signIn } from "./data.js";
+
+const byId = id => document.getElementById(id);
+const list = byId("results");
+const dialog = byId("filters");
+const form = byId("filter-form");
+const search = byId("query");
+const sort = byId("sort");
+const retry = byId("recover");
+const status = byId("status");
+const template = byId("card-template");
+const fallback = "../assets/images/illustrations/angelica-hasbon-Kyy4lnV2Kk4-unsplash.jpg";
+const dateFormat = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" });
+const collator = new Intl.Collator("en", { sensitivity: "base" });
+
+let records = [];
+let categories = new Map();
+let filters = new URLSearchParams(location.search);
+let failed = false;
+let ready = false;
+let user = null;
+let bookmarksReady = false;
+let saved = new Set();
+const pending = new Set();
+
+function announce(message) {
+    status.textContent = message;
+}
+connectNavigation(announce);
+
+function eligibility(item) {
+    const { min_age: min, max_age: max } = item;
+    if (min >= 18) return "adult";
+    if ((min != null || max != null) && (min ?? 0) <= 17 && (max ?? Infinity) >= 13) return "teen";
+    return "";
+}
+
+function addTag(list, label, className) {
+    if (!label) return;
+    const tag = document.createElement("li");
+    tag.textContent = label;
+    tag.className = className;
+    list.append(tag);
+}
+
+function updateBookmark(button, item) {
+    const active = saved.has(item.id);
+    const label = active ? "Remove bookmark for" : "Bookmark";
+    button.setAttribute("aria-pressed", String(active));
+    button.setAttribute("aria-label", label + " " + item.title);
+    button.disabled = !client || pending.has(item.id) || Boolean(user && !bookmarksReady);
+    button.title = client ? label + " " + item.title : "Bookmarks require a connected account";
+}
+
+function createCard(item) {
+    const card = template.content.firstElementChild.cloneNode(true);
+    const find = selector => card.querySelector(selector);
+    const image = find("img");
+    image.addEventListener("error", () => { image.src = fallback; }, { once: true });
+    image.src = item.image_url || fallback;
+    find("h2").textContent = item.title;
+    find(".description").textContent = item.description;
+    find(".location").textContent = item.location || item.country_code || "Location to be announced";
+
+    const date = new Date(item.start_date || NaN);
+    find(".date").textContent = Number.isNaN(date.getTime()) ? "Date to be announced" : dateFormat.format(date);
+
+    const age = find(".age-label");
+    const group = eligibility(item);
+    const bounds = [
+        item.min_age != null ? "Minimum age " + item.min_age : "",
+        item.max_age != null ? "Maximum age " + item.max_age : ""
+    ].filter(Boolean).join(", ");
+    age.textContent = group === "teen" ? "Teenager friendly" : group === "adult" ? "Adult only" : bounds;
+    age.hidden = !age.textContent;
+    age.title = bounds;
+
+    const tags = find(".tags");
+    const category = categories.get(item.category_id);
+    const scope = scopeOf(item.scope);
+    addTag(tags, category?.name_en, category?.slug);
+    addTag(tags, item.funding_type?.replaceAll("_", " ").replace(/^./, c => c.toUpperCase()), "funding");
+    addTag(tags, scope?.replace(/^./, c => c.toUpperCase()), scope);
+
+    const button = find(".bookmark");
+    button.dataset.id = item.id;
+    updateBookmark(button, item);
+    button.addEventListener("click", () => toggleBookmark(item));
+    return card;
+}
+
+function matches(item, query) {
+    const category = categories.get(item.category_id);
+    const fields = {
+        category: category?.slug,
+        scope: scopeOf(item.scope),
+        funding: item.funding_type,
+        age: eligibility(item)
+    };
+    const searchable = [item.title, item.description, item.organization_name, item.location,
+        item.country_code, category?.name_en, category?.name_id].join(" ").toLowerCase();
+    return searchable.includes(query) && Object.entries(fields).every(([key, value]) => {
+        return !filters.has(key) || filters.getAll(key).includes(value);
+    });
+}
+
+function compare(a, b) {
+    const titleOrder = collator.compare(a.title, b.title);
+    switch (sort.value) {
+        case "za": return -titleOrder;
+        case "date": return (a.start_date || "9999").localeCompare(b.start_date || "9999") || titleOrder;
+        case "new": return (b.created_at || "").localeCompare(a.created_at || "") || titleOrder;
+        default: return titleOrder;
+    }
+}
+
+function render() {
+    if (!ready) return;
+    const query = search.value.trim().toLowerCase();
+    const results = records.filter(item => matches(item, query)).sort(compare);
+    list.replaceChildren(...results.map(createCard));
+    list.scrollLeft = 0;
+    byId("open-filter").querySelector("span").textContent = filters.size ? "Filter (" + filters.size + ")" : "Filter";
+    retry.hidden = results.length > 0 || (!query && !filters.size);
+    retry.textContent = "Clear search and filters";
+    const count = results.length + (results.length === 1 ? " opportunity" : " opportunities");
+    const message = results.length ? count : "No matching opportunities.";
+    announce(client ? message : "Sample preview · " + message);
+}
+
+function refreshBookmarks() {
+    const items = new Map(records.map(item => [String(item.id), item]));
+    for (const button of list.querySelectorAll(".bookmark")) {
+        updateBookmark(button, items.get(button.dataset.id));
+    }
+}
+
+async function toggleBookmark(item) {
+    if (!client) return;
+    const account = user?.id;
+    try {
+        if (!account) {
+            await signIn();
+            return;
+        }
+        pending.add(item.id);
+        refreshBookmarks();
+        const exists = saved.has(item.id);
+        const table = client.from("bookmarks");
+        const { error } = exists
+            ? await table.delete().eq("user_id", account).eq("opportunity_id", item.id)
+            : await table.insert({ user_id: account, opportunity_id: item.id });
+        if (error && (exists || error.code !== "23505")) throw error;
+        if (account !== user?.id) return;
+        if (exists) saved.delete(item.id);
+        else saved.add(item.id);
+        announce(exists ? "Bookmark removed." : "Opportunity saved.");
+    } catch {
+        announce("The bookmark action could not be completed. Please try again.");
+    } finally {
+        pending.delete(item.id);
+        refreshBookmarks();
+    }
+}
+
+let revision = 0;
+async function loadBookmarks(account, version) {
+    const { data, error } = await client.from("bookmarks").select("opportunity_id").eq("user_id", account);
+    if (version !== revision) return;
+    if (error) {
+        announce("Saved bookmarks could not be loaded. Refresh to try again.");
+        return;
+    }
+    saved = new Set(data.map(row => row.opportunity_id));
+    bookmarksReady = true;
+    refreshBookmarks();
+}
+
+client?.auth.onAuthStateChange((_event, session) => {
+    const nextUser = session?.user ?? null;
+    if (nextUser?.id === user?.id) return;
+    user = nextUser;
+    saved.clear();
+    bookmarksReady = false;
+    const version = ++revision;
+    refreshBookmarks();
+    if (nextUser) setTimeout(() => loadBookmarks(nextUser.id, version), 0);
+});
+
+function buildCategoryOptions(rows) {
+    const options = rows.map(row => {
+        const item = document.createElement("li");
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.name = "category";
+        input.value = row.slug;
+        label.append(input, document.createTextNode(row.name_en));
+        item.append(label);
+        return item;
+    });
+    byId("category-options").replaceChildren(...options);
+}
+
+byId("search-form").addEventListener("submit", event => event.preventDefault());
+search.addEventListener("input", render);
+sort.addEventListener("change", render);
+byId("open-filter").addEventListener("click", () => {
+    for (const input of form.querySelectorAll("input")) {
+        input.checked = filters.getAll(input.name).includes(input.value);
+    }
+    dialog.showModal();
+});
+byId("close-filter").addEventListener("click", () => dialog.close());
+form.addEventListener("submit", event => {
+    event.preventDefault();
+    filters = new URLSearchParams(new FormData(form));
+    history.replaceState(null, "", location.pathname + (filters.size ? "?" + filters : ""));
+    dialog.close();
+    render();
+});
+retry.addEventListener("click", () => {
+    if (failed) return load();
+    filters = new URLSearchParams();
+    history.replaceState(null, "", location.pathname);
+    search.value = "";
+    render();
+    search.focus();
+});
+
+async function load() {
+    failed = false;
+    ready = false;
+    retry.hidden = true;
+    announce("Loading opportunities…");
+    try {
+        const [rows, items] = await Promise.all([readCategories(), readOpportunities()]);
+        categories = new Map(rows.map(row => [row.id, row]));
+        records = items;
+        buildCategoryOptions(rows);
+        ready = true;
+        render();
+    } catch {
+        failed = true;
+        announce("Opportunities could not be loaded. Check your connection and try again.");
+        retry.hidden = false;
+        retry.textContent = "Try again";
+    }
+}
+load();
