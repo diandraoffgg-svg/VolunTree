@@ -64,9 +64,9 @@ import { samples } from './samples.js';
                   </span>
                 </li>
               </ul>
-              <button type="button" class="volunteer-learn-more">
+              <a class="volunteer-learn-more">
                 Learn more ↗
-              </button>
+              </a>
             </footer>
           </section>
         </article>
@@ -85,7 +85,7 @@ import { samples } from './samples.js';
     set('.volunteer-scope-label', (scope === 'local' ? 'Local' : 'Global') + (demo ? ' · Sample' : ''));
     set('.volunteer-location', item.location || 'Location to be announced');
     set('.volunteer-date', dateLabel(item.start_date));
-    card.querySelector('button').dataset.opportunityId = item.id || '';
+    card.querySelector('.volunteer-learn-more').href = './opportunity.html?' + new URLSearchParams({ id: item.id });
     return card;
   }
   function positions() {
@@ -111,7 +111,7 @@ import { samples } from './samples.js';
     busy = true;
     index = target;
     positions();
-    if (focusInside) cards[index].querySelector('button').focus({
+    if (focusInside) cards[index].querySelector('.volunteer-learn-more').focus({
       preventScroll: true
     });
     timer = setTimeout(() => busy = false, motion.matches ? 0 : 650);

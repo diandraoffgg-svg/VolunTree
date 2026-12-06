@@ -58,7 +58,10 @@ function createCard(item) {
     const image = find("img");
     image.addEventListener("error", () => { image.src = fallback; }, { once: true });
     image.src = item.image_url || fallback;
-    find("h2").textContent = item.title;
+    const link = document.createElement("a");
+    link.href = "./opportunity.html?" + new URLSearchParams({ id: item.id });
+    link.textContent = item.title;
+    find("h2").append(link);
     find(".description").textContent = item.description;
     find(".location").textContent = item.location || item.country_code || "Location to be announced";
 

@@ -169,3 +169,9 @@
     visibility: hidden;
 }
 .add-volunteer:is(:hover, :focus-visible) .add-label { visibility: visible; }
+
+/* The title link also covers the photo and card. The bookmark remains independent. */
+.op-card { position: relative; }
+.op-card h2 a::after { content: ""; position: absolute; inset: 0; border-radius: 17px; }
+.op-card .bookmark { position: relative; z-index: 1; }
+.op-card h2 a:hover { text-decoration: underline; }
