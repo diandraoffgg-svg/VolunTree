@@ -2,9 +2,11 @@ import { client, connectNavigation, readOpportunities } from "./data.js";
 import "./featured-volunteers.js";
 
 const notice = document.querySelector("#home-status");
+const storyStatus = document.querySelector("#home-story-status");
+const more = document.querySelector("#more-home-stories");
 connectNavigation(message => { notice.textContent = message; });
 
-if (client) {
+async function loadFeatured() {
     try {
         window.setFeaturedOpportunities(await readOpportunities());
     } catch {
@@ -13,15 +15,34 @@ if (client) {
     }
 }
 
-if (client) {
+let offset = 0;
+const seen = new Set();
+async function loadStories() {
+    if (more.disabled) return;
+    more.disabled = true;
     try {
-        const { getExperiences } = await import("./experience.js");
-        const posts = await getExperiences();
-        window.setSharedExperiences(posts.map(post => ({
+        const { getExperiencePage } = await import("./experience.js");
+        const page = await getExperiencePage({ offset, size: 6 });
+        const stories = page.posts.filter(post => !seen.has(post.id)).map(post => ({
             ...post, role: post.volunteer_categories?.name_en
-        })));
+        }));
+        if (offset === 0) window.setSharedExperiences(stories);
+        else window.appendSharedExperiences(stories);
+        stories.forEach(post => seen.add(post.id));
+        offset += page.posts.length;
+        storyStatus.textContent = "";
+        more.textContent = "Load more stories";
+        more.hidden = !page.more;
     } catch {
-        window.setSharedExperiences([]);
-        notice.textContent += " Community stories could not be loaded.";
+        storyStatus.textContent = "Community stories could not be loaded.";
+        more.textContent = "Try again";
+        more.hidden = false;
+    } finally {
+        more.disabled = false;
     }
+}
+more.addEventListener("click", loadStories);
+if (client) {
+    loadStories();
+    loadFeatured();
 }

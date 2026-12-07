@@ -116,6 +116,21 @@ function validateExperience(post) {
 // 5. GET APPROVED EXPERIENCES
 // ========================================
 
+// Fetch one extra record to detect a next page without a separate count query.
+export async function getExperiencePage({ offset = 0, size = 12, category, type } = {}) {
+    const relation = category ? 'volunteer_categories!inner' : 'volunteer_categories';
+    let request = supabase.from('experience_posts')
+        .select(`id,title,content,post_type,category_id,image_url,status,created_at,
+            ${relation}(id,slug,name_en,name_id)`)
+        .eq('status', 'approved');
+    if (category) request = request.eq('volunteer_categories.slug', category);
+    if (type) request = request.eq('post_type', type);
+    const { data, error } = await request.order('created_at', { ascending: false })
+        .order('id').range(offset, offset + size);
+    if (error) throw error;
+    return { posts: data.slice(0, size), more: data.length > size };
+}
+
 export async function getExperiences() {
 
     const rows = [];

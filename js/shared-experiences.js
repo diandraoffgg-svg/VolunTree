@@ -153,5 +153,14 @@
     data = Array.isArray(items) ? items.filter(item => item && String(item.status).trim().toLowerCase() === 'approved') : [];
     render();
   };
+  window.appendSharedExperiences = items => {
+    const approved = items.filter(item => item.status === 'approved');
+    const added = approved.map(createCard);
+    data.push(...approved);
+    cards.push(...added);
+    track.append(...added);
+    prev.disabled = next.disabled = cards.length <= 1;
+    updateCounter();
+  };
   render();
 })();
