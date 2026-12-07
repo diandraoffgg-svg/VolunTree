@@ -1,4 +1,4 @@
-import { client, signIn } from "./data.js";
+import { client, signIn } from "../VolunTree/js/data.js";
 import { cleanValues, confirmSubmission, failureMessage, prepareForm } from "./form-ui.js";
 
 const form = document.querySelector("#contribution");

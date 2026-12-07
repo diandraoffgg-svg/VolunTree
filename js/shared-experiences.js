@@ -48,7 +48,15 @@
     const name = String(item.author_name || 'Volunteer');
     const avatar = card.querySelector('.experience-avatar');
     avatar.textContent = name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map(word => word[0].toUpperCase()).join('') || 'V';
-    card.querySelector('.experience-name').textContent = name;
+    const heading = card.querySelector('.experience-name');
+    if (item.id && item.title) {
+      const link = document.createElement('a');
+      link.href = './community.html?' + new URLSearchParams({ id: item.id });
+      link.textContent = item.title;
+      heading.append(link);
+    } else {
+      heading.textContent = name;
+    }
     card.querySelector('.experience-role').textContent = demo ? 'Sample experience' : item.role || 'Community member';
     card.querySelector('.experience-text').textContent = item.content || '';
     if (item.avatar_url) {

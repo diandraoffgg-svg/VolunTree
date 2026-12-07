@@ -118,38 +118,20 @@ function validateExperience(post) {
 
 export async function getExperiences() {
 
-    const { data, error } = await supabase
-
-        .from('experience_posts')
-
-        .select(`
-            id,
-            title,
-            content,
-            post_type,
-            category_id,
-            image_url,
-            status,
-            created_at,
-            volunteer_categories (
-                id,
-                slug,
-                name_en,
-                name_id
-            )
-        `)
-
-        .eq('status', 'approved')
-
-        .order('created_at', {
-            ascending: false
-        });
-
-    if (error) {
-        throw error;
+    const rows = [];
+    const size = 200;
+    for (let offset = 0; ; offset += size) {
+        const { data, error } = await supabase.from('experience_posts')
+            .select(`id,title,content,post_type,category_id,image_url,status,created_at,
+                volunteer_categories(id,slug,name_en,name_id)`)
+            .eq('status', 'approved')
+            .order('created_at', { ascending: false })
+            .order('id')
+            .range(offset, offset + size - 1);
+        if (error) throw error;
+        rows.push(...data);
+        if (data.length < size) return rows;
     }
-
-    return data;
 
 }
 
@@ -198,7 +180,7 @@ export async function getExperienceById(postId) {
 // 7. SUBMIT EXPERIENCE
 // ========================================
 
-export async function submitExperience(formData) {
+export async function submitExperience(formData, requestId = null, expectedAuthor = null) {
 
     const user = await getCurrentUser();
 
@@ -211,10 +193,13 @@ export async function submitExperience(formData) {
 
     }
 
+    if (expectedAuthor && expectedAuthor !== user.id) throw new Error("Your sign-in has changed.");
+
     // Prepare submission
     const post = {
 
         author_id: user.id,
+        status: 'pending',
 
         title: normalizeText(
             formData.title
@@ -239,6 +224,7 @@ export async function submitExperience(formData) {
     };
 
     // Validate submission
+    if (requestId) post.id = requestId;
     validateExperience(post);
 
     // Insert into Supabase
@@ -257,6 +243,14 @@ export async function submitExperience(formData) {
         `)
 
         .single();
+
+    // A retried request may already have reached the database.
+    if (requestId && error?.code === '23505') {
+        const existing = await supabase.from('experience_posts')
+            .select('id, title, post_type, status, created_at')
+            .eq('id', requestId).eq('author_id', user.id).maybeSingle();
+        if (!existing.error && existing.data) return existing.data;
+    }
 
     if (error) {
         throw error;
