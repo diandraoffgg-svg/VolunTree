@@ -1,0 +1,69 @@
+
+.qa-card {
+    box-sizing: border-box;
+    margin-block: 1.5rem;
+    padding: 1.25rem;
+    border: 1px solid rgba(127, 127, 127, .28);
+    border-radius: 16px;
+    min-width: 0;
+}
+
+.qa-title,
+.qa-subtitle {
+    margin: 0 0 1rem;
+}
+
+.qa-metrics {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+    gap: .75rem;
+    margin-bottom: 1.5rem;
+}
+
+.qa-metric {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid rgba(127, 127, 127, .22);
+    border-radius: 12px;
+    display: grid;
+    gap: .5rem;
+}
+
+.qa-label {
+    font-size: .85rem;
+    opacity: .8;
+}
+
+.qa-value {
+    font-size: 1.25rem;
+    overflow-wrap: anywhere;
+}
+
+.qa-category {
+    margin-bottom: 1rem;
+}
+
+.qa-category-info {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-bottom: .35rem;
+}
+
+.qa-progress {
+    display: block;
+    width: 100%;
+    height: .7rem;
+    accent-color: #41976c;
+}
+
+.qa-retry {
+    display: block;
+    margin-top: .75rem;
+    padding: .5rem 1rem;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+    cursor: pointer;
+}
