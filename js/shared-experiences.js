@@ -64,6 +64,7 @@
         const url = new URL(item.avatar_url, document.baseURI);
         if (['http:', 'https:'].includes(url.protocol) || url.href.startsWith('data:image/jpeg;base64,')) {
           const img = document.createElement('img');
+          img.referrerPolicy = 'no-referrer';
           img.src = url.href;
           img.alt = '';
           img.draggable = false;

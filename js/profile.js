@@ -4,6 +4,9 @@ const field = id => document.getElementById(id);
 const form = field("profile-form");
 const fields = field("fields");
 const photo = field("photo");
+const upload = field("upload");
+const logout = field("logout");
+upload.addEventListener("click", () => photo.click());
 const google = field("google");
 const report = message => { field("profile-status").textContent = message; };
 let accountId;
@@ -22,6 +25,10 @@ function renderIdentity() {
     if (source) {
         const image = new Image();
         image.alt = "";
+        image.referrerPolicy = "no-referrer";
+        image.onerror = () => {
+            if (portrait.firstChild === image) portrait.textContent = name.slice(0, 1).toUpperCase();
+        };
         image.src = source;
         portrait.replaceChildren(image);
     }
@@ -69,28 +76,35 @@ async function openProfile(user) {
     if (accountId === nextId) return;
     accountId = nextId;
     const current = ++generation;
-    fields.disabled = true;
+    upload.disabled = fields.disabled = true;
     form.reset();
+    photo.value = "";
     savedAvatar = null;
     clearPreview();
     renderIdentity();
     google.hidden = Boolean(user);
+    logout.hidden = !user;
     if (!user) return report("Sign in to create or edit your profile.");
+    const googleIdentity = user.identities?.find(identity => identity.provider === "google");
+    field("email").value = googleIdentity?.identity_data?.email || user.email || "";
+    field("name").value = user.user_metadata?.full_name || user.user_metadata?.name || "";
+    savedAvatar = user.user_metadata?.avatar_url || null;
+    renderIdentity();
     report("Loading your profile…");
     try {
-        const { data, error } = await client.from("community_profiles")
-            .select("display_name,bio,avatar").eq("user_id", user.id).maybeSingle();
+        const { data, error } = await client.from("profiles")
+            .select("display_name,bio,community_portrait,avatar_url").eq("id", user.id).maybeSingle();
         if (current !== generation) return;
         if (error) throw error;
         field("name").value = data?.display_name || user.user_metadata?.full_name || user.user_metadata?.name || "";
-        field("email").value = user.email || "";
+
         field("bio").value = data?.bio || "";
-        savedAvatar = data?.avatar || null;
+        savedAvatar = data?.community_portrait || data?.avatar_url || savedAvatar;
         renderIdentity();
-        fields.disabled = false;
+        upload.disabled = fields.disabled = false;
         report("");
     } catch {
-        if (current === generation) report("Your profile could not be loaded. Refresh to try again.");
+        if (current === generation) report("Profile details could not be loaded. Check the connection and profile migration, then refresh.");
     }
 }
 
@@ -103,21 +117,23 @@ form.addEventListener("submit", async event => {
         field("name").focus();
         return report("Enter a display name.");
     }
-    fields.disabled = true;
+    upload.disabled = fields.disabled = true;
     report("Saving your profile…");
     try {
         const file = photo.files[0];
-        const avatar = file ? await squareThumbnail(file) : savedAvatar;
+        const thumbnail = file ? await squareThumbnail(file) : null;
         if (current !== generation) return;
-        const { error } = await client.from("community_profiles").upsert({
-            user_id: accountId,
-            display_name: displayName,
-            bio: field("bio").value.trim(),
-            avatar
-        }, { onConflict: "user_id" });
+        const { error } = await client.rpc("save_voluntree_profile", {
+            member_name: displayName,
+            member_bio: field("bio").value.trim(),
+            new_portrait: thumbnail
+        });
         if (current !== generation) return;
         if (error) throw error;
-        savedAvatar = avatar;
+        savedAvatar = thumbnail || savedAvatar;
+        window.dispatchEvent(new CustomEvent("profile-saved", {
+            detail: { userId: accountId, name: displayName, avatar: savedAvatar }
+        }));
         clearPreview();
         photo.value = "";
         renderIdentity();
@@ -125,7 +141,19 @@ form.addEventListener("submit", async event => {
     } catch {
         if (current === generation) report("Your profile could not be saved. Check your connection and selected photo, then try again.");
     } finally {
-        if (current === generation) fields.disabled = false;
+        if (current === generation) upload.disabled = fields.disabled = false;
+    }
+});
+
+logout.addEventListener("click", async () => {
+    logout.disabled = true;
+    try {
+        const { error } = await client.auth.signOut();
+        if (error) throw error;
+        location.replace("./index.html");
+    } catch {
+        report("Sign-out could not be completed. Please try again.");
+        logout.disabled = false;
     }
 });
 

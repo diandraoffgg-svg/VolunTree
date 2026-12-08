@@ -42,10 +42,10 @@
                 <li><a href="./index.html#about">About</a></li>
                 <li><a href="./contact.html">Contact</a></li>
                 <li><a href="./bookmarks.html">Bookmarks</a></li>
-                <li><a href="./profile.html" class="nav-active" aria-current="page">Profile</a></li>
             </ul>
 
             <ul class="nav-actions">
+                <li data-account hidden><a href="./profile.html" class="account-avatar" aria-label="Open my profile" title="My profile" aria-current="page">P</a></li>
                 <li>
                     <button type="button" class="btn btn-outline" data-auth>
                         Sign in
@@ -66,6 +66,9 @@
         <section class="profile-card" aria-labelledby="profile-name">
             <header class="identity">
                 <span id="portrait" aria-hidden="true">V</span>
+                <button id="upload" aria-describedby="photo-note" type="button" class="btn btn-outline" disabled>Upload photo</button>
+                <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+                <small id="photo-note">JPG, PNG or WebP · Up to 5 MB</small>
                 <h2 id="profile-name">Community profile</h2>
                 <p id="profile-bio"></p>
             </header>
@@ -79,11 +82,9 @@
                     <small id="email-note">From your sign-in account. Only visible to you.</small>
                     <label for="bio">Bio</label>
                     <textarea id="bio" name="bio" rows="3" maxlength="320" placeholder="What draws you to volunteering?"></textarea>
-                    <label for="photo">Profile picture</label>
-                    <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="photo-note">
-                    <small id="photo-note">JPG, PNG or WebP, up to 5 MB. Your name and photo appear on your stories.</small>
-                    <button class="btn btn-primary" type="submit">Save profile</button>
+                    <button class="btn btn-primary" type="submit">Save changes</button>
                 </fieldset>
+                <button id="logout" class="logout" type="button" hidden>Log out</button>
             </form>
         </section>
         <p id="profile-status" role="status" aria-live="polite">Loading your account…</p>

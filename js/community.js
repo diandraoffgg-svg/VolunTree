@@ -34,6 +34,8 @@ function meta(post) {
     if (author?.avatar) {
         const portrait = element("img");
         portrait.alt = "";
+        portrait.referrerPolicy = "no-referrer";
+        portrait.addEventListener("error", () => portrait.remove(), { once: true });
         portrait.src = author.avatar;
         byline.append(portrait);
     }

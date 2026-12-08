@@ -69,23 +69,54 @@ export function connectNavigation(report) {
         }
         return;
     }
-    let user = null;
-    client.auth.onAuthStateChange((_event, session) => {
-        user = session?.user;
-        sign.textContent = user ? "Sign out" : "Sign in";
-        register.hidden = Boolean(user);
-    });
-    async function authenticate() {
-        try {
-            if (!user) await signIn();
-            else {
-                const { error } = await client.auth.signOut();
-                if (error) throw error;
-            }
-        } catch {
-            report("Sign-in or sign-out could not be completed. Please try again.");
-        }
+    const account = document.querySelector("[data-account]");
+    const avatar = account.querySelector("a");
+    let activeId;
+    let revision = 0;
+
+    function paint(name, source) {
+        avatar.textContent = (name || "Volunteer").trim().split(/\s+/).slice(0, 2)
+            .map(word => Array.from(word)[0]).join("").toUpperCase();
+        if (!source) return;
+        const image = new Image();
+        image.alt = "";
+        image.referrerPolicy = "no-referrer";
+        image.onload = () => {
+            if (image.dataset.version === String(revision)) avatar.replaceChildren(image);
+        };
+        image.dataset.version = String(revision);
+        image.src = source;
     }
-    sign.addEventListener("click", authenticate);
-    register.addEventListener("click", authenticate);
+
+    client.auth.onAuthStateChange((_event, session) => {
+        const user = session?.user;
+        account.hidden = !user;
+        sign.closest("li").hidden = register.closest("li").hidden = Boolean(user);
+        if (activeId === user?.id) return;
+        activeId = user?.id;
+        const version = ++revision;
+        if (!user) return;
+        const name = user.user_metadata?.full_name;
+        const photo = user.user_metadata?.avatar_url;
+        paint(name, photo);
+        setTimeout(async () => {
+            try {
+                const { data } = await client.from("profiles")
+                    .select("display_name,avatar_url,community_portrait").eq("id", user.id).maybeSingle();
+                if (version === revision && data) {
+                    ++revision;
+                    paint(data.display_name || name, data.community_portrait || data.avatar_url || photo);
+                }
+            } catch { /* Google identity is already visible. */ }
+        }, 0);
+    });
+    window.addEventListener("profile-saved", ({ detail }) => {
+        if (detail.userId === activeId) {
+            ++revision;
+            paint(detail.name, detail.avatar);
+        }
+    });
+    for (const button of [sign, register]) {
+        button.addEventListener("click", () => signIn().catch(() => report("Google sign-in could not be started.")));
+    }
 }
