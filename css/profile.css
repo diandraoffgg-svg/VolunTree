@@ -1,0 +1,20 @@
+.profile-page { max-width: 60rem; margin: auto; padding: clamp(2rem, 6vw, 5rem) 1.25rem; }
+.profile-page h1 { color: var(--forest); font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1.25rem; }
+.profile-card { display: grid; grid-template-columns: 1fr 1.6fr; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: white; box-shadow: var(--shadow); }
+.identity { background: var(--sage); color: var(--forest); padding: clamp(1.5rem, 4vw, 3rem); overflow-wrap: anywhere; }
+.identity h2 { margin: 1rem 0 .5rem; }
+#portrait { display: grid; place-items: center; width: 6rem; height: 6rem; border-radius: 50%; background: var(--forest); color: var(--lime); font: 600 2rem var(--font-heading); overflow: hidden; }
+#portrait img { width: 100%; height: 100%; object-fit: cover; }
+#profile-bio { white-space: pre-line; }
+#profile-form { padding: clamp(1.25rem, 4vw, 3rem); }
+#fields { border: 0; margin: 0; padding: 0; min-width: 0; }
+#fields legend { font: 600 1.35rem var(--font-heading); color: var(--forest); }
+#fields label { display: block; font-weight: 600; margin: 1rem 0 .25rem; }
+#fields input, #fields textarea { width: 100%; padding: .65rem .8rem; font: inherit; border: 1px solid #889887; border-radius: 10px; color: var(--text); background: white; }
+#fields textarea { resize: vertical; }
+#fields input[readonly] { background: var(--ivory); }
+#fields small { display: block; margin-top: .3rem; color: #48604c; }
+#fields button { margin-top: 1.4rem; }
+#profile-status { margin: 1rem 0; }
+.profile-page [hidden] { display: none; }
+@media (max-width: 650px) { .profile-card { grid-template-columns: 1fr; } }

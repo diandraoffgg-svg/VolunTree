@@ -63,3 +63,11 @@ body.directory-page { background: #fff; }
     .community-rail { gap: 26px; }
     .story-row { grid-template-columns: minmax(60px,22%) 1fr; }
 }
+
+.story-author { display: inline-flex; align-items: center; gap: .45rem; font-weight: 600; }
+.story-meta .story-author img, #reader .story-author img {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    object-fit: cover;
+}

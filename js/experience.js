@@ -120,7 +120,7 @@ function validateExperience(post) {
 export async function getExperiencePage({ offset = 0, size = 12, category, type } = {}) {
     const relation = category ? 'volunteer_categories!inner' : 'volunteer_categories';
     let request = supabase.from('experience_posts')
-        .select(`id,title,content,post_type,category_id,image_url,status,created_at,
+        .select(`id,title,content,post_type,category_id,image_url,status,created_at,story_author(display_name,avatar),
             ${relation}(id,slug,name_en,name_id)`)
         .eq('status', 'approved');
     if (category) request = request.eq('volunteer_categories.slug', category);
@@ -137,7 +137,7 @@ export async function getExperiences() {
     const size = 200;
     for (let offset = 0; ; offset += size) {
         const { data, error } = await supabase.from('experience_posts')
-            .select(`id,title,content,post_type,category_id,image_url,status,created_at,
+            .select(`id,title,content,post_type,category_id,image_url,status,created_at,story_author(display_name,avatar),
                 volunteer_categories(id,slug,name_en,name_id)`)
             .eq('status', 'approved')
             .order('created_at', { ascending: false })
@@ -169,6 +169,7 @@ export async function getExperienceById(postId) {
             image_url,
             status,
             created_at,
+            story_author(display_name,avatar),
             volunteer_categories (
                 id,
                 slug,

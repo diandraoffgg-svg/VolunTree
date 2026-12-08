@@ -57,12 +57,12 @@
     } else {
       heading.textContent = name;
     }
-    card.querySelector('.experience-role').textContent = demo ? 'Sample experience' : item.role || 'Community member';
+    card.querySelector('.experience-role').textContent = demo ? 'Sample experience' : [name, item.role].filter(Boolean).join(' · ');
     card.querySelector('.experience-text').textContent = item.content || '';
     if (item.avatar_url) {
       try {
         const url = new URL(item.avatar_url, document.baseURI);
-        if (['http:', 'https:'].includes(url.protocol)) {
+        if (['http:', 'https:'].includes(url.protocol) || url.href.startsWith('data:image/jpeg;base64,')) {
           const img = document.createElement('img');
           img.src = url.href;
           img.alt = '';

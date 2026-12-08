@@ -24,7 +24,7 @@ async function loadStories() {
         const { getExperiencePage } = await import("./experience.js");
         const page = await getExperiencePage({ offset, size: 6 });
         const stories = page.posts.filter(post => !seen.has(post.id)).map(post => ({
-            ...post, role: post.volunteer_categories?.name_en
+            ...post, author_name: post.story_author?.display_name, avatar_url: post.story_author?.avatar, role: post.volunteer_categories?.name_en
         }));
         if (offset === 0) window.setSharedExperiences(stories);
         else window.appendSharedExperiences(stories);
