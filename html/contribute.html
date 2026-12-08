@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover meaningful volunteering opportunities and grow your positive impact with VolunTree.">
+
+    <title>Contribute an opportunity | VolunTree</title>
+
+    <link rel="icon" href="../assets/icons/icon.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="stylesheet" href="../css/forms.css">
+    <script type="module" src="../js/contribute.js"></script>
+</head>
+<body class="form-page">
+    <a href="#content" class="skip-link">Skip to content</a>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+
+            <a href="./index.html#home" class="brand">
+                <img src="../assets/logos/logo.png" alt="VolunTree">
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="./index.html#home">Home</a></li>
+                <li><a href="./volunteers.html">Search</a></li>
+                <li><a href="./community.html">Community</a></li>
+                <li><a href="./index.html#resources">Resources</a></li>
+                <li><a href="./index.html#about">About</a></li>
+                <li><a href="./contact.html">Contact</a></li>
+                <li><a href="./bookmarks.html">Bookmarks</a></li>
+            </ul>
+
+            <ul class="nav-actions">
+                <li data-account hidden><a href="./profile.html" class="account-avatar" aria-label="Open my profile" title="My profile">P</a></li>
+                <li>
+                    <button type="button" class="btn btn-outline" data-auth>
+                        Sign in
+                    </button>
+                </li>
+                <li>
+                    <button type="button" class="btn btn-primary" data-register>
+                        Register
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="content" class="contribution-hero" tabindex="-1">
+        <hgroup>
+            <h1>Every Helping Hand<br>Starts Somewhere.</h1>
+            <p>Every small act makes a difference. Fill out the form below and start your volunteering journey with VolunTree!</p>
+        </hgroup>
+
+        <form id="contribution" class="form-card" aria-label="Submit a volunteer opportunity">
+            <fieldset id="person">
+                <legend class="sr-only">Step 1 of 2. Your information</legend>
+                <label>E-mail*<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+                <label>Full Name*<input name="full_name" autocomplete="name" maxlength="120" required></label>
+                <label>Occupation*<input name="occupation" autocomplete="organization-title" maxlength="120" required></label>
+            </fieldset>
+
+            <fieldset id="opportunity" disabled hidden>
+                <legend class="sr-only">Step 2 of 2. Volunteer opportunity</legend>
+                <label class="wide">Volunteer Name*<input name="title" maxlength="180" required></label>
+                <label>Event Organizer*<input name="organization_name" maxlength="180" required></label>
+                <label>Scope*<select name="scope"><option value="global">Global</option><option value="lokal">Local</option></select></label>
+                <label>Age Requirement*<select name="minimum_age"><option value="18">Adult Only (18+)</option><option value="13">Teenager Friendly (13+)</option><option value="16">Teenager Friendly (16+)</option><option value="17">Teenager Friendly (17+)</option></select></label>
+                <label>Funding Type*<select name="funding_type"><option value="free">Free</option><option value="fully_funded">Fully funded</option><option value="partially_funded">Partially funded</option></select></label>
+                <label>Date<input type="date" name="start_date"></label>
+                <label>Place*<input name="location" maxlength="180" required></label>
+                <label class="wide">Description*<textarea name="description" maxlength="5000" rows="3" required></textarea></label>
+                <details class="wide" id="registration">
+                    <summary>Registration details*</summary>
+                    <fieldset class="pairs">
+                        <legend class="sr-only">Registration details</legend>
+                        <label>Category*<select name="category_id" required><option value="">Choose a category</option></select></label>
+                        <label>Participation*<select name="participation_mode"><option value="offline">In person</option><option value="online">Online</option><option value="hybrid">Hybrid</option></select></label>
+                        <label id="country-label">Country code*<input name="country_code" placeholder="ID" maxlength="2" pattern="[A-Za-z]{2}" required></label>
+                        <label class="wide">Registration link*<input name="registration_url" type="url" placeholder="https://" pattern="https?://.+" maxlength="2048" required></label>
+                        <label id="cost-label" hidden>Participation cost*<input name="cost_amount" type="number" min="0.01" step="0.01" disabled></label>
+                        <label id="currency-label" hidden>Currency*<input name="currency_code" placeholder="IDR" pattern="[A-Za-z]{3}" maxlength="3" disabled></label>
+                    </fieldset>
+                </details>
+            </fieldset>
+            <p role="status" class="form-status"></p>
+            <footer class="form-actions">
+                <button type="button" id="back" hidden>Back</button>
+                <button type="submit" id="advance">Next Page</button>
+            </footer>
+        </form>
+    </main>
+    <footer class="site-footer">
+
+        <section class="footer-container page-container">
+
+            <!-- Brand and social media -->
+            <section class="footer-brand">
+
+                <!-- Footer logo -->
+                <a href="./index.html#home" class="footer-logo">
+
+                    <img src="../assets/icons/icon.png"
+                         alt="VolunTree"
+                         loading="lazy">
+                </a>
+
+                <!-- Social media icons -->
+                <nav class="footer-socials" aria-label="Social media">
+
+                    <!-- X -->
+                    <button type="button"
+                            aria-label="X"
+                            title="X — coming soon"
+                            disabled>
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.5"
+                             aria-hidden="true">
+
+                            <path d="M3 3h4l14 18h-4L3 3Z"/>
+                            <path d="M21 3L3 21"/>
+                        </svg>
+                    </button>
+
+                    <!-- Instagram -->
+                    <button type="button"
+                            aria-label="Instagram"
+                            title="Instagram — coming soon"
+                            disabled>
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.7"
+                             aria-hidden="true">
+
+                            <rect x="3" y="3"
+                                  width="18"
+                                  height="18"
+                                  rx="5"/>
+
+                            <circle cx="12" cy="12" r="4"/>
+
+                            <circle cx="17.5"
+                                    cy="6.5"
+                                    r="1"
+                                    fill="currentColor"
+                                    stroke="none"/>
+                        </svg>
+                    </button>
+
+                    <!-- YouTube -->
+                    <button type="button"
+                            aria-label="YouTube"
+                            title="YouTube — coming soon"
+                            disabled>
+
+                        <svg viewBox="0 0 24 24"
+                             fill="currentColor"
+                             aria-hidden="true">
+
+                            <rect x="2" y="5"
+                                  width="20"
+                                  height="14"
+                                  rx="4"/>
+
+                            <path d="M10 9l6 3-6 3Z"
+                                  fill="white"/>
+                        </svg>
+                    </button>
+
+                    <!-- LinkedIn -->
+                    <button type="button"
+                            aria-label="LinkedIn"
+                            title="LinkedIn — coming soon"
+                            disabled>
+
+                        <svg viewBox="0 0 24 24"
+                             fill="currentColor"
+                             aria-hidden="true">
+
+                            <rect x="2" y="2"
+                                  width="20"
+                                  height="20"
+                                  rx="3"/>
+
+                            <circle cx="7"
+                                    cy="7"
+                                    r="1.4"
+                                    fill="white"/>
+
+                            <path d="M5.7 10h2.6v8H5.7Zm5 0h2.5v1.2c.7-1 1.5-1.4 2.7-1.4 2.3 0 3.3 1.5 3.3 4V18h-2.7v-4c0-1.3-.4-2-1.5-2s-1.7.8-1.7 2v4h-2.6Z"
+                                  fill="white"/>
+                        </svg>
+                    </button>
+                </nav>
+            </section>
+
+            <!-- Resources -->
+            <nav class="footer-links" aria-label="Resources">
+
+                <h3>Resources</h3>
+
+                <ul>
+
+                    <li>
+                        <a href="./index.html#resources">
+                            Find your passion
+                        </a>
+                    </li>
+
+                    <li>
+                        <span>Volunteer guide</span>
+                    </li>
+
+                    <li>
+                        <a href="./index.html#resources">
+                            Interest quiz
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./index.html#shared-experiences">
+                            Tips and advice
+                        </a>
+                    </li>
+
+                    <li>
+                        <span>Frequently asked questions</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Volunteer categories -->
+            <nav class="footer-links" aria-label="Volunteering categories">
+
+                <h3>Volunteering</h3>
+
+                <ul>
+
+                    <li>
+                        <a href="./volunteers.html?category=environment">
+                            Environment
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./volunteers.html?category=education">
+                            Education
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./volunteers.html?category=health">
+                            Health &amp; Wellbeing
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./volunteers.html?category=animals">
+                            Animal Welfare
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./volunteers.html?category=humanitarian">
+                            Humanitarian Aid
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Contact and information -->
+            <nav class="footer-links" aria-label="Contact and information">
+
+                <h3>Contact</h3>
+
+                <ul>
+
+                    <li>
+                        <a href="./index.html#about">
+                            About us
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./community.html">
+                            Our community
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./contact.html">Get in touch</a>
+                    </li>
+
+                    <li>
+                        <span>Privacy policy</span>
+                    </li>
+
+                    <li>
+                        <span>Terms of use</span>
+                    </li>
+                </ul>
+            </nav>
+        </section>
+
+        <!-- Footer bottom -->
+        <section class="footer-bottom page-container">
+
+            <!-- Copyright -->
+            <p>
+                &copy; <span id="footer-year">2026</span>
+                VolunTree. All rights reserved.
+            </p>
+
+            <!-- Language indicator -->
+            <span class="footer-language">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     aria-hidden="true">
+
+                    <circle cx="12" cy="12" r="9"/>
+                    <ellipse cx="12" cy="12" rx="4" ry="9"/>
+                    <path d="M3 12h18"/>
+                </svg>
+
+                English · Indonesia
+            </span>
+        </section>
+    </footer>
+</body>
+</html>
