@@ -1,3 +1,4 @@
+import { resolveExperienceImage } from "../../../js/services/image-storage.service.js";
 
 import {
     getPendingReviews,
@@ -45,6 +46,7 @@ import {
    ========================================== */
 
 const REVIEW_TYPES = {
+
     volunteers: {
         label: "Volunteer opportunities",
         icon: "hand-heart"
@@ -54,6 +56,7 @@ const REVIEW_TYPES = {
         label: "Experience posts",
         icon: "book-open"
     }
+
 };
 
 /* ==========================================
@@ -91,6 +94,7 @@ function createSummaryCard({
             "review-summary-label",
             label
         ),
+
         createElement(
             "strong",
             "review-summary-value",
@@ -107,18 +111,210 @@ function createSummaryCard({
 }
 
 /* ==========================================
+   EXPERIENCE IMAGE PREVIEW
+   ========================================== */
+
+function createExperienceImagePreview(post) {
+
+    if (!post.image_path && !post.image_url) {
+
+        return createElement(
+            "p",
+            "form-help",
+            "No image attached to this experience."
+        );
+
+    }
+
+    const figure = createElement(
+        "figure",
+        "review-image-preview"
+    );
+
+    figure.style.cssText = `
+        margin: 0 0 16px;
+        min-width: 0;
+        max-width: 100%;
+        display: grid;
+        gap: 10px;
+    `;
+
+    const caption = createElement(
+        "figcaption",
+        "form-label",
+
+        post.image_path
+            ? "Uploaded experience image"
+            : "External experience image"
+    );
+
+    const status = createElement(
+        "p",
+        "form-help",
+
+        post.image_path
+            ? "Loading private image..."
+            : "This image is hosted externally. Select Load image preview to inspect it."
+    );
+
+    status.setAttribute(
+        "role",
+        "status"
+    );
+
+    const image =
+        document.createElement("img");
+
+    image.alt =
+        "Image attached to the experience submission";
+
+    image.referrerPolicy = "no-referrer";
+
+    image.decoding = "async";
+
+    image.hidden = true;
+
+    image.style.cssText = `
+        width: 100%;
+        max-width: 100%;
+        max-height: 420px;
+        height: auto;
+        object-fit: contain;
+        border-radius: 12px;
+    `;
+
+    const button = createButton(
+        "Load image preview",
+        "btn btn-outline"
+    );
+
+    let loading = false;
+
+    function finish(message, visible) {
+
+        if (!figure.isConnected) return;
+
+        loading = false;
+
+        button.disabled = false;
+
+        image.hidden = !visible;
+
+        status.textContent = message;
+
+    }
+
+    async function load() {
+
+        if (
+            loading ||
+            !figure.isConnected
+        ) {
+            return;
+        }
+
+        loading = true;
+
+        button.disabled = true;
+
+        image.hidden = true;
+
+        image.removeAttribute("src");
+
+        status.textContent =
+            "Loading image preview...";
+
+        try {
+
+            const url =
+                await resolveExperienceImage(post);
+
+            if (!figure.isConnected) return;
+
+            if (!url) {
+
+                finish(
+                    "Image URL is unavailable. Check the attachment before approving.",
+                    false
+                );
+
+                return;
+
+            }
+
+            image.onload = () => finish(
+
+                post.image_path
+                    ? "Private image loaded. Inspect it before approving."
+                    : "External image loaded. Inspect it before approving.",
+
+                true
+
+            );
+
+            image.onerror = () => finish(
+
+                "Unable to display image. Load the preview again before approving.",
+
+                false
+
+            );
+
+            image.src = url;
+
+        } catch {
+
+            finish(
+                "Unable to access image. Load the preview again before approving.",
+                false
+            );
+
+        }
+
+    }
+
+    button.addEventListener(
+        "click",
+        load
+    );
+
+    figure.append(
+        caption,
+        status,
+        image,
+        button
+    );
+
+    /*
+       Private storage images load automatically.
+       External images require an explicit click.
+    */
+
+    if (post.image_path) {
+
+        queueMicrotask(load);
+
+    }
+
+    return figure;
+
+}
+
+/* ==========================================
    REVIEW VIEW
    ========================================== */
 
 export async function renderReview(container) {
 
     const state = {
+
         volunteers: [],
         experiences: [],
         type: "volunteers",
         selectedId: null,
         busy: false,
         loading: false
+
     };
 
     let requestId = 0;
@@ -140,21 +336,25 @@ export async function renderReview(container) {
     );
 
     headerText.append(
+
         createElement(
             "p",
             "page-breadcrumb",
             "Habitat / Review"
         ),
+
         createElement(
             "h1",
             "",
             "Make every contribution count."
         ),
+
         createElement(
             "p",
             "page-description",
             "Review community submissions and maintain a trustworthy volunteering ecosystem."
         )
+
     );
 
     const refreshButton = createButton(
@@ -210,6 +410,7 @@ export async function renderReview(container) {
         notification.textContent = message;
 
         notification.dataset.type = type;
+
     }
 
     function clearNotification() {
@@ -217,6 +418,7 @@ export async function renderReview(container) {
         notification.hidden = true;
 
         notification.textContent = "";
+
     }
 
     /* ======================================
@@ -226,8 +428,12 @@ export async function renderReview(container) {
     function getSelectedRecord() {
 
         return state[state.type].find(
-            record => record.id === state.selectedId
+
+            record =>
+                record.id === state.selectedId
+
         ) ?? null;
+
     }
 
     function ensureSelection() {
@@ -236,13 +442,16 @@ export async function renderReview(container) {
 
         if (
             !records.some(
-                record => record.id === state.selectedId
+                record =>
+                    record.id === state.selectedId
             )
         ) {
 
             state.selectedId =
                 records[0]?.id ?? null;
+
         }
+
     }
 
     /* ======================================
@@ -265,25 +474,39 @@ export async function renderReview(container) {
         );
 
         summary.append(
+
             createSummaryCard({
+
                 label: "Pending submissions",
+
                 value:
                     state.volunteers.length +
                     state.experiences.length,
+
                 icon: "clipboard-list"
+
             }),
 
             createSummaryCard({
+
                 label: "Volunteer opportunities",
+
                 value: state.volunteers.length,
+
                 icon: "hand-heart"
+
             }),
 
             createSummaryCard({
+
                 label: "Experience posts",
+
                 value: state.experiences.length,
+
                 icon: "book-open"
+
             })
+
         );
 
         /* QUEUE SWITCH */
@@ -299,27 +522,37 @@ export async function renderReview(container) {
         );
 
         Object.entries(REVIEW_TYPES).forEach(
+
             ([type, config]) => {
 
                 const button = createButton(
+
                     `${config.label} (${state[type].length})`,
 
                     state.type === type
+
                         ? "btn btn-primary"
+
                         : "btn btn-outline",
 
                     config.icon
+
                 );
 
                 button.disabled = state.busy;
 
                 button.setAttribute(
+
                     "aria-pressed",
+
                     String(state.type === type)
+
                 );
 
                 button.addEventListener(
+
                     "click",
+
                     () => {
 
                         if (state.busy) return;
@@ -329,11 +562,15 @@ export async function renderReview(container) {
                         state.selectedId = null;
 
                         renderWorkspace();
+
                     }
+
                 );
 
                 queueSwitch.append(button);
+
             }
+
         );
 
         /* REVIEW GRID */
@@ -354,6 +591,7 @@ export async function renderReview(container) {
         );
 
         queueHeader.append(
+
             createElement(
                 "h2",
                 "",
@@ -365,6 +603,7 @@ export async function renderReview(container) {
                 "",
                 `${state[state.type].length} submissions awaiting review`
             )
+
         );
 
         queuePanel.append(queueHeader);
@@ -384,17 +623,21 @@ export async function renderReview(container) {
             );
 
             empty.append(
+
                 createIcon("check-circle"),
+
                 createElement(
                     "h3",
                     "",
                     "You're all caught up."
                 ),
+
                 createElement(
                     "p",
                     "",
                     "There are no pending submissions in this queue."
                 )
+
             );
 
             queueList.append(empty);
@@ -404,10 +647,15 @@ export async function renderReview(container) {
             records.forEach(record => {
 
                 const button = createElement(
+
                     "button",
+
                     record.id === state.selectedId
+
                         ? "review-list-item active"
+
                         : "review-list-item"
+
                 );
 
                 button.type = "button";
@@ -415,10 +663,13 @@ export async function renderReview(container) {
                 button.disabled = state.busy;
 
                 button.setAttribute(
+
                     "aria-pressed",
+
                     String(
                         record.id === state.selectedId
                     )
+
                 );
 
                 const icon = createElement(
@@ -427,9 +678,11 @@ export async function renderReview(container) {
                 );
 
                 icon.append(
+
                     createIcon(
                         REVIEW_TYPES[state.type].icon
                     )
+
                 );
 
                 const itemContent = createElement(
@@ -438,39 +691,64 @@ export async function renderReview(container) {
                 );
 
                 itemContent.append(
+
                     createElement(
+
                         "strong",
+
                         "review-item-title",
-                        record.title || "Untitled submission"
+
+                        record.title ||
+                            "Untitled submission"
+
                     ),
 
                     createElement(
+
                         "span",
+
                         "review-item-description",
+
                         state.type === "volunteers"
+
                             ? record.organization_name ||
                                 "Volunteer opportunity"
+
                             : formatLabel(
                                 record.post_type ||
                                 "experience"
                             )
+
                     ),
 
                     createElement(
+
                         "span",
+
                         "review-item-date",
-                        formatDateTime(record.created_at)
+
+                        formatDateTime(
+                            record.created_at
+                        )
+
                     )
+
                 );
 
                 button.append(
+
                     icon,
+
                     itemContent,
+
                     createIcon("chevron-right")
+
                 );
 
                 button.addEventListener(
+
                     "click",
+
                     () => {
 
                         if (state.busy) return;
@@ -478,16 +756,22 @@ export async function renderReview(container) {
                         state.selectedId = record.id;
 
                         renderWorkspace();
+
                     }
+
                 );
 
                 queueList.append(button);
+
             });
+
         }
 
         queuePanel.append(queueList);
 
-        /* PREVIEW */
+        /* ==================================
+           RECORD PREVIEW
+           ================================== */
 
         const preview = createElement(
             "section",
@@ -504,17 +788,29 @@ export async function renderReview(container) {
             );
 
             empty.append(
+
                 createIcon("clipboard-check"),
+
                 createElement(
+
                     "h3",
+
                     "",
+
                     "No submission selected"
+
                 ),
+
                 createElement(
+
                     "p",
+
                     "",
+
                     "Select a pending submission to review its details."
+
                 )
+
             );
 
             preview.append(empty);
@@ -535,18 +831,30 @@ export async function renderReview(container) {
             status.dataset.status = "pending";
 
             previewHeader.append(
+
                 status,
+
                 createElement(
+
                     "h2",
+
                     "",
+
                     selected.title ||
-                    "Untitled submission"
+                        "Untitled submission"
+
                 ),
+
                 createElement(
+
                     "p",
+
                     "",
+
                     `Submitted ${formatDateTime(selected.created_at)}`
+
                 )
+
             );
 
             const details = createElement(
@@ -557,6 +865,8 @@ export async function renderReview(container) {
             details.append(
                 createRecordDetails(selected)
             );
+
+            /* REVIEW FORM */
 
             const reviewForm = createElement(
                 "section",
@@ -569,7 +879,8 @@ export async function renderReview(container) {
                 "Review notes"
             );
 
-            reasonLabel.htmlFor = "review-reason";
+            reasonLabel.htmlFor =
+                "review-reason";
 
             const reasonInput = createElement(
                 "textarea",
@@ -583,17 +894,25 @@ export async function renderReview(container) {
             reasonInput.placeholder =
                 "Provide a reason or additional feedback...";
 
-            reasonInput.disabled = state.busy;
+            reasonInput.disabled =
+                state.busy;
 
             reasonInput.setAttribute(
+
                 "aria-describedby",
+
                 "review-reason-help"
+
             );
 
             const reasonHelp = createElement(
+
                 "p",
+
                 "form-help",
+
                 "A reason is required when rejecting a submission."
+
             );
 
             reasonHelp.id = "review-reason-help";
@@ -614,45 +933,72 @@ export async function renderReview(container) {
             );
 
             const approveButton = createButton(
+
                 "Approve submission",
+
                 "btn btn-primary",
+
                 "check-circle"
+
             );
 
             const rejectButton = createButton(
+
                 "Reject submission",
+
                 "btn btn-danger",
+
                 "x-circle"
+
             );
 
-            approveButton.disabled = state.busy;
+            approveButton.disabled =
+                state.busy;
 
-            rejectButton.disabled = state.busy;
+            rejectButton.disabled =
+                state.busy;
+
+            /* ==================================
+               BUSY STATE
+               ================================== */
 
             function setBusy(value) {
 
                 state.busy = value;
 
-                approveButton.disabled = value;
+                approveButton.disabled =
+                    value;
 
-                rejectButton.disabled = value;
+                rejectButton.disabled =
+                    value;
 
-                reasonInput.disabled = value;
+                reasonInput.disabled =
+                    value;
 
-                refreshButton.disabled = value;
+                refreshButton.disabled =
+                    value;
 
                 queueSwitch.querySelectorAll(
                     "button"
                 ).forEach(button => {
+
                     button.disabled = value;
+
                 });
 
                 queueList.querySelectorAll(
                     "button"
                 ).forEach(button => {
+
                     button.disabled = value;
+
                 });
+
             }
+
+            /* ==================================
+               MODERATION ACTION
+               ================================== */
 
             async function handleReview(status) {
 
@@ -662,8 +1008,11 @@ export async function renderReview(container) {
                     reasonInput.value.trim();
 
                 const validation = validateReview(
+
                     status,
+
                     reason
+
                 );
 
                 if (!validation.valid) {
@@ -677,18 +1026,25 @@ export async function renderReview(container) {
                         message;
 
                     reasonInput.setAttribute(
+
                         "aria-invalid",
+
                         "true"
+
                     );
 
                     reasonInput.focus();
 
                     toast.warning(
+
                         "Review incomplete",
+
                         message
+
                     );
 
                     return;
+
                 }
 
                 reasonInput.removeAttribute(
@@ -697,10 +1053,12 @@ export async function renderReview(container) {
 
                 const recordId = selected.id;
 
-                const reviewType =
-                    state.type === "volunteers"
-                        ? "volunteer"
-                        : "experience";
+                /*
+                   Must use "volunteers" or
+                   "experiences" to match moderation.js.
+                */
+
+                const reviewType = state.type;
 
                 setBusy(true);
 
@@ -713,58 +1071,86 @@ export async function renderReview(container) {
                         await confirmAction({
 
                             title: approved
+
                                 ? "Approve this submission?"
+
                                 : "Reject this submission?",
 
                             message: approved
+
                                 ? "This submission will be approved."
+
                                 : "This submission will be rejected with the provided reason.",
 
                             confirmText: approved
+
                                 ? "Approve submission"
+
                                 : "Reject submission",
 
                             danger: !approved,
 
                             icon: approved
+
                                 ? "check-circle"
+
                                 : "x-circle"
+
                         });
 
                     if (
+
                         !confirmed ||
+
                         !preview.isConnected
+
                     ) {
+
                         return;
+
                     }
 
                     actionStatus.textContent =
                         "Processing review...";
 
                     await reviewSubmission(
+
                         reviewType,
+
                         recordId,
+
                         status,
+
                         reason || null
+
                     );
 
                     const message = approved
+
                         ? "Submission approved successfully."
+
                         : "Submission rejected successfully.";
 
                     toast.success(
+
                         approved
+
                             ? "Submission approved"
+
                             : "Submission rejected",
 
                         "The moderation status has been updated."
+
                     );
 
                     if (!content.isConnected) return;
 
                     showNotification(
+
                         message,
+
                         "success"
+
                     );
 
                     state.selectedId = null;
@@ -779,26 +1165,36 @@ export async function renderReview(container) {
                 } catch (error) {
 
                     const message = reportError(
+
                         error,
+
                         "Submission Review"
+
                     );
 
                     actionStatus.textContent =
                         message;
 
                     toast.error(
+
                         "Unable to complete review",
+
                         message
+
                     );
 
                 } finally {
 
                     setBusy(false);
+
                 }
+
             }
 
             reasonInput.addEventListener(
+
                 "input",
+
                 () => {
 
                     reasonInput.removeAttribute(
@@ -806,51 +1202,95 @@ export async function renderReview(container) {
                     );
 
                     actionStatus.textContent = "";
+
                 }
+
             );
 
             approveButton.addEventListener(
+
                 "click",
+
                 () => handleReview("approved")
+
             );
 
             rejectButton.addEventListener(
+
                 "click",
+
                 () => handleReview("rejected")
+
             );
 
             actions.append(
+
                 rejectButton,
+
                 approveButton
+
             );
 
             reviewForm.append(
+
                 reasonLabel,
+
                 reasonInput,
+
                 reasonHelp,
+
                 actionStatus,
+
                 actions
+
             );
 
+            preview.append(previewHeader);
+
+            /* EXPERIENCE IMAGE INTEGRATION */
+
+            if (state.type === "experiences") {
+
+                preview.append(
+
+                    createExperienceImagePreview(
+                        selected
+                    )
+
+                );
+
+            }
+
             preview.append(
-                previewHeader,
+
                 details,
+
                 reviewForm
+
             );
+
         }
 
         grid.append(
+
             queuePanel,
+
             preview
+
         );
 
         content.append(
+
             summary,
+
             queueSwitch,
+
             grid
+
         );
 
         refreshIcons();
+
     }
 
     /* ======================================
@@ -858,15 +1298,23 @@ export async function renderReview(container) {
        ====================================== */
 
     async function loadReviews(
+
         notify = false,
+
         preserveNotification = false
+
     ) {
 
         if (
+
             state.busy ||
+
             !content.isConnected
+
         ) {
+
             return;
+
         }
 
         const currentRequest = ++requestId;
@@ -876,12 +1324,17 @@ export async function renderReview(container) {
         refreshButton.disabled = true;
 
         if (!preserveNotification) {
+
             clearNotification();
+
         }
 
         showLoading(
+
             content,
+
             "Loading review queue..."
+
         );
 
         try {
@@ -890,10 +1343,15 @@ export async function renderReview(container) {
                 await getPendingReviews();
 
             if (
+
                 currentRequest !== requestId ||
+
                 !content.isConnected
+
             ) {
+
                 return;
+
             }
 
             state.volunteers =
@@ -909,44 +1367,68 @@ export async function renderReview(container) {
             if (notify) {
 
                 toast.success(
+
                     "Review queue refreshed",
+
                     "Pending submissions are up to date."
+
                 );
+
             }
 
         } catch (error) {
 
             if (
+
                 currentRequest !== requestId ||
+
                 !content.isConnected
+
             ) {
+
                 return;
+
             }
 
             showError(
+
                 content,
+
                 reportError(
+
                     error,
+
                     "Review Queue"
+
                 ),
+
                 () => loadReviews()
+
             );
 
         } finally {
 
             if (
+
                 currentRequest === requestId &&
+
                 content.isConnected
+
             ) {
 
                 state.loading = false;
 
-                refreshButton.disabled = state.busy;
+                refreshButton.disabled =
+                    state.busy;
+
             }
+
         }
+
     }
 
     refreshIcons();
 
     await loadReviews();
+
 }

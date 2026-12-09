@@ -1,3 +1,6 @@
+import {
+    renderQuizAnalytics
+} from "../components/quiz-analytics.js";
 
 import {
     getDashboardOverview,
@@ -31,6 +34,8 @@ import {
     formatDateTime,
     formatLabel
 } from "../utils/formatters.js";
+
+
 
 /* ==========================================
    HELPERS
@@ -787,24 +792,31 @@ export async function renderInsights(container) {
                 trendContainer
             );
 
-            content.replaceChildren(
-                createOverview(overview),
-                trendSection,
-                createVolunteerSection(volunteers),
-                createCommunitySection(community),
-                createEngagementSection(engagement),
-                createModerationSection(moderation),
+           const quizContainer = document.createElement("div");
 
-                createElement(
-                    "p",
-                    "analytics-updated",
-                    `Last updated: ${formatDateTime(
-                        new Date().toISOString()
-                    )}`
-                )
-            );
+            quizContainer.id = "quiz-analytics";
 
-            refreshIcons();
+                content.replaceChildren(
+                    createOverview(overview),
+                    trendSection,
+                    createVolunteerSection(volunteers),
+                    createCommunitySection(community),
+                    createEngagementSection(engagement),
+                    createModerationSection(moderation),
+                    quizContainer,
+
+                    createElement(
+                        "p",
+                        "analytics-updated",
+                        `Last updated: ${formatDateTime(
+                            new Date().toISOString()
+                        )}`
+                    )
+                );
+
+                refreshIcons();
+
+            await renderQuizAnalytics(quizContainer);
 
         } catch (error) {
             console.error(error);
