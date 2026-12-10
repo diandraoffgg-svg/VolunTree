@@ -14,9 +14,13 @@ const dateFormat = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone
 const collator = new Intl.Collator("en", { sensitivity: "base" });
 
 let records = [];
+const cards = new WeakMap();
+const searchText = new WeakMap();
+let visibleItems = [];
 let categories = new Map();
 let filters = new URLSearchParams(location.search);
 let failed = false;
+let categoryError = null;
 let ready = false;
 let user = null;
 let bookmarksReady = false;
@@ -100,8 +104,7 @@ function matches(item, query) {
         funding: item.funding_type,
         age: eligibility(item)
     };
-    const searchable = [item.title, item.description, item.organization_name, item.location,
-        item.country_code, category?.name_en, category?.name_id].join(" ").toLowerCase();
+    const searchable = searchText.get(item);
     return searchable.includes(query) && Object.entries(fields).every(([key, value]) => {
         return !filters.has(key) || filters.getAll(key).includes(value);
     });
@@ -121,14 +124,35 @@ function render() {
     if (!ready) return;
     const query = search.value.trim().toLowerCase();
     const results = records.filter(item => matches(item, query)).sort(compare);
-    list.replaceChildren(...results.map(createCard));
+    if (results.length !== visibleItems.length || results.some((item, index) => item !== visibleItems[index])) {
+        const fragment = document.createDocumentFragment();
+        for (const item of results) {
+            let card = cards.get(item);
+            if (!card) {
+                card = createCard(item);
+                cards.set(item, card);
+            } else {
+                updateBookmark(card.querySelector(".bookmark"), item);
+            }
+            fragment.append(card);
+        }
+        list.replaceChildren(fragment);
+        visibleItems = results;
+    }
     list.scrollLeft = 0;
     byId("open-filter").querySelector("span").textContent = filters.size ? "Filter (" + filters.size + ")" : "Filter";
     retry.hidden = results.length > 0 || (!query && !filters.size);
     retry.textContent = "Clear search and filters";
     const count = results.length + (results.length === 1 ? " opportunity" : " opportunities");
     const message = results.length ? count : "No matching opportunities.";
-    announce(client ? message : "Sample preview · " + message);
+    if (categoryError) {
+        failed = true;
+        retry.hidden = false;
+        retry.textContent = "Retry categories";
+        announce(message + " Category labels could not be loaded.");
+    } else {
+        announce(client ? message : "Sample preview · " + message);
+    }
 }
 
 function refreshBookmarks() {
@@ -206,7 +230,14 @@ function buildCategoryOptions(rows) {
 }
 
 byId("search-form").addEventListener("submit", event => event.preventDefault());
-search.addEventListener("input", render);
+let searchFrame = 0;
+search.addEventListener("input", () => {
+    if (searchFrame) return;
+    searchFrame = requestAnimationFrame(() => {
+        searchFrame = 0;
+        render();
+    });
+});
 sort.addEventListener("change", render);
 byId("open-filter").addEventListener("click", () => {
     for (const input of form.querySelectorAll("input")) {
@@ -236,16 +267,34 @@ async function load() {
     ready = false;
     retry.hidden = true;
     announce("Loading opportunities…");
+    let stage = "read opportunities";
+    categoryError = null;
     try {
-        const [rows, items] = await Promise.all([readCategories(), readOpportunities()]);
+        const [rows, items] = await Promise.all([
+            readCategories().catch(error => {
+                categoryError = error;
+                console.warn("VolunTree category lookup", error);
+                return [];
+            }),
+            readOpportunities()
+        ]);
+        stage = "display opportunities";
         categories = new Map(rows.map(row => [row.id, row]));
         records = items;
+        for (const item of items) {
+            const category = categories.get(item.category_id);
+            searchText.set(item, [item.title, item.description, item.organization_name, item.location,
+                item.country_code, category?.name_en, category?.name_id].join(" ").toLowerCase());
+        }
         buildCategoryOptions(rows);
         ready = true;
         render();
-    } catch {
+    } catch (error) {
         failed = true;
-        announce("Opportunities could not be loaded. Check your connection and try again.");
+        ready = false;
+        console.error("VolunTree could not " + stage, error);
+        const code = error?.code ? " (" + error.code + ")" : "";
+        announce("Could not " + stage + code + ". Please try again.");
         retry.hidden = false;
         retry.textContent = "Try again";
     }

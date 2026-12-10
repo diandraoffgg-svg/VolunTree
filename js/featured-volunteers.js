@@ -1,4 +1,3 @@
-import { samples } from './samples.js';
 // Featured volunteer carousel
 (() => {
   const track = document.getElementById('volunteer-card-track');
@@ -10,7 +9,7 @@ import { samples } from './samples.js';
   const base = '../assets/images/illustrations/';
   const fallback = base + 'annie-spratt-cVEOh_JJmEE-unsplash.jpg';
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let data = samples,
+  let data = [],
     demo = true,
     scope = 'local',
     cards = [],
@@ -177,8 +176,8 @@ import { samples } from './samples.js';
   }, {
     passive: true
   });
-  window.setFeaturedOpportunities = items => {
-    demo = false;
+  window.setFeaturedOpportunities = (items, preview = false) => {
+    demo = preview;
     data = Array.isArray(items) ? items.filter(item => item && normalize(item.status) === 'approved') : [];
     render();
   };

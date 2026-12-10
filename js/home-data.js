@@ -4,14 +4,30 @@ import "./featured-volunteers.js";
 const notice = document.querySelector("#home-status");
 const storyStatus = document.querySelector("#home-story-status");
 const more = document.querySelector("#more-home-stories");
-connectNavigation(message => { notice.textContent = message; });
+function report(message) {
+    if (notice) notice.textContent = message;
+}
+connectNavigation(report);
 
 async function loadFeatured() {
+    if (typeof window.setFeaturedOpportunities !== "function") {
+        report("The featured carousel controls could not be found.");
+        return;
+    }
     try {
-        window.setFeaturedOpportunities(await readOpportunities());
-    } catch {
-        window.setFeaturedOpportunities([]);
-        notice.textContent = "Volunteer opportunities could not be loaded. Refresh to try again.";
+        const items = await readOpportunities();
+        window.setFeaturedOpportunities(items, !client);
+        report(client ? "" : "Sample preview · Supabase is not connected.");
+    } catch (error) {
+        console.error("VolunTree featured opportunities", error);
+        report("Could not load featured opportunities" + (error.code ? " (" + error.code + ")" : "") + ". ");
+        if (notice) {
+            const retry = document.createElement("button");
+            retry.type = "button";
+            retry.textContent = "Try again";
+            retry.onclick = () => { retry.disabled = true; loadFeatured(); };
+            notice.append(retry);
+        }
     }
 }
 
@@ -41,8 +57,8 @@ async function loadStories() {
         more.disabled = false;
     }
 }
-more.addEventListener("click", loadStories);
-if (client) {
+loadFeatured();
+if (more && storyStatus && client) {
+    more.addEventListener("click", loadStories);
     loadStories();
-    loadFeatured();
 }

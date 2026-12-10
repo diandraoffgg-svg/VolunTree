@@ -22,20 +22,48 @@ export function scopeOf(value) {
     return value === "lokal" ? "local" : value;
 }
 
+// The directory has shipped with both age-column spellings.
+let ageColumns = "min_age:minimum_age,max_age:maximum_age";
+export async function withOpportunityAges(request) {
+    const columns = ageColumns;
+    let result = await request(columns);
+    if (result.error?.code === "42703" && /\b(minimum_age|maximum_age|min_age|max_age)\b/i.test(result.error.message)) {
+        const alternate = columns === "min_age,max_age"
+            ? "min_age:minimum_age,max_age:maximum_age" : "min_age,max_age";
+        result = await request(alternate);
+        if (!result.error) ageColumns = alternate;
+    }
+    return result;
+}
+
 export async function readOpportunities() {
-    const { samples } = await import("./samples.js");
     if (!client) {
+        const { samples } = await import("./samples.js");
         const slugs = ["humanitarian", "environment", "education", "education", "environment", "animals"];
         return samples.map((item, index) => ({
             ...item, category_id: slugs[index], funding_type: "free", status: "approved"
         }));
     }
+    const required = ["id", "title", "scope", "status"];
+    const optional = ["description", "location", "image_url", "start_date", "created_at",
+        "category_id", "funding_type", "organization_name", "country_code"];
     const records = [];
     const size = 250;
     for (let offset = 0; ; offset += size) {
-        const { data, error } = await client.from("volunteer_opportunities")
-            .select("id,title,description,scope,location,image_url,start_date,created_at,category_id,funding_type,min_age:minimum_age,max_age:maximum_age,organization_name,country_code,status")
-            .eq("status", "approved").order("id").range(offset, offset + size - 1);
+        let result;
+        // Retry only when Postgres identifies an unavailable optional column.
+        // Keep approval, identity and scope mandatory on every request.
+        for (;;) {
+            result = await withOpportunityAges(ages => client.from("volunteer_opportunities")
+                .select([...required, ...optional, ages].filter(Boolean).join(","))
+                .eq("status", "approved").order("id").range(offset, offset + size - 1));
+            const missing = result.error?.code === "42703" &&
+                result.error.message.match(/column (?:[\w"]+\.)*"?([\w]+)"? does not exist/i)?.[1];
+            const index = optional.indexOf(missing);
+            if (index < 0) break;
+            optional.splice(index, 1);
+        }
+        const { data, error } = result;
         if (error) throw error;
         records.push(...data);
         if (data.length < size) return records;
@@ -64,13 +92,14 @@ export function connectNavigation(report) {
     const register = document.querySelector("[data-register]");
     if (!client) {
         for (const button of [sign, register]) {
+            if (!button) continue;
             button.disabled = true;
             button.title = "Sign-in is available when Supabase is connected.";
         }
         return;
     }
     const account = document.querySelector("[data-account]");
-    const avatar = account.querySelector("a");
+    const avatar = account?.querySelector("a");
     let activeId;
     let revision = 0;
 
@@ -90,12 +119,14 @@ export function connectNavigation(report) {
 
     client.auth.onAuthStateChange((_event, session) => {
         const user = session?.user;
-        account.hidden = !user;
-        sign.closest("li").hidden = register.closest("li").hidden = Boolean(user);
+        if (account) account.hidden = !user;
+        for (const button of [sign, register]) {
+            if (button) (button.closest("li") || button).hidden = Boolean(user);
+        }
         if (activeId === user?.id) return;
         activeId = user?.id;
         const version = ++revision;
-        if (!user) return;
+        if (!user || !avatar) return;
         const name = user.user_metadata?.full_name;
         const photo = user.user_metadata?.avatar_url;
         paint(name, photo);
@@ -111,12 +142,12 @@ export function connectNavigation(report) {
         }, 0);
     });
     window.addEventListener("profile-saved", ({ detail }) => {
-        if (detail.userId === activeId) {
+        if (avatar && detail.userId === activeId) {
             ++revision;
             paint(detail.name, detail.avatar);
         }
     });
     for (const button of [sign, register]) {
-        button.addEventListener("click", () => signIn().catch(() => report("Google sign-in could not be started.")));
+        button?.addEventListener("click", () => signIn().catch(() => report("Google sign-in could not be started.")));
     }
 }

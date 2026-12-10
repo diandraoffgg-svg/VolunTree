@@ -77,15 +77,15 @@ function entrances(root) {
         const card = node.matches(cards);
         // Individual translate keeps carousel transforms and hover scaling intact.
         // The carousel owns the opacity of its previous/current/next cards.
-        const from = { translate: '0 ' + (card ? 20 : 12) + 'px' };
+        const from = { translate: '0 ' + (card ? 8 : 5) + 'px' };
         const to = { translate: "0 0" };
         if (!carousel) {
-            from.opacity = card ? 0.10 : 0.42;
+            from.opacity = card ? 0.48 : 0.65;
             to.opacity = 1;
         }
         const animation = node.animate([from, to], {
-            duration: card ? 490 : 550, delay,
-            easing: "cubic-bezier(.22,.68,.22,1)", fill: "backwards"
+            duration: card ? 780 : 820, delay,
+            easing: "cubic-bezier(.2,.6,.25,1)", fill: "backwards"
         });
         running.set(node, animation);
         animation.onfinish = animation.oncancel = () => running.delete(node);
@@ -110,7 +110,7 @@ function entrances(root) {
                 || a.boundingClientRect.left - b.boundingClientRect.left);
             const now = performance.now();
             const start = Math.max(0, Math.min(90, (nextStart.get(list) || 0) - now));
-            const step = Math.min(80, 360 / Math.max(1, batch.length - 1));
+            const step = Math.min(65, 300 / Math.max(1, batch.length - 1));
             batch.forEach((entry,i) => reveal(entry.target, start + step * i));
             nextStart.set(list, now + start + step * batch.length);
         }
@@ -187,7 +187,7 @@ async function update() {
         const context = engine.context(() => {
             for (const title of titles) {
                 if (!native.claim(title)) continue;
-                engine.from(title, { opacity: 0.42, y: 10, duration: 0.5, ease: "power2.out",
+                engine.from(title, { opacity: 0.65, y: 5, duration: 0.82, ease: "power2.out",
                     immediateRender: false, clearProps: "opacity,transform",
                     scrollTrigger: { trigger: title, start: "top 97%", once: true } });
             }
