@@ -28,7 +28,7 @@ function library(name, path) {
 function wheelScrolling(Lenis) {
     const lenis = new Lenis({
         autoRaf: false,
-        lerp: 0.17,
+        lerp: 0.13,
         syncTouch: false,
         prevent: node => node.matches?.(
             "textarea,select,dialog,[role=dialog],[data-lenis-prevent],.results,.experience-track,.nav-links"
@@ -53,12 +53,12 @@ function wheelScrolling(Lenis) {
 // A card (or a form) enters as one surface. Its children inherit the entrance.
 const cards = ".volunteer-card,.op-card,.saved-card";
 const groups = [cards, ".story-row", ".experience-card", ".feature-card",
-    ".hero-content", ".about-content", ".quiz-content", ".write-invite",
-    ".featured-heading", ".experience-heading", ".identity", "form", ".footer-links",
+    ".write-invite",
+    ".identity", "form", ".footer-links",
     ".footer-brand", ".footer-bottom"].join(",");
 const targets = [groups, "h1", "h2", "h3", "p", "figure", "fieldset",
     ".directory-toolbar", ".featured-footer", ".community-invitation > a"].join(",");
-const excluded = ".hero-track,.gallery-section,template,dialog,.quiz-background,.experience-background,[role=status],[aria-live]";
+const excluded = ".site-header,.hero-track,.gallery-section,template,dialog,.quiz-background,.experience-background,[role=status],[aria-live]";
 
 function entrances(root) {
     const played = new WeakSet();
@@ -77,15 +77,20 @@ function entrances(root) {
         const card = node.matches(cards);
         // Individual translate keeps carousel transforms and hover scaling intact.
         // The carousel owns the opacity of its previous/current/next cards.
-        const from = { translate: '0 ' + (card ? 8 : 5) + 'px' };
+        const heading = node.matches("h1,h2,h3");
+        const photo = node.matches("figure");
+        const distance = card ? 10 : heading ? 9 : photo ? 6 : 5;
+        const from = { translate: `0 ${distance}px` };
         const to = { translate: "0 0" };
         if (!carousel) {
-            from.opacity = card ? 0.48 : 0.65;
+            from.opacity = card ? 0.36 : heading ? 0.46 : 0.65;
             to.opacity = 1;
         }
         const animation = node.animate([from, to], {
-            duration: card ? 780 : 820, delay,
-            easing: "cubic-bezier(.2,.6,.25,1)", fill: "backwards"
+            duration: heading ? 900 : card ? 840 : 760,
+            delay,
+            easing: "cubic-bezier(.18,.72,.22,1)",
+            fill: "backwards"
         });
         running.set(node, animation);
         animation.onfinish = animation.oncancel = () => running.delete(node);
@@ -97,7 +102,11 @@ function entrances(root) {
             if (!entry.isIntersecting || !node.isConnected || played.has(node) ||
                 node.matches(".card-hidden") || !observed.has(node)) continue;
             if (!node.matches(cards)) {
-                reveal(node, 0);
+                // Give the headline a short lead over its supporting copy.
+                const intro = node.closest("hgroup,.about-content,.quiz-content,.featured-heading,.experience-heading");
+                const delay = intro && node.matches("p:not(.eyebrow)") ? 95 :
+                    intro && node.matches("h1,h2") ? 35 : 0;
+                reveal(node, delay);
                 continue;
             }
             const list = node.closest("ul,ol") || node.parentElement;
@@ -110,7 +119,7 @@ function entrances(root) {
                 || a.boundingClientRect.left - b.boundingClientRect.left);
             const now = performance.now();
             const start = Math.max(0, Math.min(90, (nextStart.get(list) || 0) - now));
-            const step = Math.min(65, 300 / Math.max(1, batch.length - 1));
+            const step = Math.min(80, 320 / Math.max(1, batch.length - 1));
             batch.forEach((entry,i) => reveal(entry.target, start + step * i));
             nextStart.set(list, now + start + step * batch.length);
         }
@@ -123,6 +132,14 @@ function entrances(root) {
         observed.add(node);
         observer.observe(node);
     }
+    function finishFocused(event) {
+        // An element reached by keyboard should be fully visible immediately.
+        for (let node = event.target; node && node !== root; node = node.parentElement) {
+            const animation = running.get(node);
+            if (animation) animation.finish();
+        }
+    }
+    root.addEventListener("focusin", finishFocused);
     function visit(branch, action) {
         if (branch.nodeType !== 1) return;
         if (branch.matches(targets)) action(branch);
@@ -160,6 +177,7 @@ function entrances(root) {
     }, stop() {
         observer.disconnect();
         changes.disconnect();
+        root.removeEventListener("focusin", finishFocused);
         running.forEach(animation => animation.cancel());
         running.clear();
         observed.clear();
@@ -187,7 +205,7 @@ async function update() {
         const context = engine.context(() => {
             for (const title of titles) {
                 if (!native.claim(title)) continue;
-                engine.from(title, { opacity: 0.65, y: 5, duration: 0.82, ease: "power2.out",
+                engine.from(title, { opacity: 0.46, y: 9, duration: 0.9, ease: "power3.out",
                     immediateRender: false, clearProps: "opacity,transform",
                     scrollTrigger: { trigger: title, start: "top 97%", once: true } });
             }
