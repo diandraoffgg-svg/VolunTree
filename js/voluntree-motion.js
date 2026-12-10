@@ -81,19 +81,20 @@ function entrances(root) {
         // The carousel owns the opacity of its previous/current/next cards.
         const heading = node.matches("h1,h2,h3");
         const photo = node.matches("figure");
-        const distance = card ? 10 : heading ? 8 : photo ? 6 : 5;
-        const from = { translate: `0 ${distance}px` };
-        const to = { translate: "0 0" };
+        const duration = card ? 760 : heading ? 700 : 600;
+        const distance = card ? 52 : heading ? 40 : photo ? 32 : 24;
+        const from = { translate: `0 ${distance}px`, offset: 0, easing: "cubic-bezier(.22,.61,.28,1)" };
+        const end = { translate: "0 0", offset: 1 };
+        const frames = [from];
         if (!carousel) {
-            from.opacity = card ? 0.42 : heading ? 0.50 : 0.70;
-            to.opacity = 1;
+            from.opacity = 0.65;
+            // A property-specific keyframe finishes the fade early while
+            // translation continues uninterrupted to the final keyframe.
+            frames.push({ opacity: 1, offset: 140 / duration });
+            end.opacity = 1;
         }
-        const animation = node.animate([from, to], {
-            duration: heading ? 2100 : card ? 1850 : 1650,
-            delay,
-            easing: "cubic-bezier(.32,.04,.26,1)",
-            fill: "backwards"
-        });
+        frames.push(end);
+        const animation = node.animate(frames, { duration, delay, fill: "backwards" });
         running.set(node, animation);
         animation.onfinish = animation.oncancel = () => running.delete(node);
     }
@@ -106,8 +107,8 @@ function entrances(root) {
             if (!node.matches(cards)) {
                 // Give the headline a short lead over its supporting copy.
                 const intro = node.closest("hgroup,.about-content,.quiz-content,.featured-heading,.experience-heading");
-                const delay = intro && node.matches("p:not(.eyebrow)") ? 250 :
-                    intro && node.matches("h1,h2") ? 60 : 0;
+                const delay = intro && node.matches("p:not(.eyebrow)") ? 75 :
+                    intro && node.matches("h1,h2") ? 20 : 0;
                 reveal(node, delay);
                 continue;
             }
@@ -120,8 +121,8 @@ function entrances(root) {
             batch.sort((a,b) => Math.round(a.boundingClientRect.top - b.boundingClientRect.top)
                 || a.boundingClientRect.left - b.boundingClientRect.left);
             const now = performance.now();
-            const start = Math.max(0, Math.min(180, (nextStart.get(list) || 0) - now));
-            const step = Math.min(180, 900 / Math.max(1, batch.length - 1));
+            const start = Math.max(0, Math.min(75, (nextStart.get(list) || 0) - now));
+            const step = Math.min(75, 300 / Math.max(1, batch.length - 1));
             batch.forEach((entry,i) => reveal(entry.target, start + step * i));
             nextStart.set(list, now + start + step * batch.length);
         }
@@ -212,9 +213,13 @@ async function update() {
         const context = engine.context(() => {
             for (const title of titles) {
                 if (!native.claim(title)) continue;
-                engine.from(title, { opacity: 0.46, y: 9, duration: 2.1, ease: "sine.inOut",
-                    immediateRender: false, clearProps: "opacity,transform",
-                    scrollTrigger: { trigger: title, start: "top 97%", once: true } });
+                const entrance = engine.timeline({
+                    scrollTrigger: { trigger: title, start: "top 97%", once: true }
+                });
+                entrance.from(title, { y: 40, duration: 0.7, ease: "power2.out",
+                    immediateRender: false, clearProps: "transform" }, 0);
+                entrance.from(title, { opacity: 0.65, duration: 0.14, ease: "power1.out",
+                    immediateRender: false, clearProps: "opacity" }, 0);
             }
         });
         cleanup.push(() => context.revert());
