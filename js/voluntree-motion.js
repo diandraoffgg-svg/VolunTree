@@ -89,9 +89,9 @@ function entrances(root) {
             to.opacity = 1;
         }
         const animation = node.animate([from, to], {
-            duration: heading ? 810 : card ? 720 : 640,
+            duration: heading ? 2100 : card ? 1850 : 1650,
             delay,
-            easing: "cubic-bezier(.18,.72,.22,1)",
+            easing: "cubic-bezier(.32,.04,.26,1)",
             fill: "backwards"
         });
         running.set(node, animation);
@@ -106,8 +106,8 @@ function entrances(root) {
             if (!node.matches(cards)) {
                 // Give the headline a short lead over its supporting copy.
                 const intro = node.closest("hgroup,.about-content,.quiz-content,.featured-heading,.experience-heading");
-                const delay = intro && node.matches("p:not(.eyebrow)") ? 95 :
-                    intro && node.matches("h1,h2") ? 35 : 0;
+                const delay = intro && node.matches("p:not(.eyebrow)") ? 250 :
+                    intro && node.matches("h1,h2") ? 60 : 0;
                 reveal(node, delay);
                 continue;
             }
@@ -120,8 +120,8 @@ function entrances(root) {
             batch.sort((a,b) => Math.round(a.boundingClientRect.top - b.boundingClientRect.top)
                 || a.boundingClientRect.left - b.boundingClientRect.left);
             const now = performance.now();
-            const start = Math.max(0, Math.min(90, (nextStart.get(list) || 0) - now));
-            const step = Math.min(65, 240 / Math.max(1, batch.length - 1));
+            const start = Math.max(0, Math.min(180, (nextStart.get(list) || 0) - now));
+            const step = Math.min(180, 900 / Math.max(1, batch.length - 1));
             batch.forEach((entry,i) => reveal(entry.target, start + step * i));
             nextStart.set(list, now + start + step * batch.length);
         }
@@ -212,7 +212,7 @@ async function update() {
         const context = engine.context(() => {
             for (const title of titles) {
                 if (!native.claim(title)) continue;
-                engine.from(title, { opacity: 0.46, y: 9, duration: 0.9, ease: "power3.out",
+                engine.from(title, { opacity: 0.46, y: 9, duration: 2.1, ease: "sine.inOut",
                     immediateRender: false, clearProps: "opacity,transform",
                     scrollTrigger: { trigger: title, start: "top 97%", once: true } });
             }
