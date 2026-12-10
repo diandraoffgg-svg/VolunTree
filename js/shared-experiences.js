@@ -18,12 +18,28 @@
     startX = 0,
     startScroll = 0,
     timer;
-  const position = i => cards[i] ? cards[i].offsetLeft - cards[0].offsetLeft : 0;
+  let offsets = null;
+  let scrollFrame = 0;
+  function position(i) {
+    if (!offsets) {
+      const first = cards[0]?.offsetLeft || 0;
+      offsets = cards.map(card => card.offsetLeft - first);
+    }
+    return offsets[i] ?? 0;
+  }
   function updateCounter() {
-    counter.textContent = cards.length ? `${index + 1} / ${cards.length}` : '0 / 0';
+    const label = cards.length ? `${index + 1} / ${cards.length}` : '0 / 0';
+    if (counter.textContent !== label) counter.textContent = label;
   }
   function nearest() {
-    return cards.reduce((best, _, i) => Math.abs(track.scrollLeft - position(i)) < Math.abs(track.scrollLeft - position(best)) ? i : best, 0);
+    const left = track.scrollLeft;
+    let low = 0, high = cards.length - 1;
+    while (low < high) {
+      const mid = Math.floor((low + high) / 2);
+      if (position(mid) < left) low = mid + 1;
+      else high = mid;
+    }
+    return low && left - position(low - 1) <= position(low) - left ? low - 1 : low;
   }
   function go(i) {
     if (!cards.length) return;
@@ -83,6 +99,7 @@
     index = 0;
     dragging = false;
     track.classList.remove('is-dragging');
+    offsets = null;
     cards = data.map(createCard);
     track.replaceChildren(...cards);
     track.classList.toggle('is-empty', !cards.length);
@@ -102,10 +119,13 @@
   prev.onclick = () => go(index - 1);
   next.onclick = () => go(index + 1);
   track.addEventListener('scroll', () => {
-    if (target === null) {
+    if (target !== null || scrollFrame) return;
+    scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = 0;
+      if (target !== null) return;
       index = nearest();
       updateCounter();
-    }
+    });
   }, {
     passive: true
   });
@@ -145,10 +165,12 @@
       go(index + (e.key === 'ArrowRight' ? 1 : -1));
     }
   });
-  window.addEventListener('resize', () => track.scrollTo({
-    left: position(index),
-    behavior: 'instant'
-  }));
+  function resizeTrack() {
+    offsets = null;
+    track.scrollTo({ left: position(index), behavior: 'instant' });
+  }
+  window.addEventListener('resize', resizeTrack);
+  if (typeof ResizeObserver === 'function') new ResizeObserver(resizeTrack).observe(track);
   window.setSharedExperiences = items => {
     demo = false;
     data = Array.isArray(items) ? items.filter(item => item && String(item.status).trim().toLowerCase() === 'approved') : [];
@@ -159,6 +181,7 @@
     const added = approved.map(createCard);
     data.push(...approved);
     cards.push(...added);
+    offsets = null;
     track.append(...added);
     prev.disabled = next.disabled = cards.length <= 1;
     updateCounter();

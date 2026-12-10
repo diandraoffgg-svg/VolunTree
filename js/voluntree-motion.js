@@ -82,7 +82,8 @@ function entrances(root) {
         const heading = node.matches("h1,h2,h3");
         const photo = node.matches("figure");
         const duration = card ? 760 : heading ? 700 : 600;
-        const distance = card ? 52 : heading ? 40 : photo ? 32 : 24;
+        const travel = card ? 52 : heading ? 40 : photo ? 32 : 24;
+        const distance = lightDevice() ? Math.round(travel * 0.72) : travel;
         const from = { translate: `0 ${distance}px`, offset: 0, easing: "cubic-bezier(.22,.61,.28,1)" };
         const end = { translate: "0 0", offset: 1 };
         const frames = [from];

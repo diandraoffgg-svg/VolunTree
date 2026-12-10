@@ -1,6 +1,8 @@
 // Run from a VolunTree project containing the html, js and css directories.
 import { promises as fs } from "node:fs";
 import { spawnSync } from "node:child_process";
+import { createRequire } from "node:module";
+import { photoOptimizer } from "./responsive-photos.mjs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -31,11 +33,11 @@ if (!targets.length) {
 // Build from the user's current markup and scripts, including dynamic card classes.
 const temp = await fs.mkdtemp(path.join(os.tmpdir(), "voluntree-css-"));
 try {
-    if (!process.argv.includes("--prebuilt")) {
+    {
         await fs.writeFile(path.join(temp, "package.json"), '{"private":true}');
         const npm = process.platform === "win32" ? "npm.cmd" : "npm";
         const install = spawnSync(npm, ["install", "--no-audit", "--no-fund", "--no-save",
-            "tailwindcss@4.1.13", "@tailwindcss/cli@4.1.13"], {
+            "tailwindcss@4.1.13", "@tailwindcss/cli@4.1.13", "sharp@0.35.6"], {
             cwd: temp, shell: process.platform === "win32", stdio: "inherit"
         });
         if (install.status !== 0) throw Error("Tailwind build tools could not be installed. Check npm and network access.");
@@ -49,9 +51,10 @@ try {
         const build = spawnSync(process.execPath,[cli,"-i","input.css","-o","output.css","--minify"],{cwd:temp,stdio:"inherit"});
         if (build.status !== 0) throw Error("Stylesheet compilation failed.");
     }
-    const css = await fs.readFile(process.argv.includes("--prebuilt") ? path.join(root,"css/voluntree-utilities.css") : path.join(temp,"output.css"),"utf8");
+    const css = await fs.readFile(path.join(temp,"output.css"),"utf8");
     if (!css.includes("@layer") || css.length < 500) throw Error("Unexpected compiler output.");
     await fs.writeFile(path.join(root,"css/voluntree-utilities.css"),css);
+    const optimizePhotos = photoOptimizer(root,createRequire(path.join(temp,"package.json"))("sharp"));
     for (const {file, html, name} of targets) {
         let next = html.replace(runtime,link);
         if (name === "index") {
@@ -64,6 +67,7 @@ try {
                     return tag;
                 }));
         }
+        next = await optimizePhotos(next);
         if (html !== next) await fs.writeFile(file,next);
     }
     console.log("Built local CSS for", targets.length, "public pages.");
