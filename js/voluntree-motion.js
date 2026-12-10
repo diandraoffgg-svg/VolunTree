@@ -1,6 +1,8 @@
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const desktop = matchMedia("(hover: hover) and (pointer: fine)");
 const scripts = new Map();
+const lightDevice = () => !desktop.matches || navigator.connection?.saveData ||
+    (navigator.deviceMemory > 0 && navigator.deviceMemory <= 2);
 const release = "https://cdn.jsdelivr.net/npm/";
 let revision = 0;
 let dispose = () => {};
@@ -79,15 +81,15 @@ function entrances(root) {
         // The carousel owns the opacity of its previous/current/next cards.
         const heading = node.matches("h1,h2,h3");
         const photo = node.matches("figure");
-        const distance = card ? 10 : heading ? 9 : photo ? 6 : 5;
+        const distance = card ? 10 : heading ? 8 : photo ? 6 : 5;
         const from = { translate: `0 ${distance}px` };
         const to = { translate: "0 0" };
         if (!carousel) {
-            from.opacity = card ? 0.36 : heading ? 0.46 : 0.65;
+            from.opacity = card ? 0.42 : heading ? 0.50 : 0.70;
             to.opacity = 1;
         }
         const animation = node.animate([from, to], {
-            duration: heading ? 900 : card ? 840 : 760,
+            duration: heading ? 810 : card ? 720 : 640,
             delay,
             easing: "cubic-bezier(.18,.72,.22,1)",
             fill: "backwards"
@@ -119,7 +121,7 @@ function entrances(root) {
                 || a.boundingClientRect.left - b.boundingClientRect.left);
             const now = performance.now();
             const start = Math.max(0, Math.min(90, (nextStart.get(list) || 0) - now));
-            const step = Math.min(80, 320 / Math.max(1, batch.length - 1));
+            const step = Math.min(65, 240 / Math.max(1, batch.length - 1));
             batch.forEach((entry,i) => reveal(entry.target, start + step * i));
             nextStart.set(list, now + start + step * batch.length);
         }
@@ -142,9 +144,13 @@ function entrances(root) {
     root.addEventListener("focusin", finishFocused);
     function visit(branch, action) {
         if (branch.nodeType !== 1) return;
-        if (branch.matches(targets)) action(branch);
+        if (branch.matches(targets)) {
+            action(branch);
+            if (branch.matches(groups)) return;
+        }
         branch.querySelectorAll(targets).forEach(action);
     }
+    // Include semantic content, but exclude the repeating gallery and hero images.
     root.querySelectorAll(targets).forEach(watch);
     const changes = new MutationObserver(records => {
         for (const record of records) {
@@ -193,6 +199,7 @@ async function update() {
     // Start native entrances immediately, including before CDN scripts arrive.
     const native = entrances(document.body);
     cleanup.push(native.stop);
+    if (lightDevice()) return;
     async function animate() {
         // Only below-fold standalone section titles need the scroll plugin.
         const titles = [...document.querySelectorAll(".section-title")].filter(title =>
@@ -217,9 +224,19 @@ async function update() {
         const Lenis = await library("Lenis", "lenis@1.3.30/dist/lenis.min.js");
         if (version === revision) cleanup.push(wheelScrolling(Lenis));
     }
-    const results = await Promise.allSettled([animate(), scroll()]);
-    for (const result of results) {
-        if (result.status === "rejected") console.warn("[VolunTree motion]", result.reason);
+    const enhance = async () => {
+        if (version !== revision) return;
+        const results = await Promise.allSettled([animate(), scroll()]);
+        for (const result of results) {
+            if (result.status === "rejected") console.warn("[VolunTree motion]", result.reason);
+        }
+    };
+    if ("requestIdleCallback" in window) {
+        const idle = window.requestIdleCallback(enhance, { timeout: 1600 });
+        cleanup.push(() => window.cancelIdleCallback(idle));
+    } else {
+        const timer = setTimeout(enhance, 400);
+        cleanup.push(() => clearTimeout(timer));
     }
 }
 
