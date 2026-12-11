@@ -1,0 +1,45 @@
+VolunTree volunteer interest quiz
+
+INSTALL
+Extract the contents into your existing VolunTree root, beside html, css, js and assets.
+Merge folders and replace matching files. Open html/index.html with Live Server,
+press Ctrl+F5, and choose Start quiz. You can also open html/quiz.html directly.
+
+CONTENTS
+New: html/quiz.html, css/quiz.css, js/quiz.js, js/quiz-model.js.
+Updated: html/index.html (Start quiz link), html/volunteers.html (event type filter),
+js/volunteers.js (event type matching), js/data.js (fetch participation_mode).
+The data.js file includes your previous profile-navbar integration.
+The quiz uses your existing fonts, navbar, footer, category color families, and
+optimized homepage quiz image. Your existing services/quiz.service.js supplies
+calculateQuizResult and saveQuizResult.
+
+FIVE QUESTIONS
+1. Rank up to three volunteering causes.
+2. Choose local, global, or either scope.
+3. Choose teenager-friendly, adult-only, or all age groups.
+4. Choose free, fully funded, partially funded, or any funding.
+5. Choose in-person, online, hybrid, or any event format.
+Event format maps to volunteer_opportunities.participation_mode.
+Check each organizer's exact age requirements and covered expenses.
+
+RESULTS AND DATA
+Results appear immediately. The pie shows ranked cause preferences: one choice
+receives 100%; two choices receive 70/30%; three receive 60/25/15%.
+Unselected categories are displayed as 0% in the accessible legend.
+Scope, age, funding and format shape search preferences, not category scores.
+The five integer category scores are saved through the existing quiz service for
+signed-in users. The existing database schema saves category scores and the winner.
+The other preferences remain in this tab's session storage and the filtered search URL.
+Guests can take the quiz and explore results. The sign-in button uses your existing
+Google Auth service. After returning to the homepage, reopen the quiz to save the
+result retained in the same tab. Session storage restrictions may prevent retention.
+The result remains available if saving fails. Unconfirmed saves are not automatically
+resubmitted on refresh, avoiding accidental duplicate results.
+
+VERIFICATION
+JavaScript syntax and DOM integration tests passed with a simulated Supabase client:
+required answers, three-choice limit, percentages, accessible chart legend,
+save payload, guest results, failed-save feedback, reload without duplicate save,
+retake, and application of all five filters in the actual volunteer directory script.
+Live Google/Supabase persistence and visual device testing remain unverified.

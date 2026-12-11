@@ -102,7 +102,8 @@ function matches(item, query) {
         category: category?.slug,
         scope: scopeOf(item.scope),
         funding: item.funding_type,
-        age: eligibility(item)
+        age: eligibility(item),
+        participation: item.participation_mode
     };
     const searchable = searchText.get(item);
     return searchable.includes(query) && Object.entries(fields).every(([key, value]) => {

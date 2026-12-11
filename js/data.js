@@ -46,7 +46,7 @@ export async function readOpportunities() {
     }
     const required = ["id", "title", "scope", "status"];
     const optional = ["description", "location", "image_url", "start_date", "created_at",
-        "category_id", "funding_type", "organization_name", "country_code"];
+        "category_id", "funding_type", "organization_name", "country_code", "participation_mode"];
     const records = [];
     const size = 250;
     for (let offset = 0; ; offset += size) {

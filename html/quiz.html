@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover meaningful volunteering opportunities and grow your positive impact with VolunTree.">
+
+    <title>Find your volunteering path | VolunTree</title>
+
+    <link rel="icon" href="../assets/logos/voluntree_pohon.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/voluntree-utilities.css">
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="stylesheet" href="../css/quiz.css">
+    <script type="module" src="../js/quiz.js"></script>
+
+</head>
+
+<body class="interest-quiz-page">
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <!-- Navigation -->
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+
+            <a href="./index.html#home" class="brand">
+                <img src="../assets/logos/voluntree_pohon.png" alt="VolunTree">
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="./index.html#home">Home</a></li>
+                <li><a href="./volunteers.html">Search</a></li>
+                <li><a href="./community.html">Community</a></li>
+                <li><a href="./index.html#resources">Resources</a></li>
+                <li><a href="./index.html#about">About</a></li>
+                <li><a href="./contact.html">Contact</a></li>
+                <li><a href="./bookmarks.html">Bookmarks</a></li>
+            </ul>
+
+            <ul class="nav-actions">
+                <li data-account hidden><a href="./profile.html" class="account-avatar" aria-label="Open my profile" title="My profile">P</a></li>
+                <li>
+                    <button type="button" class="btn btn-outline" data-auth>
+                        Sign in
+                    </button>
+                </li>
+                <li>
+                    <button type="button" class="btn btn-primary" data-register>
+                        Register
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <main id="content" class="interest-quiz" tabindex="-1">
+        <header class="interest-intro">
+            <p class="quiz-eyebrow">Find your volunteering path</p>
+            <h1>There’s a place for your passion.</h1>
+            <p>Five small choices. A meaningful place to start.</p>
+        </header>
+        <section class="interest-stage" aria-label="Volunteer interest quiz">
+            <form id="interest-form" class="interest-panel">
+                <header class="question-progress">
+                    <p id="step-label">Question 1 of 5</p>
+                    <progress id="quiz-progress" value="1" max="5" aria-label="Quiz progress">1 of 5</progress>
+                </header>
+                <fieldset id="question-fields" aria-describedby="question-hint">
+                    <legend id="question-title" tabindex="-1">What kind of change would make you proud?</legend>
+                    <p id="question-hint"></p>
+                    <ol id="quiz-options" class="quiz-options"></ol>
+                </fieldset>
+                <p id="answer-status" class="answer-status" role="status"></p>
+                <footer class="question-actions">
+                    <button type="button" id="previous-question" class="quiz-back" disabled>Back</button>
+                    <button type="submit" id="next-question" class="quiz-next">Continue</button>
+                </footer>
+                <p class="quiz-note">Follow what feels like you. You can change your answers along the way.</p>
+            </form>
+            <section id="quiz-result" class="interest-result" aria-labelledby="result-title" hidden>
+                <header>
+                    <p class="quiz-eyebrow">Your next chapter could start here</p>
+                    <h2 id="result-title" tabindex="-1"></h2>
+                    <p id="result-description"></p>
+                </header>
+                <section class="result-visual" aria-label="Your interests">
+                    <figure class="interest-chart">
+                        <span id="interest-pie" class="interest-pie" role="img" aria-label="Your volunteer interests"></span>
+                        <figcaption>Your cause preferences</figcaption>
+                    </figure>
+                    <ul id="chart-legend" class="chart-legend"></ul>
+                </section>
+                <p class="chart-note">Your first choice carries the most weight. These shares reflect your selected causes, while the preferences below shape your search.</p>
+                <dl id="quiz-preferences" class="quiz-preferences"></dl>
+                <footer class="result-actions">
+                    <a id="quiz-opportunities" class="quiz-next" href="./volunteers.html">Find my opportunities <span aria-hidden="true">↗</span></a>
+                    <button id="retake-quiz" type="button" class="quiz-back">Take it again</button>
+                </footer>
+                <p id="quiz-save-status" role="status" class="quiz-save-status"></p>
+                <button id="save-quiz" type="button" class="quiz-save" hidden>Save my result</button>
+            </section>
+            <noscript><p class="quiz-noscript">Enable JavaScript to take this quiz and see your interests.</p></noscript>
+        </section>
+        <p id="quiz-account-status" role="status" class="quiz-account-status"></p>
+    </main>
+    <footer class="site-footer">
+
+        <section class="footer-container page-container">
+
+            <!-- Brand and social media -->
+            <section class="footer-brand">
+
+                <!-- Footer logo -->
+                <a href="./index.html#home" class="footer-logo">
+
+                    <img src="../assets/logos/voluntree_pohon.png"
+                         alt="VolunTree"
+                         loading="lazy">
+                </a>
+
+                <!-- Social media icons -->
+                <nav class="footer-socials" aria-label="Social media">
+
+                    <!-- X -->
+                    <button type="button"
+                            aria-label="X"
+                            title="X — coming soon"
+                            disabled>
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.5"
+                             aria-hidden="true">
+
+                            <path d="M3 3h4l14 18h-4L3 3Z"/>
+                            <path d="M21 3L3 21"/>
+                        </svg>
+                    </button>
+
+                    <!-- Instagram -->
+                    <button type="button"
+                            aria-label="Instagram"
+                            title="Instagram — coming soon"
+                            disabled>
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.7"
+                             aria-hidden="true">
+
+                            <rect x="3" y="3"
+                                  width="18"
+                                  height="18"
+                                  rx="5"/>
+
+                            <circle cx="12" cy="12" r="4"/>
+
+                            <circle cx="17.5"
+                                    cy="6.5"
+                                    r="1"
+                                    fill="currentColor"
+                                    stroke="none"/>
+                        </svg>
+                    </button>
+
+                    <!-- YouTube -->
+                    <button type="button"
+                            aria-label="YouTube"
+                            title="YouTube — coming soon"
+                            disabled>
+
+                        <svg viewBox="0 0 24 24"
+                             fill="currentColor"
+                             aria-hidden="true">
+
+                            <rect x="2" y="5"
+                                  width="20"
+                                  height="14"
+                                  rx="4"/>
+
+                            <path d="M10 9l6 3-6 3Z"
+                                  fill="white"/>
+                        </svg>
+                    </button>
+
+                    <!-- LinkedIn -->
+                    <button type="button"
+                            aria-label="LinkedIn"
+                            title="LinkedIn — coming soon"
+                            disabled>
+
+                        <svg viewBox="0 0 24 24"
+                             fill="currentColor"
+                             aria-hidden="true">
+
+                            <rect x="2" y="2"
+                                  width="20"
+                                  height="20"
+                                  rx="3"/>
+
+                            <circle cx="7"
+                                    cy="7"
+                                    r="1.4"
+                                    fill="white"/>
+
+                            <path d="M5.7 10h2.6v8H5.7Zm5 0h2.5v1.2c.7-1 1.5-1.4 2.7-1.4 2.3 0 3.3 1.5 3.3 4V18h-2.7v-4c0-1.3-.4-2-1.5-2s-1.7.8-1.7 2v4h-2.6Z"
+                                  fill="white"/>
+                        </svg>
+                    </button>
+                </nav>
+            </section>
+
+            <!-- Resources -->
+            <nav class="footer-links" aria-label="Resources">
+
+                <h3>Resources</h3>
+
+                <ul>
+
+                    <li>
+                        <a href="./index.html#resources">
+                            Find your passion
+                        </a>
+                    </li>
+
+                    <li>
+                        <span>Volunteer guide</span>
+                    </li>
+
+                    <li>
+                        <a href="./index.html#resources">
+                            Interest quiz
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./index.html#shared-experiences">
+                            Tips and advice
+                        </a>
+                    </li>
+
+                    <li>
+                        <span>Frequently asked questions</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Volunteer categories -->
+            <nav class="footer-links" aria-label="Volunteering categories">
+
+                <h3>Volunteering</h3>
+
+                <ul>
+
+                    <li>
+                        <a href="./volunteers.html?category=environment">
+                            Environment
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./volunteers.html?category=education">
+                            Education
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./volunteers.html?category=health">
+                            Health &amp; Wellbeing
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./volunteers.html?category=animals">
+                            Animal Welfare
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./volunteers.html?category=humanitarian">
+                            Humanitarian Aid
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Contact and information -->
+            <nav class="footer-links" aria-label="Contact and information">
+
+                <h3>Contact</h3>
+
+                <ul>
+
+                    <li>
+                        <a href="./index.html#about">
+                            About us
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./community.html">
+                            Our community
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./contact.html">Get in touch</a>
+                    </li>
+
+                    <li>
+                        <span>Privacy policy</span>
+                    </li>
+
+                    <li>
+                        <span>Terms of use</span>
+                    </li>
+                </ul>
+            </nav>
+        </section>
+
+        <!-- Footer bottom -->
+        <section class="footer-bottom page-container">
+
+            <!-- Copyright -->
+            <p>
+                &copy; <span id="footer-year">2026</span>
+                VolunTree. All rights reserved.
+            </p>
+
+            <!-- Language indicator -->
+            <span class="footer-language">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     aria-hidden="true">
+
+                    <circle cx="12" cy="12" r="9"/>
+                    <ellipse cx="12" cy="12" rx="4" ry="9"/>
+                    <path d="M3 12h18"/>
+                </svg>
+
+                English · Indonesia
+            </span>
+        </section>
+    </footer>
+</body>
+</html>
