@@ -28,7 +28,7 @@ export const APP_CONFIG = Object.freeze({
 
     routes: Object.freeze({
         home: new URL(
-            "../../index.html",
+            "../../html/index.html",
             import.meta.url
         ).href,
 

@@ -80,11 +80,8 @@ export async function readCategories() {
 
 export async function signIn() {
     if (!client) return;
-    const { error } = await client.auth.signInWithOAuth({
-        provider: "google",
-        options: { redirectTo: location.href }
-    });
-    if (error) throw error;
+    const { signInWithGoogle } = await import("./services/auth.service.js");
+    return signInWithGoogle();
 }
 
 export function connectNavigation(report) {
@@ -132,11 +129,15 @@ export function connectNavigation(report) {
         paint(name, photo);
         setTimeout(async () => {
             try {
-                const { data } = await client.from("profiles")
-                    .select("display_name,avatar_url,community_portrait").eq("id", user.id).maybeSingle();
-                if (version === revision && data) {
+                const [{ getMyProfile }, { getMyAvatar }] = await Promise.all([
+                    import("./services/profile.service.js"),
+                    import("./services/image-storage.service.js")
+                ]);
+                const [profile, portrait] = await Promise.allSettled([getMyProfile(), getMyAvatar()]);
+                if (version === revision) {
                     ++revision;
-                    paint(data.display_name || name, data.community_portrait || data.avatar_url || photo);
+                    paint(profile.status === "fulfilled" ? profile.value.display_name : name,
+                        portrait.status === "fulfilled" ? portrait.value.url : photo);
                 }
             } catch { /* Google identity is already visible. */ }
         }, 0);

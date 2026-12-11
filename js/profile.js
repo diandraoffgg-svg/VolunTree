@@ -1,4 +1,8 @@
 import { client, connectNavigation, signIn } from "./data.js";
+import { getMyProfile, updateMyProfile } from "./services/profile.service.js";
+import { getMyAvatar, uploadAvatar } from "./services/image-storage.service.js";
+import { getMyBio, updateMyBio } from "./services/profile-ui.service.js";
+import { getCurrentUser, signOut, subscribeToSession } from "./services/auth.service.js";
 
 const field = id => document.getElementById(id);
 const form = field("profile-form");
@@ -6,32 +10,36 @@ const fields = field("fields");
 const photo = field("photo");
 const upload = field("upload");
 const logout = field("logout");
-upload.addEventListener("click", () => photo.click());
 const google = field("google");
 const report = message => { field("profile-status").textContent = message; };
 let accountId;
 let generation = 0;
 let savedAvatar = null;
 let previewUrl = null;
+let savedName = "";
+let savedBio = "";
+let bioAvailable = false;
+let saving = false;
+let avatarTimer;
 
 function renderIdentity() {
     const name = field("name").value.trim() || "Community profile";
     field("profile-name").textContent = name;
     field("profile-bio").textContent = field("bio").value.trim();
     const portrait = field("portrait");
-    portrait.textContent = name.split(/\s+/u).slice(0, 2)
+    const initials = name.split(/\s+/u).slice(0, 2)
         .map(word => Array.from(word)[0]).join("").toLocaleUpperCase();
+    portrait.textContent = initials;
     const source = previewUrl || savedAvatar;
-    if (source) {
-        const image = new Image();
-        image.alt = "";
-        image.referrerPolicy = "no-referrer";
-        image.onerror = () => {
-            if (portrait.firstChild === image) portrait.textContent = name.slice(0, 1).toUpperCase();
-        };
-        image.src = source;
-        portrait.replaceChildren(image);
-    }
+    if (!source) return;
+    const image = new Image();
+    image.alt = "";
+    image.referrerPolicy = "no-referrer";
+    image.onerror = () => {
+        if (portrait.firstChild === image) portrait.textContent = initials;
+    };
+    image.src = source;
+    portrait.replaceChildren(image);
 }
 
 function clearPreview() {
@@ -39,12 +47,41 @@ function clearPreview() {
     previewUrl = null;
 }
 
+function publishProfile() {
+    window.dispatchEvent(new CustomEvent("profile-saved", {
+        detail: { userId: accountId, name: savedName, avatar: savedAvatar }
+    }));
+}
+
+async function refreshAvatar(version) {
+    const avatar = await getMyAvatar();
+    if (version !== generation) return;
+    savedAvatar = avatar.url;
+    renderIdentity();
+    publishProfile();
+    clearTimeout(avatarTimer);
+    if (avatar.avatar_path) {
+        avatarTimer = setTimeout(() => {
+            if (document.hidden) return;
+            refreshAvatar(version).catch(() => {});
+        }, 240000);
+    }
+}
+
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && accountId && !saving) {
+        refreshAvatar(generation).catch(() => {});
+    }
+});
+
+upload.addEventListener("click", () => photo.click());
 photo.addEventListener("change", () => {
     clearPreview();
     const file = photo.files[0];
-    if (file && (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 ** 2)) {
+    if (file && (!["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
+        file.size === 0 || file.size > 2 * 1024 ** 2)) {
         photo.value = "";
-        report("Choose a JPG, PNG or WebP file up to 5 MB.");
+        report("Choose a JPG, PNG or WebP file up to 2 MiB.");
     } else {
         if (file) previewUrl = URL.createObjectURL(file);
         report("");
@@ -54,102 +91,122 @@ photo.addEventListener("change", () => {
 field("name").addEventListener("input", renderIdentity);
 field("bio").addEventListener("input", renderIdentity);
 
-async function squareThumbnail(file) {
-    const bitmap = await createImageBitmap(file);
-    try {
-        const size = Math.min(bitmap.width, bitmap.height);
-        const canvas = document.createElement("canvas");
-        canvas.width = canvas.height = 192;
-        const context = canvas.getContext("2d");
-        context.fillStyle = "#e8efde";
-        context.fillRect(0, 0, 192, 192);
-        context.drawImage(bitmap, (bitmap.width - size) / 2, (bitmap.height - size) / 2,
-            size, size, 0, 0, 192, 192);
-        return canvas.toDataURL("image/jpeg", 0.78);
-    } finally {
-        bitmap.close();
-    }
-}
-
 async function openProfile(user) {
     const nextId = user?.id ?? null;
     if (accountId === nextId) return;
     accountId = nextId;
-    const current = ++generation;
+    const version = ++generation;
+    clearTimeout(avatarTimer);
     upload.disabled = fields.disabled = true;
+    field("bio").disabled = true;
     form.reset();
     photo.value = "";
     savedAvatar = null;
+    savedName = savedBio = "";
+    bioAvailable = false;
     clearPreview();
     renderIdentity();
     google.hidden = Boolean(user);
     logout.hidden = !user;
     if (!user) return report("Sign in to create or edit your profile.");
-    const googleIdentity = user.identities?.find(identity => identity.provider === "google");
-    field("email").value = googleIdentity?.identity_data?.email || user.email || "";
+    const identity = user.identities?.find(item => item.provider === "google");
+    field("email").value = identity?.identity_data?.email || user.email || "";
     field("name").value = user.user_metadata?.full_name || user.user_metadata?.name || "";
     savedAvatar = user.user_metadata?.avatar_url || null;
     renderIdentity();
     report("Loading your profile…");
-    try {
-        const { data, error } = await client.from("profiles")
-            .select("display_name,bio,community_portrait,avatar_url").eq("id", user.id).maybeSingle();
-        if (current !== generation) return;
-        if (error) throw error;
-        field("name").value = data?.display_name || user.user_metadata?.full_name || user.user_metadata?.name || "";
-
-        field("bio").value = data?.bio || "";
-        savedAvatar = data?.community_portrait || data?.avatar_url || savedAvatar;
-        renderIdentity();
-        upload.disabled = fields.disabled = false;
-        report("");
-    } catch {
-        if (current === generation) report("Profile details could not be loaded. Check the connection and profile migration, then refresh.");
+    const [profileResult, bioResult, avatarResult] = await Promise.allSettled([
+        getMyProfile(), getMyBio(), getMyAvatar()
+    ]);
+    if (version !== generation) return;
+    if (profileResult.status === "rejected") {
+        report("Profile details could not be loaded. Refresh to retry.");
+        return;
     }
+    savedName = profileResult.value.display_name ?? "";
+    field("name").value = savedName;
+    const notes = [];
+    if (bioResult.status === "fulfilled") {
+        bioAvailable = bioResult.value.available;
+        savedBio = bioResult.value.value;
+        field("bio").value = savedBio;
+        if (!bioAvailable) notes.push("Bio is unavailable in the current database.");
+    } else {
+        notes.push("Bio could not be loaded. Refresh to retry.");
+    }
+    field("bio").disabled = !bioAvailable;
+    if (avatarResult.status === "fulfilled") {
+        savedAvatar = avatarResult.value.url;
+        if (avatarResult.value.avatar_path) {
+            avatarTimer = setTimeout(() => refreshAvatar(version).catch(() => {}), 240000);
+        }
+    } else {
+        notes.push("Your saved photo could not be loaded. Refresh to retry.");
+    }
+    renderIdentity();
+    upload.disabled = fields.disabled = false;
+    publishProfile();
+    report(notes.join(" "));
 }
 
 form.addEventListener("submit", async event => {
     event.preventDefault();
-    if (fields.disabled || !accountId) return;
-    const current = generation;
-    const displayName = field("name").value.trim();
-    if (!displayName) {
+    if (fields.disabled || !accountId || saving || !form.reportValidity()) return;
+    const name = field("name").value.trim();
+    if (name.length < 2 || name.length > 80) {
         field("name").focus();
-        return report("Enter a display name.");
+        return report("Use 2–80 characters for your display name.");
     }
-    upload.disabled = fields.disabled = true;
+    const bio = field("bio").value.trim();
+    const file = photo.files[0];
+    const version = generation;
+    const completed = [];
+    saving = true;
+    upload.disabled = fields.disabled = logout.disabled = true;
     report("Saving your profile…");
     try {
-        const file = photo.files[0];
-        const thumbnail = file ? await squareThumbnail(file) : null;
-        if (current !== generation) return;
-        const { error } = await client.rpc("save_voluntree_profile", {
-            member_name: displayName,
-            member_bio: field("bio").value.trim(),
-            new_portrait: thumbnail
-        });
-        if (current !== generation) return;
-        if (error) throw error;
-        savedAvatar = thumbnail || savedAvatar;
-        window.dispatchEvent(new CustomEvent("profile-saved", {
-            detail: { userId: accountId, name: displayName, avatar: savedAvatar }
-        }));
-        clearPreview();
-        photo.value = "";
+        if (name !== savedName) {
+            const profile = await updateMyProfile({ display_name: name });
+            if (version !== generation) return;
+            savedName = profile.display_name;
+            field("name").value = savedName;
+            completed.push("Display name saved.");
+            publishProfile();
+        }
+        if (bioAvailable && bio !== savedBio) {
+            const updatedBio = await updateMyBio(bio);
+            if (version !== generation) return;
+            savedBio = updatedBio;
+            field("bio").value = savedBio;
+            completed.push("Bio saved.");
+        }
+        if (file) {
+            const avatar = await uploadAvatar(file);
+            if (version !== generation) return;
+            completed.push("Photo saved.");
+            // The upload has committed. Clear selection before resolving its temporary URL.
+            photo.value = "";
+            clearPreview();
+            await refreshAvatar(version);
+            if (version !== generation) return;
+            if (avatar.cleanupPending) completed.push("Previous photo cleanup is pending.");
+        }
         renderIdentity();
-        report("Profile saved.");
+        report(completed.join(" ") || "Your profile is up to date.");
     } catch {
-        if (current === generation) report("Your profile could not be saved. Check your connection and selected photo, then try again.");
+        if (version === generation) {
+            report([...completed, "Remaining changes could not be confirmed. Refresh your profile before retrying."].join(" "));
+        }
     } finally {
-        if (current === generation) upload.disabled = fields.disabled = false;
+        saving = false;
+        if (version === generation) upload.disabled = fields.disabled = logout.disabled = false;
     }
 });
 
 logout.addEventListener("click", async () => {
     logout.disabled = true;
     try {
-        const { error } = await client.auth.signOut();
-        if (error) throw error;
+        await signOut();
         location.replace("./index.html");
     } catch {
         report("Sign-out could not be completed. Please try again.");
@@ -157,13 +214,27 @@ logout.addEventListener("click", async () => {
     }
 });
 
+google.addEventListener("click", async () => {
+    google.disabled = true;
+    try {
+        await signIn();
+    } catch {
+        report("Google sign-in could not be started. Please try again.");
+        google.disabled = false;
+    }
+});
+
 connectNavigation(report);
 if (client) {
-    client.auth.onAuthStateChange((_event, session) => {
-        // Start the profile query after the auth callback releases its lock.
-        setTimeout(() => openProfile(session?.user), 0);
+    let authRevision = 0;
+    subscribeToSession(({ user }) => {
+        ++authRevision;
+        setTimeout(() => openProfile(user), 0);
     });
-    google.addEventListener("click", () => signIn().catch(() => report("Google sign-in could not be started.")));
+    const initialRevision = authRevision;
+    getCurrentUser().then(user => {
+        if (initialRevision === authRevision) return openProfile(user);
+    }).catch(() => report("Your session could not be loaded. Refresh to retry."));
 } else {
     report("Account settings are available when VolunTree is connected to Supabase.");
 }

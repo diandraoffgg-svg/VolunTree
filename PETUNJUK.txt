@@ -1,0 +1,30 @@
+Integrasi profil VolunTree — Stage 29.11
+
+Pemasangan
+1. Ekstrak isi ZIP ke folder utama proyek VolunTree, tempat folder html dan js berada.
+2. Izinkan penggabungan folder dan penggantian empat file yang sama namanya.
+3. Jalankan melalui Live Server, buka html/profile.html, lalu tekan Ctrl+F5.
+4. Login Google, ubah nama/foto, simpan, lalu muat ulang untuk memeriksa hasilnya.
+
+File dalam pembaruan
+html/profile.html — batas foto 2 MiB dan validasi nama minimal dua karakter.
+js/profile.js — UI memakai services profil, autentikasi, dan avatar privat proyek.
+js/data.js — login Google melalui auth.service.js dan ikon navbar memakai avatar privat.
+js/core/config.js — alamat beranda menjadi html/index.html sesuai struktur ZIP proyek.
+js/services/profile-ui.service.js — tambahan pembacaan/penyimpanan bio pada kolom yang tersedia.
+
+Nama menggunakan getMyProfile/updateMyProfile dari service asli.
+Foto menggunakan getMyAvatar/uploadAvatar dari service asli, bucket avatars privat.
+Email dibaca otomatis dari identitas login Google dan hanya ditampilkan sebagai readonly.
+Bio hanya dapat diedit jika kolom profiles.bio tersedia dan dapat dibaca melalui RLS.
+Jika kolom tersebut tidak tersedia, UI memberi pesan dan menonaktifkan kolom bio.
+Kegagalan bio tidak menghalangi pemuatan identitas profil.
+Penyimpanan nama, bio, dan foto berlangsung sebagai operasi terpisah. Jika sebagian gagal,
+pesan menjelaskan operasi yang telah berhasil. Muat ulang sebelum mengulang permintaan.
+
+Verifikasi
+Lulus pengujian DOM dengan simulasi Supabase untuk pemuatan profil, email Google,
+simpan nama/bio, sinkronisasi navbar, upload avatar, kegagalan parsial, kolom bio
+absen, dan tujuan login Google. Sintaks JavaScript telah diperiksa.
+Pengujian OAuth Google dan database Supabase aktual belum dilakukan dalam lingkungan ini.
+Pengujian browser visual belum dapat dijalankan karena executable browser tidak tersedia.

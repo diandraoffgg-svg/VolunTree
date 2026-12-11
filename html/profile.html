@@ -69,7 +69,7 @@
                 <span id="portrait" aria-hidden="true">V</span>
                 <button id="upload" aria-describedby="photo-note" type="button" class="btn btn-outline" disabled>Upload photo</button>
                 <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" hidden>
-                <small id="photo-note">JPG, PNG or WebP · Up to 5 MB</small>
+                <small id="photo-note">JPG, PNG or WebP · Up to 2 MiB</small>
                 <h2 id="profile-name">Community profile</h2>
                 <p id="profile-bio"></p>
             </header>
@@ -77,7 +77,7 @@
                 <fieldset id="fields" disabled>
                     <legend>Profile details</legend>
                     <label for="name">Display name</label>
-                    <input id="name" name="name" autocomplete="nickname" maxlength="80" required>
+                    <input id="name" name="name" autocomplete="nickname" minlength="2" maxlength="80" required>
                     <label for="email">Google email</label>
                     <input id="email" type="email" readonly aria-describedby="email-note">
                     <small id="email-note">From your sign-in account. Only visible to you.</small>
