@@ -1,3 +1,4 @@
+import { t, locale } from "./i18n.js";
 // Featured volunteer carousel
 (() => {
   const track = document.getElementById('volunteer-card-track');
@@ -28,7 +29,7 @@
   }
   function dateLabel(value) {
     const date = new Date(value || 'invalid');
-    return Number.isNaN(date.getTime()) ? 'Date to be announced' : date.toLocaleDateString('en-GB', {
+    return Number.isNaN(date.getTime()) ? t('Date to be announced') : date.toLocaleDateString(locale, {
       day: 'numeric',
       month: 'long',
       year: 'numeric',
@@ -64,7 +65,7 @@
                 </li>
               </ul>
               <a class="volunteer-learn-more">
-                Learn more ↗
+                ${t("Learn more ↗")}
               </a>
             </footer>
           </section>
@@ -72,17 +73,17 @@
     `;
     const img = card.querySelector('img');
     img.src = imageURL(item.image_url);
-    img.alt = item.title || 'Volunteer opportunity';
+    img.alt = item.title || t('Volunteer opportunity');
     img.addEventListener('error', () => {
       img.src = fallback;
     }, {
       once: true
     });
     const set = (selector, value) => card.querySelector(selector).textContent = value;
-    set('.volunteer-card-title', item.title || 'Volunteer opportunity');
-    set('.volunteer-card-description', item.description || 'More information coming soon.');
-    set('.volunteer-scope-label', (scope === 'local' ? 'Local' : 'Global') + (demo ? ' · Sample' : ''));
-    set('.volunteer-location', item.location || 'Location to be announced');
+    set('.volunteer-card-title', item.title || t('Volunteer opportunity'));
+    set('.volunteer-card-description', item.description || t('More information coming soon.'));
+    set('.volunteer-scope-label', (scope === 'local' ? t('Local') : 'Global') + (demo ? t(' · Sample') : ''));
+    set('.volunteer-location', item.location || t('Location to be announced'));
     set('.volunteer-date', dateLabel(item.start_date));
     card.querySelector('.volunteer-learn-more').href = './opportunity.html?' + new URLSearchParams({ id: item.id });
     return card;
@@ -127,7 +128,7 @@
     if (!cards.length) {
       const empty = document.createElement('li');
       empty.className = 'volunteer-empty-state';
-      empty.textContent = 'No featured opportunities available yet.';
+      empty.textContent = t('No featured opportunities available yet.');
       track.append(empty);
     } else {
       track.append(...cards);
@@ -135,7 +136,7 @@
         const dot = document.createElement('button');
         dot.type = 'button';
         dot.className = 'pagination-button';
-        dot.setAttribute('aria-label', `Show opportunity ${i + 1}`);
+        dot.setAttribute('aria-label', `${t("Show opportunity")} ${i + 1}`);
         dot.onclick = () => select(i);
         dots.append(dot);
       });

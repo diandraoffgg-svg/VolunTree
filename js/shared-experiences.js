@@ -1,3 +1,4 @@
+import { t } from "./i18n.js";
 // Shared experiences carousel
 (() => {
   const track = document.getElementById('experience-track');
@@ -7,7 +8,7 @@
   if (!track || !prev || !next || !counter) return;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let demo = true;
-  let data = [['Alya Rahma', 'Volunteering taught me that even the smallest actions can create a meaningful impact. I also met amazing people who share the same passion.'], ['Dimas Pratama', 'I was nervous at first, but everyone welcomed me. Helping others showed me what we can accomplish together.'], ['Nadia Safira', 'Teaching children was an unforgettable experience. Their enthusiasm reminded me that learning goes both ways.'], ['Rafi Fadlan', 'Spending time at an animal shelter helped me become more responsible, patient, and compassionate.'], ['Sarah Amelia', 'You don’t need to have everything figured out to start volunteering. Just take that first step.']].map(([author_name, content]) => ({
+  let data = [['Alya Rahma', t('Volunteering taught me that even the smallest actions can create a meaningful impact. I also met amazing people who share the same passion.')], ['Dimas Pratama', t('I was nervous at first, but everyone welcomed me. Helping others showed me what we can accomplish together.')], ['Nadia Safira', t('Teaching children was an unforgettable experience. Their enthusiasm reminded me that learning goes both ways.')], ['Rafi Fadlan', t('Spending time at an animal shelter helped me become more responsible, patient, and compassionate.')], ['Sarah Amelia', t('You don’t need to have everything figured out to start volunteering. Just take that first step.')]].map(([author_name, content]) => ({
     author_name,
     content
   }));
@@ -61,7 +62,7 @@
     const card = document.createElement('li');
     card.className = 'experience-card';
     card.innerHTML = '<header class="experience-profile"><figure class="experience-avatar"></figure><section class="experience-profile-info"><h3 class="experience-name"></h3><p class="experience-role"></p></section></header><span class="experience-quote" aria-hidden="true">“</span><blockquote class="experience-text"></blockquote>';
-    const name = String(item.author_name || 'Volunteer');
+    const name = String(item.author_name || t('Volunteer'));
     const avatar = card.querySelector('.experience-avatar');
     avatar.textContent = name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map(word => word[0].toUpperCase()).join('') || 'V';
     const heading = card.querySelector('.experience-name');
@@ -73,7 +74,7 @@
     } else {
       heading.textContent = name;
     }
-    card.querySelector('.experience-role').textContent = demo ? 'Sample experience' : [name, item.role].filter(Boolean).join(' · ');
+    card.querySelector('.experience-role').textContent = demo ? t('Sample experience') : [name, item.role].filter(Boolean).join(' · ');
     card.querySelector('.experience-text').textContent = item.content || '';
     if (item.avatar_url) {
       try {
@@ -106,7 +107,7 @@
     if (!cards.length) {
       const empty = document.createElement('li');
       empty.className = 'experience-empty';
-      empty.textContent = 'No shared experiences yet. Share your story!';
+      empty.textContent = t('No shared experiences yet. Share your story!');
       track.append(empty);
     }
     prev.disabled = next.disabled = cards.length <= 1;

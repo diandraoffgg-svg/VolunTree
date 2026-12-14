@@ -1,3 +1,4 @@
+import { t } from "./i18n.js";
 // Both pages use the existing project client. A missing client enables a labeled local preview.
 let client = null;
 try {
@@ -11,11 +12,11 @@ try {
 export { client };
 
 export const categories = [
-    ["environment", "Environment & Sustainability"],
-    ["education", "Education & Mentoring"],
-    ["health", "Health & Wellbeing"],
-    ["animals", "Animal Welfare"],
-    ["humanitarian", "Humanitarian Aid"]
+    ["environment", t("Environment & Sustainability")],
+    ["education", t("Education & Mentoring")],
+    ["health", t("Health & Wellbeing")],
+    ["animals", t("Animal Welfare")],
+    ["humanitarian", t("Humanitarian Aid")]
 ].map(([slug, name_en]) => ({ id: slug, slug, name_en }));
 
 export function scopeOf(value) {
@@ -91,7 +92,7 @@ export function connectNavigation(report) {
         for (const button of [sign, register]) {
             if (!button) continue;
             button.disabled = true;
-            button.title = "Sign-in is available when Supabase is connected.";
+            button.title = t("Sign-in is available when Supabase is connected.");
         }
         return;
     }
@@ -101,7 +102,7 @@ export function connectNavigation(report) {
     let revision = 0;
 
     function paint(name, source) {
-        avatar.textContent = (name || "Volunteer").trim().split(/\s+/).slice(0, 2)
+        avatar.textContent = (name || t("Volunteer")).trim().split(/\s+/).slice(0, 2)
             .map(word => Array.from(word)[0]).join("").toUpperCase();
         if (!source) return;
         const image = new Image();
@@ -149,6 +150,18 @@ export function connectNavigation(report) {
         }
     });
     for (const button of [sign, register]) {
-        button?.addEventListener("click", () => signIn().catch(() => report("Google sign-in could not be started.")));
+        button?.addEventListener("click", () => signIn().catch(() => report(t("Google sign-in could not be started."))));
     }
+}
+
+export function categoryLabel(category) {
+    return (document.documentElement.lang === 'id' && category?.name_id) || category?.name_en;
+}
+
+export function optionLabel(value) {
+    const labels = {
+        local: t('Local'), global: 'Global', free: t('Free'), fully_funded: t('Fully funded'),
+        partially_funded: t('Partially funded'), offline: t('In person'), online: t('Online'), hybrid: t('Hybrid')
+    };
+    return labels[value] || value?.replaceAll('_', ' ') || '';
 }

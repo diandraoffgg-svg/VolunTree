@@ -1,3 +1,4 @@
+import { t, isIndonesian } from "./i18n.js";
 import { causes, questions, scoreAnswers, validAnswers, volunteerLink } from "./quiz-model.js";
 
 const byId = id => document.getElementById(id);
@@ -49,19 +50,19 @@ function updateRanks() {
     for (const input of byId("quiz-options").querySelectorAll("input")) {
         const position = answers.category.indexOf(input.value);
         input.checked = position >= 0;
-        input.closest("label").querySelector(".option-rank").textContent = position >= 0 ? `Choice ${position + 1}` : "";
+        input.closest("label").querySelector(".option-rank").textContent = position >= 0 ? `${t("Choice")} ${position + 1}` : "";
     }
 }
 
 function renderQuestion(focus = false) {
     const question = questions[step];
-    byId("step-label").textContent = `Question ${step + 1} of 5`;
+    byId("step-label").textContent = isIndonesian ? `Pertanyaan ${step + 1} dari 5` : `Question ${step + 1} of 5`;
     byId("quiz-progress").value = step + 1;
     byId("question-title").textContent = question.title;
     byId("question-hint").textContent = question.hint;
     byId("answer-status").textContent = "";
     byId("previous-question").disabled = step === 0;
-    byId("next-question").textContent = step === 4 ? "See my match" : "Continue";
+    byId("next-question").textContent = step === 4 ? t("See my match") : t("Continue");
     const options = question.options.map(([value, title, description], index) => {
         const item = node("li");
         const label = node("label", undefined, "quiz-option");
@@ -80,7 +81,7 @@ function renderQuestion(focus = false) {
             if (step === 0) {
                 if (input.checked && answers.category.length === 3) {
                     input.checked = false;
-                    byId("answer-status").textContent = "Choose up to three causes. Remove a choice to try another.";
+                    byId("answer-status").textContent = t("Choose up to three causes. Remove a choice to try another.");
                     return;
                 }
                 answers.category = input.checked ? [...answers.category, value] : answers.category.filter(slug => slug !== value);
@@ -123,11 +124,11 @@ function renderResult(focus = true) {
         item.append(swatch, node("span", cause.name), node("strong", `${scores[cause.slug]}%`));
         return item;
     }));
-    const labels = { scope: "Scope", age: "Age eligibility", funding: "Funding", participation: "Event type" };
-    const summary = { local: "Local", global: "Global", teen: "Teenager friendly", adult: "Adult only", free: "Free", fully_funded: "Fully funded", partially_funded: "Partially funded", offline: "In person", online: "Online", hybrid: "Hybrid" };
-    const terms = [node("dt", "Top volunteer category"), node("dd", winner.name)];
+    const labels = { scope: t("Scope"), age: t("Age eligibility"), funding: t("Funding"), participation: t("Event type") };
+    const summary = { local: t("Local"), global: "Global", teen: t("Teenager friendly"), adult: t("Adult only"), free: t("Free"), fully_funded: t("Fully funded"), partially_funded: t("Partially funded"), offline: t("In person"), online: t("Online"), hybrid: t("Hybrid") };
+    const terms = [node("dt", t("Top volunteer category")), node("dd", winner.name)];
     for (const question of questions.slice(1)) {
-        terms.push(node("dt", labels[question.key]), node("dd", summary[answers[question.key]] || "Open to all"));
+        terms.push(node("dt", labels[question.key]), node("dd", summary[answers[question.key]] || t("Open to all")));
     }
     byId("quiz-preferences").replaceChildren(...terms);
     byId("quiz-opportunities").href = volunteerLink(answers);
@@ -145,23 +146,23 @@ function saveMessage(message) {
 async function saveResult() {
     if (!complete || saving) return;
     if (serviceState !== "ready") {
-        saveMessage(serviceState === "loading" ? "Your result is ready. Connecting to your account…" : "Your recommendations work here. Account saving is temporarily unavailable.");
+        saveMessage(serviceState === "loading" ? t("Your result is ready. Connecting to your account…") : t("Your recommendations work here. Account saving is temporarily unavailable."));
         return;
     }
     const saveButton = byId("save-quiz");
     saveButton.hidden = true;
     if (!account) {
-        saveMessage("Your result is ready. Sign in to save it to your account. Return to this quiz after signing in to keep this result.");
-        saveButton.textContent = "Sign in to save my result";
+        saveMessage(t("Your result is ready. Sign in to save it to your account. Return to this quiz after signing in to keep this result."));
+        saveButton.textContent = t("Sign in to save my result");
         saveButton.hidden = false;
         return;
     }
     if (savedFor.includes(account.id)) {
-        saveMessage("Your category result is saved to your account. Your other preferences are included in the search link above.");
+        saveMessage(t("Your category result is saved to your account. Your other preferences are included in the search link above."));
         return;
     }
     if (attemptedFor.includes(account.id)) {
-        saveMessage("We could not confirm the previous save. Your result and search link are still available.");
+        saveMessage(t("We could not confirm the previous save. Your result and search link are still available."));
         return;
     }
     const version = revision;
@@ -171,7 +172,7 @@ async function saveResult() {
     byId("retake-quiz").disabled = true;
     attemptedFor.push(userId);
     remember();
-    saveMessage("Saving your category result…");
+    saveMessage(t("Saving your category result…"));
     try {
         const result = await quizService.saveQuizResult(quizService.calculateQuizResult(scores));
         if (result.user_id === userId) {
@@ -179,10 +180,10 @@ async function saveResult() {
             remember();
         }
         if (version === revision && account?.id === userId) {
-            saveMessage(result.user_id === userId ? "Your category result is saved to your account. Your other preferences are included in the search link above." : "Your account changed. Reopen the quiz to check your saved result.");
+            saveMessage(result.user_id === userId ? t("Your category result is saved to your account. Your other preferences are included in the search link above.") : t("Your account changed. Reopen the quiz to check your saved result."));
         }
     } catch {
-        if (version === revision) saveMessage("We could not confirm that your result was saved. Your recommendations are ready to explore.");
+        if (version === revision) saveMessage(t("We could not confirm that your result was saved. Your recommendations are ready to explore."));
     } finally {
         saving = false;
         byId("retake-quiz").disabled = false;
@@ -193,7 +194,7 @@ form.addEventListener("submit", event => {
     event.preventDefault();
     const answered = step === 0 ? answers.category.length > 0 : Object.hasOwn(answers, questions[step].key);
     if (!answered) {
-        byId("answer-status").textContent = "Choose an answer that feels right for you before continuing.";
+        byId("answer-status").textContent = t("Choose an answer that feels right for you before continuing.");
         byId("quiz-options").querySelector("input").focus();
         return;
     }
@@ -203,7 +204,7 @@ form.addEventListener("submit", event => {
     } else {
         complete = true;
         renderResult();
-        saveMessage("Your result is ready. Checking whether it can be saved to your account…");
+        saveMessage(t("Your result is ready. Checking whether it can be saved to your account…"));
         saveResult();
     }
     remember();
@@ -239,7 +240,7 @@ byId("save-quiz").addEventListener("click", async () => {
         if (!account) await authService.signInWithGoogle();
         else await saveResult();
     } catch {
-        saveMessage("Sign-in could not be started. Please try again.");
+        saveMessage(t("Sign-in could not be started. Please try again."));
     } finally {
         button.disabled = false;
     }
@@ -270,5 +271,5 @@ Promise.all([
     await saveResult();
 }).catch(() => {
     serviceState = "unavailable";
-    saveMessage("Your recommendations work here. Account saving is temporarily unavailable.");
+    saveMessage(t("Your recommendations work here. Account saving is temporarily unavailable."));
 });

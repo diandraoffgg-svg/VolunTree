@@ -1,3 +1,4 @@
+import { t } from "./i18n.js";
 import { client, connectNavigation } from "./data.js";
 
 export function prepareForm(form) {
@@ -5,7 +6,7 @@ export function prepareForm(form) {
     const announce = message => { status.textContent = message; };
     connectNavigation(announce);
     // Give users feedback even when the existing client or its CDN is unavailable.
-    if (!client) announce("The form service is unavailable. Please try again later.");
+    if (!client) announce(t("The form service is unavailable. Please try again later."));
     form.addEventListener("submit", event => event.preventDefault());
     return announce;
 }
@@ -36,8 +37,8 @@ export function confirmSubmission(form, title, message, href, label) {
 }
 
 export function failureMessage(error) {
-    if (error?.code === "PGRST202") return "The form service still needs its database setup.";
-    if (error?.code === "42501") return "Your session does not have permission. Sign in and try again.";
+    if (error?.code === "PGRST202") return t("The form service still needs its database setup.");
+    if (error?.code === "42501") return t("Your session does not have permission. Sign in and try again.");
     if (error?.code === "P0001") return error.message;
-    return "We couldn’t confirm delivery. Your entries are still here. Please try again.";
+    return t("We couldn’t confirm delivery. Your entries are still here. Please try again.");
 }

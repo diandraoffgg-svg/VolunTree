@@ -1,4 +1,5 @@
-import { client, connectNavigation, signIn, scopeOf } from "./data.js";
+import { t } from "./i18n.js";
+import { optionLabel, client, connectNavigation, signIn, scopeOf } from "./data.js";
 
 const list = document.getElementById("saved");
 const status = document.getElementById("message");
@@ -14,15 +15,15 @@ function offer(label, handler) {
     action.onclick = async () => {
         action.disabled = true;
         try { await handler(); }
-        catch { announce("This action could not be completed. Please try again."); }
+        catch { announce(t("This action could not be completed. Please try again.")); }
         finally { action.disabled = false; }
     };
 }
 
 function countSaved() {
     const count = list.childElementCount;
-    announce(count ? count + (count === 1 ? " saved opportunity" : " saved opportunities")
-        : "No bookmarks yet. Use the bookmark icon on a directory card to save it here.");
+    announce(count ? count + (count === 1 ? t(" saved opportunity") : t(" saved opportunities"))
+        : t("No bookmarks yet. Use the bookmark icon on a directory card to save it here."));
 }
 
 function card(item, owner, revision) {
@@ -42,11 +43,11 @@ function card(item, owner, revision) {
     photo.src = item.image_url || fallback;
     const meta = document.createElement("p");
     const scope = scopeOf(item.scope);
-    meta.textContent = [scope && scope[0].toUpperCase() + scope.slice(1), item.location].filter(Boolean).join(" · ");
+    meta.textContent = [optionLabel(scope), item.location].filter(Boolean).join(" · ");
     const remove = document.createElement("button");
     remove.type = "button";
-    remove.textContent = "Remove bookmark";
-    remove.setAttribute("aria-label", "Remove bookmark for " + item.title);
+    remove.textContent = t("Remove bookmark");
+    remove.setAttribute("aria-label", t("Remove bookmark for ") + item.title);
     remove.addEventListener("click", async () => {
         remove.disabled = true;
         try {
@@ -59,7 +60,7 @@ function card(item, owner, revision) {
             countSaved();
             (focusTarget?.querySelector("a") || document.querySelector(".saved-heading a")).focus();
         } catch {
-            if (revision === version) announce("The bookmark could not be removed. Please try again.");
+            if (revision === version) announce(t("The bookmark could not be removed. Please try again."));
         } finally { remove.disabled = false; }
     });
     article.append(photo, heading, meta, remove);
@@ -72,11 +73,11 @@ async function load(owner) {
     list.replaceChildren();
     action.hidden = true;
     if (!owner) {
-        announce("Sign in to see the opportunities you’ve saved.");
-        offer("Sign in with Google", signIn);
+        announce(t("Sign in to see the opportunities you’ve saved."));
+        offer(t("Sign in with Google"), signIn);
         return;
     }
-    announce("Loading bookmarks…");
+    announce(t("Loading bookmarks…"));
     try {
         const cards = document.createDocumentFragment();
         const size = 200;
@@ -95,8 +96,8 @@ async function load(owner) {
         countSaved();
     } catch {
         if (revision !== version) return;
-        announce("Your bookmarks could not be loaded.");
-        offer("Try again", () => load(owner));
+        announce(t("Your bookmarks could not be loaded."));
+        offer(t("Try again"), () => load(owner));
     }
 }
 
@@ -115,5 +116,5 @@ if (client) {
         if (event.persisted && account !== undefined) load(account);
     });
 } else {
-    announce("Connect the project’s Supabase client to view saved opportunities.");
+    announce(t("Connect the project’s Supabase client to view saved opportunities."));
 }

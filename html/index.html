@@ -3,25 +3,26 @@
 
 <head>
     <meta charset="UTF-8">
+    <script src="../js/appearance.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Discover meaningful volunteering opportunities and grow your positive impact with VolunTree.">
 
     <title>VolunTree | Grow Your Impact</title>
 
-    <link rel="icon" href="../assets/icons/icon.png">
+    <link rel="icon" href="../assets/brand.webp">
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+
 
     <link rel="stylesheet" href="../css/voluntree-utilities.css">
 
     <link rel="stylesheet" href="../css/style.css">
 
+    <link rel="stylesheet" href="../css/theme.css">
+    <script type="module" src="../js/preferences.js"></script>
     <script src="../js/main.js" defer></script>
 
-    <script src="../js/shared-experiences.js" defer></script>
+    <script type="module" src="../js/shared-experiences.js"></script>
     <script type="module" src="../js/home-data.js"></script>
     <script type="module" src="../js/voluntree-motion.js"></script>
 </head>
@@ -34,10 +35,10 @@
         <nav class="navbar" aria-label="Main navigation">
 
             <a href="#home" class="brand">
-                <img src="../assets/logos/logo.png" alt="VolunTree">
+                <img src="../assets/brand.webp" alt="VolunTree">
             </a>
 
-            <ul class="nav-links">
+            <ul class="nav-links" id="nav-list">
                 <li><a href="#home" class="nav-active" aria-current="page">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="./volunteers.html">Search</a></li>
@@ -48,6 +49,9 @@
             </ul>
 
             <ul class="nav-actions">
+                <li><button type="button" data-language-button aria-label="Switch to Indonesian">ID</button></li>
+                <li><button type="button" data-theme-button aria-label="Dark mode"><span aria-hidden="true">☾</span></button></li>
+                <li><button type="button" data-menu aria-expanded="false" aria-controls="nav-list" aria-label="Open menu"><span aria-hidden="true">☰</span></button></li>
                 <li data-account hidden><a href="./profile.html" class="account-avatar" aria-label="Open my profile" title="My profile">P</a></li>
                 <li>
                     <button type="button" class="btn btn-outline" data-auth>
@@ -651,7 +655,7 @@
                 <!-- Footer logo -->
                 <a href="#home" class="footer-logo">
 
-                    <img src="../assets/icons/icon.png"
+                    <img src="../assets/brand.webp"
                          alt="VolunTree"
                          loading="lazy">
                 </a>
@@ -881,7 +885,7 @@
                     <path d="M3 12h18"/>
                 </svg>
 
-                English · Indonesia
+                English
             </span>
         </section>
     </footer>

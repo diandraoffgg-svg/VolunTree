@@ -3,7 +3,7 @@ const desktop = matchMedia("(hover: hover) and (pointer: fine)");
 const scripts = new Map();
 const lightDevice = () => !desktop.matches || navigator.connection?.saveData ||
     (navigator.deviceMemory > 0 && navigator.deviceMemory <= 2);
-const release = "https://cdn.jsdelivr.net/npm/";
+const release = "../js/vendor/";
 let revision = 0;
 let dispose = () => {};
 

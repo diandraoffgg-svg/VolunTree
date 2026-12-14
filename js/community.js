@@ -1,4 +1,5 @@
-import { categories as defaultCategories, client, connectNavigation, readCategories } from "./data.js";
+import { t, locale } from "./i18n.js";
+import { categoryLabel, categories as defaultCategories, client, connectNavigation, readCategories } from "./data.js";
 import { showPhoto } from "./story-media.js";
 
 const byId = id => document.getElementById(id);
@@ -39,21 +40,21 @@ function meta(post) {
         portrait.src = author.avatar;
         byline.append(portrait);
     }
-    byline.append(author?.display_name || "Community member");
+    byline.append(author?.display_name || t("Community member"));
     row.append(byline);
     const date = new Date(post.created_at);
     if (!Number.isNaN(date.getTime())) {
-        const time = element("time", date.toLocaleDateString("en", { dateStyle: "medium" }));
+        const time = element("time", date.toLocaleDateString(locale, { dateStyle: "medium" }));
         time.dateTime = post.created_at;
         row.append(time);
     }
     const tag = post.volunteer_categories;
     if (tag) {
-        const badge = element("span", tag.name_en, "story-tag");
+        const badge = element("span", categoryLabel(tag), "story-tag");
         badge.dataset.category = tag.slug;
         row.append(badge);
     }
-    row.append(element("span", post.post_type === "tips" ? "Tips" : "Experience"));
+    row.append(element("span", post.post_type === "tips" ? "Tips" : t("Experience")));
     return row;
 }
 
@@ -80,9 +81,9 @@ function row(post) {
     const title = element("a", post.title);
     title.href = route({ id: post.id });
     heading.append(title);
-    const read = element("a", "Read more →", "story-link");
+    const read = element("a", t("Read more →"), "story-link");
     read.href = title.href;
-    read.setAttribute("aria-label", "Read more about " + post.title);
+    read.setAttribute("aria-label", t("Read more about ") + post.title);
     header.append(heading, meta(post), element("p", post.content, "excerpt"), read);
     article.append(photo, header);
     item.append(article);
@@ -125,7 +126,7 @@ byId("back-to-stories").hidden = !storyId;
 byId("back-to-stories").href = route({});
 let more = byId("more-stories");
 if (!more) {
-    more = element("button", "Load more stories", "ink-button");
+    more = element("button", t("Load more stories"), "ink-button");
     more.id = "more-stories";
     more.type = "button";
     more.hidden = true;
@@ -138,10 +139,10 @@ more.addEventListener("click", load);
 byId("retry").addEventListener("click", load);
 
 function categoryLinks(rows) {
-    links("category-links", "category", [["", "All categories"], ...rows.map(c => [c.slug, c.name_en])]);
+    links("category-links", "category", [["", t("All categories")], ...rows.map(c => [c.slug, categoryLabel(c)])]);
 }
 categoryLinks(defaultCategories);
-links("type-links", "type", [["", "All posts"], ["experience", "Experiences"], ["tips", "Tips"]]);
+links("type-links", "type", [["", t("All posts")], ["experience", t("Experiences")], ["tips", "Tips"]]);
 if (client) readCategories().then(categoryLinks).catch(() => {
     // The project's five built-in category links remain available.
 });
@@ -171,13 +172,13 @@ async function load() {
     byId("retry").hidden = true;
     try {
         if (!client) {
-            announce("Connect VolunTree’s Supabase client to read community stories.");
+            announce(t("Connect VolunTree’s Supabase client to read community stories."));
             return;
         }
         const api = await import("./experience.js");
         if (storyId) {
             const post = await api.getExperienceById(storyId);
-            if (!post) return announce("This story is unavailable.");
+            if (!post) return announce(t("This story is unavailable."));
             reader(post);
             announce("");
             return;
@@ -189,7 +190,7 @@ async function load() {
         do {
             const page = await readPage(api, query ? 48 : 12);
             const matches = page.posts.filter(post => !seen.has(post.id) &&
-                [post.title, post.content, post.volunteer_categories?.name_en]
+                [post.title, post.content, categoryLabel(post.volunteer_categories)]
                     .join(" ").toLowerCase().includes(needle));
             byId("stories").append(...matches.map(row));
             matches.forEach(post => seen.add(post.id));
@@ -198,10 +199,10 @@ async function load() {
             added = matches.length;
         } while (!added && hasMore);
         more.hidden = !hasMore;
-        announce(seen.size ? "" : (query || category || type) ? "No matching stories." : "No stories have been published yet.");
+        announce(seen.size ? "" : (query || category || type) ? t("No matching stories.") : t("No stories have been published yet."));
     } catch (error) {
         console.error("VolunTree community load failed", error);
-        announce("Stories could not be loaded. Please try again.");
+        announce(t("Stories could not be loaded. Please try again."));
         more.hidden = true;
         byId("retry").hidden = false;
     } finally {

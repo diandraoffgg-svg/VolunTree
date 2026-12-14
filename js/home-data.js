@@ -1,4 +1,5 @@
-import { client, connectNavigation, readOpportunities } from "./data.js";
+import { t } from "./i18n.js";
+import { categoryLabel, client, connectNavigation, readOpportunities } from "./data.js";
 import "./featured-volunteers.js";
 
 const notice = document.querySelector("#home-status");
@@ -11,20 +12,20 @@ connectNavigation(report);
 
 async function loadFeatured() {
     if (typeof window.setFeaturedOpportunities !== "function") {
-        report("The featured carousel controls could not be found.");
+        report(t("The featured carousel controls could not be found."));
         return;
     }
     try {
         const items = await readOpportunities();
         window.setFeaturedOpportunities(items, !client);
-        report(client ? "" : "Sample preview · Supabase is not connected.");
+        report(client ? "" : t("Sample preview · Supabase is not connected."));
     } catch (error) {
         console.error("VolunTree featured opportunities", error);
-        report("Could not load featured opportunities" + (error.code ? " (" + error.code + ")" : "") + ". ");
+        report(t("Could not load featured opportunities") + (error.code ? " (" + error.code + ")" : "") + ". ");
         if (notice) {
             const retry = document.createElement("button");
             retry.type = "button";
-            retry.textContent = "Try again";
+            retry.textContent = t("Try again");
             retry.onclick = () => { retry.disabled = true; loadFeatured(); };
             notice.append(retry);
         }
@@ -40,18 +41,18 @@ async function loadStories() {
         const { getExperiencePage } = await import("./experience.js");
         const page = await getExperiencePage({ offset, size: 6 });
         const stories = page.posts.filter(post => !seen.has(post.id)).map(post => ({
-            ...post, author_name: post.story_author?.display_name, avatar_url: post.story_author?.avatar, role: post.volunteer_categories?.name_en
+            ...post, author_name: post.story_author?.display_name, avatar_url: post.story_author?.avatar, role: categoryLabel(post.volunteer_categories)
         }));
         if (offset === 0) window.setSharedExperiences(stories);
         else window.appendSharedExperiences(stories);
         stories.forEach(post => seen.add(post.id));
         offset += page.posts.length;
         storyStatus.textContent = "";
-        more.textContent = "Load more stories";
+        more.textContent = t("Load more stories");
         more.hidden = !page.more;
     } catch {
-        storyStatus.textContent = "Community stories could not be loaded.";
-        more.textContent = "Try again";
+        storyStatus.textContent = t("Community stories could not be loaded.");
+        more.textContent = t("Try again");
         more.hidden = false;
     } finally {
         more.disabled = false;

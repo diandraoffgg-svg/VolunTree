@@ -1,4 +1,5 @@
-import { client, connectNavigation, readCategories, readOpportunities, scopeOf, signIn } from "./data.js";
+import { t, locale } from "./i18n.js";
+import { categoryLabel, optionLabel, client, connectNavigation, readCategories, readOpportunities, scopeOf, signIn } from "./data.js";
 
 const byId = id => document.getElementById(id);
 const list = byId("results");
@@ -10,8 +11,8 @@ const retry = byId("recover");
 const status = byId("status");
 const template = byId("card-template");
 const fallback = "../assets/images/illustrations/angelica-hasbon-Kyy4lnV2Kk4-unsplash.jpg";
-const dateFormat = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" });
-const collator = new Intl.Collator("en", { sensitivity: "base" });
+const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
+const collator = new Intl.Collator(locale, { sensitivity: "base" });
 
 let records = [];
 const cards = new WeakMap();
@@ -49,11 +50,11 @@ function addTag(list, label, className) {
 
 function updateBookmark(button, item) {
     const active = saved.has(item.id);
-    const label = active ? "Remove bookmark for" : "Bookmark";
+    const label = active ? t("Remove bookmark for") : t("Bookmark");
     button.setAttribute("aria-pressed", String(active));
     button.setAttribute("aria-label", label + " " + item.title);
     button.disabled = !client || pending.has(item.id) || Boolean(user && !bookmarksReady);
-    button.title = client ? label + " " + item.title : "Bookmarks require a connected account";
+    button.title = client ? label + " " + item.title : t("Bookmarks require a connected account");
 }
 
 function createCard(item) {
@@ -67,27 +68,27 @@ function createCard(item) {
     link.textContent = item.title;
     find("h2").append(link);
     find(".description").textContent = item.description;
-    find(".location").textContent = item.location || item.country_code || "Location to be announced";
+    find(".location").textContent = item.location || item.country_code || t("Location to be announced");
 
     const date = new Date(item.start_date || NaN);
-    find(".date").textContent = Number.isNaN(date.getTime()) ? "Date to be announced" : dateFormat.format(date);
+    find(".date").textContent = Number.isNaN(date.getTime()) ? t("Date to be announced") : dateFormat.format(date);
 
     const age = find(".age-label");
     const group = eligibility(item);
     const bounds = [
-        item.min_age != null ? "Minimum age " + item.min_age : "",
-        item.max_age != null ? "Maximum age " + item.max_age : ""
+        item.min_age != null ? t("Minimum age ") + item.min_age : "",
+        item.max_age != null ? t("Maximum age ") + item.max_age : ""
     ].filter(Boolean).join(", ");
-    age.textContent = group === "teen" ? "Teenager friendly" : group === "adult" ? "Adult only" : bounds;
+    age.textContent = group === "teen" ? t("Teenager friendly") : group === "adult" ? t("Adult only") : bounds;
     age.hidden = !age.textContent;
     age.title = bounds;
 
     const tags = find(".tags");
     const category = categories.get(item.category_id);
     const scope = scopeOf(item.scope);
-    addTag(tags, category?.name_en, category?.slug);
-    addTag(tags, item.funding_type?.replaceAll("_", " ").replace(/^./, c => c.toUpperCase()), "funding");
-    addTag(tags, scope?.replace(/^./, c => c.toUpperCase()), scope);
+    addTag(tags, categoryLabel(category), category?.slug);
+    addTag(tags, optionLabel(item.funding_type), "funding");
+    addTag(tags, optionLabel(scope), scope);
 
     const button = find(".bookmark");
     button.dataset.id = item.id;
@@ -143,16 +144,16 @@ function render() {
     list.scrollLeft = 0;
     byId("open-filter").querySelector("span").textContent = filters.size ? "Filter (" + filters.size + ")" : "Filter";
     retry.hidden = results.length > 0 || (!query && !filters.size);
-    retry.textContent = "Clear search and filters";
-    const count = results.length + (results.length === 1 ? " opportunity" : " opportunities");
-    const message = results.length ? count : "No matching opportunities.";
+    retry.textContent = t("Clear search and filters");
+    const count = results.length + (results.length === 1 ? t(" opportunity") : t(" opportunities"));
+    const message = results.length ? count : t("No matching opportunities.");
     if (categoryError) {
         failed = true;
         retry.hidden = false;
-        retry.textContent = "Retry categories";
-        announce(message + " Category labels could not be loaded.");
+        retry.textContent = t("Retry categories");
+        announce(message + t(" Category labels could not be loaded."));
     } else {
-        announce(client ? message : "Sample preview · " + message);
+        announce(client ? message : t("Sample preview · ") + message);
     }
 }
 
@@ -182,9 +183,9 @@ async function toggleBookmark(item) {
         if (account !== user?.id) return;
         if (exists) saved.delete(item.id);
         else saved.add(item.id);
-        announce(exists ? "Bookmark removed." : "Opportunity saved.");
+        announce(exists ? t("Bookmark removed.") : t("Opportunity saved."));
     } catch {
-        announce("The bookmark action could not be completed. Please try again.");
+        announce(t("The bookmark action could not be completed. Please try again."));
     } finally {
         pending.delete(item.id);
         refreshBookmarks();
@@ -196,7 +197,7 @@ async function loadBookmarks(account, version) {
     const { data, error } = await client.from("bookmarks").select("opportunity_id").eq("user_id", account);
     if (version !== revision) return;
     if (error) {
-        announce("Saved bookmarks could not be loaded. Refresh to try again.");
+        announce(t("Saved bookmarks could not be loaded. Refresh to try again."));
         return;
     }
     saved = new Set(data.map(row => row.opportunity_id));
@@ -223,7 +224,7 @@ function buildCategoryOptions(rows) {
         input.type = "checkbox";
         input.name = "category";
         input.value = row.slug;
-        label.append(input, document.createTextNode(row.name_en));
+        label.append(input, document.createTextNode(categoryLabel(row)));
         item.append(label);
         return item;
     });
@@ -267,8 +268,8 @@ async function load() {
     failed = false;
     ready = false;
     retry.hidden = true;
-    announce("Loading opportunities…");
-    let stage = "read opportunities";
+    announce(t("Loading opportunities…"));
+    let stage = t("read opportunities");
     categoryError = null;
     try {
         const [rows, items] = await Promise.all([
@@ -279,7 +280,7 @@ async function load() {
             }),
             readOpportunities()
         ]);
-        stage = "display opportunities";
+        stage = t("display opportunities");
         categories = new Map(rows.map(row => [row.id, row]));
         records = items;
         for (const item of items) {
@@ -295,9 +296,9 @@ async function load() {
         ready = false;
         console.error("VolunTree could not " + stage, error);
         const code = error?.code ? " (" + error.code + ")" : "";
-        announce("Could not " + stage + code + ". Please try again.");
+        announce(t("Could not ") + stage + code + t(". Please try again."));
         retry.hidden = false;
-        retry.textContent = "Try again";
+        retry.textContent = t("Try again");
     }
 }
 load();

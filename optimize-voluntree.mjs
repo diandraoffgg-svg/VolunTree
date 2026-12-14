@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const pages = ["index", "volunteers", "opportunity", "bookmarks", "community",
-    "share-experience", "profile", "contact", "contribute"];
+    "share-experience", "profile", "contact", "contribute", "quiz", "quiz"];
 const runtime = /<script\b[^>]*\bsrc=["']https:\/\/cdn\.jsdelivr\.net\/npm\/@tailwindcss\/browser@4["'][^>]*>\s*<\/script>/i;
 const link = '<link rel="stylesheet" href="../css/voluntree-utilities.css">';
 const targets = [];

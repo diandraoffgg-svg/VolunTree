@@ -1,4 +1,5 @@
-import { client, signIn } from "./data.js";
+import { t } from "./i18n.js";
+import { categoryLabel, client, signIn } from "./data.js";
 import { cleanValues, confirmSubmission, failureMessage, prepareForm } from "./form-ui.js";
 
 const form = document.querySelector("#contribution");
@@ -20,7 +21,7 @@ function showStep(second, focus = true) {
     person.hidden = person.disabled = second;
     opportunity.hidden = opportunity.disabled = !second;
     back.hidden = !second;
-    advance.textContent = second ? "Submit" : "Next Page";
+    advance.textContent = second ? t("Submit") : t("Next Page");
     if (focus) (second ? field("title") : field("email")).focus();
 }
 
@@ -41,11 +42,11 @@ function updateRegistration() {
 async function loadCategories() {
     if (categoriesLoaded) return;
     const { data, error } = await client.from("volunteer_categories")
-        .select("id,name_en").order("name_en");
+        .select("id,name_en,name_id").order("name_en");
     if (error) throw error;
     if (!data.length) throw new Error("missing categories");
     const select = field("category_id");
-    for (const row of data) select.add(new Option(row.name_en, row.id));
+    for (const row of data) select.add(new Option(categoryLabel(row), row.id));
     categoriesLoaded = true;
 }
 
@@ -81,7 +82,7 @@ back.addEventListener("click", () => { announce(""); showStep(false); });
 // Preserve the current tab's entries if the visitor uses a header sign-in button.
 for (const button of document.querySelectorAll("[data-auth], [data-register]")) {
     button.addEventListener("click", () => {
-        if (button.textContent.trim() === "Sign out") return;
+        if (button.textContent.trim() === t("Sign out")) return;
         if (!editingEvent) personal = cleanValues(form);
         saveForSignIn();
     }, { capture: true });
@@ -89,12 +90,12 @@ for (const button of document.querySelectorAll("[data-auth], [data-register]")) 
 
 form.addEventListener("submit", async () => {
     if (advance.disabled) return;
-    if (!client) return announce("The submission service is unavailable. Please try again later.");
+    if (!client) return announce(t("The submission service is unavailable. Please try again later."));
     advance.disabled = back.disabled = true;
     try {
         if (!editingEvent) {
             personal = cleanValues(form);
-            announce("Loading volunteer categories…");
+            announce(t("Loading volunteer categories…"));
             await loadCategories();
             showStep(true);
             announce("");
@@ -105,7 +106,7 @@ form.addEventListener("submit", async () => {
         if (sessionError) throw sessionError;
         if (!data.session) {
             saveForSignIn();
-            announce("Opening Google sign-in. You can review and submit when you return.");
+            announce(t("Opening Google sign-in. You can review and submit when you return."));
             await signIn();
             return;
         }
@@ -116,17 +117,17 @@ form.addEventListener("submit", async () => {
         event.cost_amount = event.cost_amount ? Number(event.cost_amount) : 0;
         event.country_code = event.country_code?.toUpperCase() || null;
         event.currency_code = event.currency_code?.toUpperCase() || null;
-        announce("Submitting for review…");
+        announce(t("Submitting for review…"));
         const { error } = await client.rpc("submit_voluntree_form", {
             p_request: request, p_person: personal, p_event: event
         });
         if (error) throw error;
         sessionStorage.removeItem(draftKey);
-        confirmSubmission(form, "Submitted for review",
-            "Thank you. Your opportunity will appear in the directory after approval.",
-            "./volunteers.html", "Browse opportunities");
+        confirmSubmission(form, t("Submitted for review"),
+            t("Thank you. Your opportunity will appear in the directory after approval."),
+            "./volunteers.html", t("Browse opportunities"));
     } catch (error) {
-        announce(editingEvent ? failureMessage(error) : "Categories could not be loaded. Select Next Page to retry.");
+        announce(editingEvent ? failureMessage(error) : t("Categories could not be loaded. Select Next Page to retry."));
     } finally {
         advance.disabled = back.disabled = false;
     }
@@ -137,7 +138,7 @@ if (client) {
     try {
         await restoreAfterSignIn();
     } catch {
-        announce("Your draft could not be restored completely. Check your entries before continuing.");
+        announce(t("Your draft could not be restored completely. Check your entries before continuing."));
     } finally {
         advance.disabled = false;
     }

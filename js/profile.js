@@ -1,3 +1,4 @@
+import { t } from "./i18n.js";
 import { client, connectNavigation, signIn } from "./data.js";
 import { getMyProfile, updateMyProfile } from "./services/profile.service.js";
 import { getMyAvatar, uploadAvatar } from "./services/image-storage.service.js";
@@ -23,7 +24,7 @@ let saving = false;
 let avatarTimer;
 
 function renderIdentity() {
-    const name = field("name").value.trim() || "Community profile";
+    const name = field("name").value.trim() || t("Community profile");
     field("profile-name").textContent = name;
     field("profile-bio").textContent = field("bio").value.trim();
     const portrait = field("portrait");
@@ -81,7 +82,7 @@ photo.addEventListener("change", () => {
     if (file && (!["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
         file.size === 0 || file.size > 2 * 1024 ** 2)) {
         photo.value = "";
-        report("Choose a JPG, PNG or WebP file up to 2 MiB.");
+        report(t("Choose a JPG, PNG or WebP file up to 2 MiB."));
     } else {
         if (file) previewUrl = URL.createObjectURL(file);
         report("");
@@ -108,19 +109,19 @@ async function openProfile(user) {
     renderIdentity();
     google.hidden = Boolean(user);
     logout.hidden = !user;
-    if (!user) return report("Sign in to create or edit your profile.");
+    if (!user) return report(t("Sign in to create or edit your profile."));
     const identity = user.identities?.find(item => item.provider === "google");
     field("email").value = identity?.identity_data?.email || user.email || "";
     field("name").value = user.user_metadata?.full_name || user.user_metadata?.name || "";
     savedAvatar = user.user_metadata?.avatar_url || null;
     renderIdentity();
-    report("Loading your profile…");
+    report(t("Loading your profile…"));
     const [profileResult, bioResult, avatarResult] = await Promise.allSettled([
         getMyProfile(), getMyBio(), getMyAvatar()
     ]);
     if (version !== generation) return;
     if (profileResult.status === "rejected") {
-        report("Profile details could not be loaded. Refresh to retry.");
+        report(t("Profile details could not be loaded. Refresh to retry."));
         return;
     }
     savedName = profileResult.value.display_name ?? "";
@@ -130,9 +131,9 @@ async function openProfile(user) {
         bioAvailable = bioResult.value.available;
         savedBio = bioResult.value.value;
         field("bio").value = savedBio;
-        if (!bioAvailable) notes.push("Bio is unavailable in the current database.");
+        if (!bioAvailable) notes.push(t("Bio is unavailable in the current database."));
     } else {
-        notes.push("Bio could not be loaded. Refresh to retry.");
+        notes.push(t("Bio could not be loaded. Refresh to retry."));
     }
     field("bio").disabled = !bioAvailable;
     if (avatarResult.status === "fulfilled") {
@@ -141,7 +142,7 @@ async function openProfile(user) {
             avatarTimer = setTimeout(() => refreshAvatar(version).catch(() => {}), 240000);
         }
     } else {
-        notes.push("Your saved photo could not be loaded. Refresh to retry.");
+        notes.push(t("Your saved photo could not be loaded. Refresh to retry."));
     }
     renderIdentity();
     upload.disabled = fields.disabled = false;
@@ -155,7 +156,7 @@ form.addEventListener("submit", async event => {
     const name = field("name").value.trim();
     if (name.length < 2 || name.length > 80) {
         field("name").focus();
-        return report("Use 2–80 characters for your display name.");
+        return report(t("Use 2–80 characters for your display name."));
     }
     const bio = field("bio").value.trim();
     const file = photo.files[0];
@@ -163,14 +164,14 @@ form.addEventListener("submit", async event => {
     const completed = [];
     saving = true;
     upload.disabled = fields.disabled = logout.disabled = true;
-    report("Saving your profile…");
+    report(t("Saving your profile…"));
     try {
         if (name !== savedName) {
             const profile = await updateMyProfile({ display_name: name });
             if (version !== generation) return;
             savedName = profile.display_name;
             field("name").value = savedName;
-            completed.push("Display name saved.");
+            completed.push(t("Display name saved."));
             publishProfile();
         }
         if (bioAvailable && bio !== savedBio) {
@@ -178,24 +179,24 @@ form.addEventListener("submit", async event => {
             if (version !== generation) return;
             savedBio = updatedBio;
             field("bio").value = savedBio;
-            completed.push("Bio saved.");
+            completed.push(t("Bio saved."));
         }
         if (file) {
             const avatar = await uploadAvatar(file);
             if (version !== generation) return;
-            completed.push("Photo saved.");
+            completed.push(t("Photo saved."));
             // The upload has committed. Clear selection before resolving its temporary URL.
             photo.value = "";
             clearPreview();
             await refreshAvatar(version);
             if (version !== generation) return;
-            if (avatar.cleanupPending) completed.push("Previous photo cleanup is pending.");
+            if (avatar.cleanupPending) completed.push(t("Previous photo cleanup is pending."));
         }
         renderIdentity();
-        report(completed.join(" ") || "Your profile is up to date.");
+        report(completed.join(" ") || t("Your profile is up to date."));
     } catch {
         if (version === generation) {
-            report([...completed, "Remaining changes could not be confirmed. Refresh your profile before retrying."].join(" "));
+            report([...completed, t("Remaining changes could not be confirmed. Refresh your profile before retrying.")].join(" "));
         }
     } finally {
         saving = false;
@@ -209,7 +210,7 @@ logout.addEventListener("click", async () => {
         await signOut();
         location.replace("./index.html");
     } catch {
-        report("Sign-out could not be completed. Please try again.");
+        report(t("Sign-out could not be completed. Please try again."));
         logout.disabled = false;
     }
 });
@@ -219,7 +220,7 @@ google.addEventListener("click", async () => {
     try {
         await signIn();
     } catch {
-        report("Google sign-in could not be started. Please try again.");
+        report(t("Google sign-in could not be started. Please try again."));
         google.disabled = false;
     }
 });
@@ -234,7 +235,15 @@ if (client) {
     const initialRevision = authRevision;
     getCurrentUser().then(user => {
         if (initialRevision === authRevision) return openProfile(user);
-    }).catch(() => report("Your session could not be loaded. Refresh to retry."));
+    }).catch(() => report(t("Your session could not be loaded. Refresh to retry.")));
 } else {
-    report("Account settings are available when VolunTree is connected to Supabase.");
+    report(t("Account settings are available when VolunTree is connected to Supabase."));
 }
+
+window.addEventListener('before-language-change', event => {
+    const changed = field('name').value.trim() !== savedName ||
+        (bioAvailable && field('bio').value.trim() !== savedBio) || photo.files.length;
+    if (accountId && changed && !confirm(t('Switch languages and discard unsaved profile changes?'))) {
+        event.preventDefault();
+    }
+});
