@@ -1,3 +1,4 @@
+import { showCover } from "./services/opportunity-cover.js";
 import { t, locale } from "./i18n.js";
 // Featured volunteer carousel
 (() => {
@@ -72,6 +73,7 @@ import { t, locale } from "./i18n.js";
     `;
     const img = card.querySelector('img');
     img.src = imageURL(item.image_url);
+    showCover(img, item);
     img.alt = item.title || t('Volunteer opportunity');
     img.addEventListener('error', () => {
       img.src = fallback;

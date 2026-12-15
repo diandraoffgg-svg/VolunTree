@@ -1,3 +1,4 @@
+import { showCover } from "./services/opportunity-cover.js";
 import { availability, cutoff } from "./availability.js";
 import { t, locale } from "./i18n.js";
 import { categoryLabel, optionLabel, client, connectNavigation, readCategories, readOpportunities, withOpportunityAges, scopeOf } from "./data.js";
@@ -60,6 +61,7 @@ function render(item) {
     const photo = byId("photo");
     photo.addEventListener("error", () => { photo.src = "../assets/images/voluntree-responsive/7806137c87502f048a2e-960.webp"; }, { once: true });
     photo.src = item.image_url || "../assets/images/voluntree-responsive/7806137c87502f048a2e-960.webp";
+    showCover(photo, item);
 
     byId("facts").replaceChildren();
     fact(t("Scope"), optionLabel(scopeOf(item.scope)));

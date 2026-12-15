@@ -1,0 +1,34 @@
+/* Keep the existing two-column form and theme tokens. */
+#opportunity .cover-field {
+    min-width: 0;
+    display: grid;
+    gap: .5rem;
+    padding: .9rem;
+    border: 1px dashed var(--stroke, #799883);
+    border-radius: 14px;
+}
+.cover-field h3 { font: 600 .95rem/1.4 var(--font-heading); }
+.cover-field p { font-size: .8rem; line-height: 1.55; overflow-wrap: anywhere; }
+.cover-controls { display: flex; gap: .6rem; flex-wrap: wrap; }
+.cover-controls label, .cover-controls button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: .6rem 1rem;
+    border: 1px solid #78a48a;
+    border-radius: 999px;
+    font: 600 .84rem/1.3 var(--font-body);
+    cursor: pointer;
+}
+.cover-controls label { background: #23553b; color: white; overflow: hidden; }
+.cover-controls button { background: transparent; color: inherit; }
+.cover-controls #cover-file { position: absolute; inset: 0; height: 100%; opacity: 0; cursor: pointer; }
+.cover-controls label:focus-within, .cover-controls button:focus-visible {
+    outline: 3px solid var(--focus, #448362);
+    outline-offset: 3px;
+}
+.cover-field [hidden], #contribution [hidden] { display: none; }
+#cover-preview { width: 100%; max-height: 220px; object-fit: contain; border-radius: 10px; }
+#cover-status:empty { display: none; }

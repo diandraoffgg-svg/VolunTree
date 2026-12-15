@@ -1,3 +1,5 @@
+import { supabase } from "../../../js/supabase.js";
+import { reviewCover } from "../../../js/services/opportunity-cover.js";
 import { resolveExperienceImage } from "../../../js/services/image-storage.service.js";
 
 import {
@@ -866,6 +868,36 @@ export async function renderReview(container) {
                 createRecordDetails(selected)
             );
 
+            // Keep pending covers private and require inspection before approval.
+            const cover = createElement("figure", "review-image-preview");
+            const caption = createElement("figcaption", "form-help");
+            caption.setAttribute("role", "status");
+            cover.append(caption);
+            let inspected;
+            async function inspectCover() {
+                inspected = undefined;
+                caption.textContent = "Checking for a cover photo…";
+                try {
+                    const file = await reviewCover(supabase, selected.id);
+                    if (!file) {
+                        caption.textContent = "No uploaded cover photo.";
+                        inspected = null;
+                        return;
+                    }
+                    const image = new Image();
+                    image.alt = "Submitted opportunity cover";
+                    image.style.cssText = "max-width:100%;max-height:320px;object-fit:contain";
+                    image.referrerPolicy = "no-referrer";
+                    image.src = file.url;
+                    await image.decode();
+                    cover.prepend(image);
+                    caption.textContent = "Review this photo before approving the opportunity.";
+                    inspected = file.version;
+                } catch {
+                    caption.textContent = "Could not check the cover. Refresh the queue before approving.";
+                }
+            }
+
             /* REVIEW FORM */
 
             const reviewForm = createElement(
@@ -1110,6 +1142,13 @@ export async function renderReview(container) {
 
                     }
 
+                    if (approved && reviewType === "volunteers" && !selected.image_url) {
+                        const latest = await reviewCover(supabase, recordId);
+                        if (inspected === undefined || (latest?.version ?? null) !== inspected) {
+                            actionStatus.textContent = "Refresh the queue and check the latest cover before approving.";
+                            return;
+                        }
+                    }
                     actionStatus.textContent =
                         "Processing review...";
 
@@ -1246,6 +1285,11 @@ export async function renderReview(container) {
             );
 
             preview.append(previewHeader);
+
+            if (state.type === "volunteers" && !selected.image_url) {
+                preview.append(cover);
+                inspectCover();
+            }
 
             /* EXPERIENCE IMAGE INTEGRATION */
 

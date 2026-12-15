@@ -1,6 +1,11 @@
 import { supabase } from "../supabase.js";
 
 const CONFIG = {
+    "voluntree-opportunity-covers": {
+        maxBytes: 5 * 1024 * 1024,
+        maxSide: 1600,
+        output: "image/webp"
+    },
     avatars: {
         maxBytes: 2 * 1024 * 1024,
         maxSide: 512
@@ -150,7 +155,7 @@ export async function prepareImage(
                         }
 
                     },
-                    file.type,
+                    config.output || file.type,
                     0.85
                 );
 

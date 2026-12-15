@@ -9,7 +9,7 @@
 
     <title>Contribute an opportunity | VolunTree</title>
 
-    <link rel="icon" href="../assets/brand.webp">
+    <link rel="icon" href="../assets/brand.webp">
 
     <link rel="stylesheet" href="../css/voluntree-utilities.css">
 
@@ -17,6 +17,7 @@
 
     <link rel="stylesheet" href="../css/forms.css">
     <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/opportunity-cover.css">
     <script type="module" src="../js/preferences.js"></script>
     <script type="module" src="../js/contribute.js"></script>
     <script type="module" src="../js/voluntree-motion.js"></script>
@@ -81,6 +82,16 @@
                 <label>Date<input type="date" name="start_date"></label>
                 <label>Place*<input name="location" maxlength="180" required></label>
                 <label class="wide">Description*<textarea name="description" maxlength="5000" rows="3" required></textarea></label>
+                <section class="wide cover-field" aria-labelledby="cover-title">
+                    <h3 id="cover-title">Opportunity photo (optional)</h3>
+                    <p id="cover-help">JPG, PNG or WebP up to 5 MB. Only share photos you have permission to use.</p>
+                    <img hidden id="cover-preview" alt="Selected photo preview">
+                    <footer class="cover-controls">
+                        <label>Choose photo<input type="file" id="cover-file" accept="image/jpeg,image/png,image/webp" aria-describedby="cover-help cover-status"></label>
+                        <button hidden id="cover-remove" type="button">Remove photo</button>
+                    </footer>
+                    <p id="cover-status" role="status"></p>
+                </section>
                 <details class="wide" id="registration">
                     <summary>Registration details*</summary>
                     <fieldset class="pairs">

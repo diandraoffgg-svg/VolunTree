@@ -1,3 +1,4 @@
+import { showCover } from "./services/opportunity-cover.js";
 import { availability } from "./availability.js";
 import { t, locale } from "./i18n.js";
 import { categoryLabel, optionLabel, client, connectNavigation, readCategories, readOpportunities, scopeOf, signIn } from "./data.js";
@@ -67,6 +68,7 @@ function createCard(item) {
     const image = find("img");
     image.addEventListener("error", () => { image.src = fallback; }, { once: true });
     image.src = item.image_url || fallback;
+    showCover(image, item);
     const link = document.createElement("a");
     link.href = "./opportunity.html?" + new URLSearchParams({ id: item.id });
     link.textContent = item.title;

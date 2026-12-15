@@ -1,3 +1,4 @@
+import { showCover } from "./services/opportunity-cover.js";
 import { availability } from "./availability.js";
 import { t } from "./i18n.js";
 import { optionLabel, client, connectNavigation, signIn, scopeOf } from "./data.js";
@@ -42,6 +43,7 @@ function card(item, owner, revision) {
     const fallback = "../assets/images/voluntree-responsive/7806137c87502f048a2e-960.webp";
     photo.addEventListener("error", () => { photo.src = fallback; }, { once: true });
     photo.src = item.image_url || fallback;
+    showCover(photo, item);
     const meta = document.createElement("p");
     const scope = scopeOf(item.scope);
     meta.textContent = [optionLabel(scope), item.location, t(availability(item).label)].filter(Boolean).join(" · ");

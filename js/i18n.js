@@ -1,5 +1,15 @@
 // Only translate site copy. Member and organizer content stays in its original language.
 const messages = {
+    "Opportunity photo (optional)": "Foto kegiatan (opsional)",
+    "JPG, PNG or WebP up to 5 MB. Only share photos you have permission to use.": "JPG, PNG, atau WebP hingga 5 MB. Pastikan kamu punya izin untuk membagikan foto ini.",
+    "Choose photo": "Pilih foto",
+    "Preparing photo…": "Menyiapkan foto…",
+    "Choose a valid JPG, PNG or WebP up to 5 MB, or remove the photo.": "Pilih foto JPG, PNG, atau WebP yang valid hingga 5 MB, atau hapus foto untuk melanjutkan.",
+    "After signing in, choose your photo again or remove it to continue.": "Setelah masuk, pilih ulang fotomu atau hapus foto untuk melanjutkan.",
+    "Uploading photo…": "Mengunggah foto…",
+    "Retry photo upload": "Coba unggah foto lagi",
+    "Photo uploaded. Your opportunity and photo will appear after approval.": "Foto berhasil diunggah. Kegiatan dan fotomu akan tampil setelah disetujui.",
+    "Your opportunity was submitted. We could not confirm the photo upload. Retry here while the listing is pending. Do not submit the form again.": "Kegiatanmu sudah diajukan, tetapi unggahan fotonya belum terkonfirmasi. Coba unggah lagi di sini selama kegiatan masih menunggu persetujuan. Tidak perlu mengirim formulir lagi.",
     "Ages": "Usia",
     "Next steps": "Langkah berikutnya",
     "Age requirements unknown": "Syarat usia belum diketahui",
