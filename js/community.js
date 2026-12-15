@@ -102,6 +102,12 @@ function reader(post) {
     article.append(figure);
     showPhoto(figure, post.image_url);
     for (const paragraph of paragraphs) article.append(element("p", paragraph));
+    const slug = post.volunteer_categories?.slug;
+    if (slug) {
+        const related = element("a", t("Browse related opportunities"), "story-link");
+        related.href = "./volunteers.html?" + new URLSearchParams({ category: slug });
+        article.append(related);
+    }
 }
 
 function links(id, key, choices) {

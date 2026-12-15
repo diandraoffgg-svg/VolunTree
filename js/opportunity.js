@@ -1,5 +1,6 @@
+import { availability, cutoff } from "./availability.js";
 import { t, locale } from "./i18n.js";
-import { categoryLabel, optionLabel, client, connectNavigation, readCategories, readOpportunities, scopeOf } from "./data.js";
+import { categoryLabel, optionLabel, client, connectNavigation, readCategories, readOpportunities, withOpportunityAges, scopeOf } from "./data.js";
 
 const byId = id => document.getElementById(id);
 const message = text => { byId("message").textContent = text; };
@@ -31,18 +32,18 @@ async function getOpportunity() {
         return { ...item, volunteer_categories: category };
     }
     if (!/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(id)) return null;
-    const { data, error } = await client.from("volunteer_opportunities")
+    const { data, error } = await withOpportunityAges(ages => client.from("volunteer_opportunities")
         .select(`id,title,description,organization_name,location,country_code,scope,
-            image_url,participation_mode,minimum_age,maximum_age,funding_type,
+            image_url,participation_mode,${ages},funding_type,
             cost_amount,currency_code,start_date,end_date,registration_deadline,
-            registration_url,volunteer_categories(name_en,name_id)`)
-        .eq("id", id).eq("status", "approved").maybeSingle();
+            registration_url,volunteer_categories(slug,name_en,name_id)`)
+        .eq("id", id).eq("status", "approved").maybeSingle());
     if (error) throw error;
     return data;
 }
 
 function fact(label, value) {
-    if (value == null || value === "") return;
+    if (value == null || value === "") value = t("Not specified");
     const term = document.createElement("dt");
     const detail = document.createElement("dd");
     term.textContent = label;
@@ -57,26 +58,60 @@ function render(item) {
     byId("organizer").textContent = item.organization_name ? t("Organized by ") + item.organization_name : "";
     byId("description").textContent = item.description || t("The organizer hasn’t provided a description yet.");
     const photo = byId("photo");
-    photo.addEventListener("error", () => { photo.src = "../assets/images/illustrations/annie-spratt-cVEOh_JJmEE-unsplash.jpg"; }, { once: true });
-    photo.src = item.image_url || "../assets/images/illustrations/annie-spratt-cVEOh_JJmEE-unsplash.jpg";
+    photo.addEventListener("error", () => { photo.src = "../assets/images/voluntree-responsive/7806137c87502f048a2e-960.webp"; }, { once: true });
+    photo.src = item.image_url || "../assets/images/voluntree-responsive/7806137c87502f048a2e-960.webp";
 
     byId("facts").replaceChildren();
     fact(t("Scope"), optionLabel(scopeOf(item.scope)));
     fact(t("Location"), [item.location, item.country_code].filter(Boolean).join(" · "));
     fact(t("Participation"), optionLabel(item.participation_mode));
-    fact(t("Minimum age"), item.minimum_age);
-    fact(t("Maximum age"), item.maximum_age);
+    fact(t("Minimum age"), item.min_age);
+    fact(t("Maximum age"), item.max_age);
     fact(t("Funding"), optionLabel(item.funding_type));
-    if (item.cost_amount != null) fact(t("Cost"), [item.currency_code, item.cost_amount].filter(v => v != null).join(" "));
+    if (item.cost_amount != null) {
+        const amount = new Intl.NumberFormat(locale, { maximumFractionDigits: 4 }).format(item.cost_amount);
+        fact(t("Cost"), [item.currency_code, amount].filter(Boolean).join(" "));
+    } else if (item.funding_type !== "free") fact(t("Cost"), null);
     fact(t("Starts"), dateLabel(item.start_date));
     fact(t("Ends"), dateLabel(item.end_date));
-    fact(t("Apply by"), dateLabel(item.registration_deadline));
-    const url = organizerURL(item.registration_url);
+    const status = availability(item);
+    const deadline = item.registration_deadline;
+    const time = cutoff(deadline);
+    const timestamp = time === null ? null : deadline.length === 10
+        ? dateLabel(deadline) + " (UTC)"
+        : new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "long", timeZone: "UTC" }).format(time);
+    fact(t("Apply by"), timestamp);
+    fact(t("Registration"), t(status.label));
+    const source = organizerURL(item.registration_url);
+    if (source) fact(t("Organizer website"), new URL(source).hostname);
+    const url = !status.closed && source;
+    if (status.closed) byId("no-link").textContent = t(status.label);
+    const note = document.createElement("p");
+    note.textContent = t("Check dates, costs and privacy with the organizer before applying. If you’re under 18, involve a parent or guardian.");
+    const description = byId("description");
+    const links = document.createElement("nav");
+    links.setAttribute("aria-label", t("Next steps"));
+    description.after(note, links);
+    note.style.marginBlock = "1.25rem";
+    const slug = item.volunteer_categories?.slug;
+    if (slug) {
+        const link = document.createElement("a");
+        link.textContent = t("Read related community stories");
+        link.href = "./community.html?" + new URLSearchParams({ category: slug });
+        links.append(link);
+    }
     if (url) {
         const external = byId("external");
         external.href = url;
         external.setAttribute("aria-label", t("Visit ") + new URL(url).hostname + t(" (opens in a new tab)"));
         external.hidden = false;
+    }
+    if (client) {
+        const contact = document.createElement("a");
+        contact.href = "./contact.html?" + new URLSearchParams({ opportunity: item.id });
+        contact.textContent = t("Contact us about this listing");
+        if (links.childElementCount) links.append(document.createElement("br"));
+        links.append(contact);
     }
     byId("no-link").hidden = Boolean(url);
     byId("opportunity").hidden = false;

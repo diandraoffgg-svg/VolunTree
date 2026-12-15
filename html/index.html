@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="../css/style.css">
 
     <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/vt-refinements.css?v=20261215">
     <script type="module" src="../js/preferences.js"></script>
     <script src="../js/main.js" defer></script>
 
@@ -121,7 +122,7 @@
                 <!-- Contribution button -->
                 <a href="./contribute.html" class="hero-leaf" id="contribute-button">
                 <svg viewBox="0 0 240 160" aria-hidden="true">
-                    <path d="M42 110
+                    <path fill-opacity="0.64" d="M42 110
                             C18 35 100 0 167 12
                             C195 17 220 15 238 12
                             C210 38 217 92 166 125
@@ -132,6 +133,7 @@
                 </svg>
                 <span class="leaf-text"><b>CONTRIBUTE<br>NOW!</b></span>
             </a>
+                <button id="pause-photos" type="button" aria-pressed="false" hidden>Pause photos</button>
             </header>
 
             <!-- Floating feature cards -->

@@ -1,3 +1,4 @@
+import { availability } from "./availability.js";
 import { t, locale } from "./i18n.js";
 import { categoryLabel, optionLabel, client, connectNavigation, readCategories, readOpportunities, scopeOf, signIn } from "./data.js";
 
@@ -10,7 +11,7 @@ const sort = byId("sort");
 const retry = byId("recover");
 const status = byId("status");
 const template = byId("card-template");
-const fallback = "../assets/images/illustrations/angelica-hasbon-Kyy4lnV2Kk4-unsplash.jpg";
+const fallback = "../assets/images/voluntree-responsive/7f0de1f30dc72bd4c94b-960.webp";
 const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
 const collator = new Intl.Collator(locale, { sensitivity: "base" });
 
@@ -19,7 +20,10 @@ const cards = new WeakMap();
 const searchText = new WeakMap();
 let visibleItems = [];
 let categories = new Map();
-let filters = new URLSearchParams(location.search);
+let filters = new URLSearchParams();
+let page = 1;
+const pageSize = 12;
+let timer;
 let failed = false;
 let categoryError = null;
 let ready = false;
@@ -74,12 +78,13 @@ function createCard(item) {
     find(".date").textContent = Number.isNaN(date.getTime()) ? t("Date to be announced") : dateFormat.format(date);
 
     const age = find(".age-label");
-    const group = eligibility(item);
     const bounds = [
         item.min_age != null ? t("Minimum age ") + item.min_age : "",
         item.max_age != null ? t("Maximum age ") + item.max_age : ""
     ].filter(Boolean).join(", ");
-    age.textContent = group === "teen" ? t("Teenager friendly") : group === "adult" ? t("Adult only") : bounds;
+    age.textContent = item.min_age != null && item.max_age != null
+        ? t("Ages") + " " + item.min_age + "–" + item.max_age
+        : bounds || t("Age requirements unknown");
     age.hidden = !age.textContent;
     age.title = bounds;
 
@@ -89,6 +94,7 @@ function createCard(item) {
     addTag(tags, categoryLabel(category), category?.slug);
     addTag(tags, optionLabel(item.funding_type), "funding");
     addTag(tags, optionLabel(scope), scope);
+    addTag(tags, t(availability(item).label), "availability");
 
     const button = find(".bookmark");
     button.dataset.id = item.id;
@@ -125,7 +131,14 @@ function compare(a, b) {
 function render() {
     if (!ready) return;
     const query = search.value.trim().toLowerCase();
-    const results = records.filter(item => matches(item, query)).sort(compare);
+    const all = records.filter(item => matches(item, query)).sort(compare);
+    const pages = Math.max(1, Math.ceil(all.length / pageSize));
+    page = Math.min(page, pages);
+    const results = all.slice((page - 1) * pageSize, page * pageSize);
+    byId("pages").hidden = pages < 2;
+    byId("previous-results").disabled = page === 1;
+    byId("next-results").disabled = page === pages;
+    byId("page-number").textContent = page + " / " + pages;
     if (results.length !== visibleItems.length || results.some((item, index) => item !== visibleItems[index])) {
         const fragment = document.createDocumentFragment();
         for (const item of results) {
@@ -143,10 +156,12 @@ function render() {
     }
     list.scrollLeft = 0;
     byId("open-filter").querySelector("span").textContent = filters.size ? "Filter (" + filters.size + ")" : "Filter";
-    retry.hidden = results.length > 0 || (!query && !filters.size);
+    retry.hidden = !query && !filters.size && sort.value === "az";
     retry.textContent = t("Clear search and filters");
-    const count = results.length + (results.length === 1 ? t(" opportunity") : t(" opportunities"));
-    const message = results.length ? count : t("No matching opportunities.");
+    const count = all.length + (all.length === 1 ? t(" opportunity") : t(" opportunities"));
+    const message = results.length ? count : query || filters.size
+        ? t("No matching opportunities. Try fewer filters or a shorter search.")
+        : t("No opportunities have been published yet.");
     if (categoryError) {
         failed = true;
         retry.hidden = false;
@@ -231,16 +246,54 @@ function buildCategoryOptions(rows) {
     byId("category-options").replaceChildren(...options);
 }
 
-byId("search-form").addEventListener("submit", event => event.preventDefault());
-let searchFrame = 0;
-search.addEventListener("input", () => {
-    if (searchFrame) return;
-    searchFrame = requestAnimationFrame(() => {
-        searchFrame = 0;
-        render();
-    });
+// Accept only filter options actually offered by the current directory.
+function restore() {
+    clearTimeout(timer);
+    const params = new URLSearchParams(location.search);
+    filters = new URLSearchParams();
+    for (const input of form.querySelectorAll("input[type=checkbox]")) {
+        if (params.getAll(input.name).includes(input.value)) filters.append(input.name, input.value);
+    }
+    search.value = (params.get("q") || "").slice(0, 180);
+    sort.value = [...sort.options].some(option => option.value === params.get("sort")) ? params.get("sort") : "az";
+    const requested = Number(params.get("page"));
+    page = Number.isSafeInteger(requested) && requested > 0 ? requested : 1;
+}
+
+function navigate(target = 1, replace = false) {
+    clearTimeout(timer);
+    page = target;
+    render();
+    const params = new URLSearchParams(filters);
+    if (search.value.trim()) params.set("q", search.value.trim());
+    if (sort.value !== "az") params.set("sort", sort.value);
+    if (page > 1) params.set("page", page);
+    if (!client && new URLSearchParams(location.search).get("demo") === "1") params.set("demo", "1");
+    const url = location.pathname + (params.size ? "?" + params : "");
+    if (url !== location.pathname + location.search) history[replace ? "replaceState" : "pushState"](null, "", url);
+}
+
+window.addEventListener("popstate", () => {
+    restore();
+    render();
 });
-sort.addEventListener("change", render);
+search.maxLength = 180;
+byId("search-form").addEventListener("submit", event => {
+    event.preventDefault();
+    navigate();
+});
+search.addEventListener("input", () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => navigate(1, true), 180);
+});
+sort.addEventListener("change", () => navigate());
+for (const [name, step] of [["previous-results", -1], ["next-results", 1]]) {
+    byId(name).addEventListener("click", () => {
+        navigate(page + step);
+        list.focus({ preventScroll: true });
+        list.scrollIntoView({ block: "start" });
+    });
+}
 byId("open-filter").addEventListener("click", () => {
     for (const input of form.querySelectorAll("input")) {
         input.checked = filters.getAll(input.name).includes(input.value);
@@ -251,16 +304,15 @@ byId("close-filter").addEventListener("click", () => dialog.close());
 form.addEventListener("submit", event => {
     event.preventDefault();
     filters = new URLSearchParams(new FormData(form));
-    history.replaceState(null, "", location.pathname + (filters.size ? "?" + filters : ""));
     dialog.close();
-    render();
+    navigate();
 });
 retry.addEventListener("click", () => {
     if (failed) return load();
     filters = new URLSearchParams();
-    history.replaceState(null, "", location.pathname);
     search.value = "";
-    render();
+    sort.value = "az";
+    navigate();
     search.focus();
 });
 
@@ -268,6 +320,7 @@ async function load() {
     failed = false;
     ready = false;
     retry.hidden = true;
+    search.disabled = sort.disabled = byId("open-filter").disabled = true;
     announce(t("Loading opportunities…"));
     let stage = t("read opportunities");
     categoryError = null;
@@ -289,6 +342,8 @@ async function load() {
                 item.country_code, category?.name_en, category?.name_id].join(" ").toLowerCase());
         }
         buildCategoryOptions(rows);
+        restore();
+        search.disabled = sort.disabled = byId("open-filter").disabled = false;
         ready = true;
         render();
     } catch (error) {

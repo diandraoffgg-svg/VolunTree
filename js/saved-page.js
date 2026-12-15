@@ -1,3 +1,4 @@
+import { availability } from "./availability.js";
 import { t } from "./i18n.js";
 import { optionLabel, client, connectNavigation, signIn, scopeOf } from "./data.js";
 
@@ -38,12 +39,12 @@ function card(item, owner, revision) {
     const photo = document.createElement("img");
     photo.alt = "";
     photo.loading = "lazy";
-    const fallback = "../assets/images/illustrations/annie-spratt-cVEOh_JJmEE-unsplash.jpg";
+    const fallback = "../assets/images/voluntree-responsive/7806137c87502f048a2e-960.webp";
     photo.addEventListener("error", () => { photo.src = fallback; }, { once: true });
     photo.src = item.image_url || fallback;
     const meta = document.createElement("p");
     const scope = scopeOf(item.scope);
-    meta.textContent = [optionLabel(scope), item.location].filter(Boolean).join(" · ");
+    meta.textContent = [optionLabel(scope), item.location, t(availability(item).label)].filter(Boolean).join(" · ");
     const remove = document.createElement("button");
     remove.type = "button";
     remove.textContent = t("Remove bookmark");
@@ -82,11 +83,14 @@ async function load(owner) {
         const cards = document.createDocumentFragment();
         const size = 200;
         for (let offset = 0; ; offset += size) {
-            const { data, error } = await client.from("bookmarks")
-                .select("opportunity:volunteer_opportunities!inner(id,title,image_url,scope,location,status)")
+            const fetchPage = columns => client.from("bookmarks")
+                .select(`opportunity:volunteer_opportunities!inner(id,title,image_url,scope,location,status${columns})`)
                 .eq("user_id", owner).eq("opportunity.status", "approved")
                 .order("created_at", { ascending: false }).order("opportunity_id")
                 .range(offset, offset + size - 1);
+            let result = await fetchPage(",registration_deadline,end_date");
+            if (result.error?.code === "42703") result = await fetchPage("");
+            const { data, error } = result;
             if (revision !== version) return;
             if (error) throw error;
             for (const { opportunity } of data) cards.append(card(opportunity, owner, revision));

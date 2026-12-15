@@ -33,7 +33,7 @@
 /* Light mode and shared action colors */
 :root {
     color-scheme: light;
-    --sun: #ffe457;
+    --sun: #ffea91;
     --leaf: #acd9a9;
     --ink: #102f25;
     --shadow: 0 8px 26px #0a36130e;
@@ -50,7 +50,7 @@
     --border: #d8e3d8;
     --stroke: #748879;
     --action: var(--sun);
-    --hover: #f8d437;
+    --hover: #eedb9c;
     --on-action: var(--ink);
     --focus: #006c56;
 }
@@ -69,7 +69,7 @@
     --border: #3b5546;
     --stroke: #7f9c87;
     --action: var(--sun);
-    --hover: #ffed85;
+    --hover: #fff1ad;
     --on-action: var(--ink);
     --focus: var(--sun);
     --shadow: 0 10px 32px #050b0738;
@@ -476,14 +476,21 @@ body .hero {
     display: flex;
     align-items: center;
     width: min(94%, 1400px);
-    min-height: clamp(350px, 32vw, 495px);
+    min-height: clamp(300px, 26vw, 405px);
+}
+/* Extra image height covers the full parallax travel without exposing a gap. */
+@media (prefers-reduced-motion: no-preference) {
+    body .hero-slide {
+        top: -56%;
+        height: 156%;
+    }
 }
 body .hero::after {
     background: linear-gradient(95deg, #041e19ed 0%, #092e25c7 39%, #102c211f 88%);
 }
 body .hero-content {
     width: 72%;
-    padding: 5% 3% 7% 6%;
+    padding: 3.2% 3% 5.5% 6%;
 }
 body .hero-content h1 {
     color: var(--sun);
@@ -537,7 +544,7 @@ body .hero-leaf .leaf-text {
     paint-order: stroke fill;
     -webkit-text-stroke: 0.105em #26573c;
     text-shadow: 0 1px 3px #123b28, 0 0 7px #194830aa;
-    font: 700 clamp(0.85rem, 1.28vw, 1.16rem)/1.18 var(--font-heading);
+    font: 700 clamp(0.94rem, 1.42vw, 1.29rem)/1.18 var(--font-heading);
     left: 52%;
     top: 48%;
 }
@@ -1195,7 +1202,7 @@ body .hero-description {
     }
     body .hero-content {
         width: 100%;
-        padding: 32px 6% 144px;
+        padding: 23px 6% 133px;
     }
     body .hero-content h1 {
         font-size: clamp(1.64rem, 7.4vw, 3rem);
@@ -1215,12 +1222,12 @@ body .hero-description {
     body .hero-leaf {
         translate: none;
         top: auto;
-        bottom: 32px;
+        bottom: 24px;
         right: 7%;
         width: 150px;
     }
     body .hero-leaf .leaf-text {
-        font-size: 0.77rem;
+        font-size: 0.85rem;
     }
     body .floating-cards {
         width: 88%;

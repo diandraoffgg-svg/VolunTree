@@ -1,0 +1,85 @@
+/* Only the leaf is translucent. The label is a separate, opaque sibling. */
+#contribute-button.hero-leaf svg > path {
+    fill-opacity: 0.64;
+}
+
+#contribute-button .leaf-text {
+    color: white;
+    opacity: 1;
+}
+
+/* Photo controls and directory navigation */
+#pause-photos, .result-pages button {
+    min-height: 44px;
+    padding: .55rem 1rem;
+    border: 1px solid #91b99c;
+    border-radius: 2rem;
+    color: white;
+    background: #183e32;
+    font: 600 .875rem/1.3 var(--font-body);
+    cursor: pointer;
+}
+#pause-photos {
+    position: absolute;
+    top: .75rem;
+    right: 1rem;
+    z-index: 4;
+}
+.result-pages:not([hidden]) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin: 1.5rem auto;
+}
+.result-pages button:disabled {
+    opacity: .55;
+    cursor: default;
+}
+#pause-photos:focus-visible, .result-pages button:focus-visible {
+    outline: 3px solid #ffdf73;
+    box-shadow: 0 0 0 5px #173e32;
+}
+
+/* Match controls follow the quiz card's own light and dark surfaces. */
+#results { scroll-margin-top: 6rem; }
+.match-panel {
+    margin: 1.5rem auto;
+    padding: 1.1rem 0;
+    border-block: 1px solid #85a28c88;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+.match-panel p, #matches small { display: block; line-height: 1.6; }
+#match-controls, #matches:not(:empty) { margin-top: 1rem; }
+#match-controls fieldset { border: 0; min-width: 0; padding: .5rem 0; }
+#match-controls label:not([hidden]) {
+    display: inline-flex;
+    gap: .5rem;
+    align-items: center;
+    min-height: 44px;
+    flex-wrap: wrap;
+    margin-right: .75rem;
+}
+#match-controls input[type=number] {
+    width: 5rem;
+    min-height: 44px;
+    border: 1px solid currentColor;
+    color: inherit;
+    background: transparent;
+    border-radius: .6rem;
+    padding: .4rem;
+}
+#match-controls input[type=checkbox] { width: 1.15rem; height: 1.15rem; accent-color: #245d43; }
+#matches h4, #matches li { margin-top: .75rem; }
+#matches a { font-weight: 650; text-decoration: underline; text-underline-offset: .18em; }
+
+@media (max-width: 760px) {
+    #pause-photos {
+        inset: auto auto 3.25rem 5%;
+        max-width: 35%;
+        padding: .45rem .6rem;
+        font-size: .8rem;
+    }
+}

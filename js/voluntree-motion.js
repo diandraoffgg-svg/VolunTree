@@ -206,11 +206,21 @@ async function update() {
         // Only below-fold standalone section titles need the scroll plugin.
         const titles = [...document.querySelectorAll(".section-title")].filter(title =>
             !title.parentElement?.closest(groups) && title.getBoundingClientRect().top > innerHeight);
-        if (!titles.length) return;
+        const hasBanner = Boolean(document.querySelector(".hero-track"));
+        if (!titles.length && !hasBanner) return;
         const engine = await library("gsap", "gsap@3.13.0/dist/gsap.min.js");
         const trigger = await library("ScrollTrigger", "gsap@3.13.0/dist/ScrollTrigger.min.js");
         if (version !== revision) return;
         engine.registerPlugin(trigger);
+
+        // Share the existing ScrollTrigger instance with the homepage slideshow.
+        if (hasBanner) {
+            const setDriver = detail => window.dispatchEvent(
+                new CustomEvent("voluntree:scroll-driver", { detail })
+            );
+            setDriver(trigger);
+            cleanup.push(() => setDriver(null));
+        }
         const context = engine.context(() => {
             for (const title of titles) {
                 if (!native.claim(title)) continue;

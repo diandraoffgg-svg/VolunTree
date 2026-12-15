@@ -16,7 +16,7 @@ async function loadFeatured() {
         return;
     }
     try {
-        const items = await readOpportunities();
+        const items = await readOpportunities({ featured: true });
         window.setFeaturedOpportunities(items, !client);
         report(client ? "" : t("Sample preview · Supabase is not connected."));
     } catch (error) {
@@ -51,6 +51,7 @@ async function loadStories() {
         more.textContent = t("Load more stories");
         more.hidden = !page.more;
     } catch {
+        if (!offset) document.getElementById("experience-track").replaceChildren();
         storyStatus.textContent = t("Community stories could not be loaded.");
         more.textContent = t("Try again");
         more.hidden = false;
@@ -59,7 +60,20 @@ async function loadStories() {
     }
 }
 loadFeatured();
+if (!client && storyStatus) {
+    document.getElementById("experience-track").replaceChildren();
+    storyStatus.textContent = t("Community stories could not be loaded.");
+}
 if (more && storyStatus && client) {
     more.addEventListener("click", loadStories);
-    loadStories();
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(entries => {
+            if (!entries.some(entry => entry.isIntersecting)) return;
+            observer.disconnect();
+            loadStories();
+        }, { rootMargin: "500px" });
+        observer.observe(document.getElementById("experience-track"));
+    } else {
+        loadStories();
+    }
 }

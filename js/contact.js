@@ -7,10 +7,22 @@ const announce = prepareForm(form);
 const send = form.querySelector('[type="submit"]');
 const request = crypto.randomUUID();
 
+// An editable reference lets visitors flag listing problems through the existing inbox.
+const listing = new URLSearchParams(location.search).get("opportunity");
+const messageBox = form.elements.namedItem("message");
+if (/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(listing) && !messageBox.value) {
+    messageBox.value = t("Opportunity reference") + " " + listing + "\n\n";
+    messageBox.placeholder = t("Describe the issue without sharing sensitive information.");
+    announce(t("Describe the issue without sharing sensitive information."));
+}
+
 form.addEventListener("submit", async () => {
     if (send.disabled) return;
     if (!client) return announce(t("The contact service is unavailable. Please try again later."));
     const { name, email, phone, message } = cleanValues(form);
+    if (!name || !email || !message || message === t("Opportunity reference") + " " + listing) {
+        return announce(t("Please enter your name, email and a message."));
+    }
     send.disabled = true;
     announce(t("Sending…"));
     try {

@@ -1,4 +1,5 @@
 import { t, isIndonesian } from "./i18n.js";
+import { setupMatches } from "./quiz-results.js";
 import { causes, questions, scoreAnswers, validAnswers, volunteerLink } from "./quiz-model.js";
 
 const byId = id => document.getElementById(id);
@@ -132,6 +133,7 @@ function renderResult(focus = true) {
     }
     byId("quiz-preferences").replaceChildren(...terms);
     byId("quiz-opportunities").href = volunteerLink(answers);
+    setupMatches(answers);
     enter(resultPanel);
     if (focus) {
         byId("result-title").focus({ preventScroll: true });
@@ -143,7 +145,7 @@ function saveMessage(message) {
     byId("quiz-save-status").textContent = message;
 }
 
-async function saveResult() {
+async function saveResult(consent = false) {
     if (!complete || saving) return;
     if (serviceState !== "ready") {
         saveMessage(serviceState === "loading" ? t("Your result is ready. Connecting to your account…") : t("Your recommendations work here. Account saving is temporarily unavailable."));
@@ -163,6 +165,13 @@ async function saveResult() {
     }
     if (attemptedFor.includes(account.id)) {
         saveMessage(t("We could not confirm the previous save. Your result and search link are still available."));
+        return;
+    }
+    // Loading a result or reconnecting a session never authorizes a write.
+    if (consent !== true) {
+        saveMessage(t("Your result is ready. Saving it to your account is optional."));
+        saveButton.textContent = t("Save my result");
+        saveButton.hidden = false;
         return;
     }
     const version = revision;
@@ -225,6 +234,8 @@ byId("retake-quiz").addEventListener("click", () => {
     complete = false;
     savedFor = [];
     attemptedFor = [];
+    byId("match-controls").reset();
+    byId("matches").replaceChildren();
     resultPanel.hidden = true;
     form.hidden = false;
     renderQuestion(true);
@@ -238,7 +249,7 @@ byId("save-quiz").addEventListener("click", async () => {
     remember();
     try {
         if (!account) await authService.signInWithGoogle();
-        else await saveResult();
+        else await saveResult(true);
     } catch {
         saveMessage(t("Sign-in could not be started. Please try again."));
     } finally {

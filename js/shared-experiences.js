@@ -7,11 +7,7 @@ import { t } from "./i18n.js";
   const counter = document.getElementById('experience-counter');
   if (!track || !prev || !next || !counter) return;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let demo = true;
-  let data = [['Alya Rahma', t('Volunteering taught me that even the smallest actions can create a meaningful impact. I also met amazing people who share the same passion.')], ['Dimas Pratama', t('I was nervous at first, but everyone welcomed me. Helping others showed me what we can accomplish together.')], ['Nadia Safira', t('Teaching children was an unforgettable experience. Their enthusiasm reminded me that learning goes both ways.')], ['Rafi Fadlan', t('Spending time at an animal shelter helped me become more responsible, patient, and compassionate.')], ['Sarah Amelia', t('You don’t need to have everything figured out to start volunteering. Just take that first step.')]].map(([author_name, content]) => ({
-    author_name,
-    content
-  }));
+  let data = [];
   let cards = [],
     index = 0,
     target = null,
@@ -74,7 +70,7 @@ import { t } from "./i18n.js";
     } else {
       heading.textContent = name;
     }
-    card.querySelector('.experience-role').textContent = demo ? t('Sample experience') : [name, item.role].filter(Boolean).join(' · ');
+    card.querySelector('.experience-role').textContent = [name, item.role].filter(Boolean).join(' · ');
     card.querySelector('.experience-text').textContent = item.content || '';
     if (item.avatar_url) {
       try {
@@ -173,7 +169,6 @@ import { t } from "./i18n.js";
   window.addEventListener('resize', resizeTrack);
   if (typeof ResizeObserver === 'function') new ResizeObserver(resizeTrack).observe(track);
   window.setSharedExperiences = items => {
-    demo = false;
     data = Array.isArray(items) ? items.filter(item => item && String(item.status).trim().toLowerCase() === 'approved') : [];
     render();
   };
@@ -187,5 +182,5 @@ import { t } from "./i18n.js";
     prev.disabled = next.disabled = cards.length <= 1;
     updateCounter();
   };
-  render();
+  prev.disabled = next.disabled = true;
 })();

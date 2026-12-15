@@ -20,6 +20,7 @@
 
     <link rel="stylesheet" href="../css/quiz.css">
     <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/vt-refinements.css?v=20261215">
     <script type="module" src="../js/preferences.js"></script>
     <script type="module" src="../js/quiz.js"></script>
 
@@ -103,6 +104,23 @@
                 </section>
                 <p class="chart-note">Your first choice carries the most weight. These shares reflect your selected causes, while the preferences below shape your search.</p>
                 <dl id="quiz-preferences" class="quiz-preferences"></dl>
+                <section class="match-panel" aria-labelledby="match-title">
+                    <h3 id="match-title">Find your matches</h3>
+                    <p>Each matching preference adds 5 points to the cause score shown above. Mark any requirements you cannot compromise on.</p>
+                    <form id="match-controls" autocomplete="off">
+                        <label><span>Your age (optional, never saved)</span>
+                            <input type="number" name="years" min="1" max="120" inputmode="numeric">
+                        </label>
+                        <fieldset>
+                            <legend>Must match</legend>
+                            <label><input type="checkbox" name="required" value="scope" checked> Scope</label>
+                            <label><input type="checkbox" name="required" value="funding" checked> Funding</label>
+                            <label><input type="checkbox" name="required" value="participation" checked> Event type</label>
+                        </fieldset>
+                        <button type="submit" class="quiz-next">Check matches</button>
+                    </form>
+                    <section id="matches" role="status"></section>
+                </section>
                 <footer class="result-actions">
                     <a id="quiz-opportunities" class="quiz-next" href="./volunteers.html">Find my opportunities <span aria-hidden="true">↗</span></a>
                     <button id="retake-quiz" type="button" class="quiz-back">Take it again</button>

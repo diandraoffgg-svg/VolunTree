@@ -1,4 +1,5 @@
 
+import { rememberPage } from "../return-page.js";
 import { supabase } from "../supabase.js";
 
 import { APP_CONFIG } from "../core/config.js";
@@ -16,6 +17,7 @@ export {
 
 
 export async function signInWithGoogle() {
+    rememberPage();
 
     const { data, error } =
         await supabase.auth.signInWithOAuth({

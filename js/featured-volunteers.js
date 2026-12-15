@@ -7,8 +7,7 @@ import { t, locale } from "./i18n.js";
   const next = document.getElementById('volunteer-next');
   const filters = [...document.querySelectorAll('.volunteer-switch .scope-button')];
   if (!track || !dots || !prev || !next || !filters.length) return;
-  const base = '../assets/images/illustrations/';
-  const fallback = base + 'annie-spratt-cVEOh_JJmEE-unsplash.jpg';
+  const fallback = '../assets/images/voluntree-responsive/7806137c87502f048a2e-960.webp';
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let data = [],
     demo = true,
