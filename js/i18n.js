@@ -1,5 +1,14 @@
 // Only translate site copy. Member and organizer content stays in its original language.
 const messages = {
+    // Why volunteer - story
+    "Room to grow": "Ruang untuk tumbuh",
+    "Why should we": "Apa serunya",
+    "volunteer?": "jadi relawan?",
+    "There’s something special about seeing someone’s day get a little easier because you took the time to help.": "Ada rasa senang tersendiri saat kamu tahu waktu yang kamu luangkan bisa bikin hari seseorang sedikit lebih ringan.",
+    "Volunteering brings you together with people you might never meet in your usual circle. Hearing their stories can change how you see your own community.": "Jadi relawan juga membuka kesempatan buat kenal orang-orang di luar lingkaran pertemananmu. Mendengar cerita mereka bisa mengubah cara kamu melihat lingkunganmu sendiri.",
+    "As you work together, you get more comfortable speaking up and listening to different points of view. You might even discover a cause you want to keep showing up for.": "Saat bekerja bareng, kamu belajar menyampaikan ide dan mendengarkan pendapat yang berbeda. Pelan-pelan, kamu juga makin tahu hal apa yang benar-benar ingin kamu perjuangkan.",
+    "Volunteers handing a bag of groceries to a neighbor": "Para relawan menyerahkan sebungkus sembako kepada warga",
+
     "Opportunity photo (optional)": "Foto kegiatan (opsional)",
     "JPG, PNG or WebP up to 5 MB. Only share photos you have permission to use.": "JPG, PNG, atau WebP hingga 5 MB. Pastikan kamu punya izin untuk membagikan foto ini.",
     "Choose photo": "Pilih foto",
