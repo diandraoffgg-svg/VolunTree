@@ -12,10 +12,10 @@
 #pause-photos, .result-pages button {
     min-height: 44px;
     padding: .55rem 1rem;
-    border: 1px solid #91b99c;
+    border: 1px solid #AAD480;
     border-radius: 2rem;
     color: white;
-    background: #183e32;
+    background: #214C30;
     font: 600 .875rem/1.3 var(--font-body);
     cursor: pointer;
 }
@@ -38,8 +38,8 @@
     cursor: default;
 }
 #pause-photos:focus-visible, .result-pages button:focus-visible {
-    outline: 3px solid #ffdf73;
-    box-shadow: 0 0 0 5px #173e32;
+    outline: 3px solid #EEE59F;
+    box-shadow: 0 0 0 5px #163921;
 }
 
 /* Match controls follow the quiz card's own light and dark surfaces. */
@@ -71,7 +71,7 @@
     border-radius: .6rem;
     padding: .4rem;
 }
-#match-controls input[type=checkbox] { width: 1.15rem; height: 1.15rem; accent-color: #245d43; }
+#match-controls input[type=checkbox] { width: 1.15rem; height: 1.15rem; accent-color: #32663B; }
 #matches h4, #matches li { margin-top: .75rem; }
 #matches a { font-weight: 650; text-decoration: underline; text-underline-offset: .18em; }
 

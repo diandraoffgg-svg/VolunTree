@@ -39,7 +39,7 @@
     --shadow: 0 8px 26px #0a36130e;
     --radius-md: 18px;
     --radius-lg: 26px;
-    --ivory: #fafbf6;
+    --ivory: #F0F7EA;
     --surface: #fff;
     --sage: #e4f3df;
     --forest: #103d30;
@@ -248,7 +248,7 @@ body
 
 /* Photography and quiz panels */
 body :is(.hero, .quiz-banner) {
-    background-color: #1b3928;
+    background-color: #204027;
 }
 body .quiz-start-button,
 body .skip-link {
@@ -326,7 +326,7 @@ body .tags .humanitarian {
 
 /* Dark mode logo and quiz details */
 [data-theme="dark"] :is(.brand img, .footer-logo img) {
-    background: #fafbf6;
+    background: #F0F7EA;
     border-radius: 8px;
     padding: 4px;
 }
@@ -334,10 +334,10 @@ body .tags .humanitarian {
     border-color: var(--surface);
 }
 [data-theme="dark"] .quiz-option {
-    background: #f6edcf;
+    background: #FFFAE0;
 }
 [data-theme="dark"] .quiz-option:has(:checked) {
-    background: #d1ecbc;
+    background: #D9EFC1;
     border-color: #98c289;
 }
 [data-theme="dark"] .carousel-pagination button:not(.active) {
@@ -486,7 +486,7 @@ body .hero {
     }
 }
 body .hero::after {
-    background: linear-gradient(95deg, #041e19ed 0%, #092e25c7 39%, #102c211f 88%);
+    background: linear-gradient(95deg, #0D2616ed 0%, #163720c7 39%, #18351F1f 88%);
 }
 body .hero-content {
     width: 72%;
@@ -695,7 +695,7 @@ body .quiz-section {
     padding-block: 8px clamp(56px, 7vw, 100px);
 }
 body .quiz-banner::before {
-    background: linear-gradient(100deg, #092a24ed, #102b2170);
+    background: linear-gradient(100deg, #14331Fed, #213C2570);
 }
 body .quiz-content h2 {
     color: white;
@@ -1217,7 +1217,7 @@ body .hero-description {
         max-width: 31ch;
     }
     body .hero::after {
-        background: linear-gradient(155deg, #041f1af5, #102f26bd 53%, #11332824);
+        background: linear-gradient(155deg, #0D2616f5, #183820bd 53%, #1B3A2224);
     }
     body .hero-leaf {
         translate: none;
@@ -1302,3 +1302,72 @@ body .hero-description {
         padding-inline: 13px;
     }
 }
+
+/* VolunTree | Willow & Vanilla */
+:root {
+    --honeydew: #F0F7EA;
+    --cornsilk: #FFFAE0;
+    --vanilla: #EEE59F;
+    --willow: #AAD480;
+    --emerald: #75C97F;
+
+    --ivory: var(--honeydew);
+    --surface: #FFFEF8;
+    --sage: #DFEFCF;
+    --forest: #214C30;
+    --forest-dark: #163921;
+    --text: #243D2C;
+    --muted: #47604C;
+    --moss: #32663B;
+    --border: #CCDDBE;
+    --stroke: #718669;
+    --ink: #18351F;
+    --sun: var(--vanilla);
+    --leaf: var(--willow);
+    --lime: var(--willow);
+    --cover-leaf: var(--emerald);
+    --action: var(--vanilla);
+    --on-action: var(--ink);
+    --hover: #E6D976;
+    --focus: #24643A;
+}
+
+/* Dark surfaces with the same accent colors. */
+:root[data-theme="dark"] {
+    --ivory: #101F16;
+    --surface: #192F21;
+    --sage: #253F2C;
+    --forest: var(--honeydew);
+    --forest-dark: var(--cornsilk);
+    --text: #EFF6E8;
+    --muted: #C0D4BB;
+    --moss: var(--willow);
+    --border: #405C45;
+    --stroke: #8BA980;
+    --action: var(--vanilla);
+    --on-action: var(--ink);
+    --hover: var(--cornsilk);
+    --focus: var(--vanilla);
+}
+
+/* Homepage accents and contrast over photographs. */
+body .hero-content h1::first-line { color: var(--cornsilk); }
+body .hero-content .eyebrow { color: var(--willow); }
+body .hero-leaf { color: var(--willow); }
+body .hero-leaf:is(:hover, :focus-visible) { color: var(--emerald); }
+body .hero-leaf .leaf-text {
+    -webkit-text-stroke-color: #204B29;
+    text-shadow: 0 1px 4px #163921, 0 0 8px #163921BB;
+}
+body .hero-description { color: var(--honeydew); }
+body .story-row figure { background-color: var(--leaf); }
+body .community-rail { background-color: var(--sage); }
+body .interest-panel { background: #173B23F7; }
+body .interest-panel .quiz-option { background: var(--cornsilk); color: var(--ink); }
+body .interest-panel .quiz-option:has(:checked) {
+    background: #DCF0C3;
+    border-color: var(--emerald);
+}
+body .quiz-option input { accent-color: #265D32; }
+body .quiz-option small { color: #405735; }
+body ::selection { background: var(--willow); color: var(--ink); }

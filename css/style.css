@@ -3,16 +3,20 @@
 ================================= */
 
 :root {
-    --forest: #234d36;
-    --forest-dark: #173c29;
-    --moss: #78965b;
-    --lime: #d9edac;
-    --ivory: #f7f8f2;
-    --sage: #e8efde;
-    --white: #ffffff;
-    --text: #26362c;
-    --muted: #647263;
-    --border: #dce4d7;
+    --forest: #214C30;
+    --forest-dark: #163921;
+    --moss: #32663B;
+    --lime: #AAD480;
+    --ivory: #F0F7EA;
+    --sage: #DFEFCF;
+    --white: #FFFFFF;
+    --text: #243D2C;
+    --muted: #47604C;
+    --border: #CCDDBE;
+
+    --sun: #EEE59F;
+    --leaf: #AAD480;
+    --cover-leaf: #75C97F;
 
     --font-body: "Inter", sans-serif;
     --font-heading: "Poppins", sans-serif;
