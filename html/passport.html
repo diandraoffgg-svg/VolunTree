@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <script src="../js/appearance.js"></script>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Discover missions, collaborate with students, and grow your positive impact through VolunTree.">
+
+    <title>VolunTree | Grow Your Impact</title>
+
+    <link rel="icon"
+          href="../assets/brand.webp">
+
+
+    <!-- Existing feature styles -->
+
+    <link rel="stylesheet"
+          href="../css/mission-pages.css">
+
+    <link rel="stylesheet"
+          href="../css/team-pages.css">
+
+
+    <!-- Main VolunTree styles -->
+
+    <link rel="stylesheet"
+          href="../css/voluntree-utilities.css">
+
+    <link rel="stylesheet"
+          href="../css/style.css">
+
+    <link rel="stylesheet"
+          href="../css/theme.css">
+
+    <link rel="stylesheet"
+          href="../css/vt-refinements.css">
+
+
+    <!-- Unified new pages -->
+
+    <link rel="stylesheet"
+          href="../css/vt-journey.css">
+
+
+    <script type="module"
+            src="../js/preferences.js"></script>
+
+    <script type="module"
+            src="../js/vt-journey.js"></script>
+
+</head>
+
+<body class="vt-journey">
+
+    <a class="skip-link" href="#content">
+
+        Skip to content
+
+    </a>
+
+
+    <header class="site-header">
+
+        <nav class="navbar"
+             aria-label="Main navigation">
+
+            <a href="./index.html#home"
+               class="brand">
+
+                <img src="../assets/brand.webp"
+                     alt="VolunTree">
+
+            </a>
+
+
+            <ul class="nav-links" id="nav-list">
+
+                <li>
+
+                    <a href="./index.html#home">
+
+                        Home
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="./volunteers.html">
+
+                        Search
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="./community.html">
+
+                        Community
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="./missions.html"
+                       data-en="Missions"
+                       data-id="Misi">
+
+                        Missions
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="./passport.html"
+                       data-en="Passport"
+                       data-id="Paspor">
+
+                        Passport
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="./teams.html"
+                       data-en="Teams"
+                       data-id="Tim">
+
+                        Teams
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="./leaderboard.html"
+                       data-en="Leaderboard"
+                       data-id="Peringkat">
+
+                        Leaderboard
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="./global-phrases.html"
+                       data-en="Global Phrases"
+                       data-id="Ungkapan Global">
+
+                        Global Phrases
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+
+            <ul class="nav-actions">
+
+                <li>
+
+                    <button type="button"
+
+                            data-language-button
+
+                            aria-label="Switch language">
+
+                        ID
+
+                    </button>
+
+                </li>
+
+
+                <li>
+
+                    <button type="button"
+
+                            data-theme-button
+
+                            aria-label="Dark mode">
+
+                        <span aria-hidden="true">
+
+                            ☾
+
+                        </span>
+
+                    </button>
+
+                </li>
+
+
+                <li>
+
+                    <button type="button"
+
+                            data-menu
+
+                            aria-expanded="false"
+
+                            aria-controls="nav-list"
+
+                            aria-label="Open menu">
+
+                        <span aria-hidden="true">
+
+                            ☰
+
+                        </span>
+
+                    </button>
+
+                </li>
+
+
+                <li data-account hidden>
+
+                    <a href="./profile.html"
+
+                       class="account-avatar"
+
+                       aria-label="Open my profile"
+
+                       title="My profile">
+
+                        P
+
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <button type="button"
+
+                            class="btn btn-outline"
+
+                            data-auth>
+
+                        Sign in
+
+                    </button>
+
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <!-- Compatibility with previous services -->
+
+    <div hidden>
+
+        <select id="language-select">
+
+            <option value="en">EN</option>
+
+            <option value="id">ID</option>
+
+        </select>
+
+        <button id="auth-button"
+                type="button">
+        </button>
+
+    </div>
+
+
+    <main id="content"
+
+          class="vt-container"
+
+          tabindex="-1">
+
+        <p id="journey-status"
+           role="status"
+           aria-live="polite">
+        </p>
+
+        <div id="journey-content"
+             aria-busy="true">
+
+            <div class="vt-loading">
+
+                Loading...
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <footer class="vt-footer">
+
+        <a href="./index.html#home">
+
+            <img src="../assets/brand.webp"
+
+                 width="60"
+
+                 height="60"
+
+                 alt="VolunTree">
+
+        </a>
+
+        <p>
+
+            &copy; 2026 VolunTree. All rights reserved.
+
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

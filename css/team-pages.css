@@ -1,0 +1,400 @@
+/* ==========================================
+   TEAM LAYOUT
+   ========================================== */
+
+.team-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+}
+
+.team-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.team-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    font-weight: 500;
+}
+
+.team-form input,
+.team-form textarea {
+    width: 100%;
+}
+
+.team-form textarea {
+    min-height: 110px;
+}
+
+.team-form-message {
+    min-height: 20px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.team-description {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    color: var(--muted);
+}
+
+
+/* ==========================================
+   INVITATION
+   ========================================== */
+
+.team-invitation {
+    padding: 22px;
+
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+
+    background: #ffffff06;
+}
+
+.team-invite-code {
+    font-size: clamp(1.5rem, 5vw, 2.3rem);
+
+    color: var(--primary);
+
+    letter-spacing: 4px;
+    font-weight: bold;
+
+    overflow-wrap: anywhere;
+
+    margin: 12px 0;
+}
+
+
+/* ==========================================
+   MEMBERS
+   ========================================== */
+
+.team-member {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 16px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.team-member:last-child {
+    border-bottom: 0;
+}
+
+.team-member-info {
+    flex: 1;
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.team-member-info p {
+    margin-bottom: 0;
+}
+
+.team-member-avatar {
+    width: 46px;
+    height: 46px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #a9db9420;
+
+    color: var(--leadership);
+
+    display: grid;
+    place-items: center;
+
+    font-weight: bold;
+}
+
+
+/* ==========================================
+   TEAM REQUIREMENT
+   ========================================== */
+
+.team-requirement {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 14px;
+
+    margin: 18px 0;
+}
+
+.team-requirement-icon {
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 12px;
+
+    font-size: 22px;
+
+    background: #ffffff0c;
+}
+
+.team-requirement p {
+    margin-bottom: 0;
+}
+
+
+/* ==========================================
+   LEADERBOARD PODIUM
+   ========================================== */
+
+.leaderboard-podium {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    align-items: end;
+
+    gap: 18px;
+
+    padding: 32px 20px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 22px;
+
+    background: var(--surface);
+
+    margin-bottom: 30px;
+}
+
+.podium-team {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+
+    overflow-wrap: anywhere;
+}
+
+.podium-team h3 {
+    font-size: 1rem;
+
+    margin: 12px 0 6px;
+}
+
+.podium-medal {
+    font-size: 40px;
+}
+
+.podium-points {
+    color: var(--primary);
+
+    font-weight: bold;
+
+    margin-bottom: 12px;
+}
+
+.podium-block {
+    width: 100%;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 14px 14px 4px 4px;
+
+    color: #183328;
+
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.podium-first {
+    min-height: 150px;
+
+    background: #ead184;
+}
+
+.podium-second {
+    min-height: 110px;
+
+    background: #b0c2cb;
+}
+
+.podium-third {
+    min-height: 80px;
+
+    background: #c5a085;
+}
+
+
+/* ==========================================
+   LEADERBOARD ROWS
+   ========================================== */
+
+.leaderboard-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.leaderboard-row {
+    display: grid;
+
+    grid-template-columns: 60px minmax(0, 1fr) 110px;
+
+    gap: 16px;
+
+    align-items: center;
+
+    padding: 18px;
+
+    border-radius: 16px;
+
+    border: 1px solid var(--border);
+
+    background: var(--surface);
+}
+
+.leaderboard-row.my-team {
+    border-color: var(--primary);
+
+    background: #ffe58a0c;
+}
+
+.leaderboard-rank {
+    font-size: 1.4rem;
+
+    font-weight: bold;
+
+    color: var(--primary);
+}
+
+.leaderboard-name {
+    margin: 0 0 4px;
+
+    overflow-wrap: anywhere;
+}
+
+.leaderboard-meta {
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: .85rem;
+}
+
+.leaderboard-score {
+    text-align: right;
+
+    font-weight: bold;
+
+    color: var(--primary);
+}
+
+.leaderboard-pagination {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 16px;
+
+    margin-top: 24px;
+}
+
+.team-action-danger {
+    border: 1px solid var(--danger);
+
+    border-radius: 10px;
+
+    padding: 10px 18px;
+
+    color: var(--danger);
+
+    background: transparent;
+}
+
+.team-action-danger:hover {
+    background: #ffb4ab10;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 800px) {
+
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .leaderboard-podium {
+        padding: 18px 10px;
+
+        gap: 8px;
+    }
+
+    .podium-team h3 {
+        font-size: .8rem;
+    }
+
+    .podium-medal {
+        font-size: 28px;
+    }
+
+    .podium-points {
+        font-size: .8rem;
+    }
+
+    .leaderboard-row {
+        grid-template-columns: 35px minmax(0, 1fr) 65px;
+
+        gap: 8px;
+
+        padding: 14px;
+    }
+
+    .leaderboard-name {
+        font-size: 1rem;
+    }
+
+    .leaderboard-rank {
+        font-size: 1.1rem;
+    }
+
+    .leaderboard-score {
+        font-size: .85rem;
+    }
+
+    .team-member {
+        flex-wrap: wrap;
+    }
+
+}

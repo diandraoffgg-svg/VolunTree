@@ -1,0 +1,945 @@
+/* ==========================================
+   VOLUNTREE — UNIFIED JOURNEY DESIGN
+   Willow & Vanilla
+   ========================================== */
+
+body.vt-journey {
+
+    --background: var(--ivory);
+    --surface-hover: var(--sage);
+
+    --primary: var(--action);
+    --primary-text: var(--on-action);
+
+    --success: var(--moss);
+    --danger: #a43d38;
+
+    --leadership: #d9edbe;
+    --technology: #dceaf9;
+    --language: #f9e5ba;
+
+    margin: 0;
+
+    color: var(--text);
+    background: var(--ivory);
+
+    font-family: "Inter", sans-serif;
+
+    line-height: 1.65;
+
+    min-height: 100vh;
+}
+
+:root[data-theme="dark"] body.vt-journey {
+
+    --danger: #ffb4ab;
+
+    --success: #aad480;
+
+}
+
+
+/* ==========================================
+   TYPOGRAPHY
+   ========================================== */
+
+.vt-journey h1,
+.vt-journey h2,
+.vt-journey h3,
+.vt-journey h4 {
+
+    font-family: "Poppins", sans-serif;
+
+    color: var(--forest);
+
+    letter-spacing: -0.035em;
+
+    line-height: 1.25;
+
+    margin: 0 0 14px;
+}
+
+.vt-journey h1 {
+
+    font-size: clamp(2rem, 4vw, 3.5rem);
+
+    font-weight: 700;
+
+    text-wrap: balance;
+}
+
+.vt-journey h2 {
+
+    font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+
+    font-weight: 600;
+}
+
+.vt-journey h3 {
+
+    font-size: 1.1rem;
+
+    font-weight: 600;
+}
+
+.vt-journey p {
+
+    font-family: "Inter", sans-serif;
+
+    margin: 0 0 14px;
+
+    line-height: 1.7;
+}
+
+.vt-journey .vt-muted {
+
+    color: var(--muted);
+}
+
+
+/* ==========================================
+   SHARED PAGE LAYOUT
+   ========================================== */
+
+.vt-journey .vt-container {
+
+    width: min(92%, 1400px);
+
+    margin-inline: auto;
+
+    padding-block: clamp(30px, 5vw, 72px);
+
+    min-height: 80vh;
+}
+
+.vt-journey .vt-section {
+
+    margin-top: clamp(36px, 5vw, 64px);
+}
+
+.vt-journey .vt-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 24px;
+}
+
+.vt-journey .vt-stack {
+
+    gap: 24px;
+}
+
+
+/* ==========================================
+   HERO SECTION
+   ========================================== */
+
+.vt-journey .vt-hero {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    min-height: 300px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: flex-start;
+
+    padding: clamp(28px, 5vw, 68px);
+
+    margin-bottom: 36px;
+
+    border: none;
+
+    border-radius: var(--radius-lg, 28px);
+
+    background-color: #214c30;
+
+    background-image:
+
+        linear-gradient(
+
+            90deg,
+
+            rgba(12, 38, 23, .89) 0%,
+
+            rgba(12, 38, 23, .68) 46%,
+
+            rgba(12, 38, 23, .18) 100%
+
+        ),
+
+        var(
+            --journey-photo,
+            url("../assets/images/voluntree-responsive/5ee820d52fd6324c2d7e-960.webp")
+        );
+
+    background-size: cover;
+
+    background-position: center;
+}
+
+.vt-journey .vt-hero h1,
+.vt-journey .vt-hero h2 {
+
+    color: #fffae0;
+
+    max-width: 780px;
+}
+
+.vt-journey .vt-hero p {
+
+    color: #f0f7ea;
+
+    max-width: 650px;
+
+    font-size: 1.05rem;
+}
+
+.vt-journey .vt-hero .vt-muted {
+
+    color: #dceacf;
+}
+
+
+/* ==========================================
+   PAGE SPECIFIC PHOTOGRAPHY
+   ========================================== */
+
+.vt-journey[data-page="missions"] {
+
+    --journey-photo:
+
+        url("../assets/images/voluntree-responsive/5ee820d52fd6324c2d7e-960.webp");
+}
+
+.vt-journey[data-page="mission-detail"] {
+
+    --journey-photo:
+
+        url("../assets/images/voluntree-responsive/e88f404bd1a1098280b8-960.webp");
+}
+
+.vt-journey[data-page="passport"] {
+
+    --journey-photo:
+
+        url("../assets/images/voluntree-responsive/e88f404bd1a1098280b8-960.webp");
+}
+
+.vt-journey[data-page="teams"] {
+
+    --journey-photo:
+
+        url("../assets/images/voluntree-responsive/3e0bccdea40721e66718-960.webp");
+}
+
+.vt-journey[data-page="leaderboard"] {
+
+    --journey-photo:
+
+        url("../assets/images/voluntree-responsive/7806137c87502f048a2e-960.webp");
+}
+
+.vt-journey[data-page="global-phrases"] {
+
+    --journey-photo:
+
+        url("../assets/images/voluntree-responsive/2c01b1e877c7a5039d01-960.webp");
+}
+
+
+/* ==========================================
+   CARDS
+   ========================================== */
+
+.vt-journey .vt-card {
+
+    background: var(--surface);
+
+    color: var(--text);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius-md, 20px);
+
+    padding: clamp(20px, 2.4vw, 30px);
+
+    box-shadow: var(
+        --shadow,
+        0 8px 26px #0a36130e
+    );
+
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.vt-journey .vt-mission-card,
+.vt-journey .phrase-card,
+.vt-journey .vt-stamp {
+
+    transition:
+
+        transform .25s ease,
+
+        box-shadow .25s ease,
+
+        border-color .25s ease;
+}
+
+.vt-journey .vt-mission-card:hover,
+.vt-journey .phrase-card:hover,
+.vt-journey .vt-stamp:hover {
+
+    transform: translateY(-5px);
+
+    border-color: var(--moss);
+
+    background: var(--surface);
+
+    box-shadow: 0 16px 35px #142f1615;
+}
+
+.vt-journey .vt-mission-card h2 {
+
+    font-size: 1.35rem;
+
+    font-weight: 600;
+}
+
+.vt-journey .vt-card-description {
+
+    color: var(--muted);
+
+    font-size: .96rem;
+}
+
+.vt-journey .vt-icon {
+
+    background: var(--sage);
+
+    border-radius: 18px;
+
+    width: 60px;
+
+    height: 60px;
+
+    font-size: 28px;
+}
+
+.vt-journey .vt-hero .vt-icon {
+
+    background: #ffffff25;
+}
+
+
+/* ==========================================
+   BUTTONS
+   ========================================== */
+
+.vt-journey .vt-button {
+
+    min-height: 48px;
+
+    padding: 13px 22px;
+
+    border: 1px solid transparent;
+
+    background: var(--action);
+
+    color: var(--on-action);
+
+    border-radius: 13px;
+
+    font-family: "Poppins", sans-serif;
+
+    font-weight: 600;
+
+    font-size: .94rem;
+
+    cursor: pointer;
+
+    transition:
+
+        transform .2s ease,
+
+        background .2s ease;
+}
+
+.vt-journey .vt-button:hover:not(:disabled) {
+
+    background: var(--hover);
+
+    transform: translateY(-2px);
+
+    filter: none;
+}
+
+.vt-journey .vt-button.secondary {
+
+    background: transparent;
+
+    color: var(--forest);
+
+    border: 1px solid var(--stroke);
+}
+
+.vt-journey .vt-button.secondary:hover {
+
+    background: var(--sage);
+
+    color: var(--forest);
+}
+
+.vt-journey .vt-hero .vt-button.secondary {
+
+    border-color: #fffae0;
+
+    color: #fffae0;
+}
+
+.vt-journey .vt-hero .vt-button.secondary:hover {
+
+    background: #fffae0;
+
+    color: #18351f;
+}
+
+.vt-journey button:disabled {
+
+    cursor: not-allowed;
+
+    opacity: .55;
+}
+
+
+/* ==========================================
+   INPUT AND FILTER
+   ========================================== */
+
+.vt-journey .vt-toolbar {
+
+    gap: 14px;
+
+    margin-bottom: 24px;
+}
+
+.vt-journey main input:not([type="checkbox"]),
+.vt-journey main select,
+.vt-journey main textarea {
+
+    min-height: 52px;
+
+    background: var(--surface);
+
+    color: var(--text);
+
+    border: 1px solid var(--stroke);
+
+    border-radius: 14px;
+
+    padding: 14px 18px;
+
+    font-family: "Inter", sans-serif;
+
+    font-size: 1rem;
+}
+
+.vt-journey main input:focus,
+.vt-journey main select:focus,
+.vt-journey main textarea:focus {
+
+    outline: 3px solid var(--focus);
+
+    outline-offset: 2px;
+}
+
+.vt-journey main input::placeholder,
+.vt-journey main textarea::placeholder {
+
+    color: var(--muted);
+}
+
+.vt-journey main input[type="checkbox"] {
+
+    accent-color: #32663b;
+}
+
+
+/* ==========================================
+   CATEGORY TAGS
+   ========================================== */
+
+.vt-journey .vt-tag {
+
+    padding: 5px 13px;
+
+    font-size: .79rem;
+
+    font-weight: 600;
+
+    background: var(--sage);
+
+    color: var(--forest);
+
+    border-radius: 100px;
+}
+
+.vt-journey .vt-tag.leadership {
+
+    background: #d9edbe;
+
+    color: #254b2b;
+}
+
+.vt-journey .vt-tag.technology {
+
+    background: #dceaf9;
+
+    color: #254b70;
+}
+
+.vt-journey .vt-tag.language {
+
+    background: #f9e5ba;
+
+    color: #674911;
+}
+
+
+/* ==========================================
+   MISSION DETAIL
+   ========================================== */
+
+.vt-journey .vt-detail-grid {
+
+    grid-template-columns:
+
+        minmax(0, 1.8fr)
+
+        minmax(0, 1fr);
+
+    gap: 24px;
+}
+
+.vt-journey .vt-step {
+
+    background: var(--ivory);
+
+    border: 1px solid var(--border);
+
+    border-radius: 14px;
+
+    padding: 18px;
+
+    color: var(--text);
+
+    transition:
+
+        background .2s ease,
+
+        border-color .2s ease;
+}
+
+.vt-journey .vt-step:has(input:checked) {
+
+    background: var(--sage);
+
+    border-color: var(--moss);
+}
+
+.vt-journey .vt-notice {
+
+    background: var(--sage);
+
+    border: 1px solid var(--border);
+
+    color: var(--text);
+
+    border-radius: 14px;
+}
+
+.vt-journey .vt-success {
+
+    color: var(--success);
+}
+
+.vt-journey .vt-error {
+
+    color: var(--danger);
+}
+
+
+/* ==========================================
+   DIGITAL PASSPORT
+   ========================================== */
+
+.vt-journey .vt-profile {
+
+    flex-direction: row;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    gap: 26px;
+
+    min-height: 240px;
+}
+
+.vt-journey .vt-avatar {
+
+    width: 108px;
+
+    height: 108px;
+
+    border: 4px solid #fffae0;
+
+    border-radius: 50%;
+
+    background: var(--sage);
+
+    color: var(--forest);
+}
+
+.vt-journey .vt-stats {
+
+    gap: 20px;
+}
+
+.vt-journey .vt-stat-value {
+
+    font-family: "Poppins", sans-serif;
+
+    color: var(--forest);
+
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+
+    font-weight: 700;
+
+    letter-spacing: -0.04em;
+}
+
+.vt-journey .vt-progress {
+
+    background: var(--border);
+
+    height: 12px;
+
+    border-radius: 100px;
+}
+
+.vt-journey .vt-progress > div {
+
+    background: linear-gradient(
+
+        90deg,
+
+        #75c97f,
+
+        #aad480
+
+    );
+
+    border-radius: 100px;
+}
+
+.vt-journey .vt-stamp-grid {
+
+    gap: 18px;
+}
+
+.vt-journey .vt-stamp {
+
+    padding: 24px 16px;
+
+    text-align: center;
+}
+
+.vt-journey .vt-stamp-icon {
+
+    width: 84px;
+
+    height: 84px;
+
+    background: var(--sage);
+
+    border: 2px dashed var(--stroke);
+
+    font-size: 36px;
+}
+
+.vt-journey .vt-stamp.unlocked
+.vt-stamp-icon {
+
+    border: 2px solid #75c97f;
+
+    background: #ddefc7;
+}
+
+.vt-journey .vt-stamp.locked
+.vt-stamp-icon {
+
+    filter: grayscale(1);
+
+    opacity: .55;
+}
+
+
+/* ==========================================
+   TEAM AND LEADERBOARD
+   ========================================== */
+
+.vt-journey .team-invitation {
+
+    background: var(--ivory);
+
+    border: 1px dashed var(--stroke);
+}
+
+.vt-journey .team-invite-code {
+
+    color: var(--forest);
+
+    font-family: "Poppins", sans-serif;
+}
+
+.vt-journey .team-member-avatar,
+.vt-journey .team-requirement-icon {
+
+    background: var(--sage);
+
+    color: var(--forest);
+}
+
+.vt-journey .leaderboard-podium {
+
+    background: var(--surface);
+
+    border-color: var(--border);
+
+    box-shadow: var(--shadow);
+}
+
+.vt-journey .leaderboard-row {
+
+    background: var(--surface);
+
+    border-color: var(--border);
+}
+
+.vt-journey .leaderboard-row.my-team {
+
+    background: var(--sage);
+
+    border-color: var(--moss);
+}
+
+.vt-journey .podium-points,
+.vt-journey .leaderboard-score,
+.vt-journey .leaderboard-rank {
+
+    color: var(--forest);
+
+    font-family: "Poppins", sans-serif;
+}
+
+.vt-journey .podium-first {
+
+    background: #eee59f;
+}
+
+.vt-journey .podium-second {
+
+    background: #c9ded0;
+}
+
+.vt-journey .podium-third {
+
+    background: #e8c5a4;
+}
+
+
+/* ==========================================
+   GLOBAL PHRASES
+   ========================================== */
+
+.vt-journey #daily-phrase {
+
+    background: var(--sage);
+
+    border-color: var(--border);
+
+    padding: clamp(24px, 4vw, 46px);
+}
+
+.vt-journey #daily-phrase h2 {
+
+    font-size: clamp(1.4rem, 3vw, 2.25rem);
+}
+
+.vt-journey .phrase-card {
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+.vt-journey .phrase-card h3 {
+
+    flex: 1;
+}
+
+.vt-journey .phrase-card summary {
+
+    font-weight: 600;
+
+    color: var(--forest);
+}
+
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+
+.vt-journey .vt-footer {
+
+    padding: 32px 20px;
+
+    background: var(--sage);
+
+    color: var(--muted);
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 1000px) {
+
+    .vt-journey .vt-grid {
+
+        grid-template-columns:
+
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .vt-journey .vt-detail-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .vt-journey .vt-container {
+
+        width: 92%;
+
+        padding-block: 24px 48px;
+    }
+
+    .vt-journey .vt-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+    }
+
+    .vt-journey .vt-hero {
+
+        min-height: 260px;
+
+        padding: 26px 22px;
+
+        border-radius: 20px;
+
+        background-image:
+
+            linear-gradient(
+
+                rgba(12, 38, 23, .7),
+
+                rgba(12, 38, 23, .78)
+
+            ),
+
+            var(--journey-photo);
+    }
+
+    .vt-journey .vt-hero h1 {
+
+        font-size: 1.9rem;
+    }
+
+    .vt-journey .vt-hero p {
+
+        font-size: .92rem;
+    }
+
+    .vt-journey .vt-profile {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .vt-journey .vt-stats {
+
+        grid-template-columns:
+
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+    }
+
+    .vt-journey .vt-stats .vt-card {
+
+        padding: 16px;
+    }
+
+    .vt-journey .vt-stamp-grid {
+
+        grid-template-columns:
+
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+    }
+
+    .vt-journey .vt-toolbar {
+
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vt-journey * {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        transform: none !important;
+    }
+
+}
