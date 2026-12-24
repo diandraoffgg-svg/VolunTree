@@ -17,6 +17,7 @@
 
     <link rel="stylesheet" href="../css/community.css">
     <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/circles.css">
     <script type="module" src="../js/preferences.js"></script>
     <script type="module" src="../js/community.js"></script>
     <script type="module" src="../js/voluntree-motion.js"></script>
@@ -65,11 +66,13 @@
         <section class="reading-column" aria-labelledby="page-heading">
             <a id="back-to-stories" href="./community.html" hidden>← All stories</a>
             <h1 id="page-heading">Community stories</h1>
+            <section id="circle-hub" class="circle-hub" hidden></section>
             <p role="status" id="feed-status">Loading stories…</p>
             <button id="retry" class="ink-button" type="button" hidden>Try again</button>
             <ul id="stories" aria-label="Volunteer stories"></ul>
             <button type="button" id="more-stories" class="ink-button" hidden>Load more stories</button>
             <article id="reader" hidden></article>
+            <section id="circle-thread" hidden></section>
         </section>
         <aside class="community-rail" aria-label="Explore the community">
             <form role="search" class="story-search" action="./community.html">

@@ -1,0 +1,152 @@
+/* Community controls share the existing Willow & Vanilla theme. */
+:is(.circle-hub, #circle-editor, #circle-thread, .circle-invite, .circle-comment) {
+    min-width: 0;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+:is(.circle-hub, #circle-thread, .circle-comment)[hidden],
+#circle-thread button[hidden] { display: none; }
+
+.circle-hub, #circle-editor, #circle-thread, #circle-thread form {
+    display: grid;
+    gap: 1rem;
+    line-height: 1.55;
+}
+.circle-hub { margin-block: 1rem 1.5rem; }
+.circle-hub > p { max-width: 57ch; font-size: 1.04rem; }
+.circle-hub footer, #circle-thread footer, .circle-topics, .circle-invite, .circle-note {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .6rem 1rem;
+}
+.circle-hub footer, #circle-thread footer {
+    background: transparent;
+    margin: 0;
+    padding: 0;
+}
+.circle-note, .circle-invite {
+    padding: 1rem 1.15rem;
+    border-radius: 18px;
+    background: var(--sage);
+    font-size: .88rem;
+}
+.circle-note p { flex: 1 1 16rem; }
+.circle-invite { margin: 1rem 0; }
+.circle-invite small { flex-basis: 100%; font-size: .86rem; }
+.circle-invite code, .circle-tag, .circle-note strong {
+    background: var(--cornsilk);
+    color: var(--ink);
+    padding: .25rem .65rem;
+    border-radius: .65rem;
+    font-weight: 650;
+}
+.circle-invite code { font-size: 1rem; letter-spacing: .07em; }
+.circle-flag { color: var(--moss); font-weight: 700; }
+.circle-invite a, .circle-note a, #circle-editor a, .circle-hub a.story-link {
+    color: var(--forest);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    font-weight: 600;
+}
+.circle-topics { gap: .5rem; }
+.circle-topics legend { margin-bottom: .65rem; }
+.circle-topics a, .circle-topics label, .circle-check,
+#circle-thread button, .circle-invite button, .circle-note button {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 44px;
+    border-radius: 24px;
+    padding: .55rem .9rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--forest);
+    font: 600 .87rem/1.45 var(--font-body);
+    cursor: pointer;
+}
+.circle-topics :is(a[aria-current],label:has(:checked)), #circle-thread .ink-button {
+    background: var(--willow);
+    color: var(--ink);
+    border-color: transparent;
+}
+.circle-topics label:has(:disabled) { opacity: .6; cursor: default; }
+body :is(.circle-check,.circle-topics) input[type=checkbox] {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    min-height: 0;
+    accent-color: #24532f;
+}
+.circle-check { border-radius: 12px; justify-self: start; }
+#circle-editor { border-bottom: 1px solid var(--border); padding-bottom: 1.25rem; }
+#circle-thread {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+}
+#circle-thread form { gap: .75rem; }
+#circle-thread textarea, #circle-thread select {
+    border-radius: 14px;
+    width: 100%;
+    padding: .9rem;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--stroke);
+    font: 1rem/1.55 var(--font-body);
+    resize: vertical;
+}
+#circle-thread ol { list-style: none; padding: 0; margin: 0; }
+.circle-comment {
+    margin-bottom: 1rem;
+    background: var(--surface);
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    padding: clamp(14px, 2vw, 24px);
+}
+.circle-comment time { font-size: .8rem; display: block; color: var(--muted); }
+.circle-comment p { margin: .7rem 0; }
+.circle-comment summary { cursor: pointer; padding-block: .7rem; font-weight: 600; }
+.circle-comment details button { margin: .5rem .4rem .5rem 0; }
+#circle-thread button { justify-self: start; }
+#circle-thread button:disabled { opacity: .65; cursor: wait; }
+#circle-thread [role=status]:empty { display: none; }
+
+/* Motion is local, short, and disabled for reduced-motion preferences. */
+@media (prefers-reduced-motion: no-preference) {
+    .circle-hub, #circle-editor, #circle-thread, .circle-comment, .circle-invite,
+    .circle-comment details[open] > :not(summary) {
+        animation: circle-enter .5s cubic-bezier(.2,.75,.25,1) both;
+    }
+    .circle-comment:nth-child(2) { animation-delay: 60ms; }
+    .circle-comment:nth-child(3) { animation-delay: 120ms; }
+    :is(.circle-hub,#circle-editor,#circle-thread,.circle-invite) :is(a,button,label) {
+        transition: transform .22s ease, background-color .22s ease;
+    }
+    @media (hover:hover) {
+        :is(.circle-hub,#circle-editor,#circle-thread,.circle-invite) :is(a,button:enabled,label:not(:has(:disabled))):hover {
+            transform: translateY(-2px);
+        }
+    }
+}
+@keyframes circle-enter {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 540px) {
+    .circle-topics :is(a,label) { padding-inline: .68rem; font-size: .82rem; }
+    .circle-hub footer { align-items: start; flex-direction: column; }
+    .circle-note, .circle-invite { gap: .7rem; }
+}
+/* A missing photo falls back to a byline initial. */
+.story-row .circle-initial {
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+    font: 600 clamp(1.6rem,4vw,4rem)/1 var(--font-heading);
+}
+.circle-blocks summary { cursor: pointer; font-weight: 650; padding: .8rem 0; }
+.circle-blocks li { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin: .7rem 0; }
+@media (prefers-reduced-motion: no-preference) {
+    .circle-blocks[open] ul { animation: circle-enter .35s ease both; }
+}
