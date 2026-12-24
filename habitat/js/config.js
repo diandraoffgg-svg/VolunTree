@@ -1,6 +1,9 @@
 export const APP_CONFIG = Object.freeze({
+
     name: "VolunTree Habitat",
-    version: "1.0.0",
+
+    version: "1.1.0",
+
     tagline: "Your data. Your ecosystem.",
 
     defaultRoute: "workspace",
@@ -10,7 +13,8 @@ export const APP_CONFIG = Object.freeze({
         "collections",
         "review",
         "insights",
-        "system"
+        "system",
+        "explorer"
     ],
 
     pagination: {
@@ -25,5 +29,7 @@ export const APP_CONFIG = Object.freeze({
     },
 
     timezone: "Asia/Jakarta",
+
     locale: "en-US"
+
 });

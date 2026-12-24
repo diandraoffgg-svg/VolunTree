@@ -1,0 +1,72 @@
+/* ==========================================
+   VOLUNTREE MISSION GUIDE
+   ========================================== */
+
+.vt-mission-guide {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+}
+
+.vt-mission-guide h2 {
+    margin: 0;
+}
+
+.vt-mission-guide .vt-guide-section {
+    border: 1px solid #81948155;
+    border-radius: 12px;
+    padding: 14px 16px;
+    min-width: 0;
+}
+
+.vt-mission-guide summary {
+    font-weight: 600;
+    cursor: pointer;
+    line-height: 1.5;
+}
+
+.vt-mission-guide summary:focus-visible {
+    outline: 2px solid #43845b;
+    outline-offset: 5px;
+    border-radius: 4px;
+}
+
+.vt-mission-guide details[open] summary {
+    margin-bottom: 12px;
+}
+
+.vt-mission-guide p,
+.vt-mission-guide li {
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+.vt-mission-guide ol,
+.vt-mission-guide ul {
+    padding-inline-start: 22px;
+    margin-block: 10px;
+}
+
+.vt-mission-guide li + li {
+    margin-top: 8px;
+}
+
+.vt-mission-guide
+[data-guide-field="safety_notes"] {
+    border-inline-start: 4px solid #bc9449;
+}
+
+.vt-mission-guide .vt-guide-privacy {
+    border-inline-start: 3px solid #819481;
+    padding: 12px;
+    font-size: .9rem;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+
+    .vt-mission-guide .vt-guide-section {
+        padding: 12px;
+    }
+
+}

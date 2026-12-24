@@ -1,0 +1,117 @@
+
+/* ==========================================
+   VOLUNTREE COMMUNITY & TEAM SAFETY
+   ========================================== */
+
+.vt-safety-center {
+    display: grid;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.vt-safety-panel {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #81948155;
+    border-radius: 16px;
+}
+
+.vt-safety-panel h2 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.vt-safety-panel p {
+    line-height: 1.65;
+    margin-block: 4px;
+    overflow-wrap: anywhere;
+}
+
+.vt-safety-metric {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 0;
+    border-bottom: 1px solid #81948133;
+    min-width: 0;
+}
+
+.vt-safety-metric strong {
+    font-size: .9rem;
+    overflow-wrap: anywhere;
+}
+
+.vt-safety-notice {
+    border-inline-start: 4px solid #43845b;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.vt-safety-privacy,
+.vt-safety-disclaimer {
+    font-size: .85rem;
+}
+
+.vt-safety-privacy {
+    border-inline-start: 3px solid #bc9449;
+    padding: 10px;
+}
+
+.vt-safety-refresh {
+    justify-self: start;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+.vt-safety-refresh:focus-visible {
+    outline: 2px solid #43845b;
+    outline-offset: 4px;
+}
+
+.vt-safety-refresh:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+@media (max-width: 600px) {
+
+    .vt-safety-panel {
+        padding: 14px;
+    }
+
+    .vt-safety-refresh {
+        width: 100%;
+    }
+
+}
+/* Permanent safety integration */
+
+[data-vt-safety-host] {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 1200px;
+    margin: 24px auto;
+    padding-inline: 16px;
+}
+
+[data-vt-safety-host] .vt-safety-center {
+    width: 100%;
+    min-width: 0;
+}
+
+@media (max-width: 600px) {
+
+    [data-vt-safety-host] {
+        margin-block: 16px;
+        padding-inline: 12px;
+    }
+
+}

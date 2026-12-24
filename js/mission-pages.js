@@ -1,3 +1,4 @@
+
 import { supabase } from "./supabase.js";
 
 import {
@@ -21,6 +22,17 @@ import {
     getMyTeam
 } from "./services/team.service.js";
 
+import {
+    createReadinessCenter
+} from "./components/readiness-center.js";
+
+import {
+    createMissionGuide
+} from "./components/mission-guide.js";
+
+import {
+    getCompletionPolicy
+} from "./services/completion-policy.service.js";
 
 /* ==========================================
    APPLICATION STATE
@@ -44,6 +56,16 @@ let language =
         : "en";
 
 let currentUser = null;
+
+let initializationRunning = false;
+
+let initializationRequested = false;
+
+let readinessCenter = null;
+
+let readinessGeneration = 0;
+
+let readinessOwner = null;
 
 const categories = {
 
@@ -81,7 +103,6 @@ const icons = {
     users: "🤝"
 
 };
-
 
 /* ==========================================
    UTILITIES
@@ -245,8 +266,9 @@ function showError(error) {
             </h2>
 
             <p>
-                ${escapeHTML(
-                    error?.message ?? error
+                ${t(
+                    "Please try again.",
+                    "Silakan coba kembali."
                 )}
             </p>
 
@@ -261,9 +283,140 @@ function showError(error) {
     `;
 
     document.getElementById("retry-button")
-        .addEventListener("click", initialize);
+        ?.addEventListener("click", initialize);
 
 }
+
+function ensureStylesheet(id, path) {
+
+    if (document.getElementById(id)) {
+        return;
+    }
+
+    const link = document.createElement("link");
+
+    link.id = id;
+
+    link.rel = "stylesheet";
+
+    link.href = new URL(
+        path,
+        import.meta.url
+    ).href;
+
+    document.head.append(link);
+
+}
+
+/* ==========================================
+   VOLUNTEER READINESS LIFECYCLE
+   ========================================== */
+
+function destroyReadinessCenter() {
+
+    readinessGeneration++;
+
+    readinessOwner = null;
+
+    if (readinessCenter) {
+
+        readinessCenter.destroy();
+
+        readinessCenter = null;
+
+    }
+
+}
+
+function ensureReadinessStyles() {
+
+    ensureStylesheet(
+        "vt-readiness-styles",
+        "../css/readiness-center.css"
+    );
+
+}
+
+async function mountPassportReadiness() {
+
+    destroyReadinessCenter();
+
+    if (!currentUser || !app?.isConnected) {
+
+        return;
+
+    }
+
+    const ticket = readinessGeneration;
+
+    const owner = currentUser.id;
+
+    readinessOwner = owner;
+
+    const auth = await supabase.auth.getUser();
+
+    if (
+
+        auth.error ||
+
+        auth.data?.user?.id !== owner ||
+
+        ticket !== readinessGeneration ||
+
+        currentUser?.id !== owner ||
+
+        !app.isConnected
+
+    ) {
+
+        return;
+
+    }
+
+    ensureReadinessStyles();
+
+    const component = createReadinessCenter({
+
+        language
+
+    });
+
+    readinessCenter = component;
+
+    component.element.id =
+        "vt-passport-readiness";
+
+    app.append(component.element);
+
+    await component.load();
+
+    if (
+
+        ticket !== readinessGeneration ||
+
+        currentUser?.id !== owner ||
+
+        !component.element.isConnected
+
+    ) {
+
+        component.destroy();
+
+        if (readinessCenter === component) {
+
+            readinessCenter = null;
+
+            readinessOwner = null;
+
+        }
+
+    }
+
+}
+
+/* ==========================================
+   AUTHENTICATION
+   ========================================== */
 
 async function login() {
 
@@ -273,9 +426,13 @@ async function login() {
 
     } catch (error) {
 
+        console.error(error);
+
         alert(
-            error.message ??
-            t("Sign-in failed", "Login gagal")
+            t(
+                "Sign-in failed. Please try again.",
+                "Login gagal. Silakan coba kembali."
+            )
         );
 
     }
@@ -316,14 +473,9 @@ function loginRequired() {
     `;
 
     document.getElementById("page-login")
-        .addEventListener("click", login);
+        ?.addEventListener("click", login);
 
 }
-
-
-/* ==========================================
-   AUTHENTICATION & LANGUAGE
-   ========================================== */
 
 async function setupAuthentication() {
 
@@ -347,35 +499,47 @@ async function setupAuthentication() {
 
     }
 
-    authButton.hidden = false;
+    if (authButton) {
 
-    authButton.textContent = currentUser
+        authButton.hidden = false;
 
-        ? t("My Profile", "Profil Saya")
+        authButton.textContent = currentUser
 
-        : t("Sign in", "Masuk");
+            ? t("My Profile", "Profil Saya")
 
-    authButton.onclick = () => {
+            : t("Sign in", "Masuk");
 
-        if (currentUser) {
+        authButton.onclick = () => {
 
-            location.href = "./profile.html";
+            if (currentUser) {
 
-        } else {
+                location.href = "./profile.html";
 
-            login();
+            } else {
 
-        }
+                login();
 
-    };
+            }
+
+        };
+
+    }
 
 }
+
+/* ==========================================
+   LANGUAGE
+   ========================================== */
 
 function setupLanguage() {
 
     document.documentElement.lang = language;
 
-    languageSelect.value = language;
+    if (languageSelect) {
+
+        languageSelect.value = language;
+
+    }
 
     document.querySelectorAll(
         "[data-en][data-id]"
@@ -416,11 +580,14 @@ function setupLanguage() {
 
 }
 
-languageSelect.addEventListener(
+languageSelect?.addEventListener(
     "change",
     () => {
 
-        language = languageSelect.value;
+        language =
+            languageSelect.value === "id"
+                ? "id"
+                : "en";
 
         localStorage.setItem(
             "vt-mission-language",
@@ -431,7 +598,6 @@ languageSelect.addEventListener(
 
     }
 );
-
 
 /* ==========================================
    MISSION LIST
@@ -489,14 +655,20 @@ async function renderMissions() {
 
             <input type="search"
                    id="mission-search"
-                   aria-label="Search missions"
+                   aria-label="${t(
+                       "Search missions",
+                       "Cari misi"
+                   )}"
                    placeholder="${t(
                        "Search missions...",
                        "Cari misi..."
                    )}">
 
             <select id="category-filter"
-                    aria-label="Mission category">
+                    aria-label="${t(
+                        "Mission category",
+                        "Kategori misi"
+                    )}">
 
                 <option value="">
                     ${t(
@@ -516,7 +688,10 @@ async function renderMissions() {
             </select>
 
             <select id="difficulty-filter"
-                    aria-label="Difficulty">
+                    aria-label="${t(
+                        "Difficulty",
+                        "Tingkat kesulitan"
+                    )}">
 
                 <option value="">
                     ${t(
@@ -693,7 +868,7 @@ async function renderMissions() {
 
                             ⏱ ${escapeHTML(
                                 mission.estimated_minutes
-                            )} min
+                            )} ${t("min", "menit")}
 
                             ·
 
@@ -740,7 +915,6 @@ async function renderMissions() {
 
 }
 
-
 /* ==========================================
    MISSION DETAIL
    ========================================== */
@@ -764,7 +938,10 @@ async function renderMissionDetail() {
     if (!mission) {
 
         throw new Error(
-            t("Mission not found", "Misi tidak ditemukan")
+            t(
+                "Mission not found",
+                "Misi tidak ditemukan"
+            )
         );
 
     }
@@ -780,15 +957,20 @@ async function renderMissionDetail() {
 
         : null;
 
-    const status = progress?.status ?? "not_started";
+    const status =
+        progress?.status ?? "not_started";
 
-    const completed = status === "completed";
+    const completed =
+        status === "completed";
 
-    const steps = localized(mission, "steps");
+    const steps =
+        localized(mission, "steps");
 
     if (!Array.isArray(steps) || !steps.length) {
 
-        throw new Error("Mission steps unavailable.");
+        throw new Error(
+            "Mission steps unavailable."
+        );
 
     }
 
@@ -1191,13 +1373,115 @@ async function renderMissionDetail() {
 
     `;
 
+    /* ==========================================
+       MISSION GUIDE INTEGRATION
+       ========================================== */
+
+    const guideStylesId =
+        "vt-mission-guide-styles";
+
+    ensureStylesheet(
+        guideStylesId,
+        "../css/mission-guide.css"
+    );
+
+    const missionForm =
+        document.getElementById("mission-form");
+
+    const guideSection =
+        createMissionGuide(mission, language);
+
+    const stepsCard =
+        missionForm?.closest(".vt-card");
+
+    if (stepsCard) {
+
+        stepsCard.before(guideSection);
+
+    }
+
+    /* ==========================================
+       COMPLETED MISSION CHECK
+       ========================================== */
+
     if (completed) return;
+
+    /* ==========================================
+       MISSION FORM REFERENCES
+       ========================================== */
 
     const action =
         document.getElementById("mission-action");
 
     const message =
         document.getElementById("submission-message");
+
+    if (!action || !missionForm || !message) {
+
+        throw new Error(
+            "Mission form unavailable."
+        );
+
+    }
+
+    /* ==========================================
+       COMPLETION POLICY
+       ========================================== */
+
+    const completionPolicy =
+        getCompletionPolicy(mission);
+
+    if (!completionPolicy.allow_reflection) {
+
+        action.disabled = true;
+
+        action.hidden = true;
+
+        missionForm.querySelectorAll(
+            "input, textarea, button"
+        ).forEach(element => {
+
+            element.disabled = true;
+
+        });
+
+        missionForm.addEventListener(
+            "submit",
+            event => event.preventDefault()
+        );
+
+        const policyNotice =
+            document.createElement("p");
+
+        policyNotice.id =
+            "vt-completion-policy-notice";
+
+        policyNotice.className =
+            "vt-notice";
+
+        policyNotice.textContent =
+
+            mission.completion_type === "review"
+
+                ? t(
+                    "Manual mission review is not available yet.",
+                    "Verifikasi misi manual belum tersedia."
+                )
+
+                : t(
+                    "This mission completion method is not available yet.",
+                    "Metode penyelesaian misi ini belum tersedia."
+                );
+
+        missionForm.append(policyNotice);
+
+        return;
+
+    }
+
+    /* ==========================================
+       GUEST LOGIN
+       ========================================== */
 
     if (!currentUser) {
 
@@ -1207,13 +1491,25 @@ async function renderMissionDetail() {
 
     }
 
+    /* ==========================================
+       START MISSION
+       ========================================== */
+
     if (status !== "in_progress") {
 
         action.addEventListener(
             "click",
             async () => {
 
+                if (action.disabled || !teamReady) {
+
+                    return;
+
+                }
+
                 action.disabled = true;
+
+                message.textContent = "";
 
                 try {
 
@@ -1223,9 +1519,14 @@ async function renderMissionDetail() {
 
                 } catch (error) {
 
+                    console.error(error);
+
                     message.className = "vt-error";
 
-                    message.textContent = error.message;
+                    message.textContent = t(
+                        "Unable to start the mission. Please try again.",
+                        "Misi gagal dimulai. Silakan coba kembali."
+                    );
 
                     action.disabled = !teamReady;
 
@@ -1238,66 +1539,111 @@ async function renderMissionDetail() {
 
     }
 
+    /* ==========================================
+       MISSION VALIDATION
+       ========================================== */
+
     const reflection =
         document.getElementById("reflection");
 
+    const counter =
+        document.getElementById("reflection-counter");
+
     const checkboxes = [
 
-        ...document.querySelectorAll(
+        ...missionForm.querySelectorAll(
             ".mission-step"
         )
 
     ];
 
+    if (!reflection || !counter) {
+
+        throw new Error(
+            "Reflection form unavailable."
+        );
+
+    }
+
+    let submitting = false;
+
     function validate() {
 
         const text = reflection.value.trim();
 
-        document.getElementById(
-            "reflection-counter"
-        ).textContent =
+        const length = Array.from(text).length;
 
-            `${text.length} / 2000`;
+        counter.textContent =
+            `${length} / 2000`;
 
         action.disabled =
 
+            submitting ||
+
             !teamReady ||
+
+            checkboxes.length !== steps.length ||
 
             !checkboxes.every(
                 checkbox => checkbox.checked
             ) ||
 
-            text.length < 30 ||
+            length < 30 ||
 
-            text.length > 2000;
+            length > 2000;
 
     }
 
-    reflection.addEventListener("input", validate);
+    reflection.addEventListener(
+        "input",
+        validate
+    );
 
     checkboxes.forEach(checkbox => {
 
-        checkbox.addEventListener("change", validate);
+        checkbox.addEventListener(
+            "change",
+            validate
+        );
 
     });
 
     validate();
 
-    document.getElementById("mission-form")
-        .addEventListener("submit", async event => {
+    /* ==========================================
+       COMPLETE MISSION
+       ========================================== */
+
+    missionForm.addEventListener(
+        "submit",
+        async event => {
 
             event.preventDefault();
 
-            if (action.disabled) return;
+            validate();
+
+            if (action.disabled || submitting) {
+
+                return;
+
+            }
 
             if (!confirm(
                 t(
                     "Have you completed all mission activities?",
                     "Apakah seluruh kegiatan misi sudah kamu selesaikan?"
                 )
-            )) return;
+            )) {
+
+                return;
+
+            }
+
+            submitting = true;
 
             action.disabled = true;
+
+            message.textContent = "";
 
             try {
 
@@ -1319,18 +1665,25 @@ async function renderMissionDetail() {
 
             } catch (error) {
 
+                console.error(error);
+
                 message.className = "vt-error";
 
-                message.textContent = error.message;
+                message.textContent = t(
+                    "Unable to complete the mission. Please check the requirements and try again.",
+                    "Misi gagal diselesaikan. Periksa persyaratan dan coba kembali."
+                );
+
+                submitting = false;
 
                 validate();
 
             }
 
-        });
+        }
+    );
 
 }
-
 
 /* ==========================================
    DIGITAL PASSPORT
@@ -1695,31 +2048,80 @@ async function renderPassport() {
 
 }
 
-
 /* ==========================================
    INITIALIZATION
    ========================================== */
 
 async function initialize() {
 
-    showLoading();
+    if (!app) {
 
-    setupLanguage();
+        console.error(
+            "MISSION_APPLICATION_UNAVAILABLE"
+        );
 
-    // Mencegah pergantian bahasa saat request berlangsung.
-    languageSelect.disabled = true;
+        return;
+
+    }
+
+    if (initializationRunning) {
+
+        initializationRequested = true;
+
+        return;
+
+    }
+
+    initializationRunning = true;
+
+    destroyReadinessCenter();
+
+    if (languageSelect) {
+
+        languageSelect.disabled = true;
+
+    }
 
     try {
 
+        showLoading();
+
+        setupLanguage();
+
         await setupAuthentication();
+
+        /* DIGITAL PASSPORT */
 
         if (page === "passport.html") {
 
             await renderPassport();
 
+            if (currentUser) {
+
+                try {
+
+                    await mountPassportReadiness();
+
+                } catch (error) {
+
+                    destroyReadinessCenter();
+
+                    console.error(
+                        "READINESS_MOUNT_FAILED",
+                        error.name
+                    );
+
+                }
+
+            }
+
+        /* MISSION DETAIL */
+
         } else if (page === "mission-detail.html") {
 
             await renderMissionDetail();
+
+        /* MISSIONS DIRECTORY */
 
         } else {
 
@@ -1729,16 +2131,97 @@ async function initialize() {
 
     } catch (error) {
 
+        destroyReadinessCenter();
+
         showError(error);
 
     } finally {
 
-        app.setAttribute("aria-busy", "false");
+        app.setAttribute(
+            "aria-busy",
+            "false"
+        );
 
-        languageSelect.disabled = false;
+        if (languageSelect) {
+
+            languageSelect.disabled = false;
+
+        }
+
+        initializationRunning = false;
+
+        if (initializationRequested) {
+
+            initializationRequested = false;
+
+            queueMicrotask(() => {
+
+                initialize();
+
+            });
+
+        }
 
     }
 
 }
+
+/* ==========================================
+   SESSION PROTECTION
+   ========================================== */
+
+supabase.auth.onAuthStateChange(
+    (event, session) => {
+
+        const nextOwner =
+            session?.user?.id ?? null;
+
+        if (
+
+            event === "SIGNED_OUT" ||
+
+            (
+                readinessOwner !== null &&
+                readinessOwner !== nextOwner
+            )
+
+        ) {
+
+            destroyReadinessCenter();
+
+        }
+
+    }
+);
+
+/* ==========================================
+   BROWSER NAVIGATION RECOVERY
+   ========================================== */
+
+window.addEventListener(
+    "pagehide",
+    () => {
+
+        destroyReadinessCenter();
+
+    }
+);
+
+window.addEventListener(
+    "pageshow",
+    event => {
+
+        if (event.persisted) {
+
+            initialize();
+
+        }
+
+    }
+);
+
+/* ==========================================
+   START APPLICATION
+   ========================================== */
 
 initialize();

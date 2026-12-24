@@ -1,0 +1,46 @@
+
+# ==========================================
+# VOLUNTREE — GIT IGNORE
+# ==========================================
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Credentials
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor configuration
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.bak
+*.backup
+*.swp
+
+# Supabase temporary files
+supabase/.temp/
+supabase/.branches/
+
+# Local testing reports
+coverage/
+test-results/
+playwright-report/

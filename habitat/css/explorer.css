@@ -1,0 +1,239 @@
+#vt-explorer {
+    min-width: 0;
+    color: inherit;
+    padding-bottom: 32px;
+}
+
+#vt-explorer *,
+#vt-explorer *::before,
+#vt-explorer *::after {
+    box-sizing: border-box;
+}
+
+#vt-explorer .vt-hero {
+    padding: 26px;
+    margin-bottom: 20px;
+    border-radius: 16px;
+    background: #214c30;
+    color: #ffffff;
+}
+
+#vt-explorer .vt-hero h1 {
+    color: inherit;
+    margin: 8px 0;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+#vt-explorer .vt-hero p {
+    margin: 6px 0;
+    color: #dce9d7;
+}
+
+#vt-explorer .vt-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+#vt-explorer button,
+#vt-explorer input,
+#vt-explorer select,
+#vt-explorer textarea {
+    font: inherit;
+    color: inherit;
+    border: 1px solid #81948166;
+    border-radius: 9px;
+    background: transparent;
+    padding: 10px 13px;
+}
+
+#vt-explorer button {
+    cursor: pointer;
+}
+
+#vt-explorer button.active {
+    background: #214c30;
+    color: #ffffff;
+    border-color: #214c30;
+}
+
+#vt-explorer button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+#vt-explorer button:focus-visible,
+#vt-explorer input:focus-visible,
+#vt-explorer select:focus-visible,
+#vt-explorer textarea:focus-visible {
+    outline: 3px solid #80ad83;
+    outline-offset: 3px;
+}
+
+#vt-explorer .vt-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+#vt-explorer .vt-panel,
+#vt-explorer .vt-metric {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid #81948155;
+    border-radius: 14px;
+}
+
+#vt-explorer .vt-panel {
+    margin-bottom: 16px;
+}
+
+#vt-explorer .vt-panel h3 {
+    margin: 0 0 16px;
+}
+
+#vt-explorer .vt-metric span {
+    display: block;
+    font-size: 12px;
+    opacity: .8;
+}
+
+#vt-explorer .vt-metric strong {
+    display: block;
+    margin-top: 8px;
+    font-size: 27px;
+    overflow-wrap: anywhere;
+}
+
+#vt-explorer .vt-notice {
+    border: 1px solid #81948155;
+    border-left: 4px solid #609264;
+    border-radius: 9px;
+    padding: 14px;
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+#vt-explorer .vt-table-wrap {
+    overflow-x: auto;
+    max-width: 100%;
+    margin-bottom: 16px;
+}
+
+#vt-explorer .vt-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+}
+
+#vt-explorer .vt-table th,
+#vt-explorer .vt-table td {
+    padding: 13px 10px;
+    border-bottom: 1px solid #81948133;
+    overflow-wrap: anywhere;
+}
+
+#vt-explorer .vt-empty {
+    text-align: center;
+    padding: 30px 12px;
+    opacity: .75;
+}
+
+#vt-explorer textarea {
+    display: block;
+    width: 100%;
+    min-height: 100px;
+    margin: 12px 0;
+    resize: vertical;
+}
+
+#vt-explorer label {
+    display: block;
+    margin: 10px 0;
+}
+
+#vt-explorer input[type="checkbox"] {
+    accent-color: #43845b;
+}
+
+@media (max-width: 600px) {
+
+    #vt-explorer .vt-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    #vt-explorer .vt-hero,
+    #vt-explorer .vt-panel,
+    #vt-explorer .vt-metric {
+        padding: 14px;
+    }
+
+    #vt-explorer .vt-toolbar input[type="search"] {
+        width: 100%;
+    }
+}
+/* ==========================================
+   MISSION REVIEW CENTER
+   ========================================== */
+
+#vt-mission-review-center {
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 1px solid #81948155;
+}
+
+#vt-mission-review-center h2 {
+    margin: 0 0 18px;
+    font-size: 1.4rem;
+}
+
+#vt-mission-review-center details {
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1px solid #81948155;
+    border-radius: 12px;
+}
+
+#vt-mission-review-center summary {
+    cursor: pointer;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+#vt-mission-review-center h4 {
+    margin: 18px 0 8px;
+}
+
+#vt-mission-review-center details p {
+    margin: 8px 0 16px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+}
+
+#vt-mission-review-center select {
+    min-width: 160px;
+}
+
+#vt-mission-review-center
+[data-status="loading"] {
+    opacity: .8;
+}
+
+@media (max-width: 600px) {
+
+    #vt-mission-review-center select {
+        width: 100%;
+    }
+
+    #vt-mission-review-center details {
+        padding: 12px;
+    }
+}
