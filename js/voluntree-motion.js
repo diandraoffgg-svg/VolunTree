@@ -54,7 +54,7 @@ function wheelScrolling(Lenis) {
 
 // A card (or a form) enters as one surface. Its children inherit the entrance.
 const cards = ".volunteer-card,.op-card,.saved-card";
-const groups = [cards, ".story-row", ".experience-card", ".feature-card",
+const groups = [cards, ".vt-card", ".vt-hero", ".podium-team", ".quiz-options", ".story-row", ".experience-card", ".feature-card",
     ".write-invite",
     ".identity", "form", ".footer-links",
     ".footer-brand", ".footer-bottom"].join(",");
@@ -75,6 +75,13 @@ function entrances(root) {
     function reveal(node, delay) {
         played.add(node);
         release(node);
+        if (window.gsap && !node.matches(".volunteer-card")) {
+            const done = () => running.delete(node);
+            const tween = window.gsap.from(node, {y:14, opacity:.72, duration:.42, delay:delay/1000,
+                ease:"power2.out", clearProps:"opacity,transform", onComplete:done, onInterrupt:done});
+            running.set(node, {cancel:()=>tween.revert(), finish:()=>tween.progress(1)});
+            return;
+        }
         const carousel = node.matches(".volunteer-card");
         const card = node.matches(cards);
         // Individual translate keeps carousel transforms and hover scaling intact.
@@ -170,7 +177,7 @@ function entrances(root) {
             for (const branch of record.addedNodes) visit(branch, watch);
         }
     });
-    const feeds = "#stories,#results,#saved,#reader,#opportunity,#experience-track,#volunteer-card-track";
+    const feeds = ".vt-container,#interest-form,#quiz-result,#stories,#results,#saved,#reader,#opportunity,#experience-track,#volunteer-card-track";
     root.querySelectorAll(feeds).forEach(feed => {
         const options = { childList: true, subtree: true };
         if (feed.id === "volunteer-card-track") options.attributeFilter = ["class"];

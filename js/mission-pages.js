@@ -21,7 +21,6 @@ import {
     getMyTeam
 } from "./services/team.service.js";
 
-
 /* ==========================================
    APPLICATION STATE
    ========================================== */
@@ -49,39 +48,20 @@ const categories = {
 
     leadership: {
         en: "Leadership",
-        id: "Kepemimpinan",
-        icon: "🌱"
+        id: "Kepemimpinan"
     },
 
     technology: {
         en: "Technology",
-        id: "Teknologi",
-        icon: "💻"
+        id: "Teknologi"
     },
 
     language: {
         en: "Language",
-        id: "Bahasa",
-        icon: "🌍"
+        id: "Bahasa"
     }
 
 };
-
-const icons = {
-
-    monitor: "💻",
-    lightbulb: "💡",
-    languages: "💬",
-    earth: "🌍",
-    leaf: "🌿",
-    "book-open": "📚",
-    "heart-pulse": "💚",
-    "paw-print": "🐾",
-    "hand-heart": "🤝",
-    users: "🤝"
-
-};
-
 
 /* ==========================================
    UTILITIES
@@ -287,10 +267,6 @@ function loginRequired() {
     app.innerHTML = `
         <div class="vt-card vt-empty">
 
-            <div style="font-size:48px">
-                🔐
-            </div>
-
             <h2>
                 ${t(
                     "Your journey starts here",
@@ -319,7 +295,6 @@ function loginRequired() {
         .addEventListener("click", login);
 
 }
-
 
 /* ==========================================
    AUTHENTICATION & LANGUAGE
@@ -359,7 +334,7 @@ async function setupAuthentication() {
 
         if (currentUser) {
 
-            location.href = "./profile.html";
+            location.href = "./passport.html";
 
         } else {
 
@@ -431,7 +406,6 @@ languageSelect.addEventListener(
 
     }
 );
-
 
 /* ==========================================
    MISSION LIST
@@ -642,12 +616,6 @@ async function renderMissions() {
 
                     <article class="vt-card vt-mission-card">
 
-                        <div class="vt-icon">
-                            ${icons[mission.stamp_icon]
-                                ?? categories[slug]?.icon
-                                ?? "🌱"}
-                        </div>
-
                         <div class="vt-tags">
 
                             <span class="vt-tag ${
@@ -740,7 +708,6 @@ async function renderMissions() {
 
 }
 
-
 /* ==========================================
    MISSION DETAIL
    ========================================== */
@@ -829,12 +796,6 @@ async function renderMissionDetail() {
         </p>
 
         <section class="vt-hero">
-
-            <div class="vt-icon">
-
-                ${icons[mission.stamp_icon] ?? "🌱"}
-
-            </div>
 
             <div class="vt-tags">
 
@@ -986,7 +947,7 @@ async function renderMissionDetail() {
 
                             <p class="vt-success">
 
-                                ✓ ${t(
+                                 ${t(
                                     "Mission completed",
                                     "Misi telah selesai"
                                 )}
@@ -1065,12 +1026,6 @@ async function renderMissionDetail() {
                     <h2>
                         ${t("Mission reward", "Hadiah misi")}
                     </h2>
-
-                    <div class="vt-stamp-icon">
-
-                        ${icons[mission.stamp_icon] ?? "🏅"}
-
-                    </div>
 
                     <h3 style="text-align:center">
 
@@ -1331,7 +1286,6 @@ async function renderMissionDetail() {
 
 }
 
-
 /* ==========================================
    DIGITAL PASSPORT
    ========================================== */
@@ -1467,13 +1421,6 @@ async function renderPassport() {
 
                     <article class="vt-card">
 
-                        <div class="vt-icon">
-
-                            ${categories[category.slug]?.icon
-                                ?? "🌱"}
-
-                        </div>
-
                         <h3>
                             ${escapeHTML(
                                 localized(category, "name")
@@ -1539,12 +1486,6 @@ async function renderPassport() {
                                 ? "unlocked"
                                 : "locked"
                         }">
-
-                        <div class="vt-stamp-icon">
-
-                            ${icons[stamp.icon] ?? "🏅"}
-
-                        </div>
 
                         <h3>
                             ${escapeHTML(
@@ -1694,7 +1635,6 @@ async function renderPassport() {
     `;
 
 }
-
 
 /* ==========================================
    INITIALIZATION

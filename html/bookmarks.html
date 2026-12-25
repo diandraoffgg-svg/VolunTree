@@ -9,7 +9,10 @@
 
     <title>Your bookmarks | VolunTree</title>
 
-    <link rel="icon" href="../assets/brand.webp">
+    <link rel="icon" href="../assets/brand.webp">
+
+
+
 
     <link rel="stylesheet" href="../css/voluntree-utilities.css">
 
@@ -20,6 +23,10 @@
     <script type="module" src="../js/preferences.js"></script>
     <script type="module" src="../js/saved-page.js"></script>
     <script type="module" src="../js/voluntree-motion.js"></script>
+
+    <link rel="stylesheet" href="../css/connect.css">
+    <script defer src="../js/vendor/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script type="module" src="../js/connect.js"></script>
 </head>
 
 <body class="directory-page">
@@ -27,38 +34,39 @@
 
     <!-- Navigation -->
     <header class="site-header">
-        <nav class="navbar" aria-label="Main navigation">
-
-            <a href="./index.html#home" class="brand">
-                <img src="../assets/brand.webp" alt="VolunTree">
-            </a>
-
-            <ul class="nav-links" id="nav-list">
-                <li><a href="./index.html#home">Home</a></li>
-                <li><a href="./volunteers.html">Search</a></li>
-                <li><a href="./community.html">Community</a></li>
-                <li><a href="./index.html#resources">Resources</a></li>
-                <li><a href="./index.html#about">About</a></li>
-                <li><a href="./contact.html">Contact</a></li>
-                <li><a href="./bookmarks.html" aria-current="page" class="nav-active">Bookmarks</a></li>
-            </ul>
-
-            <ul class="nav-actions">
-                <li><button type="button" data-menu aria-expanded="false" aria-controls="nav-list" aria-label="Open menu"><span aria-hidden="true">☰</span></button></li>
-                <li data-account hidden><a href="./profile.html" class="account-avatar" aria-label="Open my profile" title="My profile">P</a></li>
-                <li>
-                    <button type="button" class="btn btn-outline" data-auth>
-                        Sign in
-                    </button>
-                </li>
-                <li>
-                    <button type="button" class="btn btn-primary" data-register>
-                        Register
-                    </button>
-                </li>
-            </ul>
-        </nav>
+        <nav class="navbar vt-nav" aria-label="Main navigation">
+  <a href="./index.html#home" class="brand"><img src="../assets/brand.webp" alt="VolunTree"></a>
+  <div class="vt-primary"><a href="./volunteers.html" data-en="Search" data-id="Cari">Search</a><a href="./community.html" data-en="Community" data-id="Komunitas">Community</a><a href="./missions.html" data-en="Missions" data-id="Misi">Missions</a></div>
+  <ul class="nav-actions">
+    <li><button type="button" data-language-button aria-label="Switch language">ID</button></li>
+    <li><button type="button" data-theme-button aria-label="Dark mode"><span aria-hidden="true"></span></button></li>
+    <li data-account hidden><a href="./passport.html" class="account-avatar" aria-label="Open my profile">P</a></li>
+    <li><button type="button" class="btn btn-primary" data-auth>Sign in</button></li>
+    <li><button type="button" data-menu aria-expanded="false" aria-controls="nav-list" aria-label="Open menu"><span aria-hidden="true"></span></button></li>
+  </ul>
+  <ul class="nav-links" id="nav-list" data-lenis-prevent>
+    <li><a href="./volunteers.html" data-en="Search" data-id="Cari">Search</a></li>
+    <li><a href="./community.html" data-en="Community" data-id="Komunitas">Community</a></li>
+    <li><a href="./missions.html" data-en="Missions" data-id="Misi">Missions</a></li>
+    <li><a href="./teams.html" data-en="Teams" data-id="Tim">Teams</a></li>
+    <li><a href="./leaderboard.html" data-en="Leaderboard" data-id="Peringkat">Leaderboard</a></li>
+    <li><a href="./global-phrases.html" data-en="Global Phrases" data-id="Ungkapan Global">Global Phrases</a></li>
+    <li><a href="./passport.html" data-en="Passport" data-id="Paspor">Passport</a></li>
+    <li><a href="./bookmarks.html" data-en="Bookmarks" data-id="Tersimpan">Bookmarks</a></li>
+    <li><a href="./quiz.html" data-en="Quiz" data-id="Kuis">Quiz</a></li>
+    <li><a href="./contribute.html" data-en="Contribute" data-id="Kontribusi">Contribute</a></li>
+    <li><a href="./share-experience.html" data-en="Share a story" data-id="Bagikan cerita">Share a story</a></li>
+    <li><a href="./index.html#about" data-en="About" data-id="Tentang">About</a></li>
+    <li><a href="./index.html#resources" data-en="Resources" data-id="Sumber daya">Resources</a></li>
+    <li><a href="./contact.html" data-en="Contact" data-id="Kontak">Contact</a></li>
+  </ul>
+</nav>
     </header>
+<aside id="vt-safety" hidden data-en="Under 18? People online may not be who they say they are. Keep your school, location and contact details private. Stay on the platform, check activities with a trusted adult before joining or meeting anyone, and tell them if someone pressures you." data-id="Belum 18 tahun? Identitas orang di internet bisa palsu. Rahasiakan sekolah, lokasi, dan kontakmu. Tetap di platform ini. Periksa kegiatan bersama orang dewasa tepercaya sebelum bergabung atau bertemu siapa pun. Beri tahu mereka jika kamu ditekan.">Under 18? Protect your privacy.</aside><dialog id="vt-check" aria-label="Account">
+<p role="status" data-en="Checking your account…" data-id="Memeriksa akun…">Checking your account…</p>
+<button class="btn" hidden data-en="Retry" data-id="Coba lagi">Retry</button>
+<button class="btn" data-exit data-en="Sign out" data-id="Keluar">Sign out</button>
+</dialog>
 
     <main id="content" class="saved-page page-container" tabindex="-1">
         <header class="saved-heading"><h1>Your bookmarks</h1><a href="./volunteers.html">Browse opportunities ↗</a></header>

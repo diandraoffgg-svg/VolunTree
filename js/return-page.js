@@ -1,7 +1,7 @@
 // OAuth still returns to the registered homepage. Remember only public routes in this tab.
 const key = "vt.afterLogin";
 const pages = new Set(["volunteers", "opportunity", "bookmarks", "profile", "contribute",
-    "quiz", "community", "share-experience", "contact"].map(page => page + ".html"));
+    "teams","passport","global-phrases","leaderboard","missions","mission-detail","quiz", "community", "share-experience", "contact"].map(page => page + ".html"));
 const allowed = new Set(["q", "sort", "category", "scope", "age", "funding", "participation", "page", "type", "id", "opportunity"]);
 
 function destination(page, query) {

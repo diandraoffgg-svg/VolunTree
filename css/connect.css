@@ -1,0 +1,121 @@
+/* Public navigation */
+body .site-header .vt-nav { position:relative; width:min(92%,1280px); display:flex; flex-wrap:nowrap; gap:clamp(12px,3vw,48px); min-height:76px; padding:10px 0 }
+.vt-nav .brand img { height:46px; width:auto }
+.vt-primary,.vt-nav .nav-actions { display:flex; align-items:center; gap:clamp(18px,3vw,46px) }
+.vt-nav .nav-actions { margin-left:auto; gap:8px; flex-wrap:nowrap }
+.vt-primary a { position:relative; font:600 .92rem var(--font-body); padding:12px 0; color:var(--forest); text-decoration:none }
+.vt-primary a::after { content:""; position:absolute; inset:auto 0 4px; height:3px; border-radius:3px; background:var(--moss); transform:scaleX(0); transform-origin:left; transition:transform .23s }
+.vt-primary a:is(:hover,:focus-visible,[aria-current])::after { transform:scaleX(1) }
+body .vt-nav .nav-actions li:has([data-menu]) { display:block }
+body .vt-nav .nav-actions :is([data-menu],[data-language-button],[data-theme-button]) { display:grid; place-items:center; width:42px; min-width:42px; height:42px; background:transparent; border:1px solid transparent; color:var(--forest) }
+body .vt-nav .nav-actions :is(button:hover,[aria-expanded=true]) { background:var(--sage) }
+body .vt-nav .nav-actions [data-auth] { min-height:42px; border-radius:30px; padding:0 20px; background:var(--forest); color:var(--surface); white-space:nowrap }
+.vt-contrast { width:16px; height:16px; border:2px solid; border-radius:50%; background:linear-gradient(90deg,currentColor 50%,transparent 50%) }
+.vt-nav [data-menu] span,.vt-nav [data-menu] span::after { width:21px; height:2px; background:currentColor; display:block; transition:transform .22s }
+.vt-nav [data-menu] span { transform:translateY(-3px) }
+.vt-nav [data-menu] span::after { content:""; transform:translateY(6px) }
+.vt-nav [aria-expanded=true] span { transform:rotate(45deg) }
+.vt-nav [aria-expanded=true] span::after { transform:rotate(-90deg) }
+body .vt-nav #nav-list { display:none; position:absolute; inset:calc(100% + 6px) 0 auto auto; width:min(690px,100%); max-height:calc(100dvh - 100px); overflow:auto; padding:18px; border-radius:18px; background:var(--surface); border:1px solid var(--border); box-shadow:0 20px 54px #092c2322; z-index:55 }
+body .vt-nav #nav-list.is-open { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; align-items:stretch }
+body .vt-nav #nav-list a { display:flex; align-items:center; min-height:46px; padding:10px 12px; font:600 .93rem/1.4 var(--font-body); color:var(--forest); border-radius:10px; white-space:normal; text-decoration:none; transition:background .18s }
+.vt-nav #nav-list a::after { display:none }
+body .vt-nav #nav-list a:is(:hover,[aria-current]) { background:var(--sage) }
+@media(min-width:901px){.vt-nav #nav-list li:nth-child(-n+3){display:none}}
+@media(max-width:900px){
+    .vt-primary { display:none }
+    body .site-header .vt-nav { min-height:64px; gap:4px }
+    body .vt-nav #nav-list.is-open { grid-template-columns:repeat(2,minmax(0,1fr)); padding:10px }
+}
+@media(max-width:540px){
+    body .site-header .vt-nav .brand img { width:min(22vw,94px); height:auto; max-height:40px }
+    body .vt-nav .nav-actions { gap:1px }
+    body .vt-nav .nav-actions :is([data-menu],[data-language-button],[data-theme-button]) { min-width:36px; width:36px }
+    body .vt-nav .nav-actions [data-auth] { padding:0 12px; font-size:.82rem }
+}
+/* Passport and account checks */
+#vt-safety,.setup-warning { font-size:.91rem; line-height:1.6; background:#fff1b9; color:#233e31; padding:14px 5%; text-align:left }
+#vt-check,#vt-editor { margin:auto; position:fixed; inset:0; width:min(94vw,920px); max-height:92dvh; overflow:auto; border:1px solid var(--border); border-radius:22px; background:var(--surface); color:var(--text); padding:clamp(16px,3vw,32px); overscroll-behavior:contain }
+#vt-check { max-width:420px }
+#vt-check::backdrop,#vt-editor::backdrop { background:#061f19ad }
+body:has(#vt-editor[open],#vt-check[open]) { overflow:hidden }
+#vt-editor [data-close] { float:right }
+#vt-editor .profile-card,#vt-editor #fields :is(input,textarea),#vt-editor #upload { background:var(--surface); color:var(--text) }
+#vt-editor #fields small { color:var(--muted) }
+#vt-editor #fields input { min-width:0; max-width:100% }
+#vt-editor #profile-form,.profile-card>* { min-width:0 }
+#vt-editor .profile-card { margin-top:16px }
+.vt-guide { padding:6px 0 16px 24px; font-size:.94rem }
+#edit-passport { margin-bottom:16px }
+#vt-check [hidden],#vt-editor [hidden],.vt-journey [hidden],.vt-nav [hidden],#vt-safety[hidden] { display:none!important }
+/* Journey */
+body.vt-journey .vt-container { max-width:1180px; padding-top:clamp(20px,3vw,40px) }
+.vt-journey :is(.vt-icon,.vt-stamp-icon) { display:none!important }
+body.vt-journey .vt-hero { min-height:230px; border-radius:22px; padding:clamp(24px,4vw,52px); margin-bottom:24px; background-position:center 44%; overflow-wrap:anywhere }
+.vt-journey .vt-hero h1 { font-size:clamp(2rem,4vw,3.15rem); line-height:1.12; letter-spacing:-.045em; max-width:20ch }
+.vt-journey .vt-hero p { max-width:56ch; line-height:1.6 }
+.vt-journey .vt-hero::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(100deg,#092c2380,#092c2320) }
+body.vt-journey .vt-card { border-radius:18px; padding:clamp(18px,2.1vw,28px); box-shadow:0 4px 14px #092c2306 }
+.vt-journey .vt-card:is(.vt-mission-card,.phrase-card,.vt-stamp) { display:flex; flex-direction:column; gap:14px; align-items:stretch }
+.vt-journey .vt-card:is(.vt-mission-card,.phrase-card) :is(h2,h3,p) { margin:0 }
+.vt-journey .vt-card:is(.vt-mission-card,.phrase-card) :is(details,.vt-button):last-child { margin-top:auto }
+.vt-journey .vt-card.phrase-card { border-top:4px solid var(--leaf) }
+.vt-journey #daily-phrase { background:var(--sage); border-left:5px solid var(--moss) }
+.vt-journey .vt-stats .vt-card { border-top:3px solid var(--leaf) }
+.vt-journey .vt-stats .vt-stat-value { font:600 clamp(1.5rem,3vw,2.2rem)/1.2 var(--font-heading); color:var(--forest) }
+.vt-journey .team-member { padding:16px 0; border-bottom:1px solid var(--border); gap:12px; flex-wrap:wrap }
+.vt-journey .team-member-info { flex:1 1 130px; min-width:0 }
+.vt-journey .leaderboard-podium { gap:12px; align-items:stretch }
+.vt-journey .podium-team { background:var(--surface); padding:20px 12px; border-radius:18px; border:1px solid var(--border); overflow-wrap:anywhere; min-width:0 }
+.vt-journey .podium-team:has(.podium-first) { background:var(--sage); border-color:var(--moss) }
+.vt-journey .podium-medal { color:var(--moss); font:600 1.5rem var(--font-heading) }
+.vt-journey .podium-block { display:none }
+.vt-journey .leaderboard-row { padding:18px; border-radius:14px; overflow-wrap:anywhere }
+.vt-journey .vt-chat { margin-bottom:24px }
+.vt-chat ol { list-style:none; max-height:290px; overflow:auto; padding:0; margin:16px 0 }
+.vt-chat li { padding:14px 16px; background:var(--sage); border-radius:14px; margin-bottom:6px }
+.vt-chat li strong { display:block; font-size:.82rem; color:var(--moss) }
+.vt-chat form { display:grid; grid-template-columns:1fr 2fr auto; align-items:end; gap:12px }
+.vt-chat label { min-width:0; font-weight:600 }
+.vt-chat select { display:block; width:100%; min-height:48px; font:inherit; font-weight:400; border-radius:12px; border:1px solid var(--stroke); background:var(--surface); color:var(--text); padding:8px }
+.vt-chat [data-start] { margin-top:14px }
+@media(max-width:740px){
+    .vt-chat form,.vt-journey .team-grid,.vt-journey .leaderboard-podium { grid-template-columns:minmax(0,1fr) }
+    .vt-journey .leaderboard-podium { display:grid }
+    .podium-team:has(.podium-first){order:-1}
+    .vt-journey .vt-stamp-grid { grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr)) }
+    .vt-journey .vt-toolbar>* { min-width:0; width:100% }
+}
+/* Quiz */
+body.interest-quiz-page { background:var(--ivory) }
+.interest-quiz .interest-intro { padding-block:clamp(26px,4vw,52px) 24px; max-width:760px }
+.interest-quiz .interest-intro h1 { color:var(--forest); text-wrap:balance; font-size:clamp(1.9rem,3.6vw,2.85rem) }
+.interest-quiz .interest-intro p { color:var(--muted) }
+.interest-quiz .interest-stage { padding:8px 4% 64px }
+.interest-quiz .interest-stage::before { display:none }
+.interest-quiz :is(.interest-panel,.interest-result) { border-radius:24px; background:var(--surface); color:var(--text); border:1px solid var(--border); box-shadow:0 16px 52px #092c2310 }
+.interest-quiz #question-title { color:var(--forest) }
+.interest-quiz :is(#question-hint,.quiz-note,.answer-status,.quiz-option small,.option-rank) { color:var(--muted) }
+.interest-quiz .quiz-option { min-height:62px; border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:14px; padding:14px }
+.interest-quiz .quiz-option:is(:hover,:has(input:checked)) { background:var(--sage); border-color:var(--moss); transform:none }
+.interest-quiz .quiz-option:focus-within { outline-color:var(--focus) }
+.interest-quiz progress::-webkit-progress-bar { background:var(--sage) }
+.interest-quiz progress::-webkit-progress-value { background:var(--moss) }
+.interest-quiz :is(.quiz-next,.quiz-back,.quiz-save) { border-radius:28px }
+.interest-quiz .quiz-next { background:var(--sun); color:#102f25 }
+@media(prefers-reduced-motion:reduce){.vt-nav *,.vt-primary a::after,.vt-journey .vt-card {transition:none!important}}
+.vt-journey .team-requirement-icon { display:none }
+.vt-nav #nav-list li { list-style:none; min-width:0 }
+.vt-nav #nav-list a { overflow-wrap:anywhere }
+#vt-editor .vt-guide { list-style:decimal }
+#vt-editor .btn,#vt-check .btn { cursor:pointer; background:var(--sage); color:var(--forest); padding:10px 16px; border-radius:24px; min-height:44px }
+#vt-editor button[type=submit] { background:var(--action); color:var(--on-action) }
+#vt-editor .profile-card { display:grid }
+#vt-editor #portrait { color:var(--surface) }
+#vt-check:not([open]),#vt-editor:not([open]) { display:none!important }
+@media(max-width:650px){#vt-editor .profile-card { grid-template-columns:minmax(0,1fr) }}
+#vt-check[open]:not(.vt-wait) { opacity:0; pointer-events:none }
+#vt-check[open]:not(.vt-wait)::backdrop { background:transparent }
+.vt-journey .vt-stamp-grid .vt-stamp { border:2px dashed var(--border); justify-content:center }
+.vt-journey .vt-stamp-grid .unlocked { border:2px solid var(--leaf); background:var(--sage) }
+.vt-journey .vt-stamp-grid .unlocked::before { content:""; width:24px; height:30px; margin:0 auto; background:var(--moss); border-radius:90% 0 90% 0 }
