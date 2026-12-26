@@ -59,8 +59,8 @@ function render(item) {
     byId("organizer").textContent = item.organization_name ? t("Organized by ") + item.organization_name : "";
     byId("description").textContent = item.description || t("The organizer hasn’t provided a description yet.");
     const photo = byId("photo");
-    photo.addEventListener("error", () => { photo.src = "../assets/images/voluntree-responsive/7806137c87502f048a2e-960.webp"; }, { once: true });
-    photo.src = item.image_url || "../assets/images/voluntree-responsive/7806137c87502f048a2e-960.webp";
+    photo.addEventListener("error", () => { photo.src = "../assets/images/stories/classroom.webp"; }, { once: true });
+    photo.src = item.image_url || "../assets/images/stories/classroom.webp";
     showCover(photo, item);
 
     byId("facts").replaceChildren();

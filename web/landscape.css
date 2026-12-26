@@ -198,3 +198,15 @@ body #volunteer .volunteer-learn-more{border-radius:28px;box-shadow:none}
   body #home .field-leaf{font-size:.76rem}
   body #volunteer .volunteer-card-content{padding:16px}
 }
+
+.vt-safety-panel {
+  width:var(--page-width); margin:clamp(32px,5vw,72px) auto;
+  padding:clamp(20px,3vw,40px); border-block:1px solid var(--border);
+  color:var(--text); display:grid; grid-template-columns:1fr 2fr; gap:var(--card-gap);
+}
+.vt-safety-panel h2 { font-size:clamp(1.2rem,2vw,1.6rem); margin:0 }
+.vt-safety-panel p { max-width:68ch; margin:0; line-height:1.7 }
+#vt-mission-guide details { border-top:1px solid var(--border); overflow-wrap:anywhere }
+#vt-mission-guide summary { cursor:pointer; padding:1rem 0; font-weight:600 }
+#vt-mission-guide details p { white-space:pre-line; margin:0 0 1em; line-height:1.7 }
+@media(max-width:700px){.vt-safety-panel { grid-template-columns:1fr; gap:12px }}

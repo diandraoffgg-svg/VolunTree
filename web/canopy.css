@@ -1,0 +1,215 @@
+/* Keep the local font files and their weights. Use Inter for reading and Poppins for the interface. */
+@font-face{font-family:Inter;src:url(../assets/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--pine:#1f321f;--paper:#f6f1e6;--olive:#637045;--forest-photo:url(../assets/images/hero/forest-1920.webp);--valley-photo:url(../assets/images/hero/valley-1920.webp);--trunk:url(../assets/images/hero/branch.webp)}
+:root:not([data-theme=dark]){--ivory:var(--paper);--surface:#fffcf4;--sage:#e7e8d5;--forest:var(--pine);--forest-dark:#132516;--text:#243421;--muted:#535f48;--border:#d5d5bf;--action:#e2e7b8;--on-action:#23351f;--moss:#536334}
+html body :is(p,p *,input,textarea,select,option,li>small,figcaption){font-family:Inter,system-ui,sans-serif!important}
+body p{line-height:1.65}
+html.lenis.lenis-smooth{scroll-behavior:auto!important}
+.vt-word{display:inline-block;max-width:100%;font:inherit;letter-spacing:inherit;color:inherit;overflow-wrap:anywhere}
+body .site-header .vt-nav .brand img{width:auto;height:52px;object-fit:contain}
+[data-theme=dark] .brand img,body[data-screen=index] .brand img,.footer-logo img{filter:brightness(0) invert(94%) sepia(10%)}
+body .site-header .vt-nav{min-height:80px;width:min(88%,1320px)}
+body .site-header .vt-nav .nav-actions button{font-weight:500}
+body .site-header .vt-nav .nav-actions [data-auth]{padding-inline:24px}
+body[data-screen=index] .site-header{position:absolute;inset:0 0 auto;z-index:50;background:transparent;border:0;box-shadow:none;backdrop-filter:none}
+body[data-screen=index] .vt-nav{border-bottom:1px solid #ffffff42}
+body[data-screen=index] .vt-primary a,body[data-screen=index] .vt-nav .nav-actions button:not([data-auth]){color:#fffcf4}
+body[data-screen=index] .vt-nav .nav-actions button:not([data-auth]){border-color:#ffffff75;background:#10221236}
+body[data-screen=index] .vt-nav .nav-actions button:not([data-auth]):hover{background:#10221289}
+body[data-screen=index] .vt-nav .nav-actions [data-auth]{background:var(--paper);color:var(--pine)}
+body[data-screen=index] #home-status:empty{display:none}
+body[data-screen=index] #home-status:not(:empty){position:relative;z-index:2;top:84px;background:var(--surface)}
+/* One continuous photograph behind the header. The branch moves independently. */
+body[data-screen=index] #home .field-banner{width:100%;margin:0;border-radius:0;min-height:clamp(620px,86svh,960px);isolation:isolate;overflow:hidden}
+body #home .field-banner::after{background:linear-gradient(#0c160d91,transparent 34%,#101e126b),linear-gradient(90deg,#0a160de0,#0e190d63 47%,transparent 83%)}
+body #home .field-banner::before,body #home .field-wave{display:none}
+body #home .field-banner .hero-track{height:135%;top:-24%}
+body #home .field-banner .hero-slide{height:100%;top:0;opacity:0;animation:none}
+body #home .field-banner .hero-slide:first-child{opacity:1}
+body #home .hero-slide img{object-fit:cover;object-position:65% 44%}
+@media(prefers-reduced-motion:no-preference){
+ body #home .field-banner .hero-slide{animation:forest-cycle 36s linear infinite}
+ body #home .field-banner .hero-slide:first-child{animation-delay:-2s}
+ body #home .field-banner .hero-slide:nth-child(2){animation-delay:10s}
+ body #home .field-banner .hero-slide:nth-child(3){animation-delay:22s}
+ @keyframes forest-cycle{0%,38%,100%{opacity:0}5%,33%{opacity:1}}
+}
+body #home .field-copy{width:min(87%,1300px);padding:154px 0 126px}
+body #home .field-copy h1{font-size:clamp(3.5rem,5.4vw,6.4rem);line-height:1.07;font-weight:500;letter-spacing:-.055em}
+body #home .field-copy h1 em{color:#e2e9bb;font-weight:400}
+body #home .field-copy .field-sub{max-width:39ch;line-height:1.55;margin:24px 0 30px;font-size:clamp(1rem,1.34vw,1.25rem)}
+body #home .field-actions{gap:24px}
+body #home .field-actions a{font-size:.94rem;font-weight:500}
+body #home .field-find{background:var(--paper);color:var(--pine)}
+body #home .field-leaf{background:#d4dfa6;color:var(--pine);min-height:70px;width:142px}
+.hero-branch{position:absolute;z-index:1;bottom:-16%;right:-4%;width:min(46%,790px);scale:-1 1;pointer-events:none;filter:brightness(.66)}
+body #home .pathways{position:relative;z-index:3;width:min(88%,1270px);margin:-42px auto 0;background:var(--surface);color:var(--text);box-shadow:0 10px 35px #14210b11;min-height:84px;align-items:center}
+.pathways div{position:relative;padding:10px 0;border-right:1px solid var(--border)}
+.pathways div:last-child{border:0}
+.pathways a{color:inherit;font-weight:500;text-decoration:none}
+.pathways a::after{content:"";position:absolute;inset:-8px 0}
+.pathways a:hover{text-decoration:underline;text-underline-offset:5px}
+body main .gallery-section{margin-top:clamp(36px,5vw,88px)}
+body main .gallery-section .image-slider li img:nth-child(n){border-radius:3px;padding:0;border:0;aspect-ratio:1.4}
+body main .woodland .branch{width:min(36vw,610px)}
+body main .woodland .branch-left{left:-7%}
+body main .woodland .branch-right{right:-8%}
+body main .woodland .introduction{width:min(56%,740px)}
+body main .woodland .introduction p{max-width:54ch;margin-inline:auto}
+body[data-screen=index] main #about{width:100%;max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--surface);padding:0;align-items:stretch}
+body #about .about-image{margin:0;min-height:450px;width:100%;height:100%;border-radius:0;overflow:hidden}
+body #about .about-image img:not(.inset-photo){position:absolute;inset:0;border-radius:0;object-fit:cover;width:100%;height:100%}
+body #about .about-image .inset-photo{display:none}
+body #about .about-content{padding:clamp(36px,6vw,112px);max-width:none;align-self:center}
+body[data-screen=index] main #why-volunteer{background:var(--pine);color:var(--paper);padding:clamp(42px,6vw,104px) 7%;width:100%;max-width:none;border-radius:0;margin-top:0}
+body #why-volunteer .why-copy :is(h2,p,em){color:var(--paper)}
+/* The shared masthead keeps high-contrast text away from the lit edge. */
+body #content :is(.vt-hero,.listing-intro,.interest-intro,.saved-heading){
+ background:linear-gradient(90deg,#102110f7,#20301bbd 52%,#22321b26),var(--valley-photo) center 52%/cover;
+ isolation:isolate;position:relative;overflow:hidden;border-radius:6px;min-height:clamp(220px,23vw,360px);padding:clamp(30px,5vw,84px);padding-right:33%;color:var(--paper)}
+body #content :is(.vt-hero,.listing-intro,.interest-intro,.saved-heading)::before{content:"";display:block;position:absolute;inset:auto -4% -24% auto;width:34%;height:90%;background:var(--trunk) right bottom/contain no-repeat;transform:scaleX(-1);pointer-events:none;z-index:-1;border-radius:0;opacity:.94}
+body #content :is(.vt-hero,.listing-intro,.interest-intro,.saved-heading) h1{color:var(--paper);font-weight:500;letter-spacing:-.045em}
+body #content :is(.vt-card,.form-card,.op-card,.saved-card,.vt-stat,.story-card,.vt-safety-panel,#community-needs){border-radius:10px;border:1px solid var(--border);background-color:var(--surface);box-shadow:none;overflow-wrap:anywhere}
+body #content :is(.vt-card,.op-card,.form-card) h2{line-height:1.24}
+body :is(.vt-card,.form-card) :is(input,select,textarea){max-width:100%;font-size:1rem}
+body :is(.vt-chat,.form-card) label{line-height:1.55}
+body #content.contribution-hero,body #content .contact-photo{background:linear-gradient(90deg,#081807cc,#18281929),var(--forest-photo) center/cover;border-radius:8px}
+body #content.contribution-hero hgroup :is(h1,p){color:#fffdf5}
+body #content .reading-column #page-heading,body .contact-heading h1,body .story-editor h1{font-weight:500;letter-spacing:-.05em}
+body :is(.site-footer,.vt-footer){background:var(--pine);color:var(--paper)}
+body :is(.site-footer,.vt-footer) :is(a,h2,h3,p,span){color:var(--paper)}
+body :is(button,a,summary):focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-width:900px){
+ :root{--forest-photo:url(../assets/images/hero/forest-900.webp);--valley-photo:url(../assets/images/hero/valley-900.webp)}
+ body .site-header .vt-nav{width:92%}
+ body #home .field-copy h1{font-size:clamp(2.7rem,6.6vw,4rem)}
+ body #content :is(.vt-hero,.listing-intro,.interest-intro,.saved-heading){padding-right:19%}
+ body #about .about-content{padding:32px}
+}
+@media(max-width:767px){
+ body .site-header .vt-nav .brand img{height:42px}
+ body .site-header .vt-nav{min-height:66px;gap:6px}
+ body #home .pathways{margin-top:-38px;width:92%;padding:8px 0}
+ .pathways div{gap:7px;min-height:46px;font-size:.82rem}
+ .pathways div:nth-child(even){border:0}
+ .pathways a::after{inset:0}
+ body #home .field-banner::after{background:linear-gradient(#0a180ebb,transparent 20%,#091609eb 87%)}
+ body[data-screen=index] #home .field-banner{min-height:clamp(570px,84svh,780px);align-items:flex-end}
+ body #home .field-copy{width:89%;padding:175px 0 106px}
+ body #home .field-copy h1{font-size:clamp(1.85rem,8.6vw,3.4rem)}
+ body #home .field-copy .field-sub{margin:18px 0 22px;font-size:1rem}
+ body #home .field-actions{gap:10px}
+ body #home .field-actions a{font-size:.8rem}
+ body #home .field-actions .field-find{padding:15px 13px}
+ body #home .field-actions .field-leaf{min-height:60px;width:116px}
+ .hero-branch{bottom:-3%;right:-11%;width:54%}
+ body main .woodland .introduction{width:82%}
+ body main .woodland .branch{width:33vw}
+ body[data-screen=index] main #about{grid-template-columns:1fr}
+ body #about .about-image{min-height:280px}
+ body #about .about-content{padding:36px 6%}
+ body #content :is(.vt-hero,.listing-intro,.interest-intro,.saved-heading){padding:32px 23px 55px;background-color:var(--pine)}
+ body #content :is(.vt-hero,.listing-intro,.interest-intro,.saved-heading)::before{width:42%;bottom:-18%;opacity:.62}
+}
+@media(max-width:365px){
+ body .vt-nav .nav-actions [data-auth]{padding-inline:10px!important}
+ body #home .field-actions .field-find{padding-inline:10px}
+ body #home .field-actions .field-leaf{width:102px}
+ body .site-header .vt-nav .brand img{height:36px}
+}
+/* Keep the community discussion controls on solid paper below the photo. */
+body[data-screen=community] .reading-column #page-heading{
+ background:linear-gradient(95deg,#122411e6,#1b351f5e),var(--valley-photo) center/cover;
+ color:var(--paper);border-radius:8px;padding:clamp(26px,5vw,72px) clamp(18px,3vw,44px);
+ font-size:clamp(1.7rem,3.7vw,3.8rem);line-height:1.12
+}
+body #content .story-row{border-radius:10px}
+body .gallery-tools button:focus-visible{outline-offset:2px}
+html[data-theme=dark] body #home .field-find{color:#1f321f;background:#f6f1e6}
+@media(prefers-reduced-motion:reduce){
+ body #home .field-banner .hero-track{top:0;height:100%;transform:none}
+}
+
+/* Keep Canopy's leaf measurements and centre the label inside the taper. */
+body #home .field-actions #contribute-button {
+  box-sizing: border-box;
+  padding: 6px 10px;
+  color: #132516;
+}
+body #home #contribute-button span {
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: normal;
+  color: #132516;
+  text-align: center;
+}
+@media(max-width:767px) {
+  body #home #contribute-button span {font-size:.85rem}
+}
+@media(max-width:365px) {
+  body #home #contribute-button span {font-size:.8rem}
+}
+/* The bird has an alpha channel. Retain Canopy's light treatment on dark surfaces. */
+body .site-header .vt-nav .brand, body .site-header .vt-nav .brand img,
+body .site-footer .footer-logo, body .site-footer .footer-logo img {
+  background:transparent!important;
+  border:none;
+  box-shadow:none;
+  padding:0;
+}
+body .site-footer .footer-logo img {width:120px;height:auto}
+/* Plain, unmarked copy is isolated from the site's decorative heading treatments. */
+body[data-screen=index] main #why-volunteer{background:var(--pine);color:var(--paper);border:none;grid-template-columns:1fr 1fr;gap:6vw}
+body #why-volunteer .why-copy :is(h2,p),body #why-volunteer .why-copy .vt-word{
+ color:var(--paper);font-style:normal;font-weight:400;text-shadow:none;text-decoration:none;background:none;padding:0;margin:0
+}
+body #why-volunteer .why-copy :is(h2,p)::before,body #why-volunteer .why-copy :is(h2,p)::after{content:none}
+body #why-volunteer .why-copy h2{font-size:clamp(1.8rem,3.2vw,3.3rem);line-height:1.16}
+body #why-volunteer .why-copy p{font-size:clamp(1rem,1.2vw,1.16rem);line-height:1.75;max-width:50ch}
+body #why-volunteer .why-photo{width:100%;height:auto;aspect-ratio:1.46;max-width:660px}
+body #why-volunteer .why-photo img{position:static;object-position:center;box-shadow:none;border-radius:10px}
+body #resources .quiz-banner{background:var(--pine);overflow:hidden;isolation:isolate}
+body #resources .quiz-banner::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#1f321ff2,#1f321f9c 58%,#1f321f10);z-index:0}
+body #resources .quiz-background{position:absolute;inset:0;opacity:1;z-index:0;margin:0}
+body #resources .quiz-background img{width:100%;height:100%;object-fit:cover}
+body #resources :is(.quiz-content,.quiz-actions){position:relative;z-index:1;inset:auto;margin:0}
+body #resources #quiz-invite{color:var(--paper);max-width:17ch;font-size:clamp(2rem,4vw,4.4rem);font-weight:500;line-height:1.12}
+body #resources .quiz-content p{color:var(--paper);max-width:42ch;margin:18px 0 26px;font-size:clamp(1rem,1.3vw,1.18rem)}
+body #resources #start-quiz{display:inline-flex;align-items:center;gap:14px;padding:14px 26px;background:var(--paper);color:var(--pine);font-size:1.04rem;line-height:1.35;font-weight:600;border:2px solid var(--paper);border-radius:100px;min-height:66px;transition:background .24s,color .24s}
+body #resources #start-quiz svg{flex:none;overflow:visible}
+body #resources #start-quiz:is(:hover,:focus-visible){background:var(--pine);color:var(--paper);outline-color:var(--olive)}
+@media(max-width:800px){
+ body[data-screen=index] main #why-volunteer{grid-template-columns:1fr;max-width:none;gap:28px}
+ body #why-volunteer .why-photo{grid-row:auto}
+ body #resources .quiz-banner::after{background:#1f321fbf}
+ body #resources #start-quiz{padding:12px 16px;gap:10px;font-size:.92rem}
+}
+/* Keep the pond inside the crop throughout the parallax travel. */
+body #resources .quiz-banner .quiz-background {
+  inset: -16% 0;
+  width: 100%;
+  height: 132%;
+  overflow: hidden;
+}
+body #resources .quiz-banner .quiz-background img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: none;
+  transform: none;
+}
+
+/* Give the first letter room at the curved edge without widening the leaf. */
+body #home #contribute-button span {position:relative;left:5px}
+@media(max-width:767px) {
+  body #home #contribute-button span {left:6px;font-size:.81rem}
+}
+@media(max-width:365px) {
+  body #home #contribute-button span {left:6px;font-size:.75rem}
+}
+
+/* The main branch keeps this panel disabled pending safety validation. */
+#community-needs[hidden] { display:none !important; }

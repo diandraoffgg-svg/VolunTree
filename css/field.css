@@ -1,4 +1,4 @@
-/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */@layer theme{:host,:root{--spacing:.25rem}}@layer utilities{.relative{position:relative}.z-10{z-index:10}.my-6{margin-block:calc(var(--spacing) * 6)}.mt-4{margin-top:calc(var(--spacing) * 4)}.flex{display:flex}.grid{display:grid}.hidden{display:none}.inline-flex{display:inline-flex}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.gap-3{gap:calc(var(--spacing) * 3)}.gap-4{gap:calc(var(--spacing) * 4)}.justify-self-start{justify-self:flex-start}@media (min-width:48rem){.md\:gap-7{gap:calc(var(--spacing) * 7)}}}
+/*! tailwindcss v4.3.5 | MIT License | https://tailwindcss.com */@layer theme{:host,:root{--spacing:.25rem}}@layer utilities{.relative{position:relative}.z-10{z-index:10}.my-6{margin-block:calc(var(--spacing) * 6)}.mt-4{margin-top:calc(var(--spacing) * 4)}.flex{display:flex}.grid{display:grid}.hidden{display:none}.inline-flex{display:inline-flex}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.gap-3{gap:calc(var(--spacing) * 3)}.gap-4{gap:calc(var(--spacing) * 4)}.justify-self-start{justify-self:flex-start}@media (min-width:48rem){.md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.md\:gap-7{gap:calc(var(--spacing) * 7)}}}
 :root{--display:var(--type);--font-heading:var(--display);--radius-lg:24px;--radius-md:16px}
 :root:not([data-theme=dark]){
  --ivory:#faf7ee;--surface:#fffdf7;--sage:#ebefde;--forest:#18372b;--forest-dark:#112c20;--text:#20392e;
@@ -115,9 +115,9 @@ body .vt-chat textarea{min-height:88px}
  --gutter:clamp(18px,4vw,64px);
  --section:clamp(20px,3.1vw,48px);
  --paper-shadow:0 10px 30px #19352509;
- --canopy:url(../assets/images/voluntree-responsive/e88f404bd1a1098280b8-960.webp);
- --hills:url(../assets/images/voluntree-responsive/5ee820d52fd6324c2d7e-960.webp);
- --team:url(../assets/images/voluntree-responsive/3e0bccdea40721e66718-960.webp);
+ --canopy:url(../assets/images/stories/planning.webp);
+ --hills:url(../assets/images/stories/pond.webp);
+ --team:url(../assets/images/stories/planting.webp);
  --plant:url(../assets/images/hero/plant-960.webp);
  --trail:var(--canopy);
 }
@@ -157,7 +157,7 @@ body .introduction .section-title,body .about-section .section-title,body .featu
 [data-screen=volunteers],[data-screen=missions],[data-screen=mission-detail]{--trail:var(--hills)}
 [data-screen=teams],[data-screen=community]{--trail:var(--team)}
 [data-screen=leaderboard],[data-screen=bookmarks]{--trail:var(--plant)}
-[data-screen=global-phrases]{--trail:url(../assets/images/voluntree-responsive/2c01b1e877c7a5039d01-960.webp)}
+[data-screen=global-phrases]{--trail:url(../assets/images/stories/visit.webp)}
 body :is(.directory,.saved-page,.info-page),body.vt-journey .vt-container{
  width:min(92%,1300px);margin-inline:auto;padding-block:clamp(20px,2.5vw,36px) 80px
 }
@@ -541,3 +541,15 @@ body #volunteer .volunteer-learn-more{border-radius:28px;box-shadow:none}
   body #home .field-leaf{font-size:.76rem}
   body #volunteer .volunteer-card-content{padding:16px}
 }
+
+.vt-safety-panel {
+  width:var(--page-width); margin:clamp(32px,5vw,72px) auto;
+  padding:clamp(20px,3vw,40px); border-block:1px solid var(--border);
+  color:var(--text); display:grid; grid-template-columns:1fr 2fr; gap:var(--card-gap);
+}
+.vt-safety-panel h2 { font-size:clamp(1.2rem,2vw,1.6rem); margin:0 }
+.vt-safety-panel p { max-width:68ch; margin:0; line-height:1.7 }
+#vt-mission-guide details { border-top:1px solid var(--border); overflow-wrap:anywhere }
+#vt-mission-guide summary { cursor:pointer; padding:1rem 0; font-weight:600 }
+#vt-mission-guide details p { white-space:pre-line; margin:0 0 1em; line-height:1.7 }
+@media(max-width:700px){.vt-safety-panel { grid-template-columns:1fr; gap:12px }}

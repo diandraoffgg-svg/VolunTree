@@ -40,7 +40,7 @@ function card(item, owner, revision) {
     const photo = document.createElement("img");
     photo.alt = "";
     photo.loading = "lazy";
-    const fallback = "../assets/images/voluntree-responsive/7806137c87502f048a2e-960.webp";
+    const fallback = "../assets/images/stories/classroom.webp";
     photo.addEventListener("error", () => { photo.src = fallback; }, { once: true });
     photo.src = item.image_url || fallback;
     showCover(photo, item);

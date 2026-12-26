@@ -12,7 +12,7 @@ const sort = byId("sort");
 const retry = byId("recover");
 const status = byId("status");
 const template = byId("card-template");
-const fallback = "../assets/images/voluntree-responsive/7f0de1f30dc72bd4c94b-960.webp";
+const fallback = "../assets/images/stories/planting.webp";
 const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
 const collator = new Intl.Collator(locale, { sensitivity: "base" });
 

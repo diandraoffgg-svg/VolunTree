@@ -114,9 +114,9 @@ body .vt-chat textarea{min-height:88px}
  --gutter:clamp(18px,4vw,64px);
  --section:clamp(20px,3.1vw,48px);
  --paper-shadow:0 10px 30px #19352509;
- --canopy:url(../assets/images/voluntree-responsive/e88f404bd1a1098280b8-960.webp);
- --hills:url(../assets/images/voluntree-responsive/5ee820d52fd6324c2d7e-960.webp);
- --team:url(../assets/images/voluntree-responsive/3e0bccdea40721e66718-960.webp);
+ --canopy:url(../assets/images/stories/planning.webp);
+ --hills:url(../assets/images/stories/pond.webp);
+ --team:url(../assets/images/stories/planting.webp);
  --plant:url(../assets/images/hero/plant-960.webp);
  --trail:var(--canopy);
 }
@@ -156,7 +156,7 @@ body .introduction .section-title,body .about-section .section-title,body .featu
 [data-screen=volunteers],[data-screen=missions],[data-screen=mission-detail]{--trail:var(--hills)}
 [data-screen=teams],[data-screen=community]{--trail:var(--team)}
 [data-screen=leaderboard],[data-screen=bookmarks]{--trail:var(--plant)}
-[data-screen=global-phrases]{--trail:url(../assets/images/voluntree-responsive/2c01b1e877c7a5039d01-960.webp)}
+[data-screen=global-phrases]{--trail:url(../assets/images/stories/visit.webp)}
 body :is(.directory,.saved-page,.info-page),body.vt-journey .vt-container{
  width:min(92%,1300px);margin-inline:auto;padding-block:clamp(20px,2.5vw,36px) 80px
 }

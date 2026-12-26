@@ -181,7 +181,7 @@ body.vt-journey {
 
         var(
             --journey-photo,
-            url("../assets/images/voluntree-responsive/5ee820d52fd6324c2d7e-960.webp")
+            url("../assets/images/stories/pond.webp")
         );
 
     background-size: cover;
@@ -220,42 +220,42 @@ body.vt-journey {
 
     --journey-photo:
 
-        url("../assets/images/voluntree-responsive/5ee820d52fd6324c2d7e-960.webp");
+        url("../assets/images/stories/pond.webp");
 }
 
 .vt-journey[data-page="mission-detail"] {
 
     --journey-photo:
 
-        url("../assets/images/voluntree-responsive/e88f404bd1a1098280b8-960.webp");
+        url("../assets/images/stories/planning.webp");
 }
 
 .vt-journey[data-page="passport"] {
 
     --journey-photo:
 
-        url("../assets/images/voluntree-responsive/e88f404bd1a1098280b8-960.webp");
+        url("../assets/images/stories/planning.webp");
 }
 
 .vt-journey[data-page="teams"] {
 
     --journey-photo:
 
-        url("../assets/images/voluntree-responsive/3e0bccdea40721e66718-960.webp");
+        url("../assets/images/stories/planting.webp");
 }
 
 .vt-journey[data-page="leaderboard"] {
 
     --journey-photo:
 
-        url("../assets/images/voluntree-responsive/7806137c87502f048a2e-960.webp");
+        url("../assets/images/stories/classroom.webp");
 }
 
 .vt-journey[data-page="global-phrases"] {
 
     --journey-photo:
 
-        url("../assets/images/voluntree-responsive/2c01b1e877c7a5039d01-960.webp");
+        url("../assets/images/stories/visit.webp");
 }
 
 

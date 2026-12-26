@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Workspace | VolunTree Habitat</title>
+
+
+
+
+
+
+
+    <link rel="icon"
+      type="image/svg+xml"
+      href="./assets/icons/favicon.svg">
+
+
+    <link rel="stylesheet" href="./css/tokens.css">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/components.css">
+    <link rel="stylesheet" href="./css/pages.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <link rel="stylesheet" href="./css/analytics.css">
+    <link rel="stylesheet" href="./css/command-palette.css">
+    <link rel="stylesheet" href="./css/accessibility.css">
+    <link rel="stylesheet" href="./css/feedback.css">
+    <link rel="stylesheet" href="./css/quiz-analytics.css">
+    <link rel="stylesheet" href="./css/explorer.css">
+
+
+    <script
+        src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+        defer>
+    </script>
+
+    <script type="module" src="../js/voluntree-motion.js?v=willow11"></script>
+<link rel="stylesheet" href="./css/inbox.css">
+<link rel="stylesheet" href="../css/poppins.css">
+<link rel="stylesheet" href="./css/grove.css?v=willow11">
+<link rel="stylesheet" href="./css/canopy.css?v=willow11">
+<script type="module" src="../js/voluntree-motion.js?v=willow11"></script>
+</head>
+
+<body data-screen="index">
+
+    <!-- AUTHENTICATION LOADING -->
+
+    <section id="app-loading"
+             class="app-loading"
+             aria-live="polite">
+
+        <span id="app-spinner"
+              class="spinner"
+              aria-hidden="true">
+        </span>
+
+        <h2>Preparing your workspace.</h2>
+
+        <p id="app-loading-message">
+            Verifying administrator access...
+        </p>
+
+        <a id="return-login"
+           href="./login.html"
+           class="btn btn-primary"
+           hidden>
+
+            Return to sign in
+
+        </a>
+
+    </section>
+
+    <!-- PROTECTED APPLICATION -->
+
+    <section id="app-shell"
+             class="app-shell"
+             hidden>
+
+        <a class="skip-link"
+           href="#main-content"
+           id="skip-to-content">
+
+            Skip to content
+
+        </a>
+
+        <header class="app-header">
+
+            <section class="header-inner">
+
+                <a href="#workspace"
+                   class="brand"
+                   aria-label="Habitat workspace">
+
+                    <i data-lucide="sprout"
+                       class="brand-icon">
+                    </i>
+
+                    <span class="brand-name">
+                        habitat.
+                    </span>
+
+                    <span class="brand-label">
+                        Data Management Workspace
+                    </span>
+
+                </a>
+
+                <section class="header-actions">
+
+             <button
+                type="button"
+                id="command-palette-trigger"
+                class="command-trigger"
+                aria-label="Open command palette"
+                aria-haspopup="dialog"
+                aria-keyshortcuts="Control+K Meta+K"
+                title="Search Habitat (Ctrl + K)"
+            >
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+
+                <span class="command-trigger-label">
+                    Search
+                </span>
+
+                <kbd aria-hidden="true">
+                    Ctrl K
+                </kbd>
+            </button>
+
+                    <section class="admin-profile">
+
+                        <figure class="avatar"
+                                style="margin: 0">
+
+                            <img id="admin-avatar"
+                                 alt=""
+                                 hidden>
+
+                            <span id="admin-initials">
+                                A
+                            </span>
+
+                        </figure>
+
+                        <section class="admin-details">
+
+                            <p id="admin-name"
+                               class="admin-name">
+
+                                Administrator
+
+                            </p>
+
+                            <p class="admin-role">
+                                Administrator
+                            </p>
+
+                        </section>
+
+                    </section>
+
+                    <button id="logout-btn"
+                            class="header-logout"
+                            type="button"
+                            aria-label="Sign out"
+                            title="Sign out">
+
+                        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v16h5M10 12h11m-5-5 5 5-5 5"/></svg>
+
+                    </button>
+
+                </section>
+
+            </section>
+
+            <nav class="app-navigation"
+                 aria-label="Main navigation">
+
+                <ul class="navigation-list">
+
+                    <li>
+                        <a href="#workspace"
+                           class="navigation-link"
+                           data-route="workspace">
+
+                            <i data-lucide="layout-dashboard"></i>
+                            Workspace
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#collections"
+                           class="navigation-link"
+                           data-route="collections">
+
+                            <i data-lucide="layers"></i>
+                            Collections
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#review"
+                           class="navigation-link"
+                           data-route="review">
+
+                            <i data-lucide="clipboard-check"></i>
+                            Review
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#insights"
+                           class="navigation-link"
+                           data-route="insights">
+
+                            <i data-lucide="chart-no-axes-combined"></i>
+                            Insights
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#system"
+                           class="navigation-link"
+                           data-route="system">
+
+                            <i data-lucide="server"></i>
+                            System
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="#explorer"
+                            class="navigation-link"
+                            data-route="explorer"
+                        >
+                            <i data-lucide="compass" aria-hidden="true"></i>
+                            Explorer
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </header>
+
+        <main id="main-content"
+              class="app-main"
+              tabindex="-1">
+
+            <!-- Dynamic workspace content -->
+
+        </main>
+
+        <footer class="app-footer">
+
+            VolunTree Habitat · Your data. Your ecosystem.
+
+        </footer>
+
+    </section>
+
+    <script type="module"
+            src="./js/main.js">
+    </script>
+
+</body>
+
+</html>

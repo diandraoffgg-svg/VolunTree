@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <script src="../js/appearance.js"></script>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Discover missions, collaborate with students, and grow your positive impact through VolunTree.">
+
+    <title>VolunTree | Grow Your Impact</title>
+
+    <link rel="icon"
+          href="../assets/logos/bird.webp">
+
+
+    <!-- Existing feature styles -->
+
+    <link rel="stylesheet"
+          href="../css/mission-pages.css">
+
+    <link rel="stylesheet"
+          href="../css/team-pages.css">
+
+
+    <!-- Main VolunTree styles -->
+
+    <link rel="stylesheet"
+          href="../css/voluntree-utilities.css">
+
+    <link rel="stylesheet"
+          href="../css/style.css">
+
+    <link rel="stylesheet"
+          href="../css/theme.css">
+
+    <link rel="stylesheet"
+          href="../css/vt-refinements.css">
+
+
+    <!-- Unified new pages -->
+
+    <link rel="stylesheet"
+          href="../css/vt-journey.css?v=willow11">
+
+
+    <script type="module"
+            src="../js/preferences.js"></script>
+
+    <script type="module"
+            src="../js/vt-journey.js"></script>
+
+<link rel="stylesheet" href="../css/profile.css">
+    <link rel="stylesheet" href="../css/connect.css">
+    <script defer src="../js/vendor/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script type="module" src="../js/connect.js"></script>
+    <script type="module" src="../js/voluntree-motion.js?v=willow11"></script>
+    <link rel="stylesheet" href="../css/field.css?v=willow11">
+<link rel="stylesheet" href="../css/poppins.css">
+<link rel="stylesheet" href="../css/canopy.css?v=willow11">
+</head>
+
+<body data-screen="passport" class="vt-journey">
+
+    <a class="skip-link" href="#content">
+
+        Skip to content
+
+    </a>
+
+
+    <header class="site-header">
+
+        <!--NAV-->
+
+    </header>
+<aside id="vt-safety" hidden data-en="Under 18? People online may not be who they say they are. Keep your school, location and contact details private. Stay on the platform, check activities with a trusted adult before joining or meeting anyone, and tell them if someone pressures you." data-id="Belum 18 tahun? Identitas orang di internet bisa palsu. Rahasiakan sekolah, lokasi, dan kontakmu. Tetap di platform ini. Periksa kegiatan bersama orang dewasa tepercaya sebelum bergabung atau bertemu siapa pun. Beri tahu mereka jika kamu ditekan.">Under 18? Protect your privacy.</aside><dialog id="vt-check" aria-label="Account">
+<p role="status" data-en="Checking your account…" data-id="Memeriksa akun…">Checking your account…</p>
+<button class="btn" hidden data-en="Retry" data-id="Coba lagi">Retry</button>
+<button class="btn" data-exit data-en="Sign out" data-id="Keluar">Sign out</button>
+</dialog>
+
+
+    <!-- Compatibility with previous services -->
+
+    <div hidden>
+
+        <select id="language-select">
+
+            <option value="en">EN</option>
+
+            <option value="id">ID</option>
+
+        </select>
+
+        <button id="auth-button"
+                type="button">
+        </button>
+
+    </div>
+
+
+    <main id="content"
+
+          class="vt-container"
+
+          tabindex="-1">
+
+        <button class="vt-button" id="edit-passport" hidden data-en="Edit profile" data-id="Ubah profil">Edit profile</button>
+<dialog id="vt-editor" class="profile-page" aria-labelledby="editor-title" data-lenis-prevent>
+<button type="button" data-close class="btn" data-en="Close" data-id="Tutup">Close</button>
+<h2 id="editor-title" data-en="Your passport" data-id="Paspor kamu">Your passport</h2>
+<ol class="vt-guide">
+<li data-en="Pick a public nickname and write a short bio about your interests. Skip private details." data-id="Pilih nama panggilan publik dan tulis minatmu di bio. Hindari informasi pribadi.">Choose a nickname.</li>
+<li data-en="Add an optional public photo or keep your initials." data-id="Tambahkan foto publik jika ingin, atau gunakan inisial.">Choose a photo.</li>
+<li data-en="Enter your private birth date for age guidance, then save to continue." data-id="Isi tanggal lahir pribadi untuk panduan usia, lalu simpan untuk melanjutkan.">Save to continue.</li>
+</ol><aside class="setup-warning" data-en="Under 18? People online may not be who they say they are. Keep your school, location and contact details private. Stay on the platform, check activities with a trusted adult before joining or meeting anyone, and tell them if someone pressures you." data-id="Belum 18 tahun? Identitas orang di internet bisa palsu. Rahasiakan sekolah, lokasi, dan kontakmu. Tetap di platform ini. Periksa kegiatan bersama orang dewasa tepercaya sebelum bergabung atau bertemu siapa pun. Beri tahu mereka jika kamu ditekan.">Under 18? Protect your privacy.</aside>
+        <section class="profile-card" aria-labelledby="profile-name">
+            <header class="identity">
+                <span id="portrait" aria-hidden="true">V</span>
+                <button id="upload" aria-describedby="photo-note" type="button" class="btn btn-outline" disabled>Upload photo</button>
+                <input id="photo" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+                <small id="photo-note">JPG, PNG or WebP · Up to 2 MiB</small>
+                <h2 id="profile-name">Community profile</h2>
+                <p id="profile-bio"></p>
+            </header>
+            <form id="profile-form">
+                <fieldset id="fields" disabled>
+                    <legend>Profile details</legend>
+                    <label for="name">Display name</label>
+                    <input id="name" name="name" autocomplete="nickname" minlength="2" maxlength="80" required>
+                    <label for="email">Google email</label>
+                    <input id="email" type="email" readonly aria-describedby="email-note">
+                    <small id="email-note">From your sign-in account. Only visible to you.</small>
+                    <label for="bio">Bio</label>
+                    <textarea id="bio" name="bio" rows="3" maxlength="320" placeholder="What draws you to volunteering?"></textarea>
+                    <label for="birthday" data-en="Birth date · Private" data-id="Tanggal lahir · Pribadi">Birth date · Private</label>
+<input type="date" id="birthday" min="1900-01-01" required>
+<button class="btn btn-primary" type="submit">Save changes</button>
+                </fieldset>
+                <button id="logout" class="logout" type="button" hidden>Log out</button>
+            </form>
+        </section>
+        <p id="profile-status" role="status" aria-live="polite">Loading your account…</p>
+        <button id="google" class="btn btn-outline" type="button" hidden>Sign in with Google</button>
+    </dialog>
+<p id="journey-status"
+           role="status"
+           aria-live="polite">
+        </p>
+
+        <div id="journey-content"
+             aria-busy="true">
+
+            <div class="vt-loading">
+
+                Loading...
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <footer class="vt-footer">
+
+        <a href="./index.html#home">
+
+            <img src="../assets/logos/bird.webp"
+
+                 width="60"
+
+                 height="60"
+
+                 alt="VolunTree">
+
+        </a>
+
+        <p>
+
+            &copy; 2026 VolunTree. All rights reserved.
+
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

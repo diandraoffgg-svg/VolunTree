@@ -5,7 +5,7 @@ import { t, locale } from "./i18n.js";
   const track = document.getElementById('volunteer-card-track');
   const filters = [...document.querySelectorAll('.volunteer-switch .scope-button')];
   if (!track || !filters.length) return;
-  const fallback = '../assets/images/voluntree-responsive/7806137c87502f048a2e-960.webp';
+  const fallback = '../assets/images/stories/classroom.webp';
   let data = [], demo = true, scope = 'local';
   const normalize = value => String(value || '').trim().toLowerCase().replace(/^lokal$/, 'local');
   const pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>';

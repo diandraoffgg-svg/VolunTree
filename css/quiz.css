@@ -5,7 +5,7 @@
 .interest-intro h1 { color: #233c2c; margin: 12px 0; font-size: clamp(2rem, 4vw, 3.35rem); line-height: 1.16; letter-spacing: -.04em; }
 .interest-intro > p:last-child { color: #556153; font-size: 1rem; }
 .interest-stage { position: relative; isolation: isolate; padding: 46px 20px 80px; }
-.interest-stage::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: min(660px, 82%); background: linear-gradient(90deg, rgba(24, 49, 34, .46), rgba(24, 49, 34, .28)), url('../assets/images/voluntree-responsive/5ee820d52fd6324c2d7e-1600.webp') center 48% / cover; }
+.interest-stage::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: min(660px, 82%); background: linear-gradient(90deg, rgba(24, 49, 34, .46), rgba(24, 49, 34, .28)), url('../assets/images/stories/pond.webp') center 48% / cover; }
 .interest-panel { width: min(100%, 690px); margin: 0 auto; padding: clamp(24px, 4vw, 44px); background: rgba(39, 61, 44, .94); border: 1px solid rgba(255,255,255,.3); border-radius: 14px; box-shadow: 0 20px 55px rgba(31, 52, 37, .16); color: #fffbee; }
 .question-progress { display: flex; align-items: center; gap: 24px; margin-bottom: 28px; font-size: .77rem; font-weight: 600; }
 .question-progress p { white-space: nowrap; }
@@ -58,7 +58,7 @@
 .quiz-enter { animation: quiz-entrance .45s cubic-bezier(.2,.7,.25,1) both; }
 @keyframes quiz-entrance { from { opacity: .35; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 600px) {
-    .interest-stage::before { background-image: linear-gradient(90deg, rgba(24,49,34,.46), rgba(24,49,34,.28)), url('../assets/images/voluntree-responsive/5ee820d52fd6324c2d7e-960.webp'); }
+    .interest-stage::before { background-image: linear-gradient(90deg, rgba(24,49,34,.46), rgba(24,49,34,.28)), url('../assets/images/stories/pond.webp'); }
     .interest-intro { padding: 34px 20px; }
     .interest-stage { padding: 24px 14px 48px; }
     .interest-panel { padding: 24px 18px; }
