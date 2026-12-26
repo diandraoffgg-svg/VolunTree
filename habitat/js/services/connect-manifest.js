@@ -26,7 +26,7 @@ export const files = {
   "html/experience-test.html": "dc0b6f4ebfdba5402477f62a8509e6b790ca33a2cfce751a8ed2d5c813e7cb8f",
   "html/filter-test.html": "6bdcc2b9cfddeef277bd273b63cb7c600f9133b679b117b56437b54d3e9c37ab",
   "html/global-phrases.html": "ef60b0c8dedde5289874e4392f4e19bd002bd7a8d4c014904e900e84637b1569",
-  "html/index.html": "fd2ff75fd5073d78b6facaa4645f214675b792075dd9b317d38d13928c2daf3a",
+  "html/index.html": "d0ddfcacef1f104c2b937af88de188645779b8477880465d8144a784ad1393b8",
   "html/leaderboard.html": "31257177921393fa52aac04174f2e999e90a9e11894b5f3e78a96986dab10b9c",
   "html/login-test.html": "d47e98d44ccffc69f781f3eae47016f9049c55b858009c7d4ff6290df03ed689",
   "html/mission-detail.html": "ffa82a9e1c01cbac06053156aa54fee24cc5c20662441ef3e689fcdaa4426198",
@@ -42,7 +42,7 @@ export const files = {
   "html/volunteers.html": "a654655a7142b3e44b7a104abbae5f8647af302f1f4bb3a28c183f8e6209ad70",
   "js/circles.js": "87b13503451c8a077c76951fb309b109f2d0c10fa2c885e32e21fb1f940a9dd8",
   "js/community.js": "56faee0bb0626e68c82ecfa4ef554f7c19c565fa21ac0282e9765a0faf3b89c1",
-  "js/connect.js": "2ae175d89c298742cd5e433947e7f369347f74660fb19996524b3c76a047305d",
+  "js/connect.js": "ef6aa9509b7398a8f9057b4bc419c806affe6b0b307bbe55fcd8d2d654383e51",
   "js/contact.js": "943c56d2ea5251b231b0b51c787a8d399b98599cef5aac37b06e56e462874ff0",
   "js/contribute.js": "97c6d65691650ef4050ad63162b550c97be15e2dde2ddafd86def45d6ed1086d",
   "js/featured-volunteers.js": "f89279f119a4d15828ebb6ce634054cea4aedf589b4624037d8bb7332672fa73",
@@ -65,6 +65,6 @@ export const files = {
   "js/shared-experiences.js": "aea12437dad88b21d5c36fecf20ffc3984774174c988b86be92176a466aac778",
   "js/team-pages.js": "4f2f25dec4ecf0c900df17be0950271e0b3c8d46a5e0d404a8e58a3399468bc1",
   "js/voluntree-motion.js": "63692b9a3f5e5bcfb2a4f781efd225bbec6a3845d7b21cb650cf34da5e115e42",
-  "css/canopy.css": "9d22dc52c8454df9869682d13343f4645ee5d120c26b6c52ed18e9725f6b88f9",
+  "css/canopy.css": "caf20ba346a873f0bdf2c6063db24d972434dc2c833c645be2840f7abbc96b6c",
   "habitat/css/canopy.css": "0cd7cfc656a0e1560ad52a9fb0306db2aa123aab23d17269aa4dcfc950163415"
 };

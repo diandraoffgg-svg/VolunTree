@@ -214,3 +214,23 @@ body #home #contribute-button span {position:relative;left:5px}
 
 /* The main branch keeps this panel disabled pending safety validation. */
 #community-needs[hidden] { display:none !important; }
+
+/* Keep the tap target clear of the notice as its text wraps. */
+#vt-safety:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 44px;
+  align-items: start;
+  gap: 12px;
+  padding-block: 10px;
+}
+#vt-safety > span {align-self:center; overflow-wrap:anywhere}
+#vt-safety .notice-close {
+  display:grid; place-items:center; width:44px; height:44px;
+  margin:0; padding:0; border:0; border-radius:50%;
+  background:transparent; color:inherit; font:500 26px/1 system-ui; cursor:pointer;
+}
+#vt-safety .notice-close:hover {background:#233e3114}
+#vt-safety .notice-close:focus-visible {outline:2px solid currentColor}
+body[data-screen=index] #community.community-invitation > .section-title {
+  width:100%; margin-inline:auto; text-align:center; text-wrap:balance;
+}

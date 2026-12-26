@@ -23,6 +23,34 @@ const editor = document.querySelector("#vt-editor");
 const publicPage = /\/(index|contact|contribute|volunteers|opportunity|community)\.html$/.test(location.pathname);
 let identity;
 let revision = 0;
+
+// Dismiss only this informational banner, scoped to the account and tab.
+const noticeKey = "vt.safetyDismissed";
+function dismissed(user) {
+    try { return sessionStorage.getItem(noticeKey) === user.id; }
+    catch { return false; }
+}
+if (safety) {
+    // Keep translation updates on the message so they cannot erase the button.
+    const message = document.createElement("span");
+    for (const lang of ["en", "id"]) {
+        message.dataset[lang] = safety.dataset[lang];
+        delete safety.dataset[lang];
+    }
+    message.textContent = say(message.dataset.en, message.dataset.id);
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "notice-close";
+    close.setAttribute("aria-label", say("Dismiss safety notice", "Tutup pemberitahuan keamanan"));
+    close.textContent = "×";
+    close.addEventListener("click", () => {
+        safety.hidden = true;
+        try { sessionStorage.setItem(noticeKey, identity); } catch { /* Page-only dismissal. */ }
+        document.querySelector(".vt-nav .brand")?.focus({preventScroll:true});
+        window.ScrollTrigger?.refresh();
+    });
+    safety.replaceChildren(message, close);
+}
 const lock = () => {
     if (!publicPage && gate && !gate.open) {
         gate.showModal();
@@ -51,7 +79,7 @@ async function check(user, version) {
         return;
     }
     if (publicPage) {
-        if (safety) safety.hidden = false;
+        if (safety) safety.hidden = dismissed(user);
         return;
     }
     lock();
@@ -64,7 +92,7 @@ async function check(user, version) {
             location.replace("./passport.html");
             return;
         }
-        if (safety) safety.hidden = data.minor === false;
+        if (safety) safety.hidden = data.minor === false || dismissed(user);
         if (passport) {
             passport.hidden = false;
             editor.querySelector("#birthday").value = data.birthday || "";
@@ -86,6 +114,7 @@ supabase.auth.onAuthStateChange((event, session) => {
     const next = session?.user?.id ?? null;
     if (identity === next) return;
     if (identity && next !== identity) {
+        try { sessionStorage.removeItem(noticeKey); } catch { /* Storage unavailable. */ }
         lock();
         return location.reload();
     }
