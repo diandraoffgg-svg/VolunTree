@@ -1,0 +1,30 @@
+@font-face {
+    font-family: Poppins;
+    font-weight: 400;
+    font-display: swap;
+    src: url(../assets/fonts/poppins-400.woff2) format("woff2");
+}
+@font-face {
+    font-family: Poppins;
+    font-weight: 500;
+    font-display: swap;
+    src: url(../assets/fonts/poppins-500.woff2) format("woff2");
+}
+@font-face {
+    font-family: Poppins;
+    font-weight: 600;
+    font-display: swap;
+    src: url(../assets/fonts/poppins-600.woff2) format("woff2");
+}
+@font-face {
+    font-family: Poppins;
+    font-weight: 700;
+    font-display: swap;
+    src: url(../assets/fonts/poppins-700.woff2) format("woff2");
+}
+
+
+:root { --type: Poppins, system-ui, sans-serif; }
+html, body, body *, body *::before, body *::after, body input::file-selector-button {
+  font-family: var(--type) !important;
+}

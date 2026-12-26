@@ -18,7 +18,7 @@
     --leaf: #AAD480;
     --cover-leaf: #75C97F;
 
-    --font-body: "Inter", sans-serif;
+    --font-body: "Poppins", sans-serif;
     --font-heading: "Poppins", sans-serif;
 
     --radius-sm: 12px;
@@ -1501,7 +1501,7 @@ button:focus-visible {
     display: block;
     margin-top: 15px;
     color: #92ad75;
-    font-family: Georgia, serif;
+    font-family: var(--type);
     font-size: 3rem;
     line-height: 0.8;
 }

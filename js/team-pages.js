@@ -967,13 +967,7 @@ function renderMyTeam(team) {
 
             </h1>
 
-            <p class="team-description">
-
-                ${escapeHTML(
-                    team.description ?? ""
-                )}
-
-            </p>
+            <p class="team-description">${escapeHTML(team.description ?? "")}</p>
 
         </section>
 

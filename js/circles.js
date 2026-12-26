@@ -86,7 +86,7 @@ export function invite(code) {
         }
     });
     panel.append(el('strong',say('Team invitation','Undangan tim')),field,copy,
-        link(say('Open Teams →','Buka Tim →')),el('small',say('Paste the code in Join a team. Teams may include other age groups.',
+        link(say('Open Teams','Buka Tim')),el('small',say('Paste the code in Join a team. Teams may include other age groups.',
         'Tempel kode di Gabung tim. Anggota tim bisa berasal dari kelompok usia lain.')));
     return panel;
 }
@@ -139,7 +139,7 @@ export function editorTools(band) {
         } else if (include.checked && !team.checked) team.click();
     };
     team.onchange = () => { if (!team.checked) include.checked = false; };
-    box.replaceChildren(note,group,share,link(say('Create or manage a team →','Buat atau kelola tim →')));
+    box.replaceChildren(note,group,share,link(say('Create or manage a team','Buat atau kelola tim')));
 }
 
 export function discussion(post,band) {

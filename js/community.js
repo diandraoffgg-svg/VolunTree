@@ -97,10 +97,10 @@ function row(post) {
     const title = element("a", post.title);
     title.href = route({ id: post.id });
     heading.append(title);
-    const read = element("a", t("Read more →"), "story-link");
+    const read = element("a", t("Read more"), "story-link");
     read.href = title.href;
     read.setAttribute("aria-label", t("Read more about ") + post.title);
-    read.textContent = say('Read & discuss →','Baca dan diskusi →');
+    read.textContent = say('Read & discuss','Baca dan diskusi');
     if (post.circle_invite) header.append(element('small',say('Team invite included','Ada kode tim'),'circle-flag'));
     header.append(heading, meta(post), element("p", post.content, "excerpt"), read);
     article.append(photo, header);
@@ -248,7 +248,7 @@ function showHub() {
         'Kenalan dengan relawan lintas negara. Ceritakan tantanganmu, minta saran, atau cari teman satu tim.'));
     const compose = element('a',say('Start a conversation','Mulai obrolan'),'ink-button');
     compose.href = './share-experience.html';
-    const team = element('a',say('Create or join a team →','Buat atau gabung tim →'),'story-link');
+    const team = element('a',say('Create or join a team','Buat atau gabung tim'),'story-link');
     team.href = './teams.html';
     if (band === 'classic') {
         intro.textContent = say('Read volunteering stories and tips from the community.', 'Baca cerita dan tips dari sesama relawan.');

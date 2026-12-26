@@ -16,13 +16,13 @@ async function matches(path, expected, signal) {
     }
 }
 export function connectHealth() {
-    const {card,body} = createChartCard("VolunTree Connect","Passport setup and team quick chat");
+    const {card,body} = createChartCard("VolunTree Connect","Passport setup and team chat");
     const counts = createElement("p","","Checking Supabase…");
     const status = createElement("p","","Checking deployed files…");
     body.append(counts,status);
     supabase.rpc("vt_connect_health").then(({data,error}) => {
         counts.textContent = error || !data ? "Connect unavailable. Check the migration and administrator access." :
-            `${data.profiles} completed profiles · ${data.messages} stored quick chats`;
+            `${data.profiles} completed profiles · ${data.messages} stored team messages`;
     }).catch(()=> {counts.textContent = "Cannot reach Supabase.";});
     const queue = Object.entries(files);
     const total = queue.length;

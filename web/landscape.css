@@ -1,0 +1,200 @@
+/* Spacing shared by the public pages. */
+:root {
+  --page-width: min(88%, 1240px);
+  --section-space: clamp(64px, 8.8vw, 140px);
+  --card-gap: clamp(18px, 2vw, 32px);
+  --title-size: clamp(2rem, 3.65vw, 3.5rem);
+}
+body main :is(h1,h2) { text-wrap:balance }
+body main h1::before, body #page-heading::before, body .story-editor h1::before,
+body .reading-column h1::before { display:none }
+body .site-header .vt-nav { min-height:clamp(72px,6vw,92px); width:var(--page-width) }
+body .site-header { border-color:transparent }
+body :is(.vt-container,.saved-page,.directory,.community-layout,.info-page) { max-width:1240px }
+body.vt-journey :is(.vt-grid,.team-grid,.vt-stack,.vt-stats),body .results {
+  --gap:var(--card-gap);
+  gap:var(--card-gap);
+}
+body.vt-journey .vt-section { margin-top:clamp(36px,5vw,72px) }
+body.vt-journey .vt-card, body .op-card,body .saved-card { box-shadow:none;border-radius:16px }
+body .results .op-card { padding:clamp(12px,1.2vw,20px);gap:14px }
+body .results .op-card figure { border-radius:10px }
+body.vt-journey .vt-hero,body :is(.listing-intro,.interest-intro,.saved-heading){
+  margin-block-end:clamp(24px,3vw,46px);border-radius:18px;
+}
+body #content :is(.vt-hero,.listing-intro,.interest-intro,.saved-heading)::after { content:none }
+body #content :is(.vt-hero,.listing-intro,.interest-intro,.saved-heading)::before { box-shadow:none }
+body[data-screen=index] main .section-title {
+  font-size:var(--title-size); letter-spacing:-.05em; line-height:1.13; margin:0;
+}
+body[data-screen=index] main .section-description {
+  line-height:1.8; font-size:clamp(1rem,1.16vw,1.125rem); text-wrap:pretty;
+}
+body[data-screen=index] main .section-title em { font-style:normal;color:var(--moss) }
+body[data-screen=index] .page-container { width:var(--page-width); max-width:1240px }
+body #home .field-banner {
+  width:min(96%,1720px); margin:0 auto; border-radius:28px 28px 0 0;
+  min-height:clamp(520px,72svh,810px);
+}
+body #home .field-copy { width:min(87%,1240px);padding:4rem 0 6.5rem }
+body #home .field-copy h1 {
+  font-size:clamp(3rem,4.7vw,5.5rem);letter-spacing:-.05em;line-height:1.08;
+}
+body #home .field-banner::after { background:linear-gradient(90deg,#071f19e8,#0c21147a 48%,transparent 84%) }
+body #home .field-sub { margin:24px 0 32px;max-width:35ch;line-height:1.65 }
+body #home .field-actions { gap:32px }
+body #home .field-find { padding:18px 30px;font-weight:500 }
+body #home .field-leaf { font-weight:600 }
+body #home .field-wave {
+  height:clamp(55px,6vw,112px);transform-origin:bottom;
+  transform:translateY(var(--wave-lift,0px));overflow:visible;
+}
+body #home .field-banner::before {
+  content:"";position:absolute;inset:auto 0 -120px;z-index:2;height:122px;
+  transform:translateY(var(--wave-lift,0px));background:var(--ivory);pointer-events:none;
+}
+@media(prefers-reduced-motion:no-preference){
+  #home .hero-slide { top:-10%;height:110% }
+}
+body .gallery-section { padding:clamp(18px,2.7vw,46px) 0 0 }
+body .gallery-section .image-slider { --gallery-gap:var(--card-gap);animation-duration:52s }
+body .gallery-section .image-slider li img:nth-child(n) {
+  width:clamp(210px,22vw,380px);aspect-ratio:1.28;border:0;border-radius:16px;padding:0;box-shadow:none;
+}
+.gallery-tools{width:var(--page-width);margin:8px auto 0;text-align:right}
+#pause-photos { position:static;width:auto;height:auto; cursor:pointer;padding:10px 0;min-height:44px;font-size:.93rem;font-weight:500;background:transparent;color:var(--muted);border:0 }
+.gallery-tools button:is(:hover,:focus-visible),.intro-actions a:hover { text-decoration:underline;text-underline-offset:5px }
+
+/* Layered photos and woodland margins. */
+.woodland{position:relative;overflow:clip;isolation:isolate}
+.woodland .branch { position:absolute;width:min(28vw,480px);z-index:-1;pointer-events:none }
+.branch-left{left:-3%;top:0}
+.branch-right{right:-4%;bottom:2%;transform:scaleX(-1)}
+@supports (animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    .woodland .branch,.quiz-background img,.experience-background img {
+      animation:drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%;
+    }
+    .woodland img.branch-right{animation-direction:reverse}
+    @keyframes drift{from{translate:0 -12%}to{translate:0 12%}}
+  }
+}
+body .woodland .introduction {
+  width:min(54%,720px);margin:0 auto;padding:clamp(48px,6vw,100px) 0 var(--section-space);
+  text-align:center;display:block;
+}
+body .introduction .section-description{margin:24px auto 0;max-width:58ch}
+.intro-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 32px;margin-top:24px}
+.intro-actions a{color:var(--forest);font-weight:600;padding:10px 0;text-decoration:none}
+body #about,body #why-volunteer{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;
+  gap:clamp(40px,8vw,124px);margin:0 auto var(--section-space);padding:0;
+  border:none;background:none;box-shadow:none;
+}
+body #about .about-image,body #why-volunteer .why-photo{
+  width:100%;max-width:none;aspect-ratio:1.18;padding:0;margin:0;border:0;
+  background:transparent;box-shadow:none;overflow:visible;transform:none;
+}
+body #about .about-image img,body #why-volunteer .why-photo img{
+  border-radius:18px;width:100%;height:100%;object-fit:cover;transform:none;
+}
+body #about img.inset-photo{
+  width:44%;height:51%;position:absolute;z-index:1;bottom:-8%;right:-7%;
+  border:6px solid var(--ivory);border-radius:20px;
+}
+body #about .about-content,body #why-volunteer .why-copy{padding:0;text-align:left}
+body #about .section-description,body #why-volunteer .section-description{margin:18px 0 0;max-width:52ch}
+body #why-volunteer .why-photo::before{content:none}
+body #why-volunteer .why-photo img{border-radius:50% 50% 16px 16px / 35% 35% 16px 16px}
+body #about .about-tagline{margin-top:24px;font-size:1.05rem}
+
+/* All featured cards are reachable without carousel buttons. */
+body #volunteer{padding:0;margin:0 auto var(--section-space)}
+body #volunteer .featured-heading{margin:auto;max-width:810px}
+body #volunteer .volunteer-toolbar{margin:32px auto;justify-content:center}
+body #volunteer .featured-footer{margin-top:36px;padding:0}
+body #volunteer .opportunity-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));
+  gap:var(--card-gap);margin:0;padding:0;list-style:none;
+}
+body #volunteer .volunteer-card,body #volunteer .volunteer-empty-state{
+  position:relative;inset:auto;transform:none;width:100%;height:auto;
+  opacity:1;max-width:none;box-shadow:none;overflow-wrap:anywhere;
+}
+body #volunteer .volunteer-card{padding:0;background:var(--surface);border:1px solid var(--border);border-radius:16px}
+body #volunteer .volunteer-card-inner{pointer-events:auto;opacity:1}
+body #volunteer .volunteer-card-image{border-radius:0;aspect-ratio:1.68}
+body #volunteer .volunteer-card-content{padding:clamp(18px,2vw,30px);gap:12px}
+body #volunteer .volunteer-card-title{font-size:clamp(1.22rem,1.55vw,1.55rem);line-height:1.28;height:auto}
+body #volunteer .volunteer-card-description{line-height:1.65;margin:0;font-size:.96rem}
+body #volunteer .volunteer-card-footer{display:flex;flex-wrap:wrap;gap:18px;margin-top:auto;padding-top:14px}
+body #volunteer .volunteer-learn-more{width:auto;min-height:44px;padding:12px 18px;font-size:.94rem}
+body #volunteer .volunteer-empty-state{background:var(--sage);padding:36px;border-radius:16px}
+body #shared-experiences {padding:var(--section-space) 0;background:var(--sage);min-height:0}
+body #shared-experiences .experience-background{width:46%;border-radius:0}
+body #shared-experiences .experience-background img,body #resources .quiz-background img{
+  filter:none;position:absolute;top:-18%;height:136%;width:100%;object-fit:cover
+}
+body #shared-experiences .experience-background::after{background:linear-gradient(90deg,var(--sage),transparent 55%)}
+body #shared-experiences .experience-heading{padding:0;margin-inline:auto}
+body #shared-experiences .experience-heading :is(.section-description,.section-title){max-width:50%}
+body #shared-experiences .experience-track{--experience-gap:var(--card-gap);--experience-card-width:clamp(285px,28vw,420px);margin:32px auto 0;width:var(--page-width);padding:0;--experience-inset:0px}
+body #shared-experiences .experience-card{background:var(--surface);box-shadow:none;border-radius:16px;border:1px solid var(--border)}
+.story-controls:not([hidden]){display:flex;gap:26px;margin:24px 0 0}
+.story-controls button{padding:10px 0;min-height:44px;color:var(--forest);background:none;border:0;cursor:pointer;font-size:1rem;font-weight:500;text-decoration:underline;text-underline-offset:6px}
+body #community{padding:var(--section-space) 0;margin:auto}
+body #resources{padding:0;margin:0 auto var(--section-space)}
+body #resources .quiz-banner{border-radius:22px;min-height:clamp(350px,38vw,560px)}
+@media(max-width:900px){
+  :root{--page-width:92%}
+  body #home .field-copy h1{font-size:clamp(2.4rem,6.3vw,3.3rem)}
+  body #about,body #why-volunteer{grid-template-columns:1fr;gap:48px;max-width:640px}
+  body #why-volunteer .why-photo{grid-row:1}
+  body #about .about-image,body #why-volunteer .why-photo{width:92%;margin-inline:0}
+  body #why-volunteer .why-photo{margin:auto;aspect-ratio:1.55}
+  .woodland .branch{width:22vw}
+  body .woodland .introduction{width:65%}
+  body #volunteer .opportunity-grid{
+    display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:15px
+  }
+  body #volunteer .volunteer-card{flex:0 0 min(86%,360px);scroll-snap-align:start}
+}
+@media(max-width:680px){
+  body .site-header .vt-nav{min-height:64px}
+  body #home .field-banner{width:100%;margin:0;border-radius:0;min-height:clamp(500px,73svh,680px);align-items:flex-end}
+  body #home .field-copy{width:90%;padding:210px 0 78px}
+  body #home .field-copy h1{font-size:clamp(1.8rem,8.9vw,3.35rem)}
+  body #home .field-sub{margin:15px 0 22px;font-size:.95rem}
+  body #home .field-banner::after{background:linear-gradient(0deg,#071e18fa 5%,#102519ae 50%,transparent 86%)}
+  body #home .field-actions{gap:14px}
+  body #home .field-find{padding:15px 13px;font-size:.78rem}
+  body #home .field-leaf{font-size:.78rem}
+  #home .hero-slide{top:-8%;height:108%}
+  body .gallery-section .image-slider li img:nth-child(n){width:54vw;border-radius:12px}
+  .woodland .branch{width:34vw}
+  .woodland .branch-left{top:-10px;left:-10%}
+  .woodland .branch-right{bottom:0;right:-10%}
+  body .woodland .introduction{width:86%;padding:22vw 0 26vw}
+  .intro-actions{gap:4px 20px}
+  body #shared-experiences .experience-background{display:none}
+  body #shared-experiences .experience-heading :is(.section-description,.section-title){max-width:none}
+  body #shared-experiences .experience-track{--experience-card-width:86%}
+}
+@media(prefers-reduced-motion:reduce){
+  body #home .hero-slide{top:0;height:100%}
+  body .gallery-section{overflow-x:auto}
+}
+body #home .field-wave{left:-1%;width:102%}
+body #resources .quiz-banner{justify-content:center;align-items:flex-start;padding:clamp(26px,6vw,92px)}
+body #resources .quiz-content h2{font-size:clamp(1.65rem,3.4vw,3.2rem);line-height:1.18;max-width:23ch;text-align:left}
+body #resources .quiz-actions{margin-top:28px;justify-content:flex-start}
+body[data-screen=index] :is(.quiz-start-button,.explore-all-button,.community-button){
+  min-height:50px;padding:14px 26px;font-size:1rem;border-radius:32px;box-shadow:none
+}
+body #volunteer .volunteer-learn-more{border-radius:28px;box-shadow:none}
+@media(max-width:420px){
+  body #home .field-actions{gap:10px}
+  body #home .field-find{font-size:.76rem;padding:14px 10px}
+  body #home .field-leaf{font-size:.76rem}
+  body #volunteer .volunteer-card-content{padding:16px}
+}

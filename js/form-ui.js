@@ -2,7 +2,7 @@ import { t } from "./i18n.js";
 import { client, connectNavigation } from "./data.js";
 
 export function prepareForm(form) {
-    const status = form.querySelector('[role="status"]');
+    const status = form.querySelector(".form-status");
     const announce = message => { status.textContent = message; };
     connectNavigation(announce);
     // Give users feedback even when the existing client or its CDN is unavailable.
@@ -19,7 +19,8 @@ export function cleanValues(form) {
 
 export function confirmSubmission(form, title, message, href, label) {
     const confirmation = document.createElement("section");
-    confirmation.className = "form-card";
+    confirmation.className = "form-card received";
+    confirmation.setAttribute("role","status");
     const heading = document.createElement("h2");
     heading.tabIndex = -1;
     heading.textContent = title;

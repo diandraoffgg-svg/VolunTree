@@ -789,7 +789,7 @@ async function renderMissionDetail() {
 
             <a href="./missions.html">
 
-                ← ${t("All missions", "Semua misi")}
+                ${t("All missions", "Semua misi")}
 
             </a>
 
@@ -1343,11 +1343,7 @@ async function renderPassport() {
 
             <div>
 
-                <p class="vt-muted">
-
-                    VOLUNTREE DIGITAL PASSPORT
-
-                </p>
+                
 
                 <h1>
                     ${escapeHTML(profile.display_name)}

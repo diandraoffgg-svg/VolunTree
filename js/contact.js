@@ -31,7 +31,7 @@ form.addEventListener("submit", async () => {
             p_phone: phone || null, p_message: message
         });
         if (error) throw error;
-        confirmSubmission(form, t("Message received"), t("Thank you for contacting VolunTree."),
+        confirmSubmission(form, t("Message received"), (document.documentElement.lang==="id" ? "Terima kasih! Masukanmu sudah dikirim secara pribadi kepada tim VolunTree." : "Thank you! Your feedback was sent privately to the VolunTree team."),
             "./index.html", t("Back to home"));
     } catch (error) {
         announce(failureMessage(error));

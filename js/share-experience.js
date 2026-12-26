@@ -151,6 +151,7 @@ form.addEventListener("submit", async event => {
         }, requestId, account);
         if (revision !== version) return;
         submitted = true;
+        status.classList.add("received");
         form.reset();
         updatePreview();
         form.hidden = true;
