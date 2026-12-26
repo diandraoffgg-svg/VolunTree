@@ -95,7 +95,7 @@ for (const button of document.querySelectorAll("[data-auth], [data-register]")) 
 // The existing RPC creates the pending listing first. Retrying only sends the file.
 async function attachPhoto(id, owner, image) {
     const panel = document.createElement("section");
-    panel.className = "form-card";
+    panel.className = "form-card received";
     const title = document.createElement("h2");
     title.textContent = t("Submitted for review");
     title.tabIndex = -1;
@@ -176,7 +176,7 @@ form.addEventListener("submit", async () => {
         const { data: id, error } = await client.rpc("submit_voluntree_form", {
             p_request: request, p_person: personal, p_event: event
         });
-        if (error) throw error;
+        if (error || !id) throw error || new Error("Missing submission ID");
         try { sessionStorage.removeItem(draftKey); } catch { /* Submission already accepted. */ }
         cover.reset();
         if (image) {
@@ -184,7 +184,7 @@ form.addEventListener("submit", async () => {
             return;
         }
         confirmSubmission(form, t("Submitted for review"),
-            t("Thank you. Your opportunity will appear in the directory after approval."),
+            (document.documentElement.lang==="id" ? "Terima kasih! Tim kami akan meninjau kegiatanmu sebelum diterbitkan." : "Thank you! We’ll review your opportunity before publishing it."),
             "./volunteers.html", t("Browse opportunities"));
     } catch (error) {
         announce(editingEvent ? failureMessage(error) : t("Categories could not be loaded. Select Next Page to retry."));

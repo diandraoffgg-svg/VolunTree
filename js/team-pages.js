@@ -16,7 +16,6 @@ import {
 
 } from "./services/team.service.js";
 
-
 /* ==========================================
    APPLICATION STATE
    ========================================== */
@@ -47,7 +46,6 @@ let language =
 
         ? "id"
         : "en";
-
 
 /* ==========================================
    UTILITIES
@@ -214,7 +212,6 @@ function showError(error) {
 
 }
 
-
 /* ==========================================
    AUTHENTICATION
    ========================================== */
@@ -270,7 +267,7 @@ async function setupAuthentication() {
 
         if (currentUser) {
 
-            location.href = "./profile.html";
+            location.href = "./passport.html";
 
         } else {
 
@@ -310,12 +307,6 @@ function renderLoginRequired() {
 
         <section class="vt-card vt-empty">
 
-            <div style="font-size:48px">
-
-                🤝
-
-            </div>
-
             <h2>
 
                 ${t(
@@ -349,7 +340,6 @@ function renderLoginRequired() {
         .addEventListener("click", login);
 
 }
-
 
 /* ==========================================
    LANGUAGE
@@ -415,7 +405,6 @@ languageSelect.addEventListener(
     }
 
 );
-
 
 /* ==========================================
    FORM HANDLER
@@ -487,7 +476,6 @@ function bindForm(id, callback) {
 
 }
 
-
 /* ==========================================
    NO TEAM STATE
    ========================================== */
@@ -518,16 +506,9 @@ function renderNoTeam() {
 
         </section>
 
-
         <section class="team-grid">
 
             <article class="vt-card">
-
-                <div class="vt-icon">
-
-                    🌱
-
-                </div>
 
                 <h2>
 
@@ -561,7 +542,6 @@ function renderNoTeam() {
 
                     </label>
 
-
                     <label>
 
                         ${t(
@@ -582,7 +562,6 @@ function renderNoTeam() {
 
                     </label>
 
-
                     <label>
 
                         ${t(
@@ -597,7 +576,6 @@ function renderNoTeam() {
                                required>
 
                     </label>
-
 
                     <button type="submit"
 
@@ -619,14 +597,7 @@ function renderNoTeam() {
 
             </article>
 
-
             <article class="vt-card">
-
-                <div class="vt-icon">
-
-                    🤝
-
-                </div>
 
                 <h2>
 
@@ -665,7 +636,6 @@ function renderNoTeam() {
 
                     </label>
 
-
                     <label>
 
                         ${t(
@@ -680,7 +650,6 @@ function renderNoTeam() {
                                required>
 
                     </label>
-
 
                     <button type="submit"
 
@@ -704,7 +673,6 @@ function renderNoTeam() {
 
         </section>
 
-
         <section class="vt-card vt-section">
 
             <h2>
@@ -717,12 +685,6 @@ function renderNoTeam() {
             </h2>
 
             <div class="team-requirement">
-
-                <div class="team-requirement-icon">
-
-                    🏫
-
-                </div>
 
                 <div>
 
@@ -748,14 +710,7 @@ function renderNoTeam() {
 
             </div>
 
-
             <div class="team-requirement">
-
-                <div class="team-requirement-icon">
-
-                    🏅
-
-                </div>
 
                 <div>
 
@@ -774,7 +729,6 @@ function renderNoTeam() {
 
             </div>
 
-
             <a href="./leaderboard.html"
 
                class="vt-button secondary">
@@ -789,7 +743,6 @@ function renderNoTeam() {
         </section>
 
     `;
-
 
     bindForm(
 
@@ -832,7 +785,6 @@ function renderNoTeam() {
         }
 
     );
-
 
     bindForm(
 
@@ -877,7 +829,6 @@ function renderNoTeam() {
     );
 
 }
-
 
 /* ==========================================
    TEAM MEMBERS
@@ -981,7 +932,6 @@ function renderMembers(team) {
 
 }
 
-
 /* ==========================================
    MY TEAM
    ========================================== */
@@ -1002,12 +952,6 @@ function renderMyTeam(team) {
 
         <section class="vt-hero">
 
-            <div class="vt-icon">
-
-                🤝
-
-            </div>
-
             <span class="vt-tag leadership">
 
                 ${escapeHTML(
@@ -1022,16 +966,9 @@ function renderMyTeam(team) {
 
             </h1>
 
-            <p class="team-description">
-
-                ${escapeHTML(
-                    team.description ?? ""
-                )}
-
-            </p>
+            <p class="team-description">${escapeHTML(team.description ?? "")}</p>
 
         </section>
-
 
         <section class="vt-stats">
 
@@ -1079,7 +1016,7 @@ function renderMyTeam(team) {
 
                 <span class="vt-stat-value">
 
-                    ${ready ? "✓" : "—"}
+                    ${ready ? t("Yes","Ya") : "—"}
 
                 </span>
 
@@ -1091,7 +1028,6 @@ function renderMyTeam(team) {
             </article>
 
         </section>
-
 
         <section class="team-grid vt-section">
 
@@ -1108,7 +1044,6 @@ function renderMyTeam(team) {
                     ${renderMembers(team)}
 
                 </article>
-
 
                 ${inviteCode ? `
 
@@ -1169,7 +1104,6 @@ function renderMyTeam(team) {
 
             </div>
 
-
             <div class="vt-stack">
 
                 <article class="vt-card">
@@ -1205,7 +1139,6 @@ function renderMyTeam(team) {
 
                     </div>
 
-
                     <div class="vt-notice">
 
                         <strong class="${
@@ -1219,8 +1152,8 @@ function renderMyTeam(team) {
                             ${ready
 
                                 ? t(
-                                    "✓ Requirement met",
-                                    "✓ Syarat terpenuhi"
+                                    " Requirement met",
+                                    " Syarat terpenuhi"
                                 )
 
                                 : t(
@@ -1244,11 +1177,9 @@ function renderMyTeam(team) {
 
                     </div>
 
-
                     ${progressBar(
                         Math.min(100, schoolCount / 2 * 100)
                     )}
-
 
                     <a href="./mission-detail.html?slug=lead-together"
 
@@ -1259,7 +1190,6 @@ function renderMyTeam(team) {
                     </a>
 
                 </article>
-
 
                 <article class="vt-card">
 
@@ -1284,7 +1214,6 @@ function renderMyTeam(team) {
                     </a>
 
                 </article>
-
 
                 <article class="vt-card">
 
@@ -1320,7 +1249,6 @@ function renderMyTeam(team) {
         </section>
 
     `;
-
 
     const copyButton =
 
@@ -1362,7 +1290,6 @@ function renderMyTeam(team) {
         }
 
     );
-
 
     document.getElementById("leave-team")
         .addEventListener(
@@ -1420,7 +1347,6 @@ function renderMyTeam(team) {
 
 }
 
-
 function progressBar(value) {
 
     const percentage = Math.max(
@@ -1456,7 +1382,6 @@ function progressBar(value) {
 
 }
 
-
 /* ==========================================
    TEAM PAGE
    ========================================== */
@@ -1478,6 +1403,7 @@ async function renderTeams() {
     if (team) {
 
         renderMyTeam(team);
+        // Chat paused pending backend and age-safety validation.
 
     } else {
 
@@ -1486,7 +1412,6 @@ async function renderTeams() {
     }
 
 }
-
 
 /* ==========================================
    LEADERBOARD PODIUM
@@ -1506,11 +1431,11 @@ function podiumItem(team, rank) {
 
     const medals = {
 
-        1: "🥇",
+        1: "01",
 
-        2: "🥈",
+        2: "02",
 
-        3: "🥉"
+        3: "03"
 
     };
 
@@ -1577,7 +1502,6 @@ function renderPodium(teams) {
     `;
 
 }
-
 
 /* ==========================================
    LEADERBOARD
@@ -1657,7 +1581,6 @@ async function renderLeaderboard() {
 
         </section>
 
-
         ${myTeam ? `
 
             <section class="vt-card"
@@ -1722,9 +1645,7 @@ async function renderLeaderboard() {
 
         ` : ""}
 
-
         ${renderPodium(teams)}
-
 
         <section>
 
@@ -1733,7 +1654,6 @@ async function renderLeaderboard() {
                 ${t("Team rankings", "Peringkat tim")}
 
             </h2>
-
 
             <div class="leaderboard-list">
 
@@ -1832,12 +1752,6 @@ async function renderLeaderboard() {
 
                     <div class="vt-card vt-empty">
 
-                        <div style="font-size:45px">
-
-                            🏆
-
-                        </div>
-
                         <h2>
 
                             ${t(
@@ -1874,7 +1788,6 @@ async function renderLeaderboard() {
             </div>
 
         </section>
-
 
         ${teams.length ? `
 
@@ -1920,7 +1833,6 @@ async function renderLeaderboard() {
 
     `;
 
-
     document.getElementById("previous-page")
         ?.addEventListener(
 
@@ -1942,7 +1854,6 @@ async function renderLeaderboard() {
 
         );
 
-
     document.getElementById("next-page")
         ?.addEventListener(
 
@@ -1959,7 +1870,6 @@ async function renderLeaderboard() {
         );
 
 }
-
 
 /* ==========================================
    INITIALIZATION

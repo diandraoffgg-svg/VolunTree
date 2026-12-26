@@ -133,12 +133,15 @@ async function withAuthors(posts) {
 }
 
 // Fetch one extra record to detect a next page without a separate count query.
-export async function getExperiencePage({ offset = 0, size = 12, category, type } = {}) {
+export async function getExperiencePage({ offset = 0, size = 12, category, type, topic, band } = {}) {
+    if (band === 'classic') { band = null; topic = null; }
     const relation = category ? 'volunteer_categories!inner' : 'volunteer_categories';
     let request = supabase.from('experience_posts')
         .select(`id,title,content,post_type,category_id,image_url,status,created_at,
             ${relation}(id,slug,name_en,name_id)`)
         .eq('status', 'approved');
+    request = restrictFeed(request, band);
+    // Conversation topics paused during recovery.
     if (category) request = request.eq('volunteer_categories.slug', category);
     if (type) request = request.eq('post_type', type);
     const { data, error } = await request.order('created_at', { ascending: false })
@@ -156,6 +159,7 @@ export async function getExperiences() {
             .select(`id,title,content,post_type,category_id,image_url,status,created_at,
                 volunteer_categories(id,slug,name_en,name_id)`)
             .eq('status', 'approved')
+            .is('audience_band', null)
             .order('created_at', { ascending: false })
             .order('id')
             .range(offset, offset + size - 1);
@@ -170,22 +174,30 @@ export async function getExperiences() {
 // 6. GET EXPERIENCE BY ID
 // ========================================
 
-export async function getExperienceById(postId) {
+// Staff may review both groups in Habitat. The public UI still shows one.
+function restrictFeed(request, band) {
+    return ['adult','youth'].includes(band)
+        ? request.or('audience_band.is.null,audience_band.eq.' + band)
+        : request.is('audience_band',null);
+}
 
-    const { data, error } = await supabase
+export async function getExperienceById(postId, band) {
+
+    let request = supabase
 
         .from('experience_posts')
 
         .select(`
             id,
             title,
+
             content,
             post_type,
             category_id,
             image_url,
             status,
             created_at,
-            
+
             volunteer_categories (
                 id,
                 slug,
@@ -196,9 +208,9 @@ export async function getExperienceById(postId) {
 
         .eq('id', postId)
 
-        .eq('status', 'approved')
-
-        .maybeSingle();
+        .eq('status', 'approved');
+    request = restrictFeed(request, band);
+    const { data, error } = await request.maybeSingle();
 
     if (error) {
         throw error;
@@ -231,6 +243,10 @@ export async function submitExperience(formData, requestId = null, expectedAutho
     const post = {
 
         author_id: user.id,
+        ...(formData.circle_tags ? {
+            circle_tags: formData.circle_tags,
+            circle_invite: formData.circle_invite || null
+        } : {}),
         status: 'pending',
 
         title: normalizeText(

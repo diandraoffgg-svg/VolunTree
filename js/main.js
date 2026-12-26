@@ -19,14 +19,16 @@
     });
 
     let height = hero?.offsetHeight || 0;
+    let mobile = hero?.clientWidth < 680;
     let lastOffset = -1;
     let frame = 0;
     // Both drivers use the same distance so loading ScrollTrigger does not shift the photo.
     let trigger = null;
     function paint(progress) {
-        const offset = reduced.matches ? 0 : progress * height * 0.55;
+        const offset = reduced.matches ? 0 : progress * height * (mobile ? 0.24 : 0.34);
         if (offset !== lastOffset && track) {
             track.style.setProperty("--hero-offset", offset + "px");
+            hero.style.setProperty("--wave-lift", (-offset * 0.16) + "px");
             lastOffset = offset;
         }
     }
@@ -95,6 +97,7 @@
     if (hero) {
         const resize = new ResizeObserver(() => {
             height = hero.offsetHeight;
+            mobile = hero.clientWidth < 680;
             if (trigger) trigger.refresh();
             else if (near.has(hero) && !document.hidden) schedule();
         });

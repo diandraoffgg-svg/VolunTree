@@ -1,3 +1,4 @@
+import { inbox } from "./inbox.js";
 import { supabase } from "../../../js/supabase.js";
 import { reviewCover } from "../../../js/services/opportunity-cover.js";
 import { resolveExperienceImage } from "../../../js/services/image-storage.service.js";
@@ -399,6 +400,7 @@ export async function renderReview(container) {
     container.append(
         header,
         notification,
+        inbox(),
         content
     );
 

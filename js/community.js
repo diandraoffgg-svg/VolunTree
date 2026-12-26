@@ -2,12 +2,16 @@ import { t, locale } from "./i18n.js";
 import { categoryLabel, categories as defaultCategories, client, connectNavigation, readCategories } from "./data.js";
 import { showPhoto } from "./story-media.js";
 
+import { audience, discussion, invite, say, topics, gate, blockedMembers } from './circles.js';
+
+let band;
 const byId = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const storyId = params.get("id");
 const query = (params.get("q") || "").trim();
 const category = params.get("category");
 const type = params.get("type");
+const topic = null;
 const announce = message => { byId("feed-status").textContent = message; };
 connectNavigation(announce);
 
@@ -55,6 +59,13 @@ function meta(post) {
         row.append(badge);
     }
     row.append(element("span", post.post_type === "tips" ? "Tips" : t("Experience")));
+    for (const key of post.circle_tags || []) {
+        if (Object.hasOwn(topics,key)) {
+            const tag = element('a',topics[key],'circle-tag');
+            tag.href = route({topic:key});
+            row.append(tag);
+        }
+    }
     return row;
 }
 
@@ -76,14 +87,21 @@ function row(post) {
         if (photoObserver) photoObserver.observe(photo);
         else showPhoto(photo, post.image_url);
     }
+    if (!post.image_url) {
+        photo.classList.add('circle-initial');
+        photo.setAttribute('aria-hidden','true');
+        photo.textContent = (post.story_author?.display_name || post.title || 'V').trim().slice(0,1).toUpperCase();
+    }
     const header = element("header");
     const heading = element("h2");
     const title = element("a", post.title);
     title.href = route({ id: post.id });
     heading.append(title);
-    const read = element("a", t("Read more →"), "story-link");
+    const read = element("a", t("Read more"), "story-link");
     read.href = title.href;
     read.setAttribute("aria-label", t("Read more about ") + post.title);
+    read.textContent = say('Read & discuss','Baca dan diskusi');
+
     header.append(heading, meta(post), element("p", post.content, "excerpt"), read);
     article.append(photo, header);
     item.append(article);
@@ -102,6 +120,8 @@ function reader(post) {
     article.append(figure);
     showPhoto(figure, post.image_url);
     for (const paragraph of paragraphs) article.append(element("p", paragraph));
+
+    // Discussions remain disabled pending backend safety validation.
     const slug = post.volunteer_categories?.slug;
     if (slug) {
         const related = element("a", t("Browse related opportunities"), "story-link");
@@ -156,7 +176,7 @@ if (client) readCategories().then(categoryLinks).catch(() => {
 let legacyPosts = null;
 async function readPage(api, size) {
     if (typeof api.getExperiencePage === "function") {
-        return api.getExperiencePage({ offset, size, category, type });
+        return api.getExperiencePage({ offset, size, category, type, topic, band });
     }
     if (legacyPosts === null) {
         const posts = await api.getExperiences();
@@ -181,9 +201,13 @@ async function load() {
             announce(t("Connect VolunTree’s Supabase client to read community stories."));
             return;
         }
+        if (!band) {
+            band = await audience();
+            if (!storyId) showHub();
+        }
         const api = await import("./experience.js");
         if (storyId) {
-            const post = await api.getExperienceById(storyId);
+            const post = await api.getExperienceById(storyId, band);
             if (!post) return announce(t("This story is unavailable."));
             reader(post);
             announce("");
@@ -205,7 +229,7 @@ async function load() {
             added = matches.length;
         } while (!added && hasMore);
         more.hidden = !hasMore;
-        announce(seen.size ? "" : (query || category || type) ? t("No matching stories.") : t("No stories have been published yet."));
+        announce(seen.size ? "" : (query || category || type || topic) ? t("No matching stories.") : t("No stories have been published yet."));
     } catch (error) {
         console.error("VolunTree community load failed", error);
         announce(t("Stories could not be loaded. Please try again."));
@@ -216,4 +240,38 @@ async function load() {
         loading = false;
     }
 }
+function showHub() {
+    const hub = byId('circle-hub');
+    hub.hidden = false;
+    byId('page-heading').textContent = say('Volunteer community','Komunitas relawan');
+    const intro = element('p',say('Meet volunteers across borders. Share a challenge, ask for advice or find your next teammate.',
+        'Kenalan dengan relawan lintas negara. Ceritakan tantanganmu, minta saran, atau cari teman satu tim.'));
+    const compose = element('a',say('Start a conversation','Mulai obrolan'),'ink-button');
+    compose.href = './share-experience.html';
+    const team = element('a',say('Create or join a team','Buat atau gabung tim'),'story-link');
+    team.href = './teams.html';
+    {
+        intro.textContent = say('Read volunteering stories and tips from the community.', 'Baca cerita dan tips dari sesama relawan.');
+        compose.textContent = say('Share your story','Bagikan ceritamu');
+        const actions = element('footer');
+        actions.append(compose);
+        hub.replaceChildren(intro,actions);
+        return;
+    }
+
+}
 load();
+
+// Clear private content when the active account changes, including in another tab.
+let currentAccount;
+client?.auth.onAuthStateChange((event, session) => {
+    const account = session?.user?.id ?? null;
+    if (currentAccount !== undefined && currentAccount !== account) {
+        byId('content').replaceChildren();
+        location.reload();
+    }
+    currentAccount = account;
+});
+window.addEventListener('pageshow', event => {
+    if (event.persisted) location.reload();
+});

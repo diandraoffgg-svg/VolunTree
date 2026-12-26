@@ -1,3 +1,4 @@
+import {categories, phrases} from "./phrase-library.js";
 /* ==========================================
    GLOBAL PHRASES
    VOLUNTREE LANGUAGE LEARNING
@@ -19,275 +20,9 @@ let language =
 
         : "en";
 
-
 /* ==========================================
    PHRASE CATEGORIES
    ========================================== */
-
-const categories = {
-
-    greetings: {
-
-        en: "Greetings",
-
-        id: "Perkenalan",
-
-        icon: "👋"
-
-    },
-
-    teamwork: {
-
-        en: "Teamwork",
-
-        id: "Kerja Sama",
-
-        icon: "🤝"
-
-    },
-
-    leadership: {
-
-        en: "Leadership",
-
-        id: "Kepemimpinan",
-
-        icon: "🌱"
-
-    },
-
-    volunteering: {
-
-        en: "Volunteering",
-
-        id: "Kerelawanan",
-
-        icon: "💚"
-
-    },
-
-    culture: {
-
-        en: "Cultural Exchange",
-
-        id: "Pertukaran Budaya",
-
-        icon: "🌏"
-
-    }
-
-};
-
-
-/* ==========================================
-   PHRASE COLLECTION
-   ========================================== */
-
-const phrases = [
-
-    {
-        id: 1,
-
-        category: "greetings",
-
-        en: "Nice to meet you!",
-
-        idn: "Senang bertemu denganmu!"
-    },
-
-    {
-        id: 2,
-
-        category: "greetings",
-
-        en: "Where are you from?",
-
-        idn: "Kamu berasal dari mana?"
-    },
-
-    {
-        id: 3,
-
-        category: "greetings",
-
-        en: "I'm excited to meet everyone.",
-
-        idn: "Saya senang bisa bertemu dengan kalian semua."
-    },
-
-    {
-        id: 4,
-
-        category: "greetings",
-
-        en: "Could you introduce yourself?",
-
-        idn: "Bisakah kamu memperkenalkan diri?"
-    },
-
-    {
-        id: 5,
-
-        category: "teamwork",
-
-        en: "Let's work together.",
-
-        idn: "Mari kita bekerja sama."
-    },
-
-    {
-        id: 6,
-
-        category: "teamwork",
-
-        en: "How can I contribute to the team?",
-
-        idn: "Bagaimana saya bisa berkontribusi untuk tim?"
-    },
-
-    {
-        id: 7,
-
-        category: "teamwork",
-
-        en: "What do you think about this idea?",
-
-        idn: "Bagaimana pendapatmu tentang ide ini?"
-    },
-
-    {
-        id: 8,
-
-        category: "teamwork",
-
-        en: "We can solve this together.",
-
-        idn: "Kita bisa menyelesaikan ini bersama."
-    },
-
-    {
-        id: 9,
-
-        category: "leadership",
-
-        en: "Everyone's opinion matters.",
-
-        idn: "Pendapat setiap orang itu penting."
-    },
-
-    {
-        id: 10,
-
-        category: "leadership",
-
-        en: "Let's set a clear goal.",
-
-        idn: "Mari kita menetapkan tujuan yang jelas."
-    },
-
-    {
-        id: 11,
-
-        category: "leadership",
-
-        en: "I'll take responsibility for this task.",
-
-        idn: "Saya akan bertanggung jawab atas tugas ini."
-    },
-
-    {
-        id: 12,
-
-        category: "leadership",
-
-        en: "Thank you for your contribution.",
-
-        idn: "Terima kasih atas kontribusimu."
-    },
-
-    {
-        id: 13,
-
-        category: "volunteering",
-
-        en: "How can I help?",
-
-        idn: "Apa yang bisa saya bantu?"
-    },
-
-    {
-        id: 14,
-
-        category: "volunteering",
-
-        en: "I'd like to become a volunteer.",
-
-        idn: "Saya ingin menjadi seorang relawan."
-    },
-
-    {
-        id: 15,
-
-        category: "volunteering",
-
-        en: "What does the community need?",
-
-        idn: "Apa yang dibutuhkan oleh masyarakat?"
-    },
-
-    {
-        id: 16,
-
-        category: "volunteering",
-
-        en: "Let's make a positive impact.",
-
-        idn: "Mari kita menciptakan dampak positif."
-    },
-
-    {
-        id: 17,
-
-        category: "culture",
-
-        en: "I'd love to learn about your culture.",
-
-        idn: "Saya ingin mempelajari budayamu."
-    },
-
-    {
-        id: 18,
-
-        category: "culture",
-
-        en: "Could you explain that more slowly?",
-
-        idn: "Bisakah kamu menjelaskannya dengan lebih pelan?"
-    },
-
-    {
-        id: 19,
-
-        category: "culture",
-
-        en: "We may have different traditions.",
-
-        idn: "Kita mungkin memiliki tradisi yang berbeda."
-    },
-
-    {
-        id: 20,
-
-        category: "culture",
-
-        en: "Let's respect each other's differences.",
-
-        idn: "Mari kita saling menghargai perbedaan."
-
-    }
-
-];
-
 
 /* ==========================================
    UTILITIES
@@ -343,7 +78,6 @@ function translation(phrase) {
 
 }
 
-
 /* ==========================================
    PHRASE OF THE DAY
    ========================================== */
@@ -369,7 +103,6 @@ function getDailyPhrase() {
     return phrases[day % phrases.length];
 
 }
-
 
 /* ==========================================
    LANGUAGE SETTINGS
@@ -417,7 +150,6 @@ languageSelect.addEventListener(
 
 );
 
-
 /* ==========================================
    DAILY PHRASE
    ========================================== */
@@ -455,14 +187,6 @@ function renderDailyPhrase() {
 
             </div>
 
-
-            <div class="vt-icon">
-
-                ${categories[phrase.category].icon}
-
-            </div>
-
-
             <h2 lang="${
                 language === "id" ? "id" : "en"
             }">
@@ -470,7 +194,6 @@ function renderDailyPhrase() {
                 ${escapeHTML(mainPhrase(phrase))}
 
             </h2>
-
 
             <p class="vt-muted"
 
@@ -488,7 +211,6 @@ function renderDailyPhrase() {
 
 }
 
-
 /* ==========================================
    PHRASE CARD
    ========================================== */
@@ -500,14 +222,6 @@ function renderPhraseCard(phrase) {
         <article class="vt-card phrase-card"
 
                  data-phrase-id="${phrase.id}">
-
-
-            <div class="vt-icon">
-
-                ${categories[phrase.category].icon}
-
-            </div>
-
 
             <div class="vt-tags">
 
@@ -521,7 +235,6 @@ function renderPhraseCard(phrase) {
 
             </div>
 
-
             <h3 lang="${
                 language === "id" ? "id" : "en"
             }">
@@ -529,7 +242,6 @@ function renderPhraseCard(phrase) {
                 ${escapeHTML(mainPhrase(phrase))}
 
             </h3>
-
 
             <details class="vt-notice">
 
@@ -562,7 +274,6 @@ function renderPhraseCard(phrase) {
 
 }
 
-
 /* ==========================================
    PAGE RENDERING
    ========================================== */
@@ -579,7 +290,6 @@ function renderPage() {
         )
 
         + " | VolunTree";
-
 
     app.innerHTML = `
 
@@ -605,9 +315,7 @@ function renderPage() {
 
         </section>
 
-
         ${renderDailyPhrase()}
-
 
         <section>
 
@@ -620,11 +328,9 @@ function renderPage() {
 
             </h2>
 
-
             <div class="vt-toolbar"
 
                  style="grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))">
-
 
                 <input type="search"
 
@@ -640,14 +346,12 @@ function renderPage() {
                            "Cari ungkapan..."
                        )}">
 
-
                 <select id="phrase-category"
 
                         aria-label="${t(
                             "Phrase category",
                             "Kategori ungkapan"
                         )}">
-
 
                     <option value="">
 
@@ -657,7 +361,6 @@ function renderPage() {
                         )}
 
                     </option>
-
 
                     ${Object.keys(categories).map(
 
@@ -675,7 +378,6 @@ function renderPage() {
 
                 </select>
 
-
                 <button id="reveal-all"
 
                         class="vt-button secondary">
@@ -689,7 +391,6 @@ function renderPage() {
 
             </div>
 
-
             <p id="phrase-count"
 
                class="vt-muted"
@@ -698,7 +399,6 @@ function renderPage() {
 
             </p>
 
-
             <section id="phrase-grid"
 
                      class="vt-grid">
@@ -706,7 +406,6 @@ function renderPage() {
             </section>
 
         </section>
-
 
         <section class="vt-hero vt-section">
 
@@ -728,7 +427,6 @@ function renderPage() {
 
             </p>
 
-
             <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px">
 
                 <a href="./mission-detail.html?slug=global-introduction"
@@ -738,7 +436,6 @@ function renderPage() {
                     Global Introduction
 
                 </a>
-
 
                 <a href="./mission-detail.html?slug=cultural-bridge"
 
@@ -754,11 +451,9 @@ function renderPage() {
 
     `;
 
-
     bindFilters();
 
 }
-
 
 /* ==========================================
    SEARCH AND FILTER
@@ -780,7 +475,6 @@ function bindFilters() {
 
     const revealButton =
         document.getElementById("reveal-all");
-
 
     function updateRevealButton() {
 
@@ -818,13 +512,11 @@ function bindFilters() {
 
     }
 
-
     function updateCards() {
 
         const query =
 
             search.value.trim().toLowerCase();
-
 
         const filtered = phrases.filter(phrase => {
 
@@ -839,7 +531,6 @@ function bindFilters() {
                 categories[phrase.category].id
 
             ].join(" ").toLowerCase();
-
 
             return (
 
@@ -861,13 +552,11 @@ function bindFilters() {
 
         });
 
-
         count.textContent =
 
             `${filtered.length} ` +
 
             t("phrases", "ungkapan");
-
 
         grid.innerHTML = filtered.length
 
@@ -886,7 +575,6 @@ function bindFilters() {
 
             `;
 
-
         grid.querySelectorAll("details")
             .forEach(card => {
 
@@ -904,7 +592,6 @@ function bindFilters() {
 
     }
 
-
     search.addEventListener(
 
         "input",
@@ -913,7 +600,6 @@ function bindFilters() {
 
     );
 
-
     category.addEventListener(
 
         "change",
@@ -921,7 +607,6 @@ function bindFilters() {
         updateCards
 
     );
-
 
     revealButton.addEventListener(
 
@@ -941,13 +626,11 @@ function bindFilters() {
 
                 cards.every(card => card.open);
 
-
             cards.forEach(card => {
 
                 card.open = !allOpen;
 
             });
-
 
             updateRevealButton();
 
@@ -955,11 +638,9 @@ function bindFilters() {
 
     );
 
-
     updateCards();
 
 }
-
 
 /* ==========================================
    INITIALIZATION

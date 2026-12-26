@@ -89,13 +89,13 @@ begin
     insert into public.volunteer_opportunities
         (title, organization_name, description, location, scope, funding_type, minimum_age,
          category_id, participation_mode, country_code, registration_url, start_date,
-         cost_amount, currency_code, submitted_by, source_type, status)
+         cost_amount, currency_code, submitted_by, source_type)
     values
         (trim(event.title), trim(event.organization_name), trim(event.description), trim(event.location),
          event.scope, event.funding_type, event.minimum_age, event.category_id, event.participation_mode,
          event.country_code, event.registration_url, event.start_date,
          case when event.funding_type = 'partially_funded' then event.cost_amount else 0 end,
-         event.currency_code, actor, 'user_submission', 'pending')
+         event.currency_code, actor, 'user_submission')
     returning id into result;
 
     insert into public.voluntree_submission_contacts
