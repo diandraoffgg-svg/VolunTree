@@ -1,0 +1,9 @@
+@font-face{font-family:Inter;src:url(../../assets/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--color-canvas:#f6f1e6;--color-surface:#fffdf6;--color-forest:#1f321f;--color-moss:#e7e8d5;--color-border:#dad9c7}
+body :is(p,input,textarea,select,td,th){font-family:Inter,system-ui,sans-serif!important}
+.login-brand,.dashboard-header{background:linear-gradient(95deg,#0a1c0df5,#172c16a6),url(../../assets/images/hero/forest-900.webp) center/cover}
+.login-brand-logo::before,.header-inner .brand::before{content:"";display:inline-block;background:url(../../assets/logos/brand.webp) center/contain no-repeat;width:58px;height:46px}
+.login-brand-logo::before{filter:brightness(0) invert(1)}
+.login-brand-logo svg,.header-inner .brand-icon{display:none}
+.dashboard-stat,.dashboard-panel,.collection-panel,.login-form{border-radius:10px}
+.vt-word{display:inline-block;color:inherit;font:inherit;max-width:100%;overflow-wrap:anywhere}

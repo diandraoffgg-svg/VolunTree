@@ -71,10 +71,6 @@ import {
     reportError
 } from "./utils/errors.js";
 
-import {
-    renderExplorer
-} from "./views/explorer.js";
-
 /* ==========================================
    DOM REFERENCES
    ========================================== */
@@ -349,49 +345,13 @@ function setupRoutes() {
             }
         );
     });
-
-    // ==========================================
-    // EXPLORER ROUTE INTEGRATION
-    // ==========================================
-
-    registerRoute(
-        "explorer",
-        async route => {
-            const current = ++routeRequestId;
-
-            closeCommandPalette();
-            closeInspector();
-
-            updateNavigation("explorer");
-
-            document.title =
-                "Explorer | VolunTree Habitat";
-
-            await renderExplorer();
-
-            if (
-                current !== routeRequestId ||
-                mainContent.getClientRects().length === 0
-            ) {
-                return;
-            }
-
-            if (!document.querySelector("dialog[open]")) {
-                handleRouteAccessibility({
-                    focus:
-                        document.activeElement === document.body ||
-                        document.activeElement === mainContent
-                });
-            }
-        }
-    );
 }
 /* ==========================================
    CLEAR PROTECTED CONTENT
    ========================================== */
 
 function clearApplication() {
-    
+
     closeConfirmation();
     clearToasts();
 

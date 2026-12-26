@@ -4,8 +4,8 @@ import { t } from "./i18n.js";
   const track = document.getElementById('experience-track');
   const prev = document.getElementById('experience-prev');
   const next = document.getElementById('experience-next');
-  const counter = document.getElementById('experience-counter');
-  if (!track || !prev || !next || !counter) return;
+  const controls = document.querySelector('.story-controls');
+  if (!track || !prev || !next || !controls) return;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let data = [];
   let cards = [],
@@ -24,9 +24,8 @@ import { t } from "./i18n.js";
     }
     return offsets[i] ?? 0;
   }
-  function updateCounter() {
-    const label = cards.length ? `${index + 1} / ${cards.length}` : '0 / 0';
-    if (counter.textContent !== label) counter.textContent = label;
+  function syncControls() {
+    controls.hidden = cards.length < 2 || track.scrollWidth <= track.clientWidth + 1;
   }
   function nearest() {
     const left = track.scrollLeft;
@@ -46,12 +45,12 @@ import { t } from "./i18n.js";
       left: position(index),
       behavior: motion.matches ? 'instant' : 'smooth'
     });
-    updateCounter();
+    syncControls();
     clearTimeout(timer);
     timer = setTimeout(() => {
       target = null;
       index = nearest();
-      updateCounter();
+      syncControls();
     }, 800);
   }
   function createCard(item) {
@@ -111,7 +110,7 @@ import { t } from "./i18n.js";
       left: 0,
       behavior: 'instant'
     });
-    updateCounter();
+    syncControls();
   }
   prev.onclick = () => go(index - 1);
   next.onclick = () => go(index + 1);
@@ -121,7 +120,7 @@ import { t } from "./i18n.js";
       scrollFrame = 0;
       if (target !== null) return;
       index = nearest();
-      updateCounter();
+      syncControls();
     });
   }, {
     passive: true
@@ -163,6 +162,7 @@ import { t } from "./i18n.js";
     }
   });
   function resizeTrack() {
+    syncControls();
     offsets = null;
     track.scrollTo({ left: position(index), behavior: 'instant' });
   }
@@ -180,7 +180,7 @@ import { t } from "./i18n.js";
     offsets = null;
     track.append(...added);
     prev.disabled = next.disabled = cards.length <= 1;
-    updateCounter();
+    syncControls();
   };
   prev.disabled = next.disabled = true;
 })();

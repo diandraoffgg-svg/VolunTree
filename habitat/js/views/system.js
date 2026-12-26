@@ -1,3 +1,4 @@
+import { connectHealth } from "../services/connect-health.js";
 
 import {
     getSystemHealth,
@@ -1047,6 +1048,7 @@ export async function renderSystem(container) {
 
             healthContent.replaceChildren(
                 createHealthBanner(data),
+                connectHealth(),
                 createArchitecture(data),
                 createSecuritySection(data),
                 createStorage(data),

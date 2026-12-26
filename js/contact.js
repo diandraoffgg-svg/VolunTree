@@ -1,11 +1,11 @@
 import { t } from "./i18n.js";
 import { client } from "./data.js";
-import { cleanValues, confirmSubmission, failureMessage, prepareForm } from "./form-ui.js";
+import { cleanValues, confirmSubmission, bounded, requestId, failureMessage, prepareForm } from "./form-ui.js";
 
 const form = document.querySelector("#contact");
 const announce = prepareForm(form);
 const send = form.querySelector('[type="submit"]');
-const request = crypto.randomUUID();
+const request = requestId();
 
 // An editable reference lets visitors flag listing problems through the existing inbox.
 const listing = new URLSearchParams(location.search).get("opportunity");
@@ -26,12 +26,12 @@ form.addEventListener("submit", async () => {
     send.disabled = true;
     announce(t("Sending…"));
     try {
-        const { error } = await client.rpc("send_voluntree_message", {
+        const { error } = await bounded(client.rpc("send_voluntree_message", {
             p_request: request, p_name: name, p_email: email,
             p_phone: phone || null, p_message: message
-        });
+        }));
         if (error) throw error;
-        confirmSubmission(form, t("Message received"), t("Thank you for contacting VolunTree."),
+        confirmSubmission(form, t("Message received"), (document.documentElement.lang==="id" ? "Terima kasih! Masukanmu sudah dikirim secara pribadi kepada tim VolunTree." : "Thank you! Your feedback was sent privately to the VolunTree team."),
             "./index.html", t("Back to home"));
     } catch (error) {
         announce(failureMessage(error));

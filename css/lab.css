@@ -1,0 +1,6 @@
+body{background:#f8f7ef;color:#163b2f;line-height:1.6;width:min(92%,1120px);margin:32px auto;overflow-wrap:anywhere}
+section,article,fieldset{padding:20px;border:1px solid #d7dfcf;background:#fffef9;border-radius:16px;margin:16px 0}
+h1,h2{letter-spacing:-.04em}
+input,select,textarea,button{box-sizing:border-box;max-width:100%;padding:10px;border:1px solid #758974;border-radius:10px}
+button{background:#14392c;color:white;cursor:pointer}
+pre{overflow:auto}

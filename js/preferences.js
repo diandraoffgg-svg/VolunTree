@@ -1,5 +1,8 @@
 import { t, translatePage } from "./i18n.js";
 translatePage();
+document.querySelectorAll("[data-en][data-id]").forEach(node => {
+    node.textContent = node.dataset[document.documentElement.lang === "id" ? "id" : "en"];
+});
 const root = document.documentElement;
 const indonesian = root.lang === 'id';
 const theme = document.querySelector('[data-theme-button]');
@@ -19,7 +22,7 @@ function applyTheme(value) {
     const dark = value === 'dark';
     theme.title = dark ? t('Light mode') : t('Dark mode');
     theme.setAttribute('aria-label', theme.title);
-    theme.querySelector('span').textContent = dark ? '☀' : '☾';
+    theme.querySelector('span').className = 'vt-contrast';
 }
 
 applyTheme(root.dataset.theme);

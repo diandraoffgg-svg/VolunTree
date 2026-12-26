@@ -1,5 +1,5 @@
 import {
-    connectNavigation
+    connectNavigation, client, signIn
 } from "./data.js";
 
 
@@ -260,6 +260,29 @@ async function initializeJourney() {
 
 
         synchronizeLanguage();
+        const selector = document.getElementById("language-select");
+        const auth = document.getElementById("auth-button");
+        let signedIn = false;
+        function translateControls() {
+            const id = document.documentElement.lang === "id";
+            selector?.setAttribute("aria-label", id ? "Pilih bahasa" : "Select language");
+            if (config.name === "global-phrases" && auth) {
+                auth.textContent = signedIn ? (id ? "Paspor saya" : "My passport") : (id ? "Masuk" : "Sign in");
+            }
+        }
+        translateControls();
+        new MutationObserver(translateControls).observe(document.documentElement, {attributeFilter:["lang"]});
+        if (config.name === "global-phrases" && auth) {
+            auth.disabled = !client;
+            client?.auth.onAuthStateChange((event, session) => {
+                signedIn = Boolean(session?.user);
+                translateControls();
+            });
+            auth.onclick = () => {
+                if (signedIn) location.assign("./passport.html");
+                else signIn().catch(() => announce("Sign-in unavailable"));
+            };
+        }
 
 
         activateNavigation();
@@ -381,79 +404,3 @@ async function initializeJourney() {
 
 
 initializeJourney();
-
-
-/* ==========================================
-   VOLUNTREE ACCESSIBILITY ENHANCEMENT V2
-   ========================================== */
-
-function synchronizeJourneyAccessibility() {
-
-    const isIndonesian =
-        document.documentElement.lang === "id";
-
-    const languageControl =
-        document.getElementById("language-select");
-
-    if (languageControl) {
-
-        const label = isIndonesian
-            ? "Pilih bahasa"
-            : "Select language";
-
-        if (
-            languageControl.getAttribute("aria-label")
-                !== label
-        ) {
-
-            languageControl.setAttribute(
-                "aria-label",
-                label
-            );
-
-        }
-
-    }
-
-}
-
-const journeyAccessibilityObserver =
-    new MutationObserver(
-        synchronizeJourneyAccessibility
-    );
-
-journeyAccessibilityObserver.observe(
-    document.documentElement,
-    {
-        attributes: true,
-        attributeFilter: ["lang"]
-    }
-);
-
-document.addEventListener(
-    "change",
-    event => {
-
-        if (event.target?.id === "language-select") {
-
-            queueMicrotask(
-                synchronizeJourneyAccessibility
-            );
-
-        }
-
-    }
-);
-
-window.addEventListener(
-    "pageshow",
-    synchronizeJourneyAccessibility
-);
-
-window.addEventListener(
-    "load",
-    synchronizeJourneyAccessibility,
-    { once: true }
-);
-
-synchronizeJourneyAccessibility();

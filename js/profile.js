@@ -1,10 +1,14 @@
 import { t } from "./i18n.js";
-import { client, connectNavigation, signIn } from "./data.js";
+import { client, signIn } from "./data.js";
 import { getMyProfile, updateMyProfile } from "./services/profile.service.js";
 import { getMyAvatar, uploadAvatar } from "./services/image-storage.service.js";
 import { getMyBio, updateMyBio } from "./services/profile-ui.service.js";
 import { getCurrentUser, signOut, subscribeToSession } from "./services/auth.service.js";
 
+
+const birth = document.getElementById("birthday");
+birth.max = new Date().toISOString().slice(0,10);
+birth.defaultValue = birth.value;
 const field = id => document.getElementById(id);
 const form = field("profile-form");
 const fields = field("fields");
@@ -125,7 +129,7 @@ async function openProfile(user) {
         return;
     }
     savedName = profileResult.value.display_name ?? "";
-    field("name").value = savedName;
+    field("name").value = savedName || field("name").value;
     const notes = [];
     if (bioResult.status === "fulfilled") {
         bioAvailable = bioResult.value.available;
@@ -193,7 +197,17 @@ form.addEventListener("submit", async event => {
             if (avatar.cleanupPending) completed.push(t("Previous photo cleanup is pending."));
         }
         renderIdentity();
-        report(completed.join(" ") || t("Your profile is up to date."));
+        const {error} = await client.rpc("vt_setup", {p_date:birth.value});
+        if (error) throw error;
+        if (version !== generation) return;
+        let back; try { back = sessionStorage.getItem("vt.setupReturn");
+        sessionStorage.removeItem("vt.setupReturn"); } catch { back = null; }
+        const destination = new URL(back || "./passport.html",location.href);
+        const safe = destination.origin === location.origin &&
+            /^\w[\w-]*\.html$/.test(destination.pathname.split("/").pop()) &&
+            new URL(".",destination).pathname === new URL(".",location.href).pathname;
+        if (safe && back) location.replace(destination.href);
+        else { history.replaceState(null,"","./passport.html"); location.reload(); }
     } catch {
         if (version === generation) {
             report([...completed, t("Remaining changes could not be confirmed. Refresh your profile before retrying.")].join(" "));
@@ -225,7 +239,7 @@ google.addEventListener("click", async () => {
     }
 });
 
-connectNavigation(report);
+
 if (client) {
     let authRevision = 0;
     subscribeToSession(({ user }) => {
@@ -241,7 +255,7 @@ if (client) {
 }
 
 window.addEventListener('before-language-change', event => {
-    const changed = field('name').value.trim() !== savedName ||
+    const changed = birth.value !== birth.defaultValue || field('name').value.trim() !== savedName ||
         (bioAvailable && field('bio').value.trim() !== savedBio) || photo.files.length;
     if (accountId && changed && !confirm(t('Switch languages and discard unsaved profile changes?'))) {
         event.preventDefault();

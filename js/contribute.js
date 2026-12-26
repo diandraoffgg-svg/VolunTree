@@ -2,7 +2,7 @@ import { coverPicker } from "./cover-picker.js";
 import { uploadCover } from "./services/opportunity-cover.js";
 import { t } from "./i18n.js";
 import { categoryLabel, client, signIn } from "./data.js";
-import { cleanValues, confirmSubmission, failureMessage, prepareForm } from "./form-ui.js";
+import { cleanValues, confirmSubmission, bounded, requestId, failureMessage, prepareForm } from "./form-ui.js";
 
 const form = document.querySelector("#contribution");
 const announce = prepareForm(form);
@@ -14,7 +14,7 @@ const back = form.querySelector("#back");
 const registration = form.querySelector("#registration");
 const field = name => form.elements.namedItem(name);
 const draftKey = "voluntree.contribution.oauth-draft";
-let request = crypto.randomUUID();
+let request = requestId();
 let categoriesLoaded = false;
 let personal = {};
 let editingEvent = false;
@@ -44,8 +44,8 @@ function updateRegistration() {
 
 async function loadCategories() {
     if (categoriesLoaded) return;
-    const { data, error } = await client.from("volunteer_categories")
-        .select("id,name_en,name_id").order("name_en");
+    const { data, error } = await bounded(client.from("volunteer_categories")
+        .select("id,name_en,name_id").order("name_en"));
     if (error) throw error;
     if (!data.length) throw new Error("missing categories");
     const select = field("category_id");
@@ -95,7 +95,7 @@ for (const button of document.querySelectorAll("[data-auth], [data-register]")) 
 // The existing RPC creates the pending listing first. Retrying only sends the file.
 async function attachPhoto(id, owner, image) {
     const panel = document.createElement("section");
-    panel.className = "form-card";
+    panel.className = "form-card received";
     const title = document.createElement("h2");
     title.textContent = t("Submitted for review");
     title.tabIndex = -1;
@@ -119,9 +119,9 @@ async function attachPhoto(id, owner, image) {
         controls.hidden = true;
         status.textContent = t("Uploading photo…");
         try {
-            const { data, error } = await client.auth.getUser();
+            const { data, error } = await bounded(client.auth.getUser());
             if (error || data?.user?.id !== owner) throw new Error("Session changed");
-            await uploadCover(client, id, image);
+            await bounded(uploadCover(client, id, image), 60000);
             status.textContent = t("Photo uploaded. Your opportunity and photo will appear after approval.");
             retry.remove();
             retry.removeEventListener("click", send);
@@ -157,12 +157,12 @@ form.addEventListener("submit", async () => {
         }
         opportunity.inert = true;
         const image = cover.image;
-        const { data, error: sessionError } = await client.auth.getSession();
+        const { data, error: sessionError } = await bounded(client.auth.getSession());
         if (sessionError) throw sessionError;
         if (!data.session) {
             saveForSignIn();
             announce(t("Opening Google sign-in. You can review and submit when you return."));
-            await signIn();
+            await bounded(signIn());
             return;
         }
 
@@ -173,10 +173,10 @@ form.addEventListener("submit", async () => {
         event.country_code = event.country_code?.toUpperCase() || null;
         event.currency_code = event.currency_code?.toUpperCase() || null;
         announce(t("Submitting for review…"));
-        const { data: id, error } = await client.rpc("submit_voluntree_form", {
+        const { data: id, error } = await bounded(client.rpc("submit_voluntree_form", {
             p_request: request, p_person: personal, p_event: event
-        });
-        if (error) throw error;
+        }));
+        if (error || !id) throw error || new Error("Missing submission ID");
         try { sessionStorage.removeItem(draftKey); } catch { /* Submission already accepted. */ }
         cover.reset();
         if (image) {
@@ -184,7 +184,7 @@ form.addEventListener("submit", async () => {
             return;
         }
         confirmSubmission(form, t("Submitted for review"),
-            t("Thank you. Your opportunity will appear in the directory after approval."),
+            (document.documentElement.lang==="id" ? "Terima kasih! Tim kami akan meninjau kegiatanmu sebelum diterbitkan." : "Thank you! We’ll review your opportunity before publishing it."),
             "./volunteers.html", t("Browse opportunities"));
     } catch (error) {
         announce(editingEvent ? failureMessage(error) : t("Categories could not be loaded. Select Next Page to retry."));

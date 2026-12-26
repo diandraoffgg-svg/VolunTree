@@ -1,0 +1,59 @@
+@font-face {
+    font-family: Poppins;
+    font-weight: 400;
+    font-display: swap;
+    src: url(../assets/vt4/poppins-400.woff2) format("woff2");
+}
+@font-face {
+    font-family: Poppins;
+    font-weight: 500;
+    font-display: swap;
+    src: url(../assets/vt4/poppins-500.woff2) format("woff2");
+}
+@font-face {
+    font-family: Poppins;
+    font-weight: 600;
+    font-display: swap;
+    src: url(../assets/vt4/poppins-600.woff2) format("woff2");
+}
+@font-face {
+    font-family: Poppins;
+    font-weight: 700;
+    font-display: swap;
+    src: url(../assets/vt4/poppins-700.woff2) format("woff2");
+}
+
+
+:root { --type: Poppins, system-ui, sans-serif; }
+html, body, body *, body *::before, body *::after, body input::file-selector-button {
+  font-family: var(--type) !important;
+}
+/* Additional styles shared by the exported V4 pages and older service templates. */
+body .site-header .navbar:not(.vt-nav) {width:min(92%,1320px);margin-inline:auto;min-height:76px}
+body .site-header .navbar:not(.vt-nav) a {font-weight:500}
+body .site-header .nav-actions .btn {border-radius:999px}
+body .site-header .nav-actions .btn-primary {background:var(--action);color:var(--on-action)}
+body .gallery-section .gallery-tools {display:flex;justify-content:flex-end}
+body #content .floating-cards {position:relative;inset:auto;margin:clamp(32px,5vw,76px) auto;transform:none}
+body .feature-card {border-radius:22px;border:1px solid var(--border);box-shadow:none}
+body .introduction .eyebrow,body .about-content .eyebrow {display:none}
+body .vt-card,body .op-card,body .form-card {overflow-wrap:anywhere}
+body :is(.form-card,.vt-card,.profile-card) :is(input:not([type=checkbox],[type=radio],[type=file]),select,textarea) {font:inherit;max-width:100%;border-radius:14px}
+body :is(.form-card,.vt-card,.profile-card) :is(input,select,textarea):focus-visible,
+body :is(button,a,summary):focus-visible {outline:3px solid var(--moss);outline-offset:4px}
+body :is(.vt-safety-panel,#vt-passport-readiness) {background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:clamp(22px,3vw,42px)}
+body #vt-mission-guide summary {min-height:48px;line-height:1.5}
+body #vt-mission-guide details[open] summary {color:var(--text)}
+body .form-status:not(:empty) {padding-block:12px;line-height:1.6}
+body .vt-chat textarea {line-height:1.6;resize:vertical}
+@media(max-width:720px){
+ body .site-header .navbar:not(.vt-nav){min-height:64px}
+ body #home .field-actions {row-gap:10px}
+ body .field-actions .field-leaf{width:128px;min-height:68px}
+ body .field-actions .field-find{padding-inline:12px}
+ body .site-header .navbar:not(.vt-nav) .nav-actions .btn{padding-inline:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ body #home .hero-track {transform:none!important}
+ body .gallery-section .image-slider{animation:none!important}
+}
