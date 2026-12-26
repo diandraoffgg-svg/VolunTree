@@ -11,7 +11,8 @@ body .site-header .vt-nav .brand img{width:auto;height:52px;object-fit:contain}
 body .site-header .vt-nav{min-height:80px;width:min(88%,1320px)}
 body .site-header .vt-nav .nav-actions button{font-weight:500}
 body .site-header .vt-nav .nav-actions [data-auth]{padding-inline:24px}
-body[data-screen=index] .site-header{position:absolute;inset:0 0 auto;z-index:50;background:transparent;border:0;box-shadow:none;backdrop-filter:none}
+/* Let the preceding safety notice set the header's vertical position as it wraps. */
+body[data-screen=index] .site-header{position:absolute;inset:auto 0;z-index:50;background:transparent;border:0;box-shadow:none;backdrop-filter:none}
 body[data-screen=index] .vt-nav{border-bottom:1px solid #ffffff42}
 body[data-screen=index] .vt-primary a,body[data-screen=index] .vt-nav .nav-actions button:not([data-auth]){color:#fffcf4}
 body[data-screen=index] .vt-nav .nav-actions button:not([data-auth]){border-color:#ffffff75;background:#10221236}

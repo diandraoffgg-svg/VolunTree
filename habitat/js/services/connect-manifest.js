@@ -26,7 +26,7 @@ export const files = {
   "html/experience-test.html": "dc0b6f4ebfdba5402477f62a8509e6b790ca33a2cfce751a8ed2d5c813e7cb8f",
   "html/filter-test.html": "6bdcc2b9cfddeef277bd273b63cb7c600f9133b679b117b56437b54d3e9c37ab",
   "html/global-phrases.html": "ef60b0c8dedde5289874e4392f4e19bd002bd7a8d4c014904e900e84637b1569",
-  "html/index.html": "7bffbf11a7e07dc49f25d37e71415a8744b8d3330ef6474706e043c88de9671e",
+  "html/index.html": "fd2ff75fd5073d78b6facaa4645f214675b792075dd9b317d38d13928c2daf3a",
   "html/leaderboard.html": "31257177921393fa52aac04174f2e999e90a9e11894b5f3e78a96986dab10b9c",
   "html/login-test.html": "d47e98d44ccffc69f781f3eae47016f9049c55b858009c7d4ff6290df03ed689",
   "html/mission-detail.html": "ffa82a9e1c01cbac06053156aa54fee24cc5c20662441ef3e689fcdaa4426198",
@@ -65,6 +65,6 @@ export const files = {
   "js/shared-experiences.js": "aea12437dad88b21d5c36fecf20ffc3984774174c988b86be92176a466aac778",
   "js/team-pages.js": "4f2f25dec4ecf0c900df17be0950271e0b3c8d46a5e0d404a8e58a3399468bc1",
   "js/voluntree-motion.js": "63692b9a3f5e5bcfb2a4f781efd225bbec6a3845d7b21cb650cf34da5e115e42",
-  "css/canopy.css": "3e164b9299e597009694b18fa0b0ec4c10f950d64c40565df3394a4db9e29945",
+  "css/canopy.css": "9d22dc52c8454df9869682d13343f4645ee5d120c26b6c52ed18e9725f6b88f9",
   "habitat/css/canopy.css": "0cd7cfc656a0e1560ad52a9fb0306db2aa123aab23d17269aa4dcfc950163415"
 };
