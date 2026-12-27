@@ -31,7 +31,22 @@ export function InterestQuiz(){
         </header>
         <footer className="quiz-actions">
           <a href="./quiz.html" className="quiz-start-button inline-flex items-center gap-4 rounded-full" id="start-quiz">
-            <img className="quiz-bird block shrink-0" alt="" width="36" height="36" src="../assets/icons/quiz-leafbird.svg"/>
+            {/* At rest display the exact original mark. During the flap, use its original pixels in two clipped layers. */}
+            <svg className="quiz-bird block shrink-0" aria-hidden="true" width="36" height="36" viewBox="-30 -10 380 370" overflow="visible">
+              <defs>
+                <clipPath id="quiz-original-wing" clipPathUnits="userSpaceOnUse">
+                  <path d="M-20-20H8L117 123Q157 178 165 252Q145 276 120 277Q82 273 54 242H-20Z"/>
+                </clipPath>
+                <clipPath id="quiz-original-body" clipPathUnits="userSpaceOnUse">
+                  <path clipRule="evenodd" d="M-30-30H350V390H-30Z M-20-20H8L117 123Q157 178 165 252Q145 276 120 277Q82 273 54 242H-20Z"/>
+                </clipPath>
+              </defs>
+              <image data-bird-rest="" href="../assets/icons/quiz-logo-bird.png" width="320" height="350"/>
+              <g data-bird-moving="" opacity="0">
+                <image href="../assets/icons/quiz-logo-bird.png" width="320" height="350" clipPath="url(#quiz-original-body)"/>
+                <g data-wing=""><image href="../assets/icons/quiz-logo-bird.png" width="320" height="350" clipPath="url(#quiz-original-wing)"/></g>
+              </g>
+            </svg>
             <span data-en="Take the interest quiz" data-id="Ikuti kuis minat">Take the interest quiz</span>
           </a>
         </footer>

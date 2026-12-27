@@ -26,7 +26,7 @@ export const files = {
   "html/experience-test.html": "dc0b6f4ebfdba5402477f62a8509e6b790ca33a2cfce751a8ed2d5c813e7cb8f",
   "html/filter-test.html": "6bdcc2b9cfddeef277bd273b63cb7c600f9133b679b117b56437b54d3e9c37ab",
   "html/global-phrases.html": "ef60b0c8dedde5289874e4392f4e19bd002bd7a8d4c014904e900e84637b1569",
-  "html/index.html": "54a29ca67bbd8bb369a9aa860f073e5a0e247857cd31a7df6df096b4b909509c",
+  "html/index.html": "0f8ee07584faa47c9ca80a2b0891c7228939e70da56649e9bd9687f33334872f",
   "html/leaderboard.html": "31257177921393fa52aac04174f2e999e90a9e11894b5f3e78a96986dab10b9c",
   "html/login-test.html": "d47e98d44ccffc69f781f3eae47016f9049c55b858009c7d4ff6290df03ed689",
   "html/mission-detail.html": "ffa82a9e1c01cbac06053156aa54fee24cc5c20662441ef3e689fcdaa4426198",
@@ -34,7 +34,7 @@ export const files = {
   "html/opportunity.html": "26c569525ff13986a13677e2417ca5d103f16b4415fa6520c8dbb871ccdb8dcf",
   "html/passport.html": "c77f71c425232b2f31b968b894dc66142eb3ebc2f8403045ccf791cd1ea5dc9f",
   "html/profile.html": "d972b79c85d7304f52cbfd9e384ba79b1b3db7ed979d5fcc7ce82ab8071d4fa5",
-  "html/quiz.html": "d9a886746dcb678ba9e8342aff645032d095aa6244be23391ecf446ae3b9f380",
+  "html/quiz.html": "2496c9424660d593dda0fd1dc4656a01754f39ef4f6f31f3e7b6297c18b2ebf8",
   "html/share-experience.html": "0be6754d1f98215363adcafa6df082ec2275f0643bbc47ea03121d8a477f19e8",
   "html/submission-test.html": "7ce3deeb779f3d618cfa1ab18ea5f7b788fc632211ce94d800ff48da67c805cb",
   "html/teams.html": "72ba187ee4bb54526e51e5111c80f125d42ce3e44b0831f647cad00a9b94b388",
@@ -64,7 +64,7 @@ export const files = {
   "js/share-experience.js": "d7da9d9c408cbc9198a34f8df456197defc503162d0521d35c64dd90eeae933a",
   "js/shared-experiences.js": "aea12437dad88b21d5c36fecf20ffc3984774174c988b86be92176a466aac778",
   "js/team-pages.js": "4f2f25dec4ecf0c900df17be0950271e0b3c8d46a5e0d404a8e58a3399468bc1",
-  "js/voluntree-motion.js": "c7dc5e2d818cf5b00d0bac819e193e49a04aab24a93d82e42c16b00ea5b663bf",
-  "css/canopy.css": "bfcd01c27d789873bbda79fb80c099aaaba3ae25d50255ca3c9076db7714ba46",
+  "js/voluntree-motion.js": "05846c038cf1c4a6d3d1499a25e64502a29d29966de794f537b3c942eb488a29",
+  "css/canopy.css": "8699240012e592acce6cd485f6867fb17eecbe79f855993c1502d7098f430ef6",
   "habitat/css/canopy.css": "0cd7cfc656a0e1560ad52a9fb0306db2aa123aab23d17269aa4dcfc950163415"
 };
