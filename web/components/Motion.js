@@ -177,8 +177,7 @@ if (quizLink) {
         const media = gsap.matchMedia();
         media.add("(prefers-reduced-motion: no-preference)", () => {
             const timeline = gsap.timeline({paused:true,defaults:{duration:.35,ease:"power2.out"}})
-                .to(quizLink.querySelector(".quiz-bird"), {y:-2,scale:1.1})
-                .set(quizLink.querySelector(".quiz-bird"), {backgroundPosition:"0% 100%"}, .12);
+                .to(quizLink.querySelector(".quiz-bird"), {y:-2,scale:1.1,rotation:9});
             const play = () => timeline.play();
             const reset = () => timeline.reverse();
             const stopHover = hover(quizLink, () => {play();return reset;});

@@ -1,4 +1,3 @@
-import { Bird } from "./Branch";
 // Two paragraphs keep the benefit and a concrete starting point easy to scan.
 // Keep this copy as text so the bilingual preference module can swap it in place.
 export function WhyVolunteer() {
@@ -32,7 +31,7 @@ export function InterestQuiz(){
         </header>
         <footer className="quiz-actions">
           <a href="./quiz.html" className="quiz-start-button inline-flex items-center gap-4 rounded-full" id="start-quiz">
-            <Bird className="quiz-bird"/>
+            <img className="quiz-bird block shrink-0" alt="" width="36" height="36" src="../assets/icons/quiz-owl.svg"/>
             <span data-en="Take the interest quiz" data-id="Ikuti kuis minat">Take the interest quiz</span>
           </a>
         </footer>

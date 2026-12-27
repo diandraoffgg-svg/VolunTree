@@ -7,7 +7,7 @@ export function Branch({side}) {
   const hero=side==="hero";
   return <div aria-hidden="true" className={(hero?"hero-branch":"branch branch-"+side)+" pointer-events-none select-none"}>
     <img className="block w-full h-auto" src="../assets/images/hero/branch.webp" alt="" loading={hero?"eager":"lazy"}/>
-    {side==="left"
+    {side==="right"
       ? <span className="orchid-twig absolute"/>
       : <Bird className="perched absolute"/>}
   </div>;
