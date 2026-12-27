@@ -1,3 +1,7 @@
+import { moderationAnalytics } from "./moderation-analytics.js";
+import { publicationStudio } from "./publication-studio.js";
+import { reportedExperiences } from "./reported-experiences.js";
+import { publishedExperiences } from "./published-experiences.js";
 import { inbox } from "./inbox.js";
 import { supabase } from "../../../js/supabase.js";
 import { reviewCover } from "../../../js/services/opportunity-cover.js";
@@ -58,6 +62,11 @@ const REVIEW_TYPES = {
     experiences: {
         label: "Experience posts",
         icon: "book-open"
+    },
+
+    drafts: {
+        label: "Private Story Drafts",
+        icon: "shield-check"
     }
 
 };
@@ -313,6 +322,7 @@ export async function renderReview(container) {
 
         volunteers: [],
         experiences: [],
+        drafts: [],
         type: "volunteers",
         selectedId: null,
         busy: false,
@@ -401,6 +411,10 @@ export async function renderReview(container) {
         header,
         notification,
         inbox(),
+        publishedExperiences(),
+        reportedExperiences(),
+        publicationStudio(),
+        moderationAnalytics(),
         content
     );
 
@@ -485,7 +499,8 @@ export async function renderReview(container) {
 
                 value:
                     state.volunteers.length +
-                    state.experiences.length,
+                    state.experiences.length +
+                    state.drafts.length,
 
                 icon: "clipboard-list"
 
@@ -511,6 +526,14 @@ export async function renderReview(container) {
 
             })
 
+        );
+
+        summary.append(
+            createSummaryCard({
+                label: "Private Story Drafts",
+                value: state.drafts.length,
+                icon: "shield-check"
+            })
         );
 
         /* QUEUE SWITCH */
@@ -866,9 +889,25 @@ export async function renderReview(container) {
                 "review-preview-details"
             );
 
-            details.append(
-                createRecordDetails(selected)
-            );
+            if (state.type === "drafts") {
+                const notice = createElement(
+                    "p",
+                    "form-help",
+                    "Private draft. Do not copy personal details, school names, locations, contact information or invitations into public content. Approval does not publish this draft."
+                );
+
+                const body = document.createElement("p");
+
+                body.textContent = selected.content ?? "";
+                body.style.whiteSpace = "pre-wrap";
+                body.style.overflowWrap = "anywhere";
+
+                details.append(notice, body);
+            } else {
+                details.append(
+                    createRecordDetails(selected)
+                );
+            }
 
             // Keep pending covers private and require inspection before approval.
             const cover = createElement("figure", "review-image-preview");
@@ -986,6 +1025,16 @@ export async function renderReview(container) {
 
             );
 
+            if (state.type === "drafts") {
+                approveButton.textContent =
+                    "Approve private draft";
+
+                reasonInput.maxLength = 500;
+
+                reasonHelp.textContent =
+                    "Rejection requires at least 10 characters. Approval does not publish the draft.";
+            }
+
             approveButton.disabled =
                 state.busy;
 
@@ -1040,6 +1089,18 @@ export async function renderReview(container) {
 
                 const reason =
                     reasonInput.value.trim();
+
+                if (
+                    state.type === "drafts" &&
+                    status === "rejected" &&
+                    reason.length < 10
+                ) {
+                    actionStatus.textContent =
+                        "Provide at least 10 characters.";
+
+                    reasonInput.focus();
+                    return;
+                }
 
                 const validation = validateReview(
 
@@ -1112,7 +1173,11 @@ export async function renderReview(container) {
 
                             message: approved
 
-                                ? "This submission will be approved."
+                                ? (
+                                    reviewType === "drafts"
+                                        ? "Confirm that you reviewed the draft for privacy and suitability. This does not publish it."
+                                        : "This submission will be approved."
+                                )
 
                                 : "This submission will be rejected with the provided reason.",
 
@@ -1405,6 +1470,9 @@ export async function renderReview(container) {
 
             state.experiences =
                 data.experiences ?? [];
+
+            state.drafts =
+                data.drafts ?? [];
 
             ensureSelection();
 

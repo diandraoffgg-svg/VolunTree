@@ -31,6 +31,155 @@
     <link rel="stylesheet" href="../css/field.css?v=willow11">
 <link rel="stylesheet" href="../css/poppins.css">
 <link rel="stylesheet" href="../css/canopy.css?v=willow11">
+<style id="vt-private-editor-style">
+
+#vt-private-editor {
+    margin: 32px 0;
+    width: 100%;
+}
+
+#vt-private-editor h2 {
+    font-size: clamp(1.4rem, 3vw, 1.8rem);
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+#vt-private-editor .vt-draft-description {
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+#vt-private-editor .vt-draft-notice {
+    padding: 20px;
+    background: rgba(160, 180, 110, .12);
+    border: 1px solid rgba(120, 140, 90, .35);
+    border-radius: 18px;
+    margin: 20px 0;
+}
+
+#vt-private-editor .vt-draft-notice strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+#vt-private-editor .vt-draft-notice p {
+    margin: 0;
+    font-size: .94rem;
+    line-height: 1.7;
+}
+
+#vt-private-editor #draft-status {
+    margin: 20px 0;
+    line-height: 1.6;
+}
+
+#vt-private-editor form {
+    width: 100%;
+    display: grid;
+    gap: 12px;
+    padding: clamp(18px, 4vw, 32px);
+    border: 1px solid rgba(120, 120, 120, .3);
+    border-radius: 24px;
+    margin-top: 24px;
+    box-sizing: border-box;
+}
+
+#vt-private-editor label {
+    display: block;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+#vt-private-editor input,
+#vt-private-editor select,
+#vt-private-editor textarea {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    border: 1px solid rgba(120, 120, 120, .55);
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+
+#vt-private-editor select option {
+    color: #203421;
+    background: #faf9f3;
+}
+
+#vt-private-editor input:focus,
+#vt-private-editor select:focus,
+#vt-private-editor textarea:focus {
+    outline: 2px solid #90a66a;
+    outline-offset: 2px;
+}
+
+#vt-private-editor textarea {
+    min-height: 200px;
+    resize: vertical;
+}
+
+#vt-private-editor button {
+    width: 100%;
+    border: 0;
+    border-radius: 32px;
+    background: #dfe6b8;
+    color: #203421;
+    font: inherit;
+    font-weight: 600;
+    padding: 16px 24px;
+    margin-top: 16px;
+    cursor: pointer;
+    transition: opacity .15s ease;
+}
+
+#vt-private-editor button:hover {
+    opacity: .85;
+}
+
+#vt-private-editor button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#vt-private-editor [hidden] {
+    display: none !important;
+}
+
+#vt-community-access {
+    margin: 28px 0;
+    padding: 20px;
+    border: 1px solid rgba(120, 120, 120, .35);
+    border-radius: 18px;
+}
+
+#vt-community-access summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#vt-community-access p {
+    margin: 12px 0;
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+
+    #vt-private-editor form {
+        padding: 18px;
+        border-radius: 18px;
+    }
+
+    #vt-private-editor .vt-draft-notice {
+        padding: 16px;
+    }
+}
+
+</style>
 </head>
 
 <body data-screen="share-experience" class="directory-page">
@@ -51,9 +200,163 @@
         <a href="./community.html">Community stories</a>
         <h1>Share an experience</h1>
         <p>Tell the community what you did, what surprised you, or what you’d pass on.</p>
-        <p id="editor-status" role="status">Checking sign-in…</p>
-        <button id="editor-action" type="button" class="ink-button" hidden></button>
-        <form id="story-form" hidden>
+
+
+        <section id="vt-private-editor"
+         aria-label="Naskah pengalaman privat">
+
+    <h2>Naskah pengalaman</h2>
+
+    <p class="vt-draft-description">
+        Bagikan pengalaman dan pelajaran dari
+        kegiatan relawan kepada moderator.
+    </p>
+
+    <aside class="vt-draft-notice">
+        <strong>Privasi naskah</strong>
+
+        <p>
+            Naskah dikirim secara privat kepada
+            moderator dan tidak langsung dipublikasikan.
+            Jangan sertakan nama lengkap, sekolah,
+            lokasi spesifik, informasi kontak,
+            akun media sosial, tautan atau undangan.
+        </p>
+    </aside>
+
+    <p id="draft-status"
+       role="status"
+       aria-live="polite">
+        Memeriksa akun...
+    </p>
+
+    <form id="private-story-form" hidden>
+            <label for="vt-draft-post-type">Jenis cerita</label>
+            <select id="vt-draft-post-type" required>
+                <option value="experience">
+                    Pengalaman
+                </option>
+                <option value="tips">
+                    Tips
+                </option>
+            </select>
+
+            <label for="vt-draft-category">Kategori</label>
+            <select id="vt-draft-category" required>
+                <option value="">
+                    Pilih kategori
+                </option>
+            </select>
+
+            <label for="vt-draft-title">Judul</label>
+            <input id="vt-draft-title"
+                   minlength="5"
+                   maxlength="120"
+                   required>
+
+            <label for="vt-draft-content">Isi naskah</label>
+            <textarea id="vt-draft-content"
+                      minlength="30"
+                      maxlength="2000"
+                      required></textarea>
+
+            <section class="vt-community-guidelines"
+         style="padding:20px;
+                margin:16px 0;
+                border:1px solid rgba(120,140,90,.4);
+                border-radius:16px;
+                background:rgba(160,180,110,.12);">
+
+    <h3 style="margin-bottom:12px">
+        Pedoman Komunitas VolunTree
+    </h3>
+
+    <p>
+        Bagikan pengalaman relawan secara positif,
+        aman, dan bertanggung jawab.
+    </p>
+
+    <ul style="padding-left:22px;
+               margin:14px 0;
+               line-height:1.8;
+               list-style:disc;">
+
+        <li>
+            Tidak mengandung perundungan,
+            diskriminasi atau ujaran kebencian.
+        </li>
+
+        <li>
+            Tidak mengandung konten seksual,
+            kekerasan atau aktivitas berbahaya.
+        </li>
+
+        <li>
+            Tidak mengandung spam, penipuan,
+            atau informasi palsu.
+        </li>
+
+        <li>
+            Tidak membagikan informasi pribadi,
+            kontak, sekolah, lokasi spesifik,
+            tautan atau undangan.
+        </li>
+
+    </ul>
+
+    <p>
+        Moderator berhak menolak naskah atau
+        menarik cerita yang melanggar pedoman.
+    </p>
+
+    <label style="display:flex;
+                  align-items:flex-start;
+                  gap:12px;
+                  margin-top:18px;
+                  cursor:pointer;">
+
+        <input type="checkbox"
+               name="community_guidelines"
+               required
+               style="width:20px;
+                      height:20px;
+                      flex:none;
+                      margin-top:4px;
+                      accent-color:#52734a;">
+
+        <span>
+            Saya memahami dan menyetujui
+            pedoman komunitas VolunTree.
+        </span>
+
+    </label>
+
+</section>
+<button id="vt-draft-submit" type="submit">
+                Kirim kepada moderator
+            </button>
+        </form>
+
+</section>
+<details id="vt-community-access">
+
+    <summary>
+        Status akses komunitas
+    </summary>
+
+    <p>
+        Verifikasi keanggotaan berlaku untuk posting
+        dan fitur interaksi komunitas.
+        Pengiriman naskah privat merupakan proses
+        yang terpisah.
+    </p>
+
+    <p id="editor-status" role="status">Checking sign-in…</p>
+
+    <button id="editor-action" type="button" class="ink-button" hidden></button>
+
+</details>
+<form id="story-form" hidden>
             <fieldset id="editor-fields">
                 <legend class="sr-only">Story details</legend>
                 <section id="circle-editor"></section>
@@ -315,5 +618,6 @@
             </span>
         </section>
     </footer>
+<script type="module" src="../js/private-story.js"></script>
 </body>
 </html>

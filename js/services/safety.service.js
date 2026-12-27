@@ -322,3 +322,66 @@ export async function getMySafetySnapshot() {
     });
 
 }
+
+/* Automatic classification is presentation only.
+   It never grants verified membership. */
+
+export async function getMyAgeClassification() {
+
+    const unknown = () => ({
+        age_group: "unknown",
+        profile_complete: false,
+        assurance: "none"
+    });
+
+    const { data: auth, error: authError } =
+        await supabase.auth.getUser();
+
+    if (authError || !auth?.user) {
+        return unknown();
+    }
+
+    const owner = auth.user.id;
+    const ticket = sessionGeneration;
+
+    const { data, error } = await supabase.rpc(
+        "vt_my_age_classification",
+        {},
+        { get: true }
+    );
+
+    const { data: latest, error: latestError } =
+        await supabase.auth.getUser();
+
+    if (
+        error ||
+        latestError ||
+        latest?.user?.id !== owner ||
+        ticket !== sessionGeneration
+    ) {
+        return unknown();
+    }
+
+    if (
+        !data ||
+        typeof data !== "object" ||
+        Array.isArray(data)
+    ) {
+        return unknown();
+    }
+
+    if (
+        !["restricted", "youth", "adult"]
+            .includes(data.age_group) ||
+        data.profile_complete !== true ||
+        data.assurance !== "self_reported"
+    ) {
+        return unknown();
+    }
+
+    return Object.freeze({
+        age_group: data.age_group,
+        profile_complete: true,
+        assurance: "self_reported"
+    });
+}

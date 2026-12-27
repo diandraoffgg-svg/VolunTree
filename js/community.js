@@ -1,6 +1,6 @@
+import { createExperienceReport } from "./experience-report.js";
 import { t, locale } from "./i18n.js";
 import { categoryLabel, categories as defaultCategories, client, connectNavigation, readCategories } from "./data.js";
-import { showPhoto } from "./story-media.js";
 
 import { audience, discussion, invite, say, topics, gate, blockedMembers } from './circles.js';
 
@@ -33,65 +33,79 @@ function element(tag, text, className) {
 }
 
 function meta(post) {
+
     const row = element("p", "", "story-meta");
-    const author = post.story_author;
-    const byline = element("span", "", "story-author");
-    if (author?.avatar) {
-        const portrait = element("img");
-        portrait.alt = "";
-        portrait.referrerPolicy = "no-referrer";
-        portrait.addEventListener("error", () => portrait.remove(), { once: true });
-        portrait.src = author.avatar;
-        byline.append(portrait);
-    }
-    byline.append(author?.display_name || t("Community member"));
+
+    const byline = element(
+        "span",
+        say("VolunTree Community", "Komunitas VolunTree"),
+        "story-author"
+    );
+
     row.append(byline);
+
+    const curated = element(
+        "span",
+        say("Curated material", "Materi terkurasi"),
+        "vt-curated-material"
+    );
+
+    row.append(curated);
+
     const date = new Date(post.created_at);
+
     if (!Number.isNaN(date.getTime())) {
-        const time = element("time", date.toLocaleDateString(locale, { dateStyle: "medium" }));
+
+        const time = element(
+            "time",
+            date.toLocaleDateString(
+                locale,
+                { dateStyle: "medium" }
+            )
+        );
+
         time.dateTime = post.created_at;
+
         row.append(time);
     }
+
     const tag = post.volunteer_categories;
+
     if (tag) {
-        const badge = element("span", categoryLabel(tag), "story-tag");
+
+        const badge = element(
+            "span",
+            categoryLabel(tag),
+            "story-tag"
+        );
+
         badge.dataset.category = tag.slug;
+
         row.append(badge);
     }
-    row.append(element("span", post.post_type === "tips" ? "Tips" : t("Experience")));
-    for (const key of post.circle_tags || []) {
-        if (Object.hasOwn(topics,key)) {
-            const tag = element('a',topics[key],'circle-tag');
-            tag.href = route({topic:key});
-            row.append(tag);
-        }
-    }
+
+    row.append(
+        element(
+            "span",
+            post.post_type === "tips"
+                ? "Tips"
+                : t("Experience")
+        )
+    );
+
     return row;
 }
-
-// Signing a private photo needs a network request. Start it as the row approaches.
-const photoObserver = typeof IntersectionObserver === "function" ? new IntersectionObserver(entries => {
-    for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        photoObserver.unobserve(entry.target);
-        showPhoto(entry.target, entry.target.dataset.photo);
-    }
-}, { rootMargin: "320px" }) : null;
 
 function row(post) {
     const item = element("li");
     const article = element("article", "", "story-row");
     const photo = element("figure");
-    if (post.image_url) {
-        photo.dataset.photo = post.image_url;
-        if (photoObserver) photoObserver.observe(photo);
-        else showPhoto(photo, post.image_url);
-    }
-    if (!post.image_url) {
-        photo.classList.add('circle-initial');
-        photo.setAttribute('aria-hidden','true');
-        photo.textContent = (post.story_author?.display_name || post.title || 'V').trim().slice(0,1).toUpperCase();
-    }
+
+    photo.classList.add("circle-initial");
+
+    photo.setAttribute("aria-hidden", "true");
+
+    photo.textContent = "V";
     const header = element("header");
     const heading = element("h2");
     const title = element("a", post.title);
@@ -100,9 +114,15 @@ function row(post) {
     const read = element("a", t("Read more"), "story-link");
     read.href = title.href;
     read.setAttribute("aria-label", t("Read more about ") + post.title);
-    read.textContent = say('Read & discuss','Baca dan diskusi');
+    read.textContent = say('Read more','Baca selengkapnya');
 
-    header.append(heading, meta(post), element("p", post.content, "excerpt"), read);
+    header.append(
+        heading,
+        meta(post),
+        element("p", post.content, "excerpt"),
+        read,
+        createExperienceReport(post)
+    );
     article.append(photo, header);
     item.append(article);
     return item;
@@ -115,11 +135,11 @@ function reader(post) {
     article.hidden = false;
     const paragraphs = String(post.content || "").trim().split(/\n\s*\n/);
     article.replaceChildren(meta(post), element("p", paragraphs.shift()));
-    const figure = element("figure");
-    figure.hidden = true;
-    article.append(figure);
-    showPhoto(figure, post.image_url);
     for (const paragraph of paragraphs) article.append(element("p", paragraph));
+
+    article.append(
+        createExperienceReport(post)
+    );
 
     // Discussions remain disabled pending backend safety validation.
     const slug = post.volunteer_categories?.slug;

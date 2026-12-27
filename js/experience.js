@@ -247,7 +247,6 @@ export async function submitExperience(formData, requestId = null, expectedAutho
             circle_tags: formData.circle_tags,
             circle_invite: formData.circle_invite || null
         } : {}),
-        status: 'pending',
 
         title: normalizeText(
             formData.title
@@ -272,7 +271,6 @@ export async function submitExperience(formData, requestId = null, expectedAutho
     };
 
     // Validate submission
-    if (requestId) post.id = requestId;
     validateExperience(post);
 
     // Insert into Supabase

@@ -51,12 +51,118 @@ export async function audience() {
         ? community.circle : 'unverified';
 }
 
+async function renderAgeClassification(box) {
+
+    const panel = el(
+        'section',
+        '',
+        'circle-note'
+    );
+
+    panel.setAttribute('role', 'status');
+
+    panel.append(
+        el('strong', say(
+            'Your age group',
+            'Kelompok usiamu'
+        )),
+        el('p', say(
+            'Checking your age group...',
+            'Memeriksa kelompok usia...'
+        ))
+    );
+
+    box.prepend(panel);
+
+    try {
+
+        const { data: initial } =
+            await client.auth.getSession();
+
+        const owner = initial?.session?.user?.id;
+
+        if (!owner) {
+            panel.remove();
+            return;
+        }
+
+        const { getMyAgeClassification } =
+            await import('./services/safety.service.js');
+
+        const result = await getMyAgeClassification();
+
+        const { data: latest } =
+            await client.auth.getSession();
+
+        if (
+            !panel.isConnected ||
+            latest?.session?.user?.id !== owner
+        ) {
+            panel.remove();
+            return;
+        }
+
+        const names = {
+            youth: say(
+                'Youth Community - Ages 13-17',
+                'Komunitas Remaja - Usia 13-17'
+            ),
+            adult: say(
+                'Adult Community - Ages 18+',
+                'Komunitas Dewasa - Usia 18+'
+            ),
+            restricted: say(
+                'Restricted age group',
+                'Kelompok usia terbatas'
+            ),
+            unknown: say(
+                'Age group unavailable',
+                'Kelompok usia belum tersedia'
+            )
+        };
+
+        panel.replaceChildren(
+            el('strong',
+                names[result.age_group] || names.unknown
+            )
+        );
+
+        if (result.profile_complete) {
+
+            panel.append(el('p', say(
+                'Automatically classified from your profile. This is not independent age verification.',
+                'Kelompok usia ditentukan otomatis dari profil. Ini bukan verifikasi usia independen.'
+            )));
+
+        } else {
+
+            panel.append(el('p', say(
+                'Check your age profile information.',
+                'Periksa informasi usia pada profilmu.'
+            )));
+
+        }
+
+    } catch {
+
+        if (panel.isConnected) {
+
+            panel.replaceChildren(el('p', say(
+                'Age classification is temporarily unavailable.',
+                'Klasifikasi usia sementara tidak tersedia.'
+            )));
+
+        }
+    }
+}
+
 export function gate(box, band) {
     box.replaceChildren();
     if (band === 'guest') {
         box.append(el('p',say('Sign in to check your discussion access.', 'Masuk untuk cek akses diskusimu.')),
             button(say('Sign in','Masuk'), () => signIn().catch(() => box.append(el('p',errorText)))));
     } else if (!['adult','youth'].includes(band)) {
+        void renderAgeClassification(box);
         box.append(el('p',say('Your account needs a verified age group to post or comment. Never send identity documents here.',
             'Kelompok usiamu perlu diverifikasi sebelum kamu bisa menulis atau berkomentar. Jangan kirim dokumen identitas di sini.')),
             link(say('Ask about access','Tanya soal akses'),'./contact.html'));

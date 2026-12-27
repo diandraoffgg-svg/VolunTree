@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>Private Story | VolunTree</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #f4f0e5;
+            color: #203421;
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+        }
+
+        main {
+            max-width: 780px;
+            margin: 48px auto;
+            padding: 24px;
+        }
+
+        a { color: inherit; }
+
+        h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            line-height: 1.2;
+        }
+
+        form {
+            background: #faf9f3;
+            border: 1px solid #d8d9c8;
+            border-radius: 24px;
+            padding: 24px;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 6px;
+            font-weight: 600;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #bfc7b4;
+            border-radius: 12px;
+            background: #fff;
+            color: inherit;
+            font: inherit;
+        }
+
+        textarea {
+            min-height: 180px;
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 14px 24px;
+            background: #dce6b5;
+            color: #203421;
+            border: 0;
+            border-radius: 30px;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+        .notice {
+            padding: 16px;
+            background: #e8ecd9;
+            border-radius: 14px;
+            margin: 20px 0;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <a href="./share-experience.html">
+            Kembali ke Share Experience
+        </a>
+
+        <h1>Kirim naskah pengalaman</h1>
+
+        <p>
+            Bagikan pelajaran dari kegiatan relawan
+            secara privat kepada moderator.
+        </p>
+
+        <div class="notice">
+            Naskah tidak langsung dipublikasikan.
+            Jangan sertakan nama lengkap, sekolah,
+            alamat, lokasi spesifik, nomor telepon,
+            akun media sosial, tautan, atau undangan.
+        </div>
+
+        <p id="draft-status"
+           role="status"
+           aria-live="polite">
+            Memeriksa akun...
+        </p>
+
+        <form id="private-story-form" hidden>
+            <label for="post-type">Jenis cerita</label>
+            <select id="post-type" required>
+                <option value="experience">
+                    Pengalaman
+                </option>
+                <option value="tips">
+                    Tips
+                </option>
+            </select>
+
+            <label for="category">Kategori</label>
+            <select id="category" required>
+                <option value="">
+                    Pilih kategori
+                </option>
+            </select>
+
+            <label for="title">Judul</label>
+            <input id="title"
+                   minlength="5"
+                   maxlength="120"
+                   required>
+
+            <label for="content">Isi naskah</label>
+            <textarea id="content"
+                      minlength="30"
+                      maxlength="2000"
+                      required></textarea>
+
+            <section class="vt-community-guidelines"
+         style="padding:20px;
+                margin:16px 0;
+                border:1px solid rgba(120,140,90,.4);
+                border-radius:16px;
+                background:rgba(160,180,110,.12);">
+
+    <h3 style="margin-bottom:12px">
+        Pedoman Komunitas VolunTree
+    </h3>
+
+    <p>
+        Bagikan pengalaman relawan secara positif,
+        aman, dan bertanggung jawab.
+    </p>
+
+    <ul style="padding-left:22px;
+               margin:14px 0;
+               line-height:1.8;
+               list-style:disc;">
+
+        <li>
+            Tidak mengandung perundungan,
+            diskriminasi atau ujaran kebencian.
+        </li>
+
+        <li>
+            Tidak mengandung konten seksual,
+            kekerasan atau aktivitas berbahaya.
+        </li>
+
+        <li>
+            Tidak mengandung spam, penipuan,
+            atau informasi palsu.
+        </li>
+
+        <li>
+            Tidak membagikan informasi pribadi,
+            kontak, sekolah, lokasi spesifik,
+            tautan atau undangan.
+        </li>
+
+    </ul>
+
+    <p>
+        Moderator berhak menolak naskah atau
+        menarik cerita yang melanggar pedoman.
+    </p>
+
+    <label style="display:flex;
+                  align-items:flex-start;
+                  gap:12px;
+                  margin-top:18px;
+                  cursor:pointer;">
+
+        <input type="checkbox"
+               name="community_guidelines"
+               required
+               style="width:20px;
+                      height:20px;
+                      flex:none;
+                      margin-top:4px;
+                      accent-color:#52734a;">
+
+        <span>
+            Saya memahami dan menyetujui
+            pedoman komunitas VolunTree.
+        </span>
+
+    </label>
+
+</section>
+<button id="submit-draft" type="submit">
+                Kirim kepada moderator
+            </button>
+        </form>
+    </main>
+
+    <script type="module"
+            src="../js/private-story.js"></script>
+</body>
+</html>
