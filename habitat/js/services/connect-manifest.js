@@ -26,7 +26,7 @@ export const files = {
   "html/experience-test.html": "dc0b6f4ebfdba5402477f62a8509e6b790ca33a2cfce751a8ed2d5c813e7cb8f",
   "html/filter-test.html": "6bdcc2b9cfddeef277bd273b63cb7c600f9133b679b117b56437b54d3e9c37ab",
   "html/global-phrases.html": "ef60b0c8dedde5289874e4392f4e19bd002bd7a8d4c014904e900e84637b1569",
-  "html/index.html": "0f8ee07584faa47c9ca80a2b0891c7228939e70da56649e9bd9687f33334872f",
+  "html/index.html": "34cf197a323e2d9868d596f103b068e331716329ca81c9bc770df16444eb563b",
   "html/leaderboard.html": "31257177921393fa52aac04174f2e999e90a9e11894b5f3e78a96986dab10b9c",
   "html/login-test.html": "d47e98d44ccffc69f781f3eae47016f9049c55b858009c7d4ff6290df03ed689",
   "html/mission-detail.html": "ffa82a9e1c01cbac06053156aa54fee24cc5c20662441ef3e689fcdaa4426198",
@@ -37,7 +37,7 @@ export const files = {
   "html/quiz.html": "2496c9424660d593dda0fd1dc4656a01754f39ef4f6f31f3e7b6297c18b2ebf8",
   "html/share-experience.html": "0be6754d1f98215363adcafa6df082ec2275f0643bbc47ea03121d8a477f19e8",
   "html/submission-test.html": "7ce3deeb779f3d618cfa1ab18ea5f7b788fc632211ce94d800ff48da67c805cb",
-  "html/teams.html": "d98444fff5abb5ef8f704751f84acf652fbdc54a47c525aeaad1762cfd5d9cc2",
+  "html/teams.html": "527892d81565122dbbbcfa490d24b2074a90c28cacd2d104430c78e43aab3eab",
   "html/volunteer-test.html": "6a6bf74017bf73361da373ff6dba542b4d9108d9b690d72145200111bc7764b0",
   "html/volunteers.html": "a654655a7142b3e44b7a104abbae5f8647af302f1f4bb3a28c183f8e6209ad70",
   "js/circles.js": "87b13503451c8a077c76951fb309b109f2d0c10fa2c885e32e21fb1f940a9dd8",
@@ -63,9 +63,9 @@ export const files = {
   "js/services/team.service.js": "22dbb7332a25bb984ed6b4b2b558ad3131ccbd3cc711907ae9e3f786a5c5507f",
   "js/share-experience.js": "d7da9d9c408cbc9198a34f8df456197defc503162d0521d35c64dd90eeae933a",
   "js/shared-experiences.js": "aea12437dad88b21d5c36fecf20ffc3984774174c988b86be92176a466aac778",
-  "js/team-pages.js": "e77ac0a6b6fafd34cfffdecc85d6510d8d87352a93640dc8805966dae82bcb5a",
+  "js/team-pages.js": "b9d37334a8cad575774eec879e88cef172b79f8d1c0a1c487a44eab23ed0ce9a",
   "js/voluntree-motion.js": "b9fbf98da0542954f916b14718cc8fa0036286dfb25a7cb842672c15db8f3a69",
-  "css/canopy.css": "8699240012e592acce6cd485f6867fb17eecbe79f855993c1502d7098f430ef6",
+  "css/canopy.css": "53db9fbce58850a00d73117ce8cd89f876df10707877c17b50efba6d72aaa562",
   "habitat/css/canopy.css": "0cd7cfc656a0e1560ad52a9fb0306db2aa123aab23d17269aa4dcfc950163415",
-  "js/discussion.js": "b56f7d069554984546c678580fd61c2cca2469619943a1c3353c8d6bf2e57287"
+  "js/discussion.js": "c565b4f593765de5a47a8f97ac893fe89232286cfb342609423029596a6ce77f"
 };

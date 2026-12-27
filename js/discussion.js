@@ -1,12 +1,14 @@
 import { categories, phrases } from "./phrase-library.js";
 import { animate } from "./voluntree-motion.js?v=willow21";
 
-// Keep drafts and posts private to this local profile. No chat API or network writes.
-export function mountDiscussion(host, team, user, language) {
+import { supabase } from "./supabase.js";
+
+// The old personal notebook stays separate. Never broadcast its stored messages.
+export function mountDiscussion(host, team, user, language, shared=true) {
     const id = language === "id";
     const t = (en, indo) => id ? indo : en;
     const prefix = "vt:discussion:1:" + encodeURIComponent(user);
-    const key = prefix + ":" + encodeURIComponent(team);
+    const key = (shared ? "vt:room:" : "") + prefix + ":" + encodeURIComponent(team);
     const accepted = prefix + ":accepted";
     const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
     const motion = (node, props) => {
@@ -16,12 +18,12 @@ export function mountDiscussion(host, team, user, language) {
     host.innerHTML = `
     <section class="vt-talk" aria-labelledby="talk-heading">
       <header><h2 id="talk-heading">${t("Team discussion","Diskusi tim")}</h2>
-      <p>${t("Only in this browser. Teammates won’t see these comments.","Hanya di peramban ini. Anggota lain tidak bisa melihat komentar ini.")}</p></header>
+      <p>${shared ? t("Visible to your team · Latest 40 messages","Terlihat oleh tim · 40 pesan terbaru") : t("Only in this browser. Teammates won’t see these comments.","Hanya di peramban ini. Anggota lain tidak bisa melihat komentar ini.")}</p></header>
       <div class="talk-pad">
         <button type="button" data-open class="primary">${t("Open discussion","Buka diskusi")}</button>
         <div data-panel hidden>
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <label class="flex items-center gap-2"><input type="checkbox" data-demo>${t("Show sample conversation","Tampilkan contoh percakapan")}</label>
+            <label ${shared?"hidden":""} class="flex items-center gap-2"><input type="checkbox" data-demo>${t("Show sample conversation","Tampilkan contoh percakapan")}</label>
             <button data-manage hidden></button>
           </div>
           <ol role="log" aria-labelledby="talk-heading" data-lenis-prevent tabindex="0"></ol>
@@ -40,6 +42,7 @@ export function mountDiscussion(host, team, user, language) {
           </form>
         </div>
         <p role="status"></p>
+        <button data-mode type="button">${shared?t("Private notes & demo","Catatan pribadi & demo"):t("Return to team chat","Kembali ke obrolan tim")}</button>
       </div>
       <dialog aria-labelledby="talk-title" data-lenis-prevent>
         <strong id="talk-title"></strong><p></p>
@@ -55,12 +58,12 @@ export function mountDiscussion(host, team, user, language) {
     let state = {posts:[], hidden:[], blocked:[], demo:false};
     let agreed = false;
     try {
-        agreed = localStorage.getItem(accepted) === "yes";
+        agreed = !shared && localStorage.getItem(accepted) === "yes";
         const saved = JSON.parse(localStorage.getItem(key));
-        if (saved && ["posts","hidden","blocked"].every(k=>Array.isArray(saved[k]))) state = saved;
+        if (saved && ["posts","hidden","blocked"].every(k=>Array.isArray(saved[k]))) state = shared ? {...state,hidden:saved.hidden} : saved;
     } catch { warn(); }
     function save() {
-        try { localStorage.setItem(key, JSON.stringify(state)); }
+        try { localStorage.setItem(key, JSON.stringify(shared ? {...state,posts:[]} : state)); }
         catch { warn(); }
     }
     function element(tag, text, cls="") {
@@ -96,7 +99,13 @@ export function mountDiscussion(host, team, user, language) {
     function menu(post) {
         const mine = !post.author;
         const actions = [[t("Hide comment","Sembunyikan komentar"),()=>{state.hidden.push(post.uid);refresh();}]];
-        if (mine) actions.push([t("Delete my comment","Hapus komentar saya"),()=>{
+        if (shared) {
+            if (!mine) {
+                for (const [action,label] of [["block",t("Block member","Blokir anggota")],["report",t("Report to Habitat","Laporkan ke Habitat")]]) {
+                    actions.push([label,()=>modal(label+"?",post.author,[cancel,[label,()=>sync(action,post.uid),"primary"]])]);
+                }
+            }
+        } else if (mine) actions.push([t("Delete my comment","Hapus komentar saya"),()=>{
             state.posts = state.posts.filter(p=>p.uid!==post.uid);refresh();
         }]);
         else actions.push([t("Block ","Blokir ")+post.author,()=>modal(
@@ -112,15 +121,19 @@ export function mountDiscussion(host, team, user, language) {
             if (state.blocked.includes(post.author)) continue;
             const row = element("li","","flex items-start gap-3");
             list.append(row);
-            if (state.hidden.includes(post.uid)) {
+            if (!post.blocked && state.hidden.includes(post.uid)) {
                 row.append(element("span",t("Comment hidden","Komentar disembunyikan"),"flex-1"),button(t("Undo","Urungkan"),()=>{
                     state.hidden = state.hidden.filter(uid=>uid!==post.uid);refresh();
                 }));
                 continue;
             }
+            if (post.blocked) {
+                row.append(button(t("Unblock member","Buka blokir"),()=>sync("unblock",post.uid)));
+                continue;
+            }
             const name = post.author || t("You","Anda");
             const body = element("div","","min-w-0 flex-1");
-            body.append(element("strong",name),element("small",(post.author?t("Sample · ","Contoh · "):"")+post.time),element("p",post.text));
+            body.append(element("strong",name),element("small",(!shared && post.author?t("Sample · ","Contoh · "):"")+post.time),element("p",post.text));
             const more = button("•••",()=>menu(post));
             more.setAttribute("aria-label",t("Comment options for ","Opsi komentar untuk ")+name);
             row.append(element("span",name[0],"avatar"),body,more);
@@ -147,17 +160,18 @@ export function mountDiscussion(host, team, user, language) {
         t("Be kind. People online may not be who they say they are. Keep your school, location and contact details private. If someone pressures you, block them and tell a trusted adult.",
           "Bersikaplah ramah. Identitas orang di internet bisa berbeda dari pengakuannya. Rahasiakan sekolah, lokasi, dan kontakmu. Jika ada yang menekanmu, blokir dan beri tahu orang dewasa tepercaya."),
         [cancel,[t("I understand","Saya mengerti"),()=>{
+            if (shared) return sync("accept");
             agreed = true;
             try { localStorage.setItem(accepted,"yes"); } catch { warn(); }
             open();field.focus({preventScroll:true});
         },"primary"]]);
-    if (agreed) open();
+    if (!shared && agreed) open();
 
     const select = $("select"), send = $('[type="submit"]');
     const narrow = matchMedia("(max-width:600px)");
     $("details").open = !narrow.matches;
     field.oninput = ()=>{
-        send.disabled = !field.value.trim();
+        send.disabled = !field.value.trim() || field.readOnly;
         $("output").textContent = field.value.length+" / 500";
     };
     for (const [value,label] of Object.entries(categories)) select.add(new Option(label[id?"id":"en"],value));
@@ -167,6 +181,7 @@ export function mountDiscussion(host, team, user, language) {
         for (const phrase of phrases.filter(p=>p.category===select.value)) {
             const text = id ? phrase.idn : phrase.en;
             const chip = button(text,()=>{
+                if (field.readOnly) return;
                 const insertion = (field.value && !/\s$/.test(field.value)?" ":"")+text;
                 if (field.value.length+insertion.length>500) {
                     status.textContent=t("This phrase exceeds 500 characters.","Frasa ini melebihi batas 500 karakter.");return;
@@ -183,8 +198,9 @@ export function mountDiscussion(host, team, user, language) {
     $("form").onsubmit = event=>{
         event.preventDefault();
         const text = field.value.trim();
-        if (!agreed || !text || text.length>500) return;
+        if (field.readOnly || !agreed || !text || text.length>500) return;
         status.textContent="";
+        if (shared) return sync("send");
         const time = new Date().toLocaleTimeString(id?"id-ID":"en-GB",{hour:"2-digit",minute:"2-digit"});
         state.posts.push({uid:Date.now().toString(36),text,time});
         save();render();field.value="";field.oninput();
@@ -192,6 +208,126 @@ export function mountDiscussion(host, team, user, language) {
         if (!reduced()) window.gsap?.from(list.lastElementChild,{opacity:.3,y:8,duration:.24});
         field.focus({preventScroll:true});
     };
+    // Optional socket/store bridge. subscribe(team, invalidate) returns unsubscribe.
+    // request(args) resolves to the same accepted/messages snapshot as vt_team_chat.
+    const bridge = window.voluntreeTeamChat;
+    let timer, unsubscribe, pendingSend=false, busy=false, queued=false, stopped=false, previous="";
+    const invalidate = () => {
+        if (agreed && !document.hidden) sync("read");
+    };
+    function stop() {
+        stopped=true;
+        clearTimeout(timer);
+        unsubscribe?.();
+        observer.disconnect();
+        document.removeEventListener("visibilitychange",invalidate);
+        window.removeEventListener("focus",invalidate);
+    }
+    const observer = new MutationObserver(()=>{ if (!root.isConnected) stop(); });
+    $("[data-mode]").onclick = ()=>{
+        stop();
+        mountDiscussion(host,team,user,language,!shared);
+    };
+    // Serialize reads and sends so a late read cannot replace a newer message.
+    async function sync(action, message_id=null) {
+        if (stopped || !root.isConnected) return;
+        if (busy) {
+            if (action==="read") queued=true;
+            else if (action==="send" && !field.readOnly) {
+                pendingSend=true;
+                field.readOnly=true;
+                field.oninput();
+            }
+            else status.textContent=t("Syncing. Please try again.","Sedang menyinkronkan. Coba lagi.");
+            return;
+        }
+        busy=true;
+        opener.disabled=true;
+        clearTimeout(timer);
+        const sending=action==="send";
+        if (sending) {field.readOnly=true;field.oninput();}
+        const args={p_team:String(team),action,message_id,phrase_id:null,
+            message_text:sending?field.value.trim():null};
+        try {
+            let data;
+            if (bridge?.request) data=await bridge.request(args);
+            else {
+                const result=await supabase.rpc("vt_team_chat",args);
+                if (result.error) throw result.error;
+                data=result.data;
+            }
+            if (stopped || !root.isConnected) return;
+            if (data?.accepted===false) {
+                agreed=false;
+                list.replaceChildren();
+                $("[data-panel]").hidden=true;
+                opener.hidden=false;
+                previous="";
+                return;
+            }
+            if (!data?.accepted) throw Error("Invalid response");
+            if (action==="check") {agreed=true;queued=true;return;}
+            if (!Array.isArray(data.messages)) throw Error("Missing history");
+            const first=$("[data-panel]").hidden;
+            const follow=first || sending || list.scrollHeight-list.scrollTop-list.clientHeight<60;
+            const scroll=list.scrollTop;
+            const signature=JSON.stringify(data.messages);
+            agreed=true;
+            if (signature!==previous || first) {
+                state.posts=data.messages.map(row=>{
+                    const phrase=phrases.find(p=>p.id===row.phrase);
+                    return {uid:String(row.seq), author:row.mine?null:row.sender||t("Member","Anggota"),
+                        blocked:row.blocked, text:phrase?(id?phrase.idn:phrase.en):row.body,
+                        time:new Date(row.sent).toLocaleTimeString(id?"id-ID":"en-GB",{hour:"2-digit",minute:"2-digit"})};
+                });
+                previous=signature;
+                if (first) open(); else render();
+                list.scrollTop=follow?list.scrollHeight:scroll;
+                if (!first && follow && !reduced() && list.lastElementChild)
+                    window.gsap?.from(list.lastElementChild,{opacity:.3,y:8,duration:.24});
+            }
+            if (sending) {field.value="";field.focus({preventScroll:true});}
+            if (action!=="read" || status.dataset.retry) {
+                status.textContent=action==="report"?t("Reported to Habitat.","Dilaporkan ke Habitat."):"";
+                delete status.dataset.retry;
+            }
+        } catch(error) {
+            if (stopped) return;
+            const msg=error?.message||"";
+            if (/membership|unauthorized|passport/i.test(msg)) {
+                agreed=false;previous="";state.posts=[];list.replaceChildren();
+                $("[data-panel]").hidden=true;opener.hidden=false;
+            }
+            status.textContent=/contact details/i.test(msg)?t("Remove links and contact details.","Hapus tautan dan kontak."):
+                /Wait a moment/i.test(msg)?t("Wait three seconds before sending again.","Tunggu tiga detik."):
+                /passport/i.test(msg)?t("Complete your Passport first.","Lengkapi Paspor terlebih dahulu."):
+                sending?t("Send unconfirmed. Check history before retrying.","Pesan belum terkonfirmasi. Periksa riwayat."):
+                t("Team chat unavailable. Check membership and connection.","Obrolan tidak tersedia. Periksa keanggotaan dan koneksi.");
+            if (action==="read") status.dataset.retry="1";
+        } finally {
+            busy=false;
+            opener.disabled=false;
+            if (pendingSend) {
+                pendingSend=false;
+                if (agreed && !stopped) return sync("send");
+                field.readOnly=false;
+                field.oninput();
+            }
+            if (sending) {field.readOnly=false;field.oninput();}
+            if (!stopped && agreed) {
+                if (queued) {queued=false;queueMicrotask(invalidate);}
+                else timer=setTimeout(invalidate,bridge?.subscribe?30000:4000);
+            }
+        }
+    }
+    if (shared) {
+        observer.observe(document.getElementById("team-app"),{childList:true,subtree:true});
+        document.addEventListener("visibilitychange",invalidate);
+        window.addEventListener("focus",invalidate);
+        if (bridge?.subscribe) unsubscribe=bridge.subscribe(String(team),invalidate);
+        sync("check");
+    }
+
     // Use the site's shared Lenis loop and ScrollTrigger registration.
     function reveal() {
         if (!root.isConnected || reduced() || !window.ScrollTrigger) return;
