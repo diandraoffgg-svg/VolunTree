@@ -1,6 +1,6 @@
 export const files = {
   "css/connect.css": "fffb9b7ed654297ac09fe782f5297e6cb8bcaf1f1d73263c12b52cf3416aebc9",
-  "css/field.css": "50ba87a6f38b0e7eee1786bfeb5525205c15d5d70e186327a745d305534ac851",
+  "css/field.css": "b6b84cd9c23578c0afd341d6df6e71a410499384ae70f59b689f91b424191dcb",
   "css/lab.css": "260a36773a6f67ef8cd9dc1bac0103e578e6ca57e45ac2462a3df82a07919ab0",
   "css/mission-pages.css": "ca7d0b8386940dd6bc544e3b4ce3c5427e92219e5da7139c7f3dd6b6d5523d2d",
   "css/poppins.css": "322e5bcb78a2e6929f618c97860f7fb33e7597d5c82ec99a852cecac8c15b772",
@@ -37,7 +37,7 @@ export const files = {
   "html/quiz.html": "2496c9424660d593dda0fd1dc4656a01754f39ef4f6f31f3e7b6297c18b2ebf8",
   "html/share-experience.html": "0be6754d1f98215363adcafa6df082ec2275f0643bbc47ea03121d8a477f19e8",
   "html/submission-test.html": "7ce3deeb779f3d618cfa1ab18ea5f7b788fc632211ce94d800ff48da67c805cb",
-  "html/teams.html": "72ba187ee4bb54526e51e5111c80f125d42ce3e44b0831f647cad00a9b94b388",
+  "html/teams.html": "d98444fff5abb5ef8f704751f84acf652fbdc54a47c525aeaad1762cfd5d9cc2",
   "html/volunteer-test.html": "6a6bf74017bf73361da373ff6dba542b4d9108d9b690d72145200111bc7764b0",
   "html/volunteers.html": "a654655a7142b3e44b7a104abbae5f8647af302f1f4bb3a28c183f8e6209ad70",
   "js/circles.js": "87b13503451c8a077c76951fb309b109f2d0c10fa2c885e32e21fb1f940a9dd8",
@@ -63,8 +63,9 @@ export const files = {
   "js/services/team.service.js": "22dbb7332a25bb984ed6b4b2b558ad3131ccbd3cc711907ae9e3f786a5c5507f",
   "js/share-experience.js": "d7da9d9c408cbc9198a34f8df456197defc503162d0521d35c64dd90eeae933a",
   "js/shared-experiences.js": "aea12437dad88b21d5c36fecf20ffc3984774174c988b86be92176a466aac778",
-  "js/team-pages.js": "4f2f25dec4ecf0c900df17be0950271e0b3c8d46a5e0d404a8e58a3399468bc1",
-  "js/voluntree-motion.js": "05846c038cf1c4a6d3d1499a25e64502a29d29966de794f537b3c942eb488a29",
+  "js/team-pages.js": "e77ac0a6b6fafd34cfffdecc85d6510d8d87352a93640dc8805966dae82bcb5a",
+  "js/voluntree-motion.js": "b9fbf98da0542954f916b14718cc8fa0036286dfb25a7cb842672c15db8f3a69",
   "css/canopy.css": "8699240012e592acce6cd485f6867fb17eecbe79f855993c1502d7098f430ef6",
-  "habitat/css/canopy.css": "0cd7cfc656a0e1560ad52a9fb0306db2aa123aab23d17269aa4dcfc950163415"
+  "habitat/css/canopy.css": "0cd7cfc656a0e1560ad52a9fb0306db2aa123aab23d17269aa4dcfc950163415",
+  "js/discussion.js": "b56f7d069554984546c678580fd61c2cca2469619943a1c3353c8d6bf2e57287"
 };

@@ -3,3 +3,4 @@
 @source "./pages";
 @source "./components/Site.jsx";
 @source "./components/Branch.jsx";
+@source "../js/discussion.js";

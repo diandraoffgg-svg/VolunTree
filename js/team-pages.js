@@ -1403,7 +1403,14 @@ async function renderTeams() {
     if (team) {
 
         renderMyTeam(team);
-        // Chat paused pending backend and age-safety validation.
+        const key = teamId(team);
+        if (key != null) {
+            const host = document.createElement("div");
+            app.append(host);
+            import("./discussion.js").then(({mountDiscussion}) => {
+                if (host.isConnected) mountDiscussion(host, key, currentUser.id, language);
+            }).catch(() => { host.textContent = t("Discussion unavailable.", "Diskusi tidak tersedia."); });
+        }
 
     } else {
 

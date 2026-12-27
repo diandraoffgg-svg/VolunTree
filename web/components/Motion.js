@@ -203,3 +203,4 @@ if (quizLink) {
     if (window.gsap) attach();
     else window.addEventListener("load",attach,{once:true});
 }
+export { animate };
