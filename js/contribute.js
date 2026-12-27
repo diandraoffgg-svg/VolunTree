@@ -1,4 +1,4 @@
-import { coverPicker } from "./cover-picker.js";
+import { coverPicker } from "./cover-picker.js?v=willow25";
 import { uploadCover } from "./services/opportunity-cover.js";
 import { t } from "./i18n.js";
 import { categoryLabel, client, signIn } from "./data.js";
@@ -72,6 +72,7 @@ async function restoreAfterSignIn() {
         await loadCategories();
         showStep(true, false);
         for (const [name, value] of Object.entries(draft.event)) field(name).value = value;
+        if (draft.event.image_url) cover.checkLink();
         updateRegistration();
     }
     sessionStorage.removeItem(draftKey);
@@ -151,7 +152,7 @@ form.addEventListener("submit", async () => {
         }
 
         if (!cover.ready) {
-            form.querySelector("#cover-file").focus();
+            form.querySelector(field("image_url").value ? "#cover-url" : "#cover-file").focus();
             announce(form.querySelector("#cover-status").textContent);
             return;
         }
@@ -173,9 +174,17 @@ form.addEventListener("submit", async () => {
         event.country_code = event.country_code?.toUpperCase() || null;
         event.currency_code = event.currency_code?.toUpperCase() || null;
         announce(t("Submitting for review…"));
-        const { data: id, error } = await client.rpc("submit_voluntree_form", {
+        const linked = Boolean(event.image_url);
+        if (linked) event.image_url = new URL(event.image_url).href;
+        else delete event.image_url;
+        const rpc = linked ? "vt_submit_cover_url_v25" : "submit_voluntree_form";
+        const { data: id, error } = await client.rpc(rpc, {
             p_request: request, p_person: personal, p_event: event
         });
+        if (linked && error?.code === "PGRST202") {
+            announce(document.documentElement.lang==="id" ? "Pembaruan SQL URL gambar belum terpasang. Pilih berkas atau hubungi admin." : "Image URL support is missing in Supabase. Choose a file or ask the admin to install the SQL update.");
+            return;
+        }
         if (error || !id) throw error || new Error("Missing submission ID");
         try { sessionStorage.removeItem(draftKey); } catch { /* Submission already accepted. */ }
         cover.reset();

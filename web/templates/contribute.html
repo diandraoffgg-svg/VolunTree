@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="../css/theme.css">
     <link rel="stylesheet" href="../css/opportunity-cover.css">
     <script type="module" src="../js/preferences.js"></script>
-    <script type="module" src="../js/contribute.js"></script>
+    <script type="module" src="../js/contribute.js?v=willow25"></script>
     <script type="module" src="../js/voluntree-motion.js?v=willow11"></script>
 
     <link rel="stylesheet" href="../css/connect.css">
@@ -69,7 +69,11 @@
                 <section class="wide cover-field" aria-labelledby="cover-title">
                     <h3 id="cover-title">Opportunity photo (optional)</h3>
                     <p id="cover-help">JPG, PNG or WebP up to 5 MB. Only share photos you have permission to use.</p>
-                    <img hidden id="cover-preview" alt="Selected photo preview">
+                    <label><span data-en="Or paste an image URL" data-id="Atau tempel URL gambar">Or paste an image URL</span>
+                        <input type="url" id="cover-url" name="image_url" maxlength="2048" placeholder="https://" autocomplete="off" aria-describedby="url-help cover-status">
+                    </label>
+                    <p id="url-help" data-en="Use a public HTTPS image link. Choosing a file replaces the link." data-id="Gunakan tautan gambar HTTPS publik. Memilih berkas akan mengganti tautan.">Use a public HTTPS image link. Choosing a file replaces the link.</p>
+                    <img referrerpolicy="no-referrer" hidden id="cover-preview" alt="Selected photo preview">
                     <footer class="cover-controls">
                         <label>Choose photo<input type="file" id="cover-file" accept="image/jpeg,image/png,image/webp" aria-describedby="cover-help cover-status"></label>
                         <button hidden id="cover-remove" type="button">Remove photo</button>
