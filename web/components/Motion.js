@@ -168,7 +168,7 @@ const init=()=>start().catch(error=>console.warn("Motion unavailable",error));
 reduced.addEventListener("change",init);
 init();
 
-// Pointer and keyboard focus share a reversible sprout timeline. Never delay navigation.
+// Pointer and keyboard focus share a reversible bird timeline. Never delay navigation.
 const quizLink = document.getElementById("start-quiz");
 if (quizLink) {
     const attach = () => {
@@ -178,8 +178,8 @@ if (quizLink) {
         media.add("(prefers-reduced-motion: no-preference)", () => {
             const timeline = gsap.timeline({paused:true,defaults:{duration:.35,ease:"power2.out"}})
                 .to(quizLink.querySelector("svg"), {y:-2,scale:1.1})
-                .to(quizLink.querySelectorAll("[data-sprout]"), {
-                    rotation:i=>i?14:-14,scale:1.15,svgOrigin:"20 23",stagger:.045
+                .to(quizLink.querySelectorAll("[data-wing]"), {
+                    rotation:24,svgOrigin:"26 33",duration:.18,yoyo:true,repeat:1
                 },0);
             const play = () => timeline.play();
             const reset = () => timeline.reverse();

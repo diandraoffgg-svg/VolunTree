@@ -1,4 +1,5 @@
 import { WhyVolunteer, InterestQuiz } from "../components/Discovery";
+import { Boughs } from "../components/Branch";
 import fs from "node:fs";
 import { Navigation, Banner, Needs, Pathways } from "../components/Site";
 
@@ -11,9 +12,9 @@ export function getStaticPaths(){
 export function getStaticProps({params:{slug}}){
  const source=fs.readFileSync("templates/"+slug+".html","utf8");
  const body=source.split(/<body[^>]*>/i)[1].split("</body>")[0];
- return {props:{parts:body.split(/<!--(NAV|BANNER|NEEDS|PATHS|WHY|QUIZ)-->/g)}};
+ return {props:{parts:body.split(/<!--(NAV|BANNER|NEEDS|PATHS|WHY|QUIZ|BOUGHS)-->/g)}};
 }
-const slots={NAV:Navigation,BANNER:Banner,NEEDS:Needs,PATHS:Pathways,WHY:WhyVolunteer,QUIZ:InterestQuiz};
+const slots={BOUGHS:Boughs,NAV:Navigation,BANNER:Banner,NEEDS:Needs,PATHS:Pathways,WHY:WhyVolunteer,QUIZ:InterestQuiz};
 export default function Page({parts}){
  return <div id="vt-export">{parts.map((part,i)=>{
     const Component=i%2===1?slots[part]:null;

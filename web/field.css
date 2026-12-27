@@ -2,3 +2,4 @@
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "./pages";
 @source "./components/Site.jsx";
+@source "./components/Branch.jsx";

@@ -444,9 +444,7 @@ function loginRequired() {
     app.innerHTML = `
         <div class="vt-card vt-empty">
 
-            <div style="font-size:48px">
-                🔐
-            </div>
+            
 
             <h2>
                 ${t(
@@ -1168,7 +1166,7 @@ async function renderMissionDetail() {
 
                             <p class="vt-success">
 
-                                ✓ ${t(
+                                ${t(
                                     "Mission completed",
                                     "Misi telah selesai"
                                 )}

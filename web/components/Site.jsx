@@ -1,3 +1,4 @@
+import { Branch } from "./Branch";
 // These links preserve the existing .html routes and the sign-in return URLs.
 
 const links=[
@@ -47,7 +48,7 @@ export function Banner(){
    </div>
   </div>
   {/* Keep the foreground separate from the slower moving tree canopy. */}
-  <img className="hero-branch" src="../assets/images/hero/branch.webp" alt=""/>
+  <Branch side="hero"/>
  </header>;
 }
 export function Needs(){

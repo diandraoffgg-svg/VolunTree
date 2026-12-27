@@ -234,3 +234,18 @@ body #home #contribute-button span {position:relative;left:5px}
 body[data-screen=index] #community.community-invitation > .section-title {
   width:100%; margin-inline:auto; text-align:center; text-wrap:balance;
 }
+
+/* Keep Berkontribusi on one line, clear of both tapered ends. */
+html:lang(id) body #home .field-actions #contribute-button {
+  width: max-content; min-width: 10.6rem; flex: none;
+  padding-inline: 1.75rem;
+  border-radius: 61% 7% 61% 7% / 86% 14% 86% 14%;
+}
+html:lang(id) body #home #contribute-button span {
+  left: auto; max-width: none; white-space: nowrap; font-size: .94rem;
+}
+@media(max-width:767px) {
+  html:lang(id) body #home .field-actions #contribute-button {min-width: 8.8rem; padding-inline: 1.25rem}
+  html:lang(id) body #home #contribute-button span {font-size:.82rem}
+}
+body #resources #start-quiz .quiz-bird {width:36px;height:36px}

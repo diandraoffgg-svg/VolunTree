@@ -75,7 +75,7 @@ body .gallery-section .image-slider li img:nth-child(n) {
     .woodland .branch,.quiz-background img,.experience-background img {
       animation:drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%;
     }
-    .woodland img.branch-right{animation-direction:reverse}
+    .woodland .branch-right{animation-direction:reverse}
     @keyframes drift{from{translate:0 -12%}to{translate:0 12%}}
   }
 }
