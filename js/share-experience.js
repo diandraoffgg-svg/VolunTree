@@ -60,6 +60,293 @@ document.getElementById("clear-photo").addEventListener("click", () => {
     photo.focus();
 });
 
+/* ==========================================
+   VOLUNTREE COMMUNITY ACCESS
+   Stage 53B.3E
+   ========================================== */
+
+async function showAccessRequest(account, version) {
+
+    const current = () =>
+        owner === account &&
+        revision === version;
+
+    const message = (en, id) => {
+        if (current()) announce(say(en, id));
+    };
+
+    function checkMembership() {
+
+        if (!current()) return;
+
+        offer(
+            say(
+                "Refresh access status",
+                "Perbarui status akses"
+            ),
+            () => {
+                if (current()) {
+                    return openEditor(account);
+                }
+            }
+        );
+    }
+
+    async function verifySession() {
+
+        if (!current()) {
+            throw new Error("SESSION_CHANGED");
+        }
+
+        const { data, error } =
+            await client.auth.getUser();
+
+        if (
+            error ||
+            data?.user?.id !== account ||
+            !current()
+        ) {
+            throw new Error("SESSION_CHANGED");
+        }
+    }
+
+    function renderStatus(requestStatus) {
+
+        if (!current()) return;
+
+        form.hidden = true;
+
+        switch (requestStatus) {
+
+            case "not_requested":
+
+                message(
+                    "Request community access for review. Age verification is required before posting. Do not send identity documents.",
+                    "Ajukan akses komunitas untuk ditinjau. Verifikasi usia diperlukan sebelum mengirim cerita. Jangan kirim dokumen identitas."
+                );
+
+                offer(
+                    say(
+                        "Request community access",
+                        "Ajukan akses komunitas"
+                    ),
+                    submitRequest
+                );
+
+                break;
+
+            case "pending":
+
+                message(
+                    "Your access request has been submitted and is pending review. Posting remains restricted until verification is completed.",
+                    "Pengajuan akses berhasil dikirim dan menunggu peninjauan. Pengiriman cerita masih dibatasi hingga verifikasi selesai."
+                );
+
+                checkMembership();
+                break;
+
+            case "under_review":
+
+                message(
+                    "Your request is being reviewed. Community posting remains restricted.",
+                    "Pengajuanmu sedang ditinjau. Pengiriman cerita masih dibatasi."
+                );
+
+                checkMembership();
+                break;
+
+            case "closed":
+
+                message(
+                    "Your request has been closed. Check your membership status or contact an authorized reviewer for assistance.",
+                    "Pengajuan telah ditutup. Periksa status keanggotaan atau hubungi petugas berwenang untuk mendapatkan bantuan."
+                );
+
+                checkMembership();
+                break;
+
+            default:
+
+                message(
+                    "Access status is unavailable.",
+                    "Status akses tidak tersedia."
+                );
+
+                checkMembership();
+        }
+    }
+
+    async function submitRequest() {
+
+        if (!current()) return;
+
+        form.hidden = true;
+
+        message(
+            "Submitting access request...",
+            "Mengirim pengajuan akses..."
+        );
+
+        try {
+
+            await verifySession();
+
+            const { data, error } = await client.rpc(
+                "vt_request_community_access",
+                {}
+            );
+
+            if (!current()) return;
+
+            await verifySession();
+
+            if (error) {
+
+                const detail = String(error.message || "");
+
+                if (detail.includes(
+                    "VALID_AGE_PROFILE_REQUIRED"
+                )) {
+
+                    message(
+                        "A valid age profile is required. Review your saved profile information.",
+                        "Profil usia yang valid diperlukan. Periksa informasi profil yang tersimpan."
+                    );
+
+                    checkMembership();
+                    return;
+                }
+
+                if (detail.includes(
+                    "MEMBERSHIP_SUSPENDED"
+                )) {
+
+                    message(
+                        "Community access is restricted. Contact an authorized reviewer.",
+                        "Akses komunitas dibatasi. Hubungi petugas berwenang."
+                    );
+
+                    checkMembership();
+                    return;
+                }
+
+                if (detail.includes(
+                    "MEMBERSHIP_ALREADY_ACTIVE"
+                )) {
+
+                    if (current()) {
+                        await openEditor(account);
+                    }
+
+                    return;
+                }
+
+                throw error;
+            }
+
+            if (
+                !data ||
+                typeof data.request_id !== "string" ||
+                data.verification_granted !== false ||
+                ![
+                    "pending",
+                    "under_review",
+                    "closed"
+                ].includes(data.status)
+            ) {
+                throw new Error(
+                    "INVALID_REQUEST_RESPONSE"
+                );
+            }
+
+            renderStatus(data.status);
+
+        } catch {
+
+            if (!current()) return;
+
+            message(
+                "The request could not be confirmed. Refresh your access status before trying again.",
+                "Pengajuan belum dapat dikonfirmasi. Perbarui status akses sebelum mencoba kembali."
+            );
+
+            checkMembership();
+        }
+    }
+
+    form.hidden = true;
+    action.hidden = true;
+
+    message(
+        "Checking community access...",
+        "Memeriksa akses komunitas..."
+    );
+
+    try {
+
+        await verifySession();
+
+        const { data, error } = await client.rpc(
+            "vt_my_access_request",
+            {}
+        );
+
+        if (!current()) return;
+
+        if (error) throw error;
+
+        await verifySession();
+
+        if (
+            !data ||
+            typeof data.has_request !== "boolean"
+        ) {
+            throw new Error(
+                "INVALID_STATUS_RESPONSE"
+            );
+        }
+
+        if (data.has_request === false) {
+
+            if (data.status !== "not_requested") {
+                throw new Error(
+                    "INVALID_REQUEST_STATUS"
+                );
+            }
+
+            renderStatus("not_requested");
+
+        } else {
+
+            if (
+                typeof data.request_id !== "string" ||
+                ![
+                    "pending",
+                    "under_review",
+                    "closed"
+                ].includes(data.status)
+            ) {
+                throw new Error(
+                    "INVALID_REQUEST_STATUS"
+                );
+            }
+
+            renderStatus(data.status);
+        }
+
+    } catch {
+
+        if (!current()) return;
+
+        message(
+            "Community access could not be checked. Please try again.",
+            "Akses komunitas gagal diperiksa. Silakan coba kembali."
+        );
+
+        checkMembership();
+    }
+}
+
 async function openEditor(account) {
     const version = ++revision;
     form.hidden = true;
@@ -75,7 +362,7 @@ async function openEditor(account) {
         if (!['adult','youth'].includes(band)) {
             announce(say('Posting requires a verified age group. Please do not send ID documents.',
                 'Kelompok usiamu perlu diverifikasi dulu. Jangan kirim dokumen identitas.'));
-            offer(say('Ask about access','Tanya soal akses'),()=>{location.href='./contact.html';});
+            await showAccessRequest(account, version);
             return;
         }
         classic = true;

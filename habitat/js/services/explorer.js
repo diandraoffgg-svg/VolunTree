@@ -47,6 +47,12 @@ const contracts = Object.freeze({
         "p_team_id"
     ],
 
+    vt_admin_access_requests: [
+        "p_status",
+        "p_limit",
+        "p_offset"
+    ],
+
     vt_admin_memberships: [
         "p_search",
         "p_status",
@@ -314,7 +320,7 @@ async function request(name, args, context, force = false) {
              // Review submissions may contain sensitive participant text.
             // Do not retain review responses in the application cache.
 
-            if (name !== "vt_admin_mission_reviews") {
+            if (!["vt_admin_mission_reviews", "vt_admin_access_requests"].includes(name)) {
                 storeCache(key, data);
             }
 

@@ -1,4 +1,5 @@
 import {
+    getAccessRequests,
     getMembershipDirectory,
     getMembershipHistory,
     getRecoveryCandidates,
@@ -27,9 +28,12 @@ export function createMembershipView(ui) {
     let filter = "";
     let offset = 0;
     let historyOffset = 0;
+    let requestOffset = 0;
+    let requestFilter = null;
 
     const tabs = [
         ["directory", "Directory"],
+        ["requests", "Access Requests"],
         ["recovery", "Recovery candidates"],
         ["history", "Audit history"],
         ["simulation", "Simulation"]
@@ -312,6 +316,84 @@ export function createMembershipView(ui) {
                         pagination(data, offset, value => {
                             offset = value;
                             load("directory");
+                        })
+                    ])
+                ];
+
+            } else if (page === "requests") {
+
+                const data = await getAccessRequests({
+                    p_offset: requestOffset,
+                    p_status: requestFilter
+                });
+
+                const controls = el("div", "", "vt-toolbar");
+                const select = el("select");
+
+                select.setAttribute(
+                    "aria-label", "Access request status"
+                );
+
+                const options = [
+                    ["", "All statuses"],
+                    ["pending", "Pending"],
+                    ["under_review", "Under review"],
+                    ["closed", "Closed"]
+                ];
+
+                for (const [value, label] of options) {
+                    const option = el("option", label);
+                    option.value = value;
+                    select.append(option);
+                }
+
+                select.value = requestFilter ?? "";
+
+                select.addEventListener("change", () => {
+                    requestFilter = select.value || null;
+                    requestOffset = 0;
+                    load("requests");
+                });
+
+                controls.append(
+                    select,
+                    button("Refresh", () => load("requests"))
+                );
+
+                output = [
+
+                    notice(
+                        "Requests do not grant community access. " +
+                        "Independent verification is required. " +
+                        "Do not collect identity documents here."
+                    ),
+
+                    controls,
+
+                    metrics([
+                        ["Pending", data.summary.pending],
+                        ["Under review", data.summary.under_review],
+                        ["Closed", data.summary.closed]
+                    ]),
+
+                    panel("Community access requests", [
+
+                        data.items.length
+                            ? table(
+                                ["Member", "Status", "Age profile", "Submitted"],
+                                data.items.map(item => [
+                                    item.display_name ?? "Unknown",
+                                    item.status,
+                                    item.age_profile_available
+                                        ? "Available" : "Incomplete",
+                                    dateLabel(item.created_at)
+                                ])
+                            )
+                            : notice("No access requests found."),
+
+                        pagination(data, requestOffset, value => {
+                            requestOffset = value;
+                            load("requests");
                         })
                     ])
                 ];
