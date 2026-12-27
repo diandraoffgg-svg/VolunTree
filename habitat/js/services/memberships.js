@@ -132,3 +132,62 @@ export function createRecoverySimulation() {
         }
     });
 }
+
+export async function getAccessRequests(filters = {}) {
+
+    const statuses = new Set([
+        "pending",
+        "under_review",
+        "closed"
+    ]);
+
+    const status = filters.p_status ?? null;
+    const offset = filters.p_offset ?? 0;
+
+    if (status !== null && !statuses.has(status)) {
+        throw new Error("INVALID_REQUEST_STATUS");
+    }
+
+    if (!Number.isSafeInteger(offset) || offset < 0) {
+        throw new Error("INVALID_PAGE_OFFSET");
+    }
+
+    const data = await explorerRead(
+        "vt_admin_access_requests",
+        {
+            p_limit: 20,
+            p_offset: offset,
+            p_status: status
+        },
+        { force: true }
+    );
+
+    if (
+        !data ||
+        !Array.isArray(data.items) ||
+        !Number.isSafeInteger(data.total) ||
+        data.total < 0 ||
+        typeof data.has_more !== "boolean" ||
+        !data.summary
+    ) {
+        throw new Error("INVALID_REQUEST_RESPONSE");
+    }
+
+    for (const key of statuses) {
+        if (!Number.isSafeInteger(data.summary[key]) ||
+            data.summary[key] < 0) {
+            throw new Error("INVALID_REQUEST_SUMMARY");
+        }
+    }
+
+    for (const item of data.items) {
+        if (!item ||
+            typeof item.request_id !== "string" ||
+            !statuses.has(item.status) ||
+            typeof item.age_profile_available !== "boolean") {
+            throw new Error("INVALID_REQUEST_ITEM");
+        }
+    }
+
+    return data;
+}
