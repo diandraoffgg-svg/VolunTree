@@ -11,8 +11,12 @@ function safe(value) {
 }
 export async function pictures(client, scope, ids) {
     const chat = scope==="chat";
-    const {data,error} = await client.rpc(chat?"vt_chat_pictures_27":"vt_story_pictures_27",
-        chat?{message_ids:ids}:{story_ids:ids});
+    let {data,error} = chat
+        ? await client.rpc("vt_chat_pictures_27",{message_ids:ids})
+        : await client.rpc("vt_story_pictures_29",{story_ids:ids});
+    if (!chat && (error?.code==="PGRST202" || error?.code==="42883")) {
+        ({data,error} = await client.rpc("vt_story_pictures_27",{story_ids:ids}));
+    }
     if (error || !Array.isArray(data)) throw Error("Profile pictures unavailable");
     for (const [key,entry] of links) if (entry.until<Date.now()) links.delete(key);
     const paths = [...new Set(data.map(row=>row.avatar_path).filter(path=>path && !links.has(path)))];
@@ -24,6 +28,17 @@ export async function pictures(client, scope, ids) {
                 if (src && !item.error) links.set(item.path,{src,until:Date.now()+240000});
             }
         } catch { /* Older profile pictures and initials remain available. */ }
+    }
+    // Some storage clients support individual signatures but omit batch results.
+    if (!chat) {
+        const missing=paths.filter(path=>!links.has(path));
+        for (let i=0;i<missing.length;i+=4) {
+            await Promise.allSettled(missing.slice(i,i+4).map(async path=>{
+                const result=await client.storage.from("avatars").createSignedUrl(path,300);
+                const src=safe(result.data?.signedUrl);
+                if (src && !result.error) links.set(path,{src,until:Date.now()+240000});
+            }));
+        }
     }
     return new Map(data.map(row=>[String(chat?row.seq:row.story_id), {
         display_name:row.display_name, avatar:links.get(row.avatar_path)?.src || safe(row.avatar)

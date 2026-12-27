@@ -1,4 +1,4 @@
-import { pictures } from "./portraits.js";
+import { pictures } from "./portraits.js?v=willow29";
 import { supabase } from './supabase.js';
 
 // ========================================

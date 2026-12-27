@@ -225,7 +225,7 @@ async function load() {
             band = await audience();
             if (!storyId) showHub();
         }
-        const api = await import("./experience.js?v=willow28");
+        const api = await import("./experience.js?v=willow29");
         if (storyId) {
             const post = await api.getExperienceById(storyId, band);
             if (!post) return announce(t("This story is unavailable."));

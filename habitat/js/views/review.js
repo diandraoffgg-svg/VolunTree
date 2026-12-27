@@ -1,5 +1,5 @@
 import { moderationAnalytics } from "./moderation-analytics.js";
-import { publicationStudio } from "./publication-studio.js";
+import { publicationStudio } from "./publication-studio.js?v=willow29";
 import { reportedExperiences } from "./reported-experiences.js";
 import { publishedExperiences } from "./published-experiences.js";
 import { inbox } from "./inbox.js";

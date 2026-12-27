@@ -32,7 +32,7 @@ import {
 
 import {
     renderReview
-} from "./views/review.js";
+} from "./views/review.js?v=willow29";
 
 import {
     renderInsights
