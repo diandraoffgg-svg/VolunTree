@@ -311,3 +311,12 @@ body #home #contribute-button text {font:700 14px Poppins,sans-serif;letter-spac
 #team-app #phrase-results [role=option]:hover {box-shadow:inset 0 0 0 2px #87976e}
 #team-app input[role=combobox] {scroll-margin-block:100px}
 @media(max-width:600px){#team-app .vt-talk input[role=combobox]{flex:none}}
+
+.story-author .vt-story-photo {
+ display:inline-grid;place-items:center;flex:none;width:32px;height:32px;
+ background:#556f30;color:#fffef9;font-weight:600;border-radius:50%;overflow:hidden
+}
+#team-app .vt-talk .avatar {overflow:hidden}
+#team-app .vt-talk .avatar img,body .story-author .vt-story-photo img,body #reader .story-author .vt-story-photo img {
+ display:block;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:50%;margin:0
+}

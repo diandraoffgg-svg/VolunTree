@@ -1,3 +1,4 @@
+import { pictures,portrait,setPhoto } from "./portraits.js";
 import { categories, phrases } from "./phrase-library.js";
 import { animate } from "./voluntree-motion.js?v=willow21";
 
@@ -119,6 +120,21 @@ export function mountDiscussion(host, team, user, language, shared=true) {
             [cancel,[t("Block","Blokir"),()=>{state.blocked.push(post.author);refresh();},"primary"]])]);
         modal(t("Comment options","Opsi komentar"),"",[...actions,cancel]);
     }
+    // Resolve by message ID, never by display name. Late results cannot touch newer rows.
+    let portraitVersion=0;
+    async function loadFaces() {
+        const version=++portraitVersion;
+        const nodes=[...list.querySelectorAll("[data-message-photo]")];
+        if (!shared || !nodes.length) return;
+        try {
+            const map=await pictures(supabase,"chat",nodes.map(n=>n.dataset.messagePhoto));
+            if (version!==portraitVersion || !root.isConnected) return;
+            for (const n of nodes) {
+                const src=map.get(n.dataset.messagePhoto)?.avatar;
+                if (src) setPhoto(n,src);
+            }
+        } catch { /* Do not delay or interrupt messages if pictures are offline. */ }
+    }
     function render() {
         list.replaceChildren();
         const posts = demo.checked ? [...samples,...state.posts] : state.posts;
@@ -141,9 +157,12 @@ export function mountDiscussion(host, team, user, language, shared=true) {
             body.append(element("strong",name),element("small",(!shared && post.author?t("Sample · ","Contoh · "):"")+post.time),element("p",post.text));
             const more = button("•••",()=>menu(post));
             more.setAttribute("aria-label",t("Comment options for ","Opsi komentar untuk ")+name);
-            row.append(element("span",name[0],"avatar"),body,more);
+            const face=portrait(name,post.avatar,"avatar");
+            if (shared) face.dataset.messagePhoto=post.uid;
+            row.append(face,body,more);
         }
         if (!list.children.length) list.append(element("li",t("No comments yet. What does your team need?","Belum ada komentar. Apa yang dibutuhkan timmu?")));
+        loadFaces();
         manage.hidden = !state.blocked.length;
         manage.textContent = t("Blocked","Diblokir")+" ("+state.blocked.length+")";
     }
@@ -450,7 +469,7 @@ export function mountDiscussion(host, team, user, language, shared=true) {
                 state.posts=data.messages.map(row=>{
                     const phrase=phrases.find(p=>p.id===row.phrase);
                     return {uid:String(row.seq), author:row.mine?null:row.sender||t("Member","Anggota"),
-                        blocked:row.blocked, text:phrase?(id?phrase.idn:phrase.en):row.body,
+                        blocked:row.blocked, avatar:row.avatar_url, text:phrase?(id?phrase.idn:phrase.en):row.body,
                         time:new Date(row.sent).toLocaleTimeString(id?"id-ID":"en-GB",{hour:"2-digit",minute:"2-digit"})};
                 });
                 previous=signature;

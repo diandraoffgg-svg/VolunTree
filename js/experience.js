@@ -1,3 +1,4 @@
+import { pictures } from "./portraits.js";
 import { supabase } from './supabase.js';
 
 // ========================================
@@ -119,6 +120,10 @@ function validateExperience(post) {
 // Optional bylines are fetched separately so an unavailable author cannot hide a story.
 async function withAuthors(posts) {
     if (!posts.length) return posts;
+    try {
+        const byId = await pictures(supabase,"stories",posts.map(post=>post.id));
+        return posts.map(post=>({...post, story_author:byId.get(String(post.id)) || null}));
+    } catch { /* Preserve the older byline API during installation. */ }
     try {
         const { data, error } = await supabase.rpc("voluntree_story_authors", {
             story_ids: posts.map(post => post.id)

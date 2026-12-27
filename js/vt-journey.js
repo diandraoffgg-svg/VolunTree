@@ -45,7 +45,7 @@ const pages = {
 
         container: "team-app",
 
-        module: "./team-pages.js?v=willow24"
+        module: "./team-pages.js?v=willow28"
 
     },
 

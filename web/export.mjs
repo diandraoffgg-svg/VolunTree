@@ -22,5 +22,6 @@ const manifest="../habitat/js/services/connect-manifest.js";
 const paths=JSON.parse(fs.readFileSync(manifest,"utf8").split(" = ")[1].trim().replace(/;$/,""));
 for(const name of ["css/canopy.css","habitat/css/canopy.css"])paths[name]="";
 paths["js/discussion.js"]="";
+paths["js/portraits.js"]="";
 for(const key of Object.keys(paths))paths[key]=createHash("sha256").update(fs.readFileSync("../"+key,"utf8").replaceAll("\r\n","\n")).digest("hex");
 fs.writeFileSync(manifest,"export const files = "+JSON.stringify(paths,null,2)+";\n");

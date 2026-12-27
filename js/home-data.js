@@ -38,7 +38,7 @@ async function loadStories() {
     if (more.disabled) return;
     more.disabled = true;
     try {
-        const { getExperiencePage } = await import("./experience.js");
+        const { getExperiencePage } = await import("./experience.js?v=willow28");
         const page = await getExperiencePage({ offset, size: 6 });
         const stories = page.posts.filter(post => !seen.has(post.id)).map(post => ({
             ...post, author_name: post.story_author?.display_name, avatar_url: post.story_author?.avatar, role: categoryLabel(post.volunteer_categories)
