@@ -37,7 +37,7 @@ export const files = {
   "html/quiz.html": "2496c9424660d593dda0fd1dc4656a01754f39ef4f6f31f3e7b6297c18b2ebf8",
   "html/share-experience.html": "0be6754d1f98215363adcafa6df082ec2275f0643bbc47ea03121d8a477f19e8",
   "html/submission-test.html": "7ce3deeb779f3d618cfa1ab18ea5f7b788fc632211ce94d800ff48da67c805cb",
-  "html/teams.html": "a2f0b4081c8d413b7781c923e01a80af9d1e5e911fd5b8d5145a3286eb110b66",
+  "html/teams.html": "1171abbd83d7baddc839ee3bf47ad6982fec5cc9ac57a6492562803509f7ae6a",
   "html/volunteer-test.html": "6a6bf74017bf73361da373ff6dba542b4d9108d9b690d72145200111bc7764b0",
   "html/volunteers.html": "a654655a7142b3e44b7a104abbae5f8647af302f1f4bb3a28c183f8e6209ad70",
   "js/circles.js": "87b13503451c8a077c76951fb309b109f2d0c10fa2c885e32e21fb1f940a9dd8",
@@ -63,9 +63,9 @@ export const files = {
   "js/services/team.service.js": "22dbb7332a25bb984ed6b4b2b558ad3131ccbd3cc711907ae9e3f786a5c5507f",
   "js/share-experience.js": "d7da9d9c408cbc9198a34f8df456197defc503162d0521d35c64dd90eeae933a",
   "js/shared-experiences.js": "aea12437dad88b21d5c36fecf20ffc3984774174c988b86be92176a466aac778",
-  "js/team-pages.js": "eb08a8efc5dd1abcfa4c5898ee1df1f83762fcb40894b124e6de3c1395d31fc6",
+  "js/team-pages.js": "21e2aa35182a525b759d2db8870ef48932768e1aa490b5e312fc72d60ed9e2b8",
   "js/voluntree-motion.js": "b9fbf98da0542954f916b14718cc8fa0036286dfb25a7cb842672c15db8f3a69",
-  "css/canopy.css": "53db9fbce58850a00d73117ce8cd89f876df10707877c17b50efba6d72aaa562",
+  "css/canopy.css": "9e839d42732d52b5abfeed43c1c910b878f4cd030182473b0d83a73298353dab",
   "habitat/css/canopy.css": "0cd7cfc656a0e1560ad52a9fb0306db2aa123aab23d17269aa4dcfc950163415",
-  "js/discussion.js": "8e241a1cef20e6991c3e959d4d07fbc74fdb2b011766c765d7d7afc8f8bdadce"
+  "js/discussion.js": "ce0ea26934ef9b06e19939d021fbc3f8b82c5937004487d568635431e6865d7e"
 };

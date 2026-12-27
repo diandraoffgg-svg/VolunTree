@@ -297,3 +297,17 @@ body #resources #start-quiz .quiz-bird {width:36px;height:36px}
 html body #home .field-actions a#contribute-button {padding:0;position:relative}
 body #home #contribute-button svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 body #home #contribute-button text {font:700 14px Poppins,sans-serif;letter-spacing:0}
+
+/* Keyboard phrase picker. Keep the field visible as results change. */
+#team-app .vt-talk input[role=combobox] {
+  box-sizing:border-box; flex:1; min-width:0; width:100%; height:48px;
+  padding:10px 12px; border:1px solid #87976e; border-radius:12px;
+  background:#fffef9; color:#23361a; font:inherit; font-size:16px;
+}
+#team-app #phrase-results {position:relative;max-height:190px;overflow:auto;overscroll-behavior:contain;
+  border:1px solid #c9d0bb;border-radius:12px;margin-top:8px;background:#fffef9}
+#team-app #phrase-results [role=option] {padding:11px 14px;cursor:pointer;overflow-wrap:anywhere}
+#team-app #phrase-results [aria-selected=true] {background:#23361a;color:#fffef9}
+#team-app #phrase-results [role=option]:hover {box-shadow:inset 0 0 0 2px #87976e}
+#team-app input[role=combobox] {scroll-margin-block:100px}
+@media(max-width:600px){#team-app .vt-talk input[role=combobox]{flex:none}}

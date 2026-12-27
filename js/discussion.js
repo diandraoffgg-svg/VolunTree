@@ -39,7 +39,8 @@ export function mountDiscussion(host, team, user, language, shared=true) {
               <textarea rows="2" maxlength="500" aria-label="${t("Comment","Komentar")}" placeholder="${t("Write a comment…","Tulis komentar…")}"></textarea>
               <button type="submit" class="primary" disabled>${t("Post","Kirim")}</button>
             </div>
-            <output>0 / 500</output>
+            <div id="phrase-results" role="listbox" aria-label="${t("Matching phrases","Frasa yang cocok")}" hidden data-lenis-prevent></div>
+            <output id="phrase-feedback">0 / 500</output>
           </form>
         </div>
         <p role="status"></p>
@@ -54,7 +55,8 @@ export function mountDiscussion(host, team, user, language, shared=true) {
     </section>`;
     const root = host.firstElementChild;
     const $ = selector => root.querySelector(selector);
-    const dialog = $("dialog"), list = $("ol"), field = $("textarea"), demo = $("[data-demo]");
+    const dialog = $("dialog"), list = $("ol"), demo = $("[data-demo]");
+    let field = $("textarea");
     const opener = $("[data-open]"), manage = $("[data-manage]");
     const status = $('[role="status"]');
     const warn = () => status.textContent = t("Browser storage unavailable. Changes are temporary.","Penyimpanan tidak tersedia. Perubahan hanya sementara.");
@@ -173,10 +175,105 @@ export function mountDiscussion(host, team, user, language, shared=true) {
     const select = $("select"), send = $('[type="submit"]');
     const narrow = matchMedia("(max-width:600px)");
     $("details").open = !narrow.matches;
-    field.oninput = ()=>{
-        send.disabled = !field.value.trim() || (legacy ? busy || !selected : field.readOnly);
-        $("output").textContent = field.value.length+" / 500";
+    const results = $("#phrase-results"), feedback = $("output");
+    const labelFor = p => id ? p.idn : p.en;
+    const normalize = value => value.toLowerCase().replace(/['’]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+    let matches = [], active = -1;
+    function closeResults() {
+        results.hidden = true;
+        results.replaceChildren();
+        active = -1;
+        field.removeAttribute("aria-activedescendant");
+        field.setAttribute("aria-expanded","false");
+    }
+    function highlight(index) {
+        active = (index + matches.length) % matches.length;
+        Array.from(results.children).forEach((node,i)=>node.setAttribute("aria-selected", String(i===active)));
+        const option = results.children[active];
+        field.setAttribute("aria-activedescendant",option.id);
+        if (option.offsetTop < results.scrollTop) results.scrollTop = option.offsetTop;
+        else if (option.offsetTop + option.offsetHeight > results.scrollTop + results.clientHeight)
+            results.scrollTop = option.offsetTop + option.offsetHeight - results.clientHeight;
+    }
+    function choose(phrase) {
+        if (field.readOnly || !phrase) return;
+        selected = phrase.id;
+        field.value = labelFor(phrase);
+        closeResults();
+        send.disabled = false;
+        feedback.textContent = t("Enter to send","Enter untuk mengirim");
+        field.focus({preventScroll:true});
+        field.select();
+    }
+    // Search both translations, but only the chosen phrase ID goes to Quick Chat.
+    function search() {
+        selected = null;
+        send.disabled = true;
+        closeResults();
+        const query = normalize(field.value);
+        matches = query ? phrases.filter(p=>[p.en,p.idn].some(value=>
+            query.split(" ").every(word=>normalize(value).includes(word)))) : [];
+        if (!matches.length) {
+            feedback.textContent = query ? t("No matching phrase. Try another word.","Frasa tidak ditemukan. Coba kata lain.") :
+                t("Search in English or Indonesian","Cari dalam bahasa Inggris atau Indonesia");
+            return;
+        }
+        matches.forEach((phrase,i)=>{
+            const option = element("div",labelFor(phrase));
+            option.id = "vt-phrase-"+phrase.id;
+            option.setAttribute("role","option");
+            option.onmousedown = e=>e.preventDefault();
+            option.onclick = ()=>choose(phrase);
+            results.append(option);
+        });
+        results.hidden=false;
+        field.setAttribute("aria-expanded","true");
+        highlight(0);
+        feedback.textContent=t("Use ↑ ↓ to browse, Enter to select","Gunakan ↑ ↓ lalu Enter untuk memilih");
+    }
+    function keyboard(event) {
+        if (event.isComposing || event.keyCode===229 || field.readOnly) return;
+        if (legacy && !results.hidden) {
+            if (event.key==="Escape") {event.preventDefault();closeResults();feedback.textContent="";return;}
+            if (event.key==="ArrowDown" || event.key==="ArrowUp") {
+                event.preventDefault();
+                highlight(active+(event.key==="ArrowDown"?1:-1));
+                return;
+            }
+        }
+        if (event.key!=="Enter" || event.shiftKey || event.ctrlKey || event.altKey || event.metaKey) return;
+        event.preventDefault();
+        if (event.repeat) return;
+        if (legacy && !results.hidden) choose(matches[active]);
+        else if (!send.disabled) $("form").requestSubmit(send);
+    }
+    field.onkeydown=keyboard;
+    field.oninput=()=>{
+        send.disabled = !field.value.trim() || field.readOnly;
+        feedback.textContent = field.value.length+" / 500";
     };
+    function installPicker() {
+        $("header p").textContent=t("Quick Chat · Search for a phrase, then select it to send.","Obrolan Cepat · Cari dan pilih frasa untuk dikirim.");
+        const input=document.createElement("input");
+        input.type="text";
+        input.autocomplete="off";
+        input.maxLength=120;
+        input.placeholder=t("Search phrases…","Cari frasa…");
+        input.setAttribute("role","combobox");
+        input.setAttribute("aria-label",t("Search Global Phrases","Cari Ungkapan Global"));
+        input.setAttribute("aria-controls",results.id);
+        input.setAttribute("aria-autocomplete","list");
+        input.setAttribute("aria-describedby",feedback.id);
+        field.replaceWith(input);
+        field=input;
+        field.onkeydown=keyboard;
+        field.oninput=()=>{
+            if (field.readOnly) {send.disabled=true;return;}
+            search();
+        };
+        field.oninput();
+        $("details").open=!narrow.matches;
+    }
     for (const [value,label] of Object.entries(categories)) select.add(new Option(label[id?"id":"en"],value));
     select.value = "teamwork";
     select.onchange = ()=>{
@@ -185,11 +282,7 @@ export function mountDiscussion(host, team, user, language, shared=true) {
             const text = id ? phrase.idn : phrase.en;
             const chip = button(text,()=>{
                 if (legacy) {
-                    if (busy || pendingSend) return;
-                    selected=phrase.id;
-                    field.value=text;
-                    field.oninput();
-                    send.focus();
+                    if (!field.readOnly) choose(phrase);
                     return;
                 }
                 if (field.readOnly) return;
@@ -209,7 +302,7 @@ export function mountDiscussion(host, team, user, language, shared=true) {
     $("form").onsubmit = event=>{
         event.preventDefault();
         const text = field.value.trim();
-        if ((legacy ? !selected || busy : field.readOnly) || !agreed || !text || text.length>500) return;
+        if (field.readOnly || (legacy && !selected) || !agreed || !text || text.length>500) return;
         status.textContent="";
         if (shared) return sync("send");
         const time = new Date().toLocaleTimeString(id?"id-ID":"en-GB",{hour:"2-digit",minute:"2-digit"});
@@ -272,11 +365,8 @@ export function mountDiscussion(host, team, user, language, shared=true) {
         const messages=await call("vt_quickchat",{p_team,p_phrase:action==="send"?selected:null},signal);
         if (!Array.isArray(messages)) throw Error("Invalid response");
         if (stopped) return;
-        $("header p").textContent=t("Quick Chat only · Choose a phrase, then press Post. Free typing requires vt_team_chat.",
-            "Hanya Obrolan Cepat · Pilih frasa lalu tekan Kirim. Pesan bebas memerlukan vt_team_chat.");
-        $("details").open=true;
-        field.readOnly=true;
-        field.placeholder=t("Select a phrase above","Pilih frasa di atas");
+        // Install once. Polling must never reset an active search or selection.
+        if (!field.hasAttribute("aria-controls")) installPicker();
         const flag=prefix+":quick-approved";
         let accepted=agreed || action==="accept";
         try {
@@ -371,7 +461,7 @@ export function mountDiscussion(host, team, user, language, shared=true) {
             }
             if (sending) {
                 selected=null;field.value="";
-                if (!legacy) field.focus({preventScroll:true});
+                field.focus({preventScroll:true});
             }
             if (action!=="read" || status.dataset.retry) {
                 status.textContent=action==="report"?t("Reported to Habitat.","Dilaporkan ke Habitat."):"";
@@ -399,7 +489,11 @@ export function mountDiscussion(host, team, user, language, shared=true) {
                 field.readOnly=false;
                 field.oninput();
             }
-            if (sending || legacy) {field.readOnly=legacy;field.oninput();}
+            if (sending) {
+                field.readOnly=false;
+                if (legacy && selected) send.disabled=false;
+                else field.oninput();
+            }
             if (!stopped && agreed) {
                 if (queued) {queued=false;queueMicrotask(invalidate);}
                 else timer=setTimeout(invalidate,bridge?.subscribe?30000:4000);
