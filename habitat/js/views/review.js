@@ -1358,6 +1358,35 @@ export async function renderReview(container) {
                 inspectCover();
             }
 
+            if (state.type === "volunteers" && selected.image_url) {
+                // Avoid contacting an external image provider until the reviewer opts in.
+                const load = document.createElement("button");
+                load.type = "button";
+                load.className = "btn";
+                load.textContent = "Preview external cover";
+                caption.textContent = "External image. Check the source before loading.";
+                load.onclick = async () => {
+                    load.disabled = true;
+                    try {
+                        const url = new URL(selected.image_url);
+                        if (url.protocol !== "https:" || url.username || url.password) throw Error();
+                        const img = new Image();
+                        img.alt = "Submitted opportunity cover";
+                        img.referrerPolicy = "no-referrer";
+                        img.style.cssText = "max-width:100%;max-height:320px;object-fit:contain";
+                        img.src = url.href;
+                        await img.decode();
+                        load.replaceWith(img);
+                        caption.textContent = url.hostname;
+                    } catch {
+                        caption.textContent = "Cover unavailable. Verify the image link before approving.";
+                        load.disabled = false;
+                    }
+                };
+                cover.append(load);
+                preview.append(cover);
+            }
+
             /* EXPERIENCE IMAGE INTEGRATION */
 
             if (state.type === "experiences") {

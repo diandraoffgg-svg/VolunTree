@@ -44,7 +44,13 @@ export function Banner(){
    <p className="field-sub" data-en="Find a local project, join a team, or share a cause that needs a hand." data-id="Temukan kegiatan lokal, bergabung dengan tim, atau bagikan kegiatan yang butuh bantuan.">Find a local project, join a team, or share a cause that needs a hand.</p>
    <div className="field-actions flex flex-wrap items-center gap-4 md:gap-7">
     <a className="field-find inline-flex items-center gap-3" href="./volunteers.html"><span data-en="Find opportunities" data-id="Cari kegiatan">Find opportunities</span></a>
-    <a href="./contribute.html" id="contribute-button" className="field-leaf"><span data-en="Contribute now" data-id="Berkontribusi">Contribute now</span></a>
+    <a href="./contribute.html" id="contribute-button" className="field-leaf">{/* A single translated text node follows the leaf's central vein. */}
+      <svg viewBox="0 0 150 70" width="150" height="70" focusable="false">
+        <defs><path id="leaf-label" d="M9 57 Q73 30 141 23"/></defs>
+        <text fill="currentColor" textAnchor="middle">
+          <textPath href="#leaf-label" startOffset="50%" data-en="Contribute now" data-id="Berkontribusi">Contribute now</textPath>
+        </text>
+      </svg></a>
    </div>
   </div>
   {/* Keep the foreground separate from the slower moving tree canopy. */}
