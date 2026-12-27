@@ -31,7 +31,7 @@ export function InterestQuiz(){
         </header>
         <footer className="quiz-actions">
           <a href="./quiz.html" className="quiz-start-button inline-flex items-center gap-4 rounded-full" id="start-quiz">
-            <img className="quiz-bird block shrink-0" alt="" width="36" height="36" src="../assets/icons/quiz-swallow.svg"/>
+            <img className="quiz-bird block shrink-0" alt="" width="36" height="36" src="../assets/icons/quiz-leafbird.svg"/>
             <span data-en="Take the interest quiz" data-id="Ikuti kuis minat">Take the interest quiz</span>
           </a>
         </footer>
