@@ -289,3 +289,6 @@ body #resources #start-quiz .quiz-bird {width:36px;height:36px}
 /* The question number stays intact when the quiz updates its label. */
 #interest-form .quiz-guide {flex:none; margin-inline-end:clamp(-12px, 24px - 4vw, 0px)}
 #interest-form .question-progress progress {min-width:0;flex:1}
+
+/* Preserve the exact logo proportions in the quiz question row. */
+#interest-form img.quiz-guide {object-fit:contain}
