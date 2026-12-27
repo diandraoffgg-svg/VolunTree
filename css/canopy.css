@@ -43,7 +43,8 @@ body #home .field-actions{gap:24px}
 body #home .field-actions a{font-size:.94rem;font-weight:500}
 body #home .field-find{background:var(--paper);color:var(--pine)}
 body #home .field-leaf{background:#d4dfa6;color:var(--pine);min-height:70px;width:142px}
-.hero-branch{position:absolute;z-index:1;bottom:-16%;right:-4%;width:min(46%,790px);scale:-1 1;pointer-events:none;filter:brightness(.66)}
+.hero-branch{position:absolute;z-index:1;bottom:-16%;right:-4%;width:min(46%,790px);scale:-1 1;pointer-events:none}
+.hero-branch > img{filter:brightness(.66)}
 body #home .pathways{position:relative;z-index:3;width:min(88%,1270px);margin:-42px auto 0;background:var(--surface);color:var(--text);box-shadow:0 10px 35px #14210b11;min-height:84px;align-items:center}
 .pathways div{position:relative;padding:10px 0;border-right:1px solid var(--border)}
 .pathways div:last-child{border:0}
@@ -103,7 +104,7 @@ body :is(button,a,summary):focus-visible{outline:3px solid currentColor;outline-
  body #home .field-actions a{font-size:.8rem}
  body #home .field-actions .field-find{padding:15px 13px}
  body #home .field-actions .field-leaf{min-height:60px;width:116px}
- .hero-branch{bottom:-3%;right:-11%;width:54%}
+ .hero-branch{bottom:1%;right:-11%;width:54%}
  body main .woodland .introduction{width:82%}
  body main .woodland .branch{width:33vw}
  body[data-screen=index] main #about{grid-template-columns:1fr}
@@ -249,3 +250,38 @@ html:lang(id) body #home #contribute-button span {
   html:lang(id) body #home #contribute-button span {font-size:.82rem}
 }
 body #resources #start-quiz .quiz-bird {width:36px;height:36px}
+
+/* All offsets are relative to the moss photograph. Parallax still moves the parent. */
+.sparrow, .orchid-twig {
+  background: url("../assets/images/hero/tree-sparrow.webp") no-repeat 0 0 / 200% 200%;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.sparrow.perched {
+  width: 25.4%;
+  left: 32.4%;
+  top: 18.7%;
+  transform-origin: 58% 81%;
+}
+.orchid-twig {
+  width: 16%;
+  left: 66%;
+  top: 37%;
+  background-position: 100% 100%;
+  transform-origin: 15% 89%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sparrow.perched {
+    animation: sparrow-poses 10s steps(1,end) infinite, sparrow-breath 3.2s ease-in-out infinite;
+  }
+  .branch-right .sparrow {animation-delay:-3.1s,-1s}
+  .orchid-twig {animation: orchid-sway 6s ease-in-out infinite alternate}
+  /* Change the entire painted pose at once to avoid sliding through neighboring cells. */
+  @keyframes sparrow-poses {
+    0%, 18.3%, 54%, 76.2%, 100% { background-position:0 0 }
+    17%, 75% { background-position:100% 0 }
+    44% { background-position:0 100% }
+  }
+  @keyframes sparrow-breath {50% {transform:scaleY(1.012)}}
+  @keyframes orchid-sway {to {transform:rotate(2deg)}}
+}
