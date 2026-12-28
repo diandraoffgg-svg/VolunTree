@@ -13,7 +13,8 @@ const PROFILE_COLUMNS = [
     "display_name",
     "avatar_url",
     "role",
-    "created_at"
+    "created_at",
+    "updated_at"
 ].join(",");
 
 export async function getMyProfile() {

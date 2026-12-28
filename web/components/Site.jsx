@@ -3,7 +3,7 @@ import { Branch } from "./Branch";
 
 const links=[
  ["volunteers","Search","Cari"],["community","Community","Komunitas"],["missions","Missions","Misi"],
- ["teams","Teams","Tim"],["leaderboard","Leaderboard","Peringkat"],["global-phrases","Global Phrases","Ungkapan Global"],
+ ["teams","Teams","Tim"],["global-phrases","Global Phrases","Ungkapan Global"],
  ["passport","Passport","Paspor"],["bookmarks","Bookmarks","Tersimpan"],["quiz","Quiz","Kuis"],
  ["contribute","Contribute","Kontribusi"],["share-experience","Share a story","Bagikan cerita"],
  ["index#about","About","Tentang"],["index#resources","Resources","Sumber daya"],["contact","Contact","Kontak"]
@@ -76,7 +76,7 @@ export function Needs(){
 // A short, keyboard-accessible route to the most used tools.
 export function Pathways(){
  return <nav className="pathways grid grid-cols-2 md:grid-cols-4" aria-label="Volunteer tools">
-  {[[2,"M3 12h18M12 3v18M4 4l16 16M4 20 20 4"],[3,"M2 21v-2a6 6 0 0 1 12 0v2M20 21v-2a6 6 0 0 0-4-6M12 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M16 3a4 4 0 0 1 0 8"],[5,"M3 4h18v13H9l-6 4ZM7 9h10M7 13h6"],[6,"M5 2h14v20H5zM8 17h8M16 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0"]].map(([i,path])=>
+  {[[2,"M3 12h18M12 3v18M4 4l16 16M4 20 20 4"],[3,"M2 21v-2a6 6 0 0 1 12 0v2M20 21v-2a6 6 0 0 0-4-6M12 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M16 3a4 4 0 0 1 0 8"],[4,"M3 4h18v13H9l-6 4ZM7 9h10M7 13h6"],[5,"M5 2h14v20H5zM8 17h8M16 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0"]].map(([i,path])=>
    <div key={i} className="flex items-center justify-center gap-3">
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round"><path d={path}/></svg>
     <NavLink item={links[i]}/>

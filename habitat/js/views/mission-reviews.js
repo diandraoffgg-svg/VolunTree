@@ -1,4 +1,12 @@
 import {
+    createMissionReviewDecision
+} from "./mission-review-decision.js";
+
+import {
+    createMissionEvidenceInspector
+} from "./mission-evidence.js";
+
+import {
     explorerRead,
     clearExplorerCache
 } from "../services/explorer.js";
@@ -327,7 +335,17 @@ export async function createMissionReviewPanel(ui) {
 
                 );
 
-                details.append(disclosure);
+                disclosure.append(
+
+                    createMissionEvidenceInspector(
+                        item,
+                        ui
+                    )
+
+                );
+
+                disclosure.append(createMissionReviewDecision(item));
+        details.append(disclosure);
 
             }
 

@@ -14,6 +14,11 @@ import {
     createMissionReviewPanel
 } from "./mission-reviews.js";
 
+// VT_NATIVE_TEAM_VERIFICATION_V1
+import {
+    createTeamVerificationPanel
+} from "./team-verification-panel.js";
+
 const tabs = [
     ["overview", "Overview"],
     ["missions", "Missions"],
@@ -491,6 +496,16 @@ export async function renderExplorer() {
         }
 
             if (!current()) return;
+
+            if (tab === "teams") {
+
+                output.push(
+                    createTeamVerificationPanel(
+                        ui,
+                        current
+                    )
+                );
+            }
 
             content.replaceChildren(...output);
             content.dataset.status = "ready";

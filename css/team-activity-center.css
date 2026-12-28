@@ -1,0 +1,478 @@
+/*
+ * VolunTree Master C2
+ * VT_TEAM_ACTIVITY_VISUAL_V1
+ *
+ * Scoped presentation layer.
+ * No RPC, permission or business logic changes.
+ */
+
+#vt-team-activity-center {
+    --vt-tac-line: rgba(120, 145, 125, 0.25);
+    --vt-tac-soft: rgba(120, 145, 125, 0.08);
+    --vt-tac-accent: #52775a;
+
+    box-sizing: border-box;
+    width: calc(100% - 32px);
+    min-width: 0;
+    border: 1px solid var(--vt-tac-line);
+    border-radius: 22px;
+    font-family: inherit;
+    color: inherit;
+    overflow-wrap: anywhere;
+}
+
+#vt-team-activity-center *,
+#vt-team-activity-center *::before,
+#vt-team-activity-center *::after {
+    box-sizing: border-box;
+}
+
+/* Section heading */
+
+#vt-team-activity-center > h2 {
+    margin: 0 0 18px;
+    font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+}
+
+/* Content layout */
+
+#vt-team-activity-center > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    min-width: 0;
+    margin-top: 12px;
+}
+
+/* Individual cards */
+
+#vt-team-activity-center article {
+    min-width: 0;
+    margin: 0;
+    padding: 20px;
+    border: 1px solid var(--vt-tac-line);
+    border-radius: 16px;
+}
+
+#vt-team-activity-center h3 {
+    margin: 0 0 10px;
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    font-weight: 650;
+    line-height: 1.4;
+}
+
+#vt-team-activity-center p {
+    margin: 0 0 10px;
+    font-size: 0.94rem;
+    line-height: 1.7;
+}
+
+#vt-team-activity-center article p:last-child {
+    margin-bottom: 0;
+}
+
+/* Loading and feedback */
+
+#vt-team-activity-center > p[role="status"] {
+    margin: 12px 0 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--vt-tac-soft);
+}
+
+#vt-team-activity-center > p[role="status"]:empty {
+    display: none;
+}
+
+/* Buttons */
+
+#vt-team-activity-center button {
+    min-height: 44px;
+    max-width: 100%;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: normal;
+    transition:
+        opacity 160ms ease,
+        box-shadow 160ms ease;
+}
+
+#vt-team-activity-center article button {
+    margin: 8px 8px 0 0;
+}
+
+#vt-team-activity-center button:not(:disabled) {
+    cursor: pointer;
+}
+
+#vt-team-activity-center button:disabled {
+    cursor: not-allowed;
+    opacity: 0.62;
+    box-shadow: none;
+}
+
+/* Selection field */
+
+#vt-team-activity-center select {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 46px;
+    border: 1px solid var(--vt-tac-line);
+    border-radius: 10px;
+    font: inherit;
+    color: inherit;
+    background-color: var(--vt-tac-soft);
+}
+
+#vt-team-activity-center select option {
+    color: CanvasText;
+    background-color: Canvas;
+}
+
+/* Participation progress */
+
+#vt-team-activity-center progress {
+    display: block;
+    height: 10px;
+    max-width: 100%;
+    margin: 10px 0 14px;
+    border: 0;
+    border-radius: 999px;
+    overflow: hidden;
+    accent-color: var(--vt-tac-accent);
+    background: var(--vt-tac-soft);
+}
+
+#vt-team-activity-center progress::-webkit-progress-bar {
+    background: var(--vt-tac-soft);
+    border-radius: 999px;
+}
+
+#vt-team-activity-center progress::-webkit-progress-value {
+    background: var(--vt-tac-accent);
+    border-radius: 999px;
+}
+
+#vt-team-activity-center progress::-moz-progress-bar {
+    background: var(--vt-tac-accent);
+    border-radius: 999px;
+}
+
+/* Keyboard accessibility */
+
+#vt-team-activity-center button:focus-visible,
+#vt-team-activity-center select:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 640px) {
+
+    #vt-team-activity-center {
+        width: calc(100% - 24px);
+        padding: 16px !important;
+        margin: 16px auto !important;
+        border-radius: 16px;
+    }
+
+    #vt-team-activity-center article {
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    #vt-team-activity-center > div {
+        gap: 12px;
+    }
+
+    #vt-team-activity-center button {
+        width: 100%;
+        margin-right: 0;
+    }
+}
+
+/* Reduced motion preference */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #vt-team-activity-center button {
+        transition: none;
+    }
+}
+
+/*
+ * VT_PASSPORT_ACHIEVEMENT_V1
+ * Master C3 - Passport achievement presentation
+ */
+
+#vt-team-activity-center .vt-passport-achievement {
+    --vt-pa-accent: #52775a;
+    --vt-pa-soft: rgba(120, 145, 125, 0.10);
+    --vt-pa-line: rgba(120, 145, 125, 0.25);
+
+    padding: clamp(16px, 4vw, 28px);
+    min-width: 0;
+}
+
+#vt-team-activity-center
+.vt-passport-achievement-presentation {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 24px 16px;
+    margin: 16px 0;
+    text-align: center;
+    border: 1px solid var(--vt-pa-line);
+    border-radius: 16px;
+    background: var(--vt-pa-soft);
+}
+
+#vt-team-activity-center
+.vt-passport-achievement-visual {
+    display: grid;
+    place-items: center;
+    width: 124px;
+    height: 124px;
+    max-width: 100%;
+    border-radius: 50%;
+    border: 1px dashed var(--vt-pa-line);
+    background: var(--vt-pa-soft);
+}
+
+#vt-team-activity-center
+.vt-passport-achievement-emblem {
+    display: grid;
+    place-items: center;
+    width: 90px;
+    height: 100px;
+    clip-path: polygon(
+        50% 0,
+        95% 18%,
+        90% 72%,
+        50% 100%,
+        10% 72%,
+        5% 18%
+    );
+    background: #68796b;
+    color: #ffffff;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+#vt-team-activity-center
+[data-achievement-state="earned"]
+.vt-passport-achievement-emblem {
+    background: #426e4e;
+}
+
+#vt-team-activity-center
+.vt-passport-achievement-title {
+    margin: 6px 0 0;
+    font-size: clamp(1.2rem, 3vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.4;
+    color: inherit;
+}
+
+#vt-team-activity-center
+.vt-passport-achievement-category {
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+#vt-team-activity-center
+.vt-passport-achievement-status {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 5px 12px;
+    border: 1px solid var(--vt-pa-line);
+    border-radius: 999px;
+    background: var(--vt-pa-soft);
+    color: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+}
+
+#vt-team-activity-center
+[data-achievement-state="earned"]
+.vt-passport-achievement-status {
+    background: #426e4e;
+    color: #ffffff;
+}
+
+#vt-team-activity-center
+.vt-passport-achievement-description {
+    max-width: 420px;
+    margin: 4px auto 0;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+#vt-team-activity-center
+.vt-passport-achievement-note {
+    margin: 18px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--vt-pa-line);
+    font-size: 0.82rem;
+    line-height: 1.6;
+}
+
+@media (max-width: 640px) {
+
+    #vt-team-activity-center
+    .vt-passport-achievement-presentation {
+        padding: 20px 12px;
+    }
+
+    #vt-team-activity-center
+    .vt-passport-achievement-visual {
+        width: 108px;
+        height: 108px;
+    }
+
+    #vt-team-activity-center
+    .vt-passport-achievement-emblem {
+        width: 76px;
+        height: 86px;
+    }
+}
+
+/*
+ * VT_LEAD_TOGETHER_EXPERIENCE_V1
+ * Master C4 - Lead Together mission experience
+ */
+
+#vt-team-activity-center .vt-lead-mission {
+    --vt-lm-accent: #52775a;
+    --vt-lm-soft: rgba(120, 145, 125, 0.10);
+    --vt-lm-line: rgba(120, 145, 125, 0.26);
+
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+    padding: clamp(16px, 4vw, 28px);
+}
+
+#vt-team-activity-center .vt-lead-mission-eyebrow {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+#vt-team-activity-center .vt-lead-mission-title {
+    margin: 0;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+#vt-team-activity-center .vt-lead-mission-status {
+    display: inline-flex;
+    justify-self: start;
+    align-items: center;
+    min-height: 30px;
+    padding: 6px 12px;
+    border: 1px solid var(--vt-lm-line);
+    border-radius: 999px;
+    background: var(--vt-lm-soft);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: inherit;
+}
+
+#vt-team-activity-center
+[data-mission-state="completed"]
+.vt-lead-mission-status {
+    background: #426e4e;
+    color: #ffffff;
+}
+
+#vt-team-activity-center .vt-lead-mission-message {
+    margin: 0;
+    line-height: 1.7;
+}
+
+#vt-team-activity-center .vt-lead-mission-requirements,
+#vt-team-activity-center .vt-lead-mission-reward,
+#vt-team-activity-center .vt-lead-mission-safety {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--vt-lm-line);
+    border-radius: 14px;
+}
+
+#vt-team-activity-center .vt-lead-mission h4 {
+    margin: 0 0 10px;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    font-weight: 700;
+    color: inherit;
+}
+
+#vt-team-activity-center
+.vt-lead-mission-requirements ol {
+    display: grid;
+    gap: 16px;
+    margin: 18px 0 0;
+    padding-inline-start: 24px;
+}
+
+#vt-team-activity-center
+.vt-lead-mission-requirements li {
+    padding-inline-start: 6px;
+}
+
+#vt-team-activity-center
+.vt-lead-mission-requirements li::marker {
+    font-weight: 700;
+}
+
+#vt-team-activity-center
+.vt-lead-mission-requirements li p {
+    margin: 4px 0 0;
+    font-size: 0.88rem;
+}
+
+#vt-team-activity-center .vt-lead-mission-reward {
+    background: var(--vt-lm-soft);
+}
+
+#vt-team-activity-center .vt-lead-mission-reward strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1.15rem;
+}
+
+#vt-team-activity-center .vt-lead-mission-safety {
+    border-inline-start: 4px solid var(--vt-lm-accent);
+    background: var(--vt-lm-soft);
+}
+
+@media (max-width: 640px) {
+
+    #vt-team-activity-center .vt-lead-mission {
+        gap: 12px;
+    }
+
+    #vt-team-activity-center .vt-lead-mission-requirements,
+    #vt-team-activity-center .vt-lead-mission-reward,
+    #vt-team-activity-center .vt-lead-mission-safety {
+        padding: 14px;
+    }
+}

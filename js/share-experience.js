@@ -365,28 +365,15 @@ async function openEditor(account) {
             await showAccessRequest(account, version);
             return;
         }
-        classic = true;
-        document.getElementById('circle-editor').textContent = say('Share a moderated story without personal contact details or invitations.', 'Bagikan cerita yang dimoderasi tanpa kontak pribadi atau undangan.');
-        const categories = await readCategories();
-        if (version !== revision) return;
-        if (!categories.length) throw new Error(t("No categories available"));
-        const options = categories.map(category => {
-            const item = document.createElement("li");
-            const label = document.createElement("label");
-            label.className = "choice";
-            const radio = document.createElement("input");
-            radio.type = "radio";
-            radio.name = "category_id";
-            radio.value = category.id;
-            radio.required = true;
-            label.append(radio, document.createTextNode(categoryLabel(category)));
-            item.append(label);
-            return item;
-        });
-        document.getElementById("tag-options").replaceChildren(...options);
-        announce("");
-        fields.disabled = false;
-        form.hidden = false;
+        // VT_MASTER_E5C_PRIVATE_STORY_V1
+        classic = false;
+        fields.disabled = true;
+        form.hidden = true;
+
+        announce(say(
+            "Verified community membership. Use the private story editor to send a story for moderator review. Community discussions remain unavailable.",
+            "Keanggotaan komunitas terverifikasi. Gunakan editor naskah privat untuk mengirim cerita kepada moderator. Diskusi komunitas masih belum tersedia."
+        ));
     } catch {
         if (version !== revision) return;
         announce(t("Volunteer categories could not be loaded."));
@@ -394,62 +381,22 @@ async function openEditor(account) {
     }
 }
 
-async function uploadPhoto(account, file) {
-    if (!file) return null;
-    const store = client.storage.from(bucket);
-    if (!upload) {
-        const path = account + "/" + crypto.randomUUID() + "." + formats.get(file.type);
-        upload = { path, url: null };
-    }
-    const selected = upload;
-    if (!selected.url) {
-        const { error } = await store.upload(selected.path, file, { contentType: file.type, upsert: false });
-        // A retry after an interrupted response can find the same immutable object.
-        if (error && !["Duplicate","ResourceAlreadyExists","KeyAlreadyExists"].includes(error.error || error.code)) throw error;
-        selected.url = store.getPublicUrl(selected.path).data.publicUrl;
-    }
-    return selected.url;
-}
+/* VT_MASTER_E5C_PRIVATE_STORY_V1
+   Legacy submission is intentionally disabled.
+   Keep community access management available.
+*/
 
-form.addEventListener("submit", async event => {
+form.addEventListener("submit", event => {
     event.preventDefault();
-    if (!owner || submitted || fields.disabled) return;
-    const data = new FormData(form);
-    const values = Object.fromEntries(data);
-    const account = owner;
-    const version = revision;
-    if (!values.title.trim() || !values.content.trim()) {
-        announce(t("Enter a title and a paragraph before submitting."));
-        return;
-    }
     fields.disabled = true;
-    announce(t("Submitting for review…"));
-    try {
-        const api = await import("./experience.js");
-        if (!['adult','youth'].includes(await audience())) throw new Error('Verification required');
-        if (revision !== version) return;
-        const image = await uploadPhoto(account, photo.files[0]);
-        if (revision !== version) return;
-        await api.submitExperience({
-            title: values.title, content: values.content, category_id: values.category_id,
-            post_type: values.post_type, image_url: image
-        }, requestId, account);
-        if (revision !== version) return;
-        submitted = true;
-        status.classList.add("received");
-        form.reset();
-        updatePreview();
-        form.hidden = true;
-        announce(t("Submitted for review. Your story will appear in the community after approval."));
-        offer(t("Back to community"), () => { location.href = "./community.html"; });
-        action.focus();
-    } catch (error) {
-        if (revision === version) announce(error.message === 'invalid_invite' ? inviteError : t("We couldn’t confirm submission. Your entries are still here. Please try again."));
-    } finally {
-        if (revision === version) fields.disabled = false;
-    }
-});
+    form.hidden = true;
+    form.reset();
 
+    announce(say(
+        "Use the private story editor.",
+        "Gunakan editor naskah privat."
+    ));
+});
 if (!client) {
     announce(t("Connect VolunTree’s Supabase client to submit a story."));
 } else {

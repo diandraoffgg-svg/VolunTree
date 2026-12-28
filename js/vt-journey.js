@@ -49,16 +49,6 @@ const pages = {
 
     },
 
-    "leaderboard.html": {
-
-        name: "leaderboard",
-
-        container: "team-app",
-
-        module: "./team-pages.js"
-
-    },
-
     "global-phrases.html": {
 
         name: "global-phrases",

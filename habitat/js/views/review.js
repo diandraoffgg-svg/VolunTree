@@ -1,3 +1,4 @@
+import { aiModerationStatus } from "./ai-moderation-status.js";
 import { moderationAnalytics } from "./moderation-analytics.js";
 import { publicationStudio } from "./publication-studio.js";
 import { reportedExperiences } from "./reported-experiences.js";
@@ -415,6 +416,7 @@ export async function renderReview(container) {
         reportedExperiences(),
         publicationStudio(),
         moderationAnalytics(),
+        aiModerationStatus(),
         content
     );
 

@@ -1,3 +1,5 @@
+import { createMissionAssessment } from "./mission-assessment.js";
+
 const COPY = {
 
     en: {
@@ -282,6 +284,17 @@ export function createMissionGuide(
         )
 
     );
+
+
+    // Stage 55F1: assessment preview only.
+    const assessment = createMissionAssessment(
+        mission,
+        lang
+    );
+
+    if (assessment) {
+        root.append(assessment);
+    }
 
     return root;
 

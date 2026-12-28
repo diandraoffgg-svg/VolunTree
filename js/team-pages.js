@@ -11,8 +11,7 @@ import {
     createTeam,
     joinTeam,
     leaveTeam,
-    getMyTeam,
-    getTeamLeaderboard
+    getMyTeam
 
 } from "./services/team.service.js";
 
@@ -32,9 +31,7 @@ const page = location.pathname
     .split("/")
     .pop();
 
-const PAGE_SIZE = 20;
 
-let offset = 0;
 
 let currentUser = null;
 
@@ -103,15 +100,7 @@ function teamName(team) {
 
 }
 
-function teamPoints(team) {
 
-    return team?.total_points
-
-        ?? team?.points
-
-        ?? null;
-
-}
 
 function teamId(team) {
 
@@ -719,8 +708,8 @@ function renderNoTeam() {
                     <p class="vt-muted">
 
                         ${t(
-                            "Complete a team mission and earn the Team Changemaker stamp.",
-                            "Selesaikan misi tim dan dapatkan stempel Team Changemaker."
+                            "Explore a collaborative team mission.",
+                            "Jelajahi misi kolaboratif bersama tim."
                         )}
 
                     </p>
@@ -729,16 +718,7 @@ function renderNoTeam() {
 
             </div>
 
-            <a href="./leaderboard.html"
-
-               class="vt-button secondary">
-
-                ${t(
-                    "View leaderboard",
-                    "Lihat peringkat"
-                )}
-
-            </a>
+            
 
         </section>
 
@@ -1000,17 +980,7 @@ function renderMyTeam(team) {
 
             </article>
 
-            <article class="vt-card">
-
-                <span class="vt-stat-value">
-
-                    ${formatNumber(teamPoints(team))}
-
-                </span>
-
-                ${t("Team points", "Poin tim")}
-
-            </article>
+            
 
             <article class="vt-card">
 
@@ -1133,7 +1103,7 @@ function renderMyTeam(team) {
 
                         <span class="vt-tag">
 
-                            +75 XP
+                            ${t("Team activity", "Aktivitas tim")}
 
                         </span>
 
@@ -1191,29 +1161,7 @@ function renderMyTeam(team) {
 
                 </article>
 
-                <article class="vt-card">
-
-                    <h2>
-
-                        ${t(
-                            "Team leaderboard",
-                            "Peringkat tim"
-                        )}
-
-                    </h2>
-
-                    <a href="./leaderboard.html"
-
-                       class="vt-button secondary vt-full">
-
-                        ${t(
-                            "View leaderboard",
-                            "Lihat peringkat"
-                        )}
-
-                    </a>
-
-                </article>
+                
 
                 <article class="vt-card">
 
@@ -1403,478 +1351,38 @@ async function renderTeams() {
     if (team) {
 
         renderMyTeam(team);
-        const key = teamId(team);
-        if (key != null) {
-            const host = document.createElement("div");
-            app.append(host);
-            import("./discussion.js?v=willow24").then(({mountDiscussion}) => {
-                if (host.isConnected) mountDiscussion(host, key, currentUser.id, language);
-            }).catch(() => { host.textContent = t("Discussion unavailable.", "Diskusi tidak tersedia."); });
-        }
+        const host = document.createElement("section");
+        host.className = "vt-card vt-section";
+
+        const heading = document.createElement("h2");
+        heading.textContent = t(
+            "Team discussion",
+            "Diskusi tim"
+        );
+
+        const note = document.createElement("p");
+        note.className = "vt-muted";
+        note.textContent = t(
+            "Shared discussion is temporarily unavailable.",
+            "Diskusi bersama sementara tidak tersedia."
+        );
+
+        const phrases = document.createElement("a");
+        phrases.className = "vt-button secondary";
+        phrases.href = "./global-phrases.html";
+        phrases.textContent = t(
+            "Explore Global Phrases",
+            "Jelajahi Ungkapan Global"
+        );
+
+        host.append(heading, note, phrases);
+        app.append(host);
 
     } else {
 
         renderNoTeam();
 
     }
-
-}
-
-/* ==========================================
-   LEADERBOARD PODIUM
-   ========================================== */
-
-function podiumItem(team, rank) {
-
-    const positions = {
-
-        1: "podium-first",
-
-        2: "podium-second",
-
-        3: "podium-third"
-
-    };
-
-    const medals = {
-
-        1: "01",
-
-        2: "02",
-
-        3: "03"
-
-    };
-
-    if (!team) {
-
-        return `<div aria-hidden="true"></div>`;
-
-    }
-
-    return `
-
-        <article class="podium-team">
-
-            <div class="podium-medal">
-
-                ${medals[rank]}
-
-            </div>
-
-            <h3>
-
-                ${escapeHTML(teamName(team))}
-
-            </h3>
-
-            <p class="podium-points">
-
-                ${formatNumber(teamPoints(team))} XP
-
-            </p>
-
-            <div class="podium-block ${positions[rank]}">
-
-                ${rank}
-
-            </div>
-
-        </article>
-
-    `;
-
-}
-
-function renderPodium(teams) {
-
-    if (!teams.length || offset !== 0) {
-
-        return "";
-
-    }
-
-    return `
-
-        <section class="leaderboard-podium">
-
-            ${podiumItem(teams[1], 2)}
-
-            ${podiumItem(teams[0], 1)}
-
-            ${podiumItem(teams[2], 3)}
-
-        </section>
-
-    `;
-
-}
-
-/* ==========================================
-   LEADERBOARD
-   ========================================== */
-
-async function renderLeaderboard() {
-
-    document.title = "Leaderboard | VolunTree";
-
-    if (!currentUser) {
-
-        renderLoginRequired();
-
-        return;
-
-    }
-
-    const [teams, myTeam] = await Promise.all([
-
-        getTeamLeaderboard({
-
-            limit: PAGE_SIZE,
-
-            offset
-
-        }),
-
-        getMyTeam()
-
-    ]);
-
-    if (!Array.isArray(teams)) {
-
-        throw new Error(
-            "Invalid leaderboard response."
-        );
-
-    }
-
-    if (!teams.length && offset > 0) {
-
-        offset = Math.max(
-
-            0,
-
-            offset - PAGE_SIZE
-
-        );
-
-        await renderLeaderboard();
-
-        return;
-
-    }
-
-    app.innerHTML = `
-
-        <section class="vt-hero">
-
-            <h1>
-
-                ${t(
-                    "Lead the change.",
-                    "Pimpin perubahan."
-                )}
-
-            </h1>
-
-            <p>
-
-                ${t(
-                    "Celebrate the teams making a positive impact through meaningful collaboration.",
-                    "Apresiasi tim yang menciptakan dampak positif melalui kolaborasi bermakna."
-                )}
-
-            </p>
-
-        </section>
-
-        ${myTeam ? `
-
-            <section class="vt-card"
-
-                     style="margin-bottom:24px">
-
-                <div class="team-grid">
-
-                    <div>
-
-                        <p class="vt-muted">
-
-                            ${t("My team", "Tim saya")}
-
-                        </p>
-
-                        <h2>
-
-                            ${escapeHTML(
-                                teamName(myTeam)
-                            )}
-
-                        </h2>
-
-                        <a href="./teams.html"
-
-                           class="vt-button secondary">
-
-                            ${t(
-                                "View my team",
-                                "Lihat tim saya"
-                            )}
-
-                        </a>
-
-                    </div>
-
-                    <div>
-
-                        <span class="vt-stat-value">
-
-                            ${formatNumber(
-                                teamPoints(myTeam)
-                            )} XP
-
-                        </span>
-
-                        <p class="vt-muted">
-
-                            ${t(
-                                "Total team points",
-                                "Total poin tim"
-                            )}
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-        ` : ""}
-
-        ${renderPodium(teams)}
-
-        <section>
-
-            <h2>
-
-                ${t("Team rankings", "Peringkat tim")}
-
-            </h2>
-
-            <div class="leaderboard-list">
-
-                ${teams.length ? teams.map(
-                    (team, index) => {
-
-                        const mine =
-
-                            Boolean(teamId(myTeam))
-
-                            &&
-
-                            teamId(myTeam) === teamId(team);
-
-                        const rank =
-
-                            team.rank
-
-                            ?? offset + index + 1;
-
-                        const schools =
-
-                            team.school_count === null
-
-                            ||
-
-                            team.school_count === undefined
-
-                                ? ""
-
-                                : ` · ${formatNumber(
-                                    team.school_count
-                                  )} ${t(
-                                    "schools",
-                                    "sekolah"
-                                  )}`;
-
-                        return `
-
-                            <article class="leaderboard-row ${
-                                mine ? "my-team" : ""
-                            }">
-
-                                <div class="leaderboard-rank">
-
-                                    #${escapeHTML(rank)}
-
-                                </div>
-
-                                <div>
-
-                                    <h3 class="leaderboard-name">
-
-                                        ${escapeHTML(
-                                            teamName(team)
-                                        )}
-
-                                    </h3>
-
-                                    <p class="leaderboard-meta">
-
-                                        ${formatNumber(
-                                            team.member_count
-                                        )}
-
-                                        ${t("members", "anggota")}
-
-                                        ${schools}
-
-                                        ${mine
-                                            ? ` · ${t(
-                                                "Your team",
-                                                "Timmu"
-                                            )}`
-                                            : ""}
-
-                                    </p>
-
-                                </div>
-
-                                <div class="leaderboard-score">
-
-                                    ${formatNumber(
-                                        teamPoints(team)
-                                    )} XP
-
-                                </div>
-
-                            </article>
-
-                        `;
-
-                    }
-
-                ).join("") : `
-
-                    <div class="vt-card vt-empty">
-
-                        <h2>
-
-                            ${t(
-                                "The journey starts here",
-                                "Perjalanan dimulai di sini"
-                            )}
-
-                        </h2>
-
-                        <p>
-
-                            ${t(
-                                "No teams are listed yet.",
-                                "Belum ada tim dalam peringkat."
-                            )}
-
-                        </p>
-
-                        <a href="./teams.html"
-
-                           class="vt-button">
-
-                            ${t(
-                                "Explore teams",
-                                "Jelajahi tim"
-                            )}
-
-                        </a>
-
-                    </div>
-
-                `}
-
-            </div>
-
-        </section>
-
-        ${teams.length ? `
-
-            <div class="leaderboard-pagination">
-
-                <button id="previous-page"
-
-                        class="vt-button secondary"
-
-                        ${offset === 0 ? "disabled" : ""}>
-
-                    ${t("Previous", "Sebelumnya")}
-
-                </button>
-
-                <span>
-
-                    ${t("Page", "Halaman")}
-
-                    ${offset / PAGE_SIZE + 1}
-
-                </span>
-
-                <button id="next-page"
-
-                        class="vt-button secondary"
-
-                        ${
-                            teams.length < PAGE_SIZE
-
-                                ? "disabled"
-
-                                : ""
-                        }>
-
-                    ${t("Next", "Selanjutnya")}
-
-                </button>
-
-            </div>
-
-        ` : ""}
-
-    `;
-
-    document.getElementById("previous-page")
-        ?.addEventListener(
-
-            "click",
-
-            () => {
-
-                offset = Math.max(
-
-                    0,
-
-                    offset - PAGE_SIZE
-
-                );
-
-                initialize();
-
-            }
-
-        );
-
-    document.getElementById("next-page")
-        ?.addEventListener(
-
-            "click",
-
-            () => {
-
-                offset += PAGE_SIZE;
-
-                initialize();
-
-            }
-
-        );
 
 }
 
@@ -1894,15 +1402,7 @@ async function initialize() {
 
         await setupAuthentication();
 
-        if (page === "leaderboard.html") {
-
-            await renderLeaderboard();
-
-        } else {
-
-            await renderTeams();
-
-        }
+        await renderTeams();
 
     } catch (error) {
 
@@ -1919,3 +1419,4 @@ async function initialize() {
 }
 
 initialize();
+// VT_RAPID_NONCOMPETITIVE_TEAM_V1

@@ -2,7 +2,7 @@ import { createExperienceReport } from "./experience-report.js";
 import { t, locale } from "./i18n.js";
 import { categoryLabel, categories as defaultCategories, client, connectNavigation, readCategories } from "./data.js";
 
-import { audience, discussion, invite, say, topics, gate, blockedMembers } from './circles.js';
+import { audience, say } from './circles.js';
 
 let band;
 const byId = id => document.getElementById(id);
@@ -261,24 +261,146 @@ async function load() {
     }
 }
 function showHub() {
-    const hub = byId('circle-hub');
-    hub.hidden = false;
-    byId('page-heading').textContent = say('Volunteer community','Komunitas relawan');
-    const intro = element('p',say('Meet volunteers across borders. Share a challenge, ask for advice or find your next teammate.',
-        'Kenalan dengan relawan lintas negara. Ceritakan tantanganmu, minta saran, atau cari teman satu tim.'));
-    const compose = element('a',say('Start a conversation','Mulai obrolan'),'ink-button');
-    compose.href = './share-experience.html';
-    const team = element('a',say('Create or join a team','Buat atau gabung tim'),'story-link');
-    team.href = './teams.html';
-    {
-        intro.textContent = say('Read volunteering stories and tips from the community.', 'Baca cerita dan tips dari sesama relawan.');
-        compose.textContent = say('Share your story','Bagikan ceritamu');
-        const actions = element('footer');
-        actions.append(compose);
-        hub.replaceChildren(intro,actions);
-        return;
-    }
+    // VT_MASTER_E1_COMMUNITY_V1
 
+    const hub = byId("circle-hub");
+    if (!hub) return;
+
+    hub.hidden = false;
+
+    byId("page-heading").textContent = say(
+        "Volunteer community",
+        "Komunitas relawan"
+    );
+
+    const states = {
+        youth: {
+            title: say(
+                "Youth Circle",
+                "Komunitas Remaja"
+            ),
+            status: say(
+                "Verified membership",
+                "Keanggotaan terverifikasi"
+            )
+        },
+        adult: {
+            title: say(
+                "Adult Circle",
+                "Komunitas Dewasa"
+            ),
+            status: say(
+                "Verified membership",
+                "Keanggotaan terverifikasi"
+            )
+        },
+        guest: {
+            title: say(
+                "Community access",
+                "Akses komunitas"
+            ),
+            status: say(
+                "Sign in required for membership checks",
+                "Masuk untuk memeriksa keanggotaan"
+            )
+        },
+        unverified: {
+            title: say(
+                "Community access",
+                "Akses komunitas"
+            ),
+            status: say(
+                "Membership not confirmed",
+                "Keanggotaan belum dikonfirmasi"
+            )
+        }
+    };
+
+    const known = Object.prototype.hasOwnProperty.call(
+        states, band
+    );
+
+    const state = known ? band : "unverified";
+    const copy = states[state];
+
+    const panel = element(
+        "section", "", "vt-e-community"
+    );
+
+    panel.dataset.membership = state;
+
+    const heading = element(
+        "div", "", "vt-e-community-heading"
+    );
+
+    const identity = element("div");
+
+    identity.append(
+        element("h2", copy.title),
+        element(
+            "p", copy.status,
+            "vt-e-membership-status"
+        )
+    );
+
+    heading.append(identity);
+
+    const intro = element("p", say(
+        "Explore curated volunteering stories, practical tips and meaningful opportunities.",
+        "Jelajahi cerita relawan terkurasi, tips praktis, dan kegiatan yang bermakna."
+    ));
+
+    const notice = element(
+        "section", "", "vt-e-community-notice"
+    );
+
+    notice.append(
+        element("h3", say(
+            "Community safety",
+            "Keamanan komunitas"
+        )),
+        element("p", say(
+            "Discussions and invitations are currently unavailable. Keep personal contact details private.",
+            "Diskusi dan undangan saat ini belum tersedia. Jaga kerahasiaan informasi kontak pribadi."
+        ))
+    );
+
+    const actions = element(
+        "div", "", "vt-e-community-actions"
+    );
+
+    const browse = element(
+        "a",
+        say(
+            "Explore volunteering",
+            "Jelajahi kegiatan relawan"
+        ),
+        "ink-button"
+    );
+
+    browse.href = "./volunteers.html";
+
+    const access = element(
+        "a",
+        say(
+            "Check story submission access",
+            "Periksa akses pengiriman cerita"
+        ),
+        "vt-e-secondary"
+    );
+
+    access.href = "./share-experience.html";
+
+    actions.append(browse, access);
+
+    panel.append(
+        heading,
+        intro,
+        notice,
+        actions
+    );
+
+    hub.replaceChildren(panel);
 }
 load();
 

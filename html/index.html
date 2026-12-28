@@ -5,6 +5,14 @@
     <meta charset="UTF-8">
     <script src="../js/appearance.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- VT_MASTER_E5B_PERFORMANCE_V1 -->
+    <link rel="preload"
+          as="image"
+          imagesrcset="../assets/images/hero/forest-900.webp 900w, ../assets/images/hero/forest-1920.webp 1920w"
+          imagesizes="100vw"
+          fetchpriority="high">
+
     <meta name="description" content="Discover meaningful volunteering opportunities and grow your positive impact with VolunTree.">
 
     <title>VolunTree | Grow Your Impact</title>
@@ -34,6 +42,7 @@
     <link rel="stylesheet" href="../css/field.css?v=willow11">
 <link rel="stylesheet" href="../css/poppins.css">
 <link rel="stylesheet" href="../css/canopy.css?v=willow22">
+    <link rel="stylesheet" href="../css/onboarding.css?v=e4-1">
 </head>
 
 <body data-screen="index">
@@ -43,7 +52,7 @@
 
     <!-- Navigation -->
     <header class="site-header">
-        <nav class="navbar vt-nav" aria-label="Main navigation"><a href="./index.html#home" class="brand"><img src="../assets/logos/bird.webp" width="400" height="243" alt="VolunTree"/></a><div class="vt-primary"><a href="./volunteers.html" data-en="Search" data-id="Cari">Search</a><a href="./community.html" data-en="Community" data-id="Komunitas">Community</a><a href="./missions.html" data-en="Missions" data-id="Misi">Missions</a></div><ul class="nav-actions"><li><button type="button" data-language-button="" aria-label="Switch language">ID</button></li><li><button type="button" data-theme-button="" aria-label="Dark mode"><span aria-hidden="true"></span></button></li><li data-account="" hidden=""><a href="./passport.html" class="account-avatar" aria-label="Open my profile">P</a></li><li><button type="button" class="btn btn-primary" data-auth="">Sign in</button></li><li><button type="button" data-menu="" aria-expanded="false" aria-controls="nav-list" aria-label="Open menu"><span aria-hidden="true"></span></button></li></ul><ul class="nav-links" id="nav-list" data-lenis-prevent=""><li><a href="./volunteers.html" data-en="Search" data-id="Cari">Search</a></li><li><a href="./community.html" data-en="Community" data-id="Komunitas">Community</a></li><li><a href="./missions.html" data-en="Missions" data-id="Misi">Missions</a></li><li><a href="./teams.html" data-en="Teams" data-id="Tim">Teams</a></li><li><a href="./leaderboard.html" data-en="Leaderboard" data-id="Peringkat">Leaderboard</a></li><li><a href="./global-phrases.html" data-en="Global Phrases" data-id="Ungkapan Global">Global Phrases</a></li><li><a href="./passport.html" data-en="Passport" data-id="Paspor">Passport</a></li><li><a href="./bookmarks.html" data-en="Bookmarks" data-id="Tersimpan">Bookmarks</a></li><li><a href="./quiz.html" data-en="Quiz" data-id="Kuis">Quiz</a></li><li><a href="./contribute.html" data-en="Contribute" data-id="Kontribusi">Contribute</a></li><li><a href="./share-experience.html" data-en="Share a story" data-id="Bagikan cerita">Share a story</a></li><li><a href="./index.html#about" data-en="About" data-id="Tentang">About</a></li><li><a href="./index.html#resources" data-en="Resources" data-id="Sumber daya">Resources</a></li><li><a href="./contact.html" data-en="Contact" data-id="Kontak">Contact</a></li></ul></nav>
+        <nav class="navbar vt-nav" aria-label="Main navigation"><a href="./index.html#home" class="brand"><img src="../assets/logos/bird.webp" width="400" height="243" alt="VolunTree"/></a><div class="vt-primary"><a href="./volunteers.html" data-en="Search" data-id="Cari">Search</a><a href="./community.html" data-en="Community" data-id="Komunitas">Community</a><a href="./missions.html" data-en="Missions" data-id="Misi">Missions</a></div><ul class="nav-actions"><li><button type="button" data-language-button="" aria-label="Switch language">ID</button></li><li><button type="button" data-theme-button="" aria-label="Dark mode"><span aria-hidden="true"></span></button></li><li data-account="" hidden=""><a href="./passport.html" class="account-avatar" aria-label="Open my profile">P</a></li><li><button type="button" class="btn btn-primary" data-auth="">Sign in</button></li><li><button type="button" data-menu="" aria-expanded="false" aria-controls="nav-list" aria-label="Open menu"><span aria-hidden="true"></span></button></li></ul><ul class="nav-links" id="nav-list" data-lenis-prevent=""><li><a href="./volunteers.html" data-en="Search" data-id="Cari">Search</a></li><li><a href="./community.html" data-en="Community" data-id="Komunitas">Community</a></li><li><a href="./missions.html" data-en="Missions" data-id="Misi">Missions</a></li><li><a href="./teams.html" data-en="Teams" data-id="Tim">Teams</a></li><li><a href="./global-phrases.html" data-en="Global Phrases" data-id="Ungkapan Global">Global Phrases</a></li><li><a href="./passport.html" data-en="Passport" data-id="Paspor">Passport</a></li><li><a href="./bookmarks.html" data-en="Bookmarks" data-id="Tersimpan">Bookmarks</a></li><li><a href="./quiz.html" data-en="Quiz" data-id="Kuis">Quiz</a></li><li><a href="./contribute.html" data-en="Contribute" data-id="Kontribusi">Contribute</a></li><li><a href="./share-experience.html" data-en="Share a story" data-id="Bagikan cerita">Share a story</a></li><li><a href="./index.html#about" data-en="About" data-id="Tentang">About</a></li><li><a href="./index.html#resources" data-en="Resources" data-id="Sumber daya">Resources</a></li><li><a href="./contact.html" data-en="Contact" data-id="Kontak">Contact</a></li></ul></nav>
     </header>
 <dialog id="vt-check" aria-label="Account">
 <p role="status" data-en="Checking your account…" data-id="Memeriksa akun…">Checking your account…</p>
@@ -59,6 +68,137 @@
 
 <header class="hero field-banner"><section class="hero-slideshow" aria-label="Volunteering photographs"><ul class="hero-track"><li class="hero-slide"><img src="../assets/images/hero/forest-1920.webp" srcSet="../assets/images/hero/forest-900.webp 900w, ../assets/images/hero/forest-1920.webp 1920w" sizes="100vw" fetchPriority="high" alt=""/></li><li class="hero-slide"><img src="../assets/images/hero/plant-1984.webp" srcSet="../assets/images/hero/plant-960.webp 900w, ../assets/images/hero/plant-1984.webp 1920w" sizes="100vw" fetchPriority="low" alt=""/></li><li class="hero-slide"><img src="../assets/images/hero/valley-1920.webp" srcSet="../assets/images/hero/valley-900.webp 900w, ../assets/images/hero/valley-1920.webp 1920w" sizes="100vw" fetchPriority="low" alt=""/></li></ul></section><div class="field-copy relative z-10"><h1><span data-en="Grow kindness." data-id="Tumbuhkan kebaikan.">Grow kindness.</span><br/><span data-en="Make a " data-id="Ciptakan ">Make a </span><em data-en="difference." data-id="perubahan.">difference.</em></h1><p class="field-sub" data-en="Find a local project, join a team, or share a cause that needs a hand." data-id="Temukan kegiatan lokal, bergabung dengan tim, atau bagikan kegiatan yang butuh bantuan.">Find a local project, join a team, or share a cause that needs a hand.</p><div class="field-actions flex flex-wrap items-center gap-4 md:gap-7"><a class="field-find inline-flex items-center gap-3" href="./volunteers.html"><span data-en="Find opportunities" data-id="Cari kegiatan">Find opportunities</span></a><a href="./contribute.html" id="contribute-button" class="field-leaf"><svg viewBox="0 0 150 70" width="150" height="70" focusable="false"><defs><path id="leaf-label" d="M9 57 Q73 30 141 23"></path></defs><text fill="currentColor" text-anchor="middle"><textPath href="#leaf-label" startOffset="50%" data-en="Contribute now" data-id="Berkontribusi">Contribute now</textPath></text></svg></a></div></div><div aria-hidden="true" class="hero-branch pointer-events-none select-none"><img class="block w-full h-auto" src="../assets/images/hero/branch.webp" alt="" loading="eager"/><span aria-hidden="true" class="sparrow block shrink-0 perched absolute"></span></div></header>
 <nav class="pathways grid grid-cols-2 md:grid-cols-4" aria-label="Volunteer tools"><div class="flex items-center justify-center gap-3"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h18M12 3v18M4 4l16 16M4 20 20 4"></path></svg><a href="./missions.html" data-en="Missions" data-id="Misi">Missions</a></div><div class="flex items-center justify-center gap-3"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M2 21v-2a6 6 0 0 1 12 0v2M20 21v-2a6 6 0 0 0-4-6M12 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M16 3a4 4 0 0 1 0 8"></path></svg><a href="./teams.html" data-en="Teams" data-id="Tim">Teams</a></div><div class="flex items-center justify-center gap-3"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h18v13H9l-6 4ZM7 9h10M7 13h6"></path></svg><a href="./global-phrases.html" data-en="Global Phrases" data-id="Ungkapan Global">Global Phrases</a></div><div class="flex items-center justify-center gap-3"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2h14v20H5zM8 17h8M16 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0"></path></svg><a href="./passport.html" data-en="Passport" data-id="Paspor">Passport</a></div></nav>
+
+<!-- VT_MASTER_E4_ONBOARDING_V1 -->
+
+<section id="vt-onboarding"
+         aria-labelledby="vt-onboarding-heading">
+
+    <header class="vt-onboarding-header">
+
+        <p class="vt-onboarding-eyebrow"
+           data-en="YOUR VOLUNTEER JOURNEY"
+           data-id="PERJALANAN RELAWANMU">
+            YOUR VOLUNTEER JOURNEY
+        </p>
+
+        <h2 id="vt-onboarding-heading"
+            data-en="Your journey starts here."
+            data-id="Perjalananmu dimulai di sini.">
+            Your journey starts here.
+        </h2>
+
+        <p data-en="Start small, discover your interests and grow your positive impact."
+           data-id="Mulai dari langkah kecil, temukan minatmu, dan tumbuhkan dampak positif.">
+            Start small, discover your interests and grow your positive impact.
+        </p>
+
+    </header>
+
+    <ol class="vt-onboarding-grid">
+
+        <li class="vt-onboarding-card">
+
+            <span class="vt-onboarding-number"
+                  aria-hidden="true">01</span>
+
+            <h3 data-en="Discover your interests"
+                data-id="Temukan minatmu">
+                Discover your interests
+            </h3>
+
+            <p data-en="Find the volunteering causes that matter to you."
+               data-id="Temukan bidang kerelawanan yang menarik bagimu.">
+                Find the volunteering causes that matter to you.
+            </p>
+
+            <a href="./quiz.html"
+               data-en="Take the quiz"
+               data-id="Mulai kuis">
+                Take the quiz
+            </a>
+
+        </li>
+
+        <li class="vt-onboarding-card">
+
+            <span class="vt-onboarding-number"
+                  aria-hidden="true">02</span>
+
+            <h3 data-en="Find an opportunity"
+                data-id="Temukan kegiatan">
+                Find an opportunity
+            </h3>
+
+            <p data-en="Explore activities and check their age requirements."
+               data-id="Jelajahi kegiatan dan periksa persyaratan usianya.">
+                Explore activities and check their age requirements.
+            </p>
+
+            <a href="./volunteers.html"
+               data-en="Explore opportunities"
+               data-id="Jelajahi kegiatan">
+                Explore opportunities
+            </a>
+
+        </li>
+
+        <li class="vt-onboarding-card">
+
+            <span class="vt-onboarding-number"
+                  aria-hidden="true">03</span>
+
+            <h3 data-en="Build your skills"
+                data-id="Kembangkan kemampuanmu">
+                Build your skills
+            </h3>
+
+            <p data-en="Learn through volunteering missions."
+               data-id="Belajar melalui berbagai misi kerelawanan.">
+                Learn through volunteering missions.
+            </p>
+
+            <a href="./missions.html"
+               data-en="Explore missions"
+               data-id="Jelajahi misi">
+                Explore missions
+            </a>
+
+        </li>
+
+        <li class="vt-onboarding-card">
+
+            <span class="vt-onboarding-number"
+                  aria-hidden="true">04</span>
+
+            <h3 data-en="Track your journey"
+                data-id="Pantau perjalananmu">
+                Track your journey
+            </h3>
+
+            <p data-en="Manage your profile and view your achievements."
+               data-id="Kelola profil dan lihat pencapaianmu.">
+                Manage your profile and view your achievements.
+            </p>
+
+            <a href="./passport.html"
+               data-en="Open Passport"
+               data-id="Buka Paspor">
+                Open Passport
+            </a>
+
+        </li>
+
+    </ol>
+
+    <p class="vt-onboarding-note"
+       data-en="Participation depends on verified eligibility and activity requirements. Protect your personal information."
+       data-id="Partisipasi bergantung pada kelayakan terverifikasi dan persyaratan kegiatan. Lindungi informasi pribadimu.">
+        Participation depends on verified eligibility and activity requirements. Protect your personal information.
+    </p>
+
+</section>
+
             <!-- Floating feature cards -->
 
 

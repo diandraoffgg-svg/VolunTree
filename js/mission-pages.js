@@ -1,3 +1,12 @@
+import { mountReviewMission } from "./components/mission-review-workflow.js";
+import {
+    createMissionReviewStatus
+} from "./components/mission-review-status.js";
+
+import {
+    getMissionAssessment as getAutomaticAssessmentState
+} from "./services/mission-assessment.service.js";
+
 
 import { supabase } from "./supabase.js";
 
@@ -444,7 +453,7 @@ function loginRequired() {
     app.innerHTML = `
         <div class="vt-card vt-empty">
 
-            
+
 
             <h2>
                 ${t(
@@ -1404,6 +1413,305 @@ async function renderMissionDetail() {
 
     if (completed) return;
 
+    // VT_FINAL_MISSION_GATE_V1
+
+    const supportedAutomatic = [
+        "global-introduction",
+        "cultural-bridge"
+    ].includes(mission.slug);
+
+    // VT_MASTER_REVIEW_GATE_V1
+    if (!supportedAutomatic && !mission.is_team_mission && mission.completion_type === "review") {
+        missionForm.hidden = true;
+        missionForm.querySelectorAll("input,textarea,button").forEach(node => { node.disabled = true; });
+        missionForm.addEventListener("submit", event => event.preventDefault());
+        await mountReviewMission({ mission, steps, language, ownerId: currentUser?.id ?? null, anchor: missionForm, login });
+        return;
+    }
+
+    if (!supportedAutomatic) {
+
+        const notice = document.createElement("section");
+        notice.className = "vt-card";
+
+        const heading = document.createElement("h2");
+
+        heading.textContent = mission.is_team_mission
+            ? t("Team mission", "Misi tim")
+            : t("Mission verification", "Verifikasi misi");
+
+        const description = document.createElement("p");
+        description.className = "vt-notice";
+
+        description.textContent = mission.is_team_mission
+            ? t(
+                "Team reward verification is being prepared. You can explore the mission guide.",
+                "Verifikasi penghargaan tim sedang disiapkan. Kamu dapat membaca panduan misi."
+            )
+            : t(
+                "Verified submissions are not available yet. Explore the guide while verification is being prepared.",
+                "Pengajuan terverifikasi belum tersedia. Baca panduan misi selama verifikasi disiapkan."
+            );
+
+        const back = document.createElement("a");
+
+        back.href = "./missions.html";
+        back.className = "vt-button secondary";
+
+        back.textContent = t(
+            "Explore other missions",
+            "Jelajahi misi lainnya"
+        );
+
+        notice.append(heading, description, back);
+
+        missionForm.before(notice);
+
+        missionForm.hidden = true;
+
+        missionForm.querySelectorAll(
+            "input,textarea,button"
+        ).forEach(element => {
+            element.disabled = true;
+        });
+
+        missionForm.addEventListener(
+            "submit",
+            event => event.preventDefault()
+        );
+
+        if (
+            currentUser &&
+            mission.completion_type === "review" &&
+            !mission.is_team_mission
+        ) {
+
+            const review = createMissionReviewStatus({
+                missionId: mission.id,
+                language
+            });
+
+            notice.after(review.element);
+
+            await review.load();
+        }
+
+        return;
+    }
+
+    // VT_AUTO_CONTROLLER_V1
+
+    const automaticMission = [
+
+        "global-introduction",
+        "cultural-bridge"
+
+    ].includes(mission.slug);
+
+    if (automaticMission && currentUser) {
+
+        const automaticOwner = currentUser.id;
+
+        let automaticState = null;
+
+        try {
+
+            automaticState =
+                await getAutomaticAssessmentState(
+                    mission.id
+                );
+
+        } catch (error) {
+
+            console.error(
+                "Automatic assessment state unavailable",
+                error
+            );
+
+        }
+
+        if (
+            currentUser?.id !== automaticOwner ||
+            !missionForm?.isConnected
+        ) {
+            return;
+        }
+
+        if (
+            !automaticState ||
+            automaticState.preview_only !== false || automaticState.xp_enabled === true
+        ) {
+
+            const automaticAction =
+                document.getElementById(
+                    "mission-action"
+                );
+
+            const automaticMessage =
+                document.getElementById(
+                    "submission-message"
+                );
+
+            if (!automaticAction) return;
+
+            const automaticNotice =
+                document.createElement("p");
+
+            automaticNotice.className = "vt-notice";
+
+            missionForm.before(automaticNotice);
+
+            missionForm.addEventListener(
+                "submit",
+                event => event.preventDefault()
+            );
+
+            if (!automaticState || automaticState.preview_only !== false || automaticState.xp_enabled !== true) {
+
+                missionForm.hidden = true;
+
+                automaticNotice.textContent = t(
+
+                    "Mission verification is temporarily unavailable. Reload the page before continuing.",
+
+                    "Verifikasi misi sementara tidak tersedia. Muat ulang halaman sebelum melanjutkan."
+
+                );
+
+                return;
+
+            }
+
+            automaticNotice.textContent = t(
+
+                "Complete the learning assessment to earn XP and your Passport Stamp. A written reflection is not required.",
+
+                "Selesaikan asesmen pembelajaran untuk memperoleh XP dan Passport Stamp. Refleksi tertulis tidak diperlukan."
+
+            );
+
+            if (automaticState.mission_completed) {
+
+                missionForm.hidden = true;
+
+                return;
+
+            }
+
+            if (automaticState.mission_started) {
+
+                missionForm.hidden = true;
+
+                const target =
+                    guideSection.querySelector(
+                        ".vt-mission-assessment"
+                    );
+
+                if (target) {
+
+                    const button =
+                        document.createElement("button");
+
+                    button.type = "button";
+
+                    button.className = "vt-button";
+
+                    button.textContent = t(
+
+                        "Go to learning assessment",
+
+                        "Buka asesmen pembelajaran"
+
+                    );
+
+                    button.addEventListener(
+                        "click",
+                        () => target.scrollIntoView({
+                            behavior: "smooth",
+                            block: "start"
+                        })
+                    );
+
+                    automaticNotice.after(button);
+
+                }
+
+                return;
+
+            }
+
+            missionForm.hidden = true;
+
+            const start =
+                document.createElement("button");
+
+            start.type = "button";
+
+            start.className = "vt-button";
+
+            start.textContent = t(
+                "Start Mission",
+                "Mulai Misi"
+            );
+
+            automaticNotice.after(start);
+
+            const startStatus =
+                document.createElement("p");
+
+            startStatus.setAttribute(
+                "role",
+                "status"
+            );
+
+            start.after(startStatus);
+
+            start.addEventListener(
+                "click",
+                async () => {
+
+                    if (
+                        start.disabled ||
+                        currentUser?.id !== automaticOwner
+                    ) return;
+
+                    start.disabled = true;
+
+                    try {
+
+                        await startMission(mission.id);
+
+                        if (
+                            currentUser?.id !== automaticOwner
+                        ) return;
+
+                        await initialize();
+
+                    } catch (error) {
+
+                        console.error(error);
+
+                        startStatus.textContent = t(
+
+                            "Unable to start the mission. Please try again.",
+
+                            "Misi gagal dimulai. Silakan coba kembali."
+
+                        );
+
+                        start.disabled = false;
+
+                    }
+
+                }
+            );
+
+            return;
+
+        }
+
+    }
+
     /* ==========================================
        MISSION FORM REFERENCES
        ========================================== */
@@ -1947,9 +2255,7 @@ async function renderPassport() {
 
                     ${t("members", "anggota")}
 
-                    ·
 
-                    ${Number(team.total_points ?? 0)} XP
 
                 </p>
 
@@ -2000,6 +2306,20 @@ async function renderPassport() {
                         <p class="vt-muted">
 
                             ${formatDate(item.completed_at)}
+
+                            <span
+                                class="vt-passport-verification"
+                                data-method="${escapeHTML(
+                                    item.completion_method || "unknown"
+                                )}"
+                                style="display:block;margin-top:0.35rem;font-weight:600;"
+                            >
+                                ${escapeHTML(
+                                    passportVerificationLabel(
+                                        item.completion_method
+                                    )
+                                )}
+                            </span>
 
                         </p>
 
@@ -2223,3 +2543,42 @@ window.addEventListener(
    ========================================== */
 
 initialize();
+
+
+function passportVerificationLabel(method) {
+
+    switch (method) {
+
+        case "assessment_verified":
+
+            return t(
+                "Assessment verified",
+                "Terverifikasi melalui asesmen"
+            );
+
+        case "moderator_verified":
+
+            return t(
+                "Moderator verified",
+                "Terverifikasi moderator"
+            );
+
+        case "self_reported":
+
+            return t(
+                "Self reported",
+                "Laporan mandiri"
+            );
+
+        default:
+
+            return t(
+                "Verification unavailable",
+                "Verifikasi tidak tersedia"
+            );
+
+    }
+
+}
+
+// VT_PASSPORT_VERIFICATION_LABEL

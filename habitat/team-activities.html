@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>Team Verification | Habitat</title>
+    <style>
+        body {
+            font-family:system-ui,sans-serif;
+            margin:0;
+            background:#f4f6f0;
+            color:#234532;
+        }
+        main {
+            max-width:1100px;
+            margin:auto;
+            padding:24px;
+        }
+        article {
+            background:white;
+            border:1px solid #d4e0d1;
+            border-radius:12px;
+            padding:18px;
+            margin:16px 0;
+        }
+        button {
+            padding:10px 16px;
+            border:1px solid #426749;
+            border-radius:8px;
+            background:#426749;
+            color:white;
+            cursor:pointer;
+        }
+        button:disabled {
+            opacity:.5;
+            cursor:not-allowed;
+        }
+        progress {
+            width:100%;
+            accent-color:#426749;
+        }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Habitat Team Verification</h1>
+    <p>Review supervised volunteering and team contributions.</p>
+    <button id="refresh" type="button">Load activities</button>
+    <p id="status" role="status"></p>
+    <section id="activities"></section>
+</main>
+<script type="module"
+        src="./js/views/team-activity-review.js"></script>
+</body>
+</html>
