@@ -5,6 +5,44 @@ const status = document.querySelector("#draft-status");
 const submit = form.querySelector("#vt-draft-submit, #submit-draft");
 const category = form.querySelector("#vt-draft-category, #category");
 
+// The author sees their own photo before deciding whether to attach it.
+const idLanguage = document.documentElement.lang === "id";
+const say = (en,id) => idLanguage ? id : en;
+const choice = document.createElement("label");
+choice.style.cssText = "display:flex;align-items:center;gap:14px;padding:16px 0;line-height:1.5;cursor:pointer";
+const image = new Image(48,48);
+image.alt = say("Your profile picture","Foto profil Anda");
+image.referrerPolicy = "no-referrer";
+image.style.cssText = "width:48px;height:48px;object-fit:cover;border-radius:50%;flex:none";
+const consent = document.createElement("input");
+consent.type = "checkbox";
+consent.autocomplete = "off";
+consent.style.cssText = "width:20px;height:20px;flex:none;accent-color:#556f30;margin:0";
+const copy = document.createElement("span");
+copy.textContent = say(
+    "Show this profile photo if my story is published. Readers may recognize me. Leave unchecked to stay anonymous.",
+    "Tampilkan foto profil ini jika cerita saya diterbitkan. Pembaca bisa mengenali saya. Biarkan kosong agar tetap anonim."
+);
+choice.append(image,copy,consent);
+let photoRef = null;
+function clearChoice() {
+    choice.remove();
+    consent.checked = false;
+    image.removeAttribute("src");
+    photoRef = null;
+}
+async function previewPhoto(account,version) {
+    try {
+        const { getMyAvatar } = await import("./services/image-storage.service.js");
+        const profile = await getMyAvatar();
+        if (version !== revision || profile.id !== account || !profile.url?.startsWith("https://")) return;
+        image.src = profile.url;
+        await image.decode();
+        if (version !== revision || owner !== account || busy || completed) return;
+        photoRef = profile.avatar_path || profile.avatar_url;
+        form.prepend(choice);
+    } catch { /* Posting anonymously still works without a saved picture. */ }
+}
 let owner = null;
 let requestId = null;
 let revision = 0;
@@ -17,6 +55,7 @@ function announce(message) {
 
 async function initialize() {
     const version = ++revision;
+    clearChoice();
 
     form.hidden = true;
     owner = null;
@@ -109,6 +148,7 @@ async function initialize() {
         );
 
         form.hidden = false;
+        void previewPhoto(account,version);
         submit.disabled = false;
 
     } catch {
@@ -187,9 +227,10 @@ form.addEventListener("submit", async event => {
         }
 
         const { data, error } = await supabase.rpc(
-            "vt_submit_story_draft",
+            consent.checked && photoRef ? "vt_submit_story_draft_29" : "vt_submit_story_draft",
             {
                 p_request_id: requestId,
+                ...(consent.checked && photoRef ? {p_photo_ref: photoRef} : {}),
                 p_title: title,
                 p_content: content,
                 p_post_type: postType,
@@ -217,6 +258,7 @@ form.addEventListener("submit", async event => {
         }
 
         completed = true;
+        clearChoice();
 
         form.reset();
         form.hidden = true;
@@ -231,7 +273,11 @@ form.addEventListener("submit", async event => {
 
         const message = String(error?.message ?? "");
 
-        if (message.includes("DUPLICATE_EXPERIENCE")) {
+        if (message.includes("PHOTO_CHANGED")) {
+            announce(say("Your picture changed. Reload before submitting.","Foto berubah. Muat ulang sebelum mengirim."));
+        } else if (consent.checked && ["PGRST202","42883"].includes(error?.code)) {
+            announce(say("Photo sharing needs the Community 29 SQL update. You can still submit anonymously.","Fitur foto perlu pembaruan SQL Community 29. Anda tetap bisa mengirim secara anonim."));
+        } else if (message.includes("DUPLICATE_EXPERIENCE")) {
 
             announce(
                 "Experience sudah pernah dikirim. " +
@@ -286,6 +332,7 @@ supabase.auth.onAuthStateChange((event, session) => {
         (owner && session?.user?.id !== owner)
     ) {
         ++revision;
+        clearChoice();
         owner = null;
         requestId = null;
         form.reset();

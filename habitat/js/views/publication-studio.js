@@ -55,7 +55,7 @@ export function publicationStudio() {
 
     const description = element(
         "p",
-        "Transform approved private drafts into anonymous educational material for the Community."
+        "Keep the edited text anonymous. A contributor who opts in may show their profile photo alongside it."
     );
 
     const summary = element("p");
@@ -342,7 +342,7 @@ export function publicationStudio() {
             }
 
             if (!window.confirm(
-                "Publish this reviewed anonymous material?"
+                "Publish this reviewed text? A photo will appear only if the contributor opted in."
             )) {
                 return;
             }
@@ -364,16 +364,17 @@ export function publicationStudio() {
 
                 await requireAdmin();
 
-                const { data, error } =
-                    await supabase.rpc(
-                        "vt_admin_publish_story_draft",
-                        {
+                const args = {
                             p_draft_id: draft.id,
                             p_title: finalTitle,
                             p_content: finalContent,
                             p_privacy_confirmed: true
-                        }
-                    );
+                        };
+                let {data,error} = await supabase.rpc("vt_admin_publish_story_draft_29",args);
+                // Only a missing endpoint is safe to retry. Preserve older installations.
+                if (error?.code === "PGRST202") {
+                    ({data,error} = await supabase.rpc("vt_admin_publish_story_draft",args));
+                }
 
                 if (error) throw error;
 

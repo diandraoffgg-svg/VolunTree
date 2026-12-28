@@ -1,3 +1,4 @@
+import { portrait } from "./portraits.js";
 import { createExperienceReport } from "./experience-report.js";
 import { t, locale } from "./i18n.js";
 import { categoryLabel, categories as defaultCategories, client, connectNavigation, readCategories } from "./data.js";
@@ -36,11 +37,10 @@ function meta(post) {
 
     const row = element("p", "", "story-meta");
 
-    const byline = element(
-        "span",
-        say("VolunTree Community", "Komunitas VolunTree"),
-        "story-author"
-    );
+    const author = post.story_author;
+    const name = author?.display_name || say("VolunTree Community", "Komunitas VolunTree");
+    const byline = element("span", "", "story-author");
+    byline.append(portrait(name, author?.avatar, "vt-story-photo"), name);
 
     row.append(byline);
 
@@ -225,7 +225,7 @@ async function load() {
             band = await audience();
             if (!storyId) showHub();
         }
-        const api = await import("./experience.js");
+        const api = await import("./experience.js?v=willow29");
         if (storyId) {
             const post = await api.getExperienceById(storyId, band);
             if (!post) return announce(t("This story is unavailable."));

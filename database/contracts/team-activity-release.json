@@ -1,0 +1,675 @@
+{
+    "stage": "MASTER_D1",
+    "result": "VT_MASTER_D1_CONTRACT_EXPORT_PASS",
+    "columns": [
+        {
+            "data_type": "uuid",
+            "table_name": "agreements",
+            "column_name": "proposal_id",
+            "is_nullable": "NO",
+            "column_default": null,
+            "ordinal_position": 1
+        },
+        {
+            "data_type": "uuid",
+            "table_name": "agreements",
+            "column_name": "user_id",
+            "is_nullable": "NO",
+            "column_default": null,
+            "ordinal_position": 2
+        },
+        {
+            "data_type": "text",
+            "table_name": "agreements",
+            "column_name": "decision",
+            "is_nullable": "NO",
+            "column_default": null,
+            "ordinal_position": 3
+        },
+        {
+            "data_type": "text",
+            "table_name": "agreements",
+            "column_name": "verified_band",
+            "is_nullable": "YES",
+            "column_default": null,
+            "ordinal_position": 4
+        },
+        {
+            "data_type": "timestamp with time zone",
+            "table_name": "agreements",
+            "column_name": "updated_at",
+            "is_nullable": "NO",
+            "column_default": "now()",
+            "ordinal_position": 5
+        },
+        {
+            "data_type": "uuid",
+            "table_name": "badges",
+            "column_name": "id",
+            "is_nullable": "NO",
+            "column_default": "gen_random_uuid()",
+            "ordinal_position": 1
+        },
+        {
+            "data_type": "uuid",
+            "table_name": "badges",
+            "column_name": "team_id",
+            "is_nullable": "NO",
+            "column_default": null,
+            "ordinal_position": 2
+        },
+        {
+            "data_type": "uuid",
+            "table_name": "badges",
+            "column_name": "proposal_id",
+            "is_nullable": "NO",
+            "column_default": null,
+            "ordinal_position": 3
+        },
+        {
+            "data_type": "text",
+            "table_name": "badges",
+            "column_name": "badge_code",
+            "is_nullable": "NO",
+            "column_default": "'team-changemaker'::text",
+            "ordinal_position": 4
+        },
+        {
+            "data_type": "timestamp with time zone",
+            "table_name": "badges",
+            "column_name": "awarded_at",
+            "is_nullable": "NO",
+            "column_default": "now()",
+            "ordinal_position": 5
+        },
+        {
+            "data_type": "uuid",
+            "table_name": "decision_history",
+            "column_name": "id",
+            "is_nullable": "NO",
+            "column_default": "gen_random_uuid()",
+            "ordinal_position": 1
+        },
+        {
+            "data_type": "uuid",
+            "table_name": "decision_history",
+            "column_name": "proposal_id",
+            "is_nullable": "NO",
+            "column_default": null,
+            "ordinal_position": 2
+        },
+        {
+            "data_type": "uuid",
+            "table_name": "decision_history",
+            "column_name": "user_id",
+            "is_nullable": "NO",
+            "column_default": null,
+            "ordinal_position": 3
+        },
+        {
+            "data_type": "text",
+            "table_name": "decision_history",
+            "column_name": "decision",
+            "is_nullable": "NO",
+            "column_default": null,
+            "ordinal_position": 4
+        },
+        {
+            "data_type": "timestamp with time zone",
+            "table_name": "decision_history",
+            "column_name": "created_at",
+            "is_nullable": "NO",
+            "column_default": "now()",
+            "ordinal_position": 5
+        },
+        {
+            "data_type": "uuid",
+            "table_name": "participation_reviews",
+            "column_name": "proposal_id",
+            "is_nullable": "NO",
+            "column_default": null,
+            "ordinal_position": 1
+        },
+        {
+            "data_type": "boolean",
+            "table_name": "participation_reviews",
+            "column_name": "organizer_confirmed",
+            "is_nullable": "NO",
+            "column_default": "false",
+            "ordinal_position": 2
+        },
+        {
+            "data_type": "boolean",
+            "table_name": "participation_reviews",
+            "column_name": "supervision_confirmed",
+            "is_nullable": "NO",
+            "column_default": "false",
+            "ordinal_position": 3
+        },
+        {
+            "data_type": "boolean",
+            "table_name": "participation_reviews",
+            "column_name": "eligibility_confirmed",
+            "is_nullable": "NO",
+            "column_default": "false",
+            "ordinal_position": 4
+        },
+        {
+            "data_type": "boolean",
+            "table_name": "participation_reviews",
+            "column_name": "participation_confirmed",
+            "is_nullable": "NO",
+            "column_default": "false",
+            "ordinal_position": 5
+        },
+        {
+            "data_type": "boolean",
+            "table_name": "participation_reviews",
+            "column_name": "guardian_requirements_confirmed",
+            "is_nullable": "NO",
+            "column_default": "false",
+            "ordinal_position": 6
+        },
+        {
+            "data_type": "uuid",
+            "table_name": "participation_reviews",
+            "column_name": "reviewed_by",
+            "is_nullable": "NO",
+            "column_default": null,
+            "ordinal_position": 7
+        },
+        {
+            "data_type": "timestamp with time zone",
+            "table_name": "participation_reviews",
+            "column_name": "reviewed_at",
+            "is_nullable": "NO",
+            "column_default": "now()",
+            "ordinal_position": 8
+        },
+        {
+            "data_type": "text",
+            "table_name": "participation_reviews",
+            "column_name": "review_note",
+            "is_nullable": "NO",
+            "column_default": null,
+            "ordinal_position": 9
+        },
+        {
+            "data_type": "uuid",
+            "table_name": "proposals",
+            "column_name": "id",
+            "is_nullable": "NO",
+            "column_default": "gen_random_uuid()",
+            "ordinal_position": 1
+        },
+        {
+            "data_type": "uuid",
+            "table_name": "proposals",
+            "column_name": "team_id",
+            "is_nullable": "NO",
+            "column_default": null,
+            "ordinal_position": 2
+        },
+        {
+            "data_type": "uuid",
+            "table_name": "proposals",
+            "column_name": "opportunity_id",
+            "is_nullable": "NO",
+            "column_default": null,
+            "ordinal_position": 3
+        },
+        {
+            "data_type": "uuid",
+            "table_name": "proposals",
+            "column_name": "proposed_by",
+            "is_nullable": "NO",
+            "column_default": null,
+            "ordinal_position": 4
+        },
+        {
+            "data_type": "timestamp with time zone",
+            "table_name": "proposals",
+            "column_name": "opportunity_version",
+            "is_nullable": "NO",
+            "column_default": null,
+            "ordinal_position": 5
+        },
+        {
+            "data_type": "jsonb",
+            "table_name": "proposals",
+            "column_name": "member_snapshot",
+            "is_nullable": "NO",
+            "column_default": null,
+            "ordinal_position": 6
+        },
+        {
+            "data_type": "text",
+            "table_name": "proposals",
+            "column_name": "status",
+            "is_nullable": "NO",
+            "column_default": "'pending_screening'::text",
+            "ordinal_position": 7
+        },
+        {
+            "data_type": "uuid",
+            "table_name": "proposals",
+            "column_name": "screened_by",
+            "is_nullable": "YES",
+            "column_default": null,
+            "ordinal_position": 8
+        },
+        {
+            "data_type": "timestamp with time zone",
+            "table_name": "proposals",
+            "column_name": "screened_at",
+            "is_nullable": "YES",
+            "column_default": null,
+            "ordinal_position": 9
+        },
+        {
+            "data_type": "uuid",
+            "table_name": "proposals",
+            "column_name": "verified_by",
+            "is_nullable": "YES",
+            "column_default": null,
+            "ordinal_position": 10
+        },
+        {
+            "data_type": "timestamp with time zone",
+            "table_name": "proposals",
+            "column_name": "verified_at",
+            "is_nullable": "YES",
+            "column_default": null,
+            "ordinal_position": 11
+        },
+        {
+            "data_type": "text",
+            "table_name": "proposals",
+            "column_name": "review_reason",
+            "is_nullable": "YES",
+            "column_default": null,
+            "ordinal_position": 12
+        },
+        {
+            "data_type": "timestamp with time zone",
+            "table_name": "proposals",
+            "column_name": "created_at",
+            "is_nullable": "NO",
+            "column_default": "now()",
+            "ordinal_position": 13
+        },
+        {
+            "data_type": "boolean",
+            "table_name": "proposals",
+            "column_name": "participation_verified",
+            "is_nullable": "NO",
+            "column_default": "false",
+            "ordinal_position": 14
+        },
+        {
+            "data_type": "timestamp with time zone",
+            "table_name": "proposals",
+            "column_name": "participation_verified_at",
+            "is_nullable": "YES",
+            "column_default": null,
+            "ordinal_position": 15
+        },
+        {
+            "data_type": "uuid",
+            "table_name": "proposals",
+            "column_name": "participation_verified_by",
+            "is_nullable": "YES",
+            "column_default": null,
+            "ordinal_position": 16
+        }
+    ],
+    "project": "VOLUNTREE",
+    "triggers": [
+        {
+            "enabled": "O",
+            "definition": "CREATE TRIGGER vt_team_badge_guard BEFORE INSERT OR UPDATE ON vt_team_activity.badges FOR EACH ROW EXECUTE FUNCTION vt_team_activity.enforce_badge_award()",
+            "table_name": "badges",
+            "trigger_name": "vt_team_badge_guard",
+            "function_definition": "CREATE OR REPLACE FUNCTION vt_team_activity.enforce_badge_award()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\r\nBEGIN\r\n\r\n    IF NEW.badge_code IS DISTINCT FROM\r\n        'team-changemaker'\r\n    THEN\r\n        RAISE EXCEPTION 'INVALID_TEAM_BADGE';\r\n    END IF;\r\n\r\n    IF NOT EXISTS (\r\n        SELECT 1\r\n        FROM vt_team_activity.proposals p\r\n\r\n        JOIN vt_team_activity.participation_reviews r\r\n            ON r.proposal_id = p.id\r\n\r\n        WHERE p.id = NEW.proposal_id\r\n          AND p.team_id = NEW.team_id\r\n          AND p.status = 'verified'\r\n          AND p.participation_verified\r\n          AND p.participation_verified_at IS NOT NULL\r\n          AND p.participation_verified_by =\r\n              r.reviewed_by\r\n\r\n          AND r.organizer_confirmed\r\n          AND r.supervision_confirmed\r\n          AND r.eligibility_confirmed\r\n          AND r.participation_confirmed\r\n          AND r.guardian_requirements_confirmed\r\n\r\n          AND jsonb_array_length(\r\n              p.member_snapshot\r\n          ) = 4\r\n\r\n          AND public.vt_internal_is_admin(\r\n              r.reviewed_by\r\n          )\r\n\r\n          AND NOT (\r\n              p.member_snapshot @>\r\n              jsonb_build_array(\r\n                  jsonb_build_object(\r\n                      'user_id', r.reviewed_by\r\n                  )\r\n              )\r\n          )\r\n    ) THEN\r\n\r\n        RAISE EXCEPTION\r\n            'VERIFIED_TEAM_PARTICIPATION_REQUIRED';\r\n\r\n    END IF;\r\n\r\n    RETURN NEW;\r\n\r\nEND;\r\n$function$\n"
+        },
+        {
+            "enabled": "O",
+            "definition": "CREATE TRIGGER vt_team_participation_guard BEFORE INSERT OR UPDATE ON vt_team_activity.proposals FOR EACH ROW EXECUTE FUNCTION vt_team_activity.enforce_participation()",
+            "table_name": "proposals",
+            "trigger_name": "vt_team_participation_guard",
+            "function_definition": "CREATE OR REPLACE FUNCTION vt_team_activity.enforce_participation()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\r\nBEGIN\r\n\r\n    IF NEW.status = 'verified' THEN\r\n\r\n        IF NEW.participation_verified\r\n            IS DISTINCT FROM true\r\n\r\n           OR NEW.participation_verified_at IS NULL\r\n\r\n           OR NEW.participation_verified_by IS NULL\r\n\r\n        THEN\r\n            RAISE EXCEPTION\r\n                'PARTICIPATION_VERIFICATION_REQUIRED';\r\n        END IF;\r\n\r\n        IF NOT EXISTS (\r\n            SELECT 1\r\n            FROM vt_team_activity.participation_reviews pr\r\n            WHERE pr.proposal_id = NEW.id\r\n\r\n              AND pr.organizer_confirmed\r\n\r\n              AND pr.supervision_confirmed\r\n\r\n              AND pr.eligibility_confirmed\r\n\r\n              AND pr.participation_confirmed\r\n\r\n              AND pr.guardian_requirements_confirmed\r\n\r\n              AND pr.reviewed_by =\r\n                  NEW.participation_verified_by\r\n\r\n              AND public.vt_internal_is_admin(\r\n                  pr.reviewed_by\r\n              )\r\n\r\n              AND NOT (\r\n                  NEW.member_snapshot @>\r\n                  jsonb_build_array(\r\n                      jsonb_build_object(\r\n                          'user_id',\r\n                          pr.reviewed_by\r\n                      )\r\n                  )\r\n              )\r\n        ) THEN\r\n\r\n            RAISE EXCEPTION\r\n                'INDEPENDENT_PARTICIPATION_REVIEW_REQUIRED';\r\n\r\n        END IF;\r\n\r\n    END IF;\r\n\r\n    RETURN NEW;\r\n\r\nEND;\r\n$function$\n"
+        }
+    ],
+    "functions": [
+        {
+            "owner": "postgres",
+            "installed": true,
+            "signature": "public.vt_admin_decide_team_activity(uuid,text,text,boolean)",
+            "definition": "CREATE OR REPLACE FUNCTION public.vt_admin_decide_team_activity(p_proposal_id uuid, p_action text, p_reason text, p_safety_confirmed boolean)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\r\nDECLARE\r\n    v_admin uuid := auth.uid();\r\n    v_proposal vt_team_activity.proposals%ROWTYPE;\r\n    v_count integer;\r\n    v_bands integer;\r\nBEGIN\r\n    IF NOT public.vt_internal_is_admin(v_admin)\r\n    THEN\r\n        RAISE EXCEPTION 'ADMIN_REQUIRED';\r\n    END IF;\r\n\r\n    IF p_reason IS NULL\r\n       OR char_length(btrim(p_reason))\r\n          NOT BETWEEN 10 AND 500\r\n    THEN\r\n        RAISE EXCEPTION 'INVALID_REASON';\r\n    END IF;\r\n\r\n    SELECT p.* INTO v_proposal\r\n    FROM vt_team_activity.proposals p\r\n    WHERE p.id = p_proposal_id\r\n    FOR UPDATE;\r\n\r\n    IF NOT FOUND THEN\r\n        RAISE EXCEPTION 'PROPOSAL_UNAVAILABLE';\r\n    END IF;\r\n\r\n    IF v_proposal.status NOT IN (\r\n        'pending_screening',\r\n        'agreement_open'\r\n    ) THEN\r\n        RAISE EXCEPTION 'PROPOSAL_CLOSED';\r\n    END IF;\r\n\r\n    IF v_proposal.proposed_by = v_admin\r\n       OR EXISTS (\r\n           SELECT 1\r\n           FROM public.team_members tm\r\n           WHERE tm.team_id = v_proposal.team_id\r\n             AND tm.user_id = v_admin\r\n       )\r\n       OR v_proposal.member_snapshot @>\r\n           jsonb_build_array(\r\n               jsonb_build_object(\r\n                   'user_id', v_admin\r\n               )\r\n           )\r\n    THEN\r\n        RAISE EXCEPTION 'SELF_REVIEW_FORBIDDEN';\r\n    END IF;\r\n\r\n    IF p_action IN ('reject', 'cancel') THEN\r\n\r\n        UPDATE vt_team_activity.proposals\r\n        SET status = CASE\r\n                WHEN p_action = 'reject'\r\n                THEN 'rejected'\r\n                ELSE 'cancelled'\r\n            END,\r\n            review_reason = btrim(p_reason)\r\n        WHERE id = p_proposal_id;\r\n\r\n    ELSE\r\n\r\n        IF p_safety_confirmed IS DISTINCT FROM true\r\n        THEN\r\n            RAISE EXCEPTION 'SAFETY_REVIEW_REQUIRED';\r\n        END IF;\r\n\r\n        IF NOT vt_team_activity.is_current(\r\n            p_proposal_id\r\n        ) THEN\r\n            RAISE EXCEPTION 'PROPOSAL_CHANGED';\r\n        END IF;\r\n\r\n        IF p_action = 'screen'\r\n           AND v_proposal.status = 'pending_screening'\r\n        THEN\r\n\r\n            UPDATE vt_team_activity.proposals\r\n            SET status = 'agreement_open',\r\n                screened_by = v_admin,\r\n                screened_at = now(),\r\n                review_reason = btrim(p_reason)\r\n            WHERE id = p_proposal_id;\r\n\r\n        ELSIF p_action = 'verify'\r\n           AND v_proposal.status = 'agreement_open'\r\n        THEN\r\n\r\n            SELECT\r\n                count(*),\r\n                count(DISTINCT a.verified_band)\r\n            INTO v_count, v_bands\r\n            FROM vt_team_activity.agreements a\r\n            JOIN public.team_members tm\r\n                ON tm.user_id = a.user_id\r\n                AND tm.team_id = v_proposal.team_id\r\n            WHERE a.proposal_id = p_proposal_id\r\n              AND a.decision = 'agreed';\r\n\r\n            IF v_count <> 4 OR v_bands <> 1 THEN\r\n                RAISE EXCEPTION 'AGREEMENT_INCOMPLETE';\r\n            END IF;\r\n\r\n            UPDATE vt_team_activity.proposals\r\n            SET status = 'verified',\r\n                verified_by = v_admin,\r\n                verified_at = now(),\r\n                review_reason = btrim(p_reason)\r\n            WHERE id = p_proposal_id;\r\n\r\n            INSERT INTO vt_team_activity.badges (\r\n                team_id,\r\n                proposal_id\r\n            )\r\n            VALUES (\r\n                v_proposal.team_id,\r\n                p_proposal_id\r\n            )\r\n            ON CONFLICT (team_id, badge_code)\r\n            DO NOTHING;\r\n\r\n        ELSE\r\n            RAISE EXCEPTION 'INVALID_ACTIVITY_ACTION';\r\n        END IF;\r\n    END IF;\r\n\r\n    RETURN jsonb_build_object(\r\n        'success', true,\r\n        'proposal_id', p_proposal_id,\r\n        'status', (\r\n            SELECT status\r\n            FROM vt_team_activity.proposals\r\n            WHERE id = p_proposal_id\r\n        ),\r\n        'points_awarded', 0\r\n    );\r\nEND;\r\n$function$\n",
+            "anon_execute": false,
+            "configuration": [
+                "search_path=\"\""
+            ],
+            "security_definer": true,
+            "service_role_execute": false,
+            "authenticated_execute": false
+        },
+        {
+            "owner": "postgres",
+            "installed": true,
+            "signature": "public.vt_agree_team_activity(uuid,text)",
+            "definition": "CREATE OR REPLACE FUNCTION public.vt_agree_team_activity(p_proposal_id uuid, p_decision text)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\r\n\r\nDECLARE\r\n\r\n    v_user uuid := auth.uid();\r\n\r\n    v_proposal\r\n        vt_team_activity.proposals%ROWTYPE;\r\n\r\n    v_agreed integer;\r\n\r\nBEGIN\r\n\r\n    IF v_user IS NULL THEN\r\n        RAISE EXCEPTION 'LOGIN_REQUIRED';\r\n    END IF;\r\n\r\n    IF p_decision IS NULL\r\n\r\n       OR p_decision NOT IN (\r\n           'agreed',\r\n           'declined',\r\n           'withdrawn'\r\n       )\r\n\r\n    THEN\r\n        RAISE EXCEPTION 'INVALID_DECISION';\r\n    END IF;\r\n\r\n    SELECT *\r\n    INTO v_proposal\r\n    FROM vt_team_activity.proposals\r\n    WHERE id = p_proposal_id\r\n    FOR UPDATE;\r\n\r\n    IF NOT FOUND THEN\r\n        RAISE EXCEPTION 'PROPOSAL_UNAVAILABLE';\r\n    END IF;\r\n\r\n    IF v_proposal.status <> 'agreement_open' THEN\r\n        RAISE EXCEPTION 'AGREEMENT_NOT_OPEN';\r\n    END IF;\r\n\r\n    IF NOT (\r\n\r\n        v_proposal.member_snapshot @>\r\n\r\n        jsonb_build_array(\r\n            jsonb_build_object(\r\n                'user_id',\r\n                v_user\r\n            )\r\n        )\r\n\r\n    ) THEN\r\n        RAISE EXCEPTION 'MEMBERSHIP_REQUIRED';\r\n    END IF;\r\n\r\n    -- Positive consent remains disabled.\r\n\r\n    IF p_decision = 'agreed' THEN\r\n\r\n        RAISE EXCEPTION\r\n            'ACTIVITY_AGREEMENT_NOT_ENABLED';\r\n\r\n    END IF;\r\n\r\n    -- Negative consent must never require\r\n    -- fabricated age verification.\r\n\r\n    INSERT INTO vt_team_activity.agreements (\r\n        proposal_id,\r\n        user_id,\r\n        decision,\r\n        verified_band,\r\n        updated_at\r\n    )\r\n\r\n    VALUES (\r\n        p_proposal_id,\r\n        v_user,\r\n        p_decision,\r\n        NULL,\r\n        now()\r\n    )\r\n\r\n    ON CONFLICT (proposal_id, user_id)\r\n\r\n    DO UPDATE SET\r\n\r\n        decision = EXCLUDED.decision,\r\n\r\n        updated_at = EXCLUDED.updated_at;\r\n\r\n    -- Preserve decision history in the same\r\n    -- transaction as the current decision.\r\n\r\n    INSERT INTO vt_team_activity.decision_history (\r\n        proposal_id,\r\n        user_id,\r\n        decision\r\n    )\r\n\r\n    VALUES (\r\n        p_proposal_id,\r\n        v_user,\r\n        p_decision\r\n    );\r\n\r\n    SELECT count(*)::integer\r\n    INTO v_agreed\r\n    FROM vt_team_activity.agreements\r\n    WHERE proposal_id = p_proposal_id\r\n      AND decision = 'agreed';\r\n\r\n    RETURN jsonb_build_object(\r\n\r\n        'success', true,\r\n\r\n        'decision', p_decision,\r\n\r\n        'agreed_count', v_agreed,\r\n\r\n        'required_count', 4,\r\n\r\n        'points_awarded', 0\r\n\r\n    );\r\n\r\nEND;\r\n\r\n$function$\n",
+            "anon_execute": false,
+            "configuration": [
+                "search_path=\"\""
+            ],
+            "security_definer": true,
+            "service_role_execute": false,
+            "authenticated_execute": false
+        },
+        {
+            "owner": "postgres",
+            "installed": true,
+            "signature": "public.vt_cancel_team_activity(uuid)",
+            "definition": "CREATE OR REPLACE FUNCTION public.vt_cancel_team_activity(p_proposal_id uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\r\nDECLARE\r\n    v_user uuid := auth.uid();\r\nBEGIN\r\n\r\n    IF v_user IS NULL THEN\r\n        RAISE EXCEPTION 'LOGIN_REQUIRED';\r\n    END IF;\r\n\r\n    UPDATE vt_team_activity.proposals\r\n    SET status = 'cancelled'\r\n    WHERE id = p_proposal_id\r\n      AND proposed_by = v_user\r\n      AND status IN (\r\n          'pending_screening',\r\n          'agreement_open'\r\n      );\r\n\r\n    IF NOT FOUND THEN\r\n        RAISE EXCEPTION 'CANCELLATION_UNAVAILABLE';\r\n    END IF;\r\n\r\n    RETURN jsonb_build_object(\r\n        'success', true,\r\n        'status', 'cancelled',\r\n        'points_awarded', 0\r\n    );\r\n\r\nEND;\r\n$function$\n",
+            "anon_execute": false,
+            "configuration": [
+                "search_path=\"\""
+            ],
+            "security_definer": true,
+            "service_role_execute": false,
+            "authenticated_execute": true
+        },
+        {
+            "owner": "postgres",
+            "installed": true,
+            "signature": "public.vt_my_lead_together()",
+            "definition": "CREATE OR REPLACE FUNCTION public.vt_my_lead_together()\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\r\nDECLARE\r\n    v_user uuid := auth.uid();\r\n    v_badges jsonb;\r\n    v_completed boolean;\r\nBEGIN\r\n\r\n    IF v_user IS NULL THEN\r\n        RAISE EXCEPTION 'LOGIN_REQUIRED';\r\n    END IF;\r\n\r\n    v_badges := public.vt_my_team_badges();\r\n\r\n    SELECT EXISTS (\r\n        SELECT 1\r\n        FROM jsonb_array_elements(v_badges) b\r\n        WHERE b->>'badge_code' = 'team-changemaker'\r\n    )\r\n    INTO v_completed;\r\n\r\n    RETURN jsonb_build_object(\r\n        'success', true,\r\n        'mission_slug', 'lead-together',\r\n        'completed', v_completed,\r\n        'status',\r\n            CASE\r\n                WHEN v_completed THEN 'completed'\r\n                ELSE 'not_verified'\r\n            END,\r\n        'completion_method', 'team_verified',\r\n        'reward_type', 'team_badge',\r\n        'badge_code', 'team-changemaker',\r\n        'points_awarded', 0,\r\n        'competitive_reward', false,\r\n        'badges', v_badges\r\n    );\r\n\r\nEND;\r\n$function$\n",
+            "anon_execute": false,
+            "configuration": [
+                "search_path=\"\""
+            ],
+            "security_definer": true,
+            "service_role_execute": false,
+            "authenticated_execute": true
+        },
+        {
+            "owner": "postgres",
+            "installed": true,
+            "signature": "public.vt_my_team_badges()",
+            "definition": "CREATE OR REPLACE FUNCTION public.vt_my_team_badges()\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\r\nDECLARE\r\n    v_user uuid := auth.uid();\r\nBEGIN\r\n\r\n    IF v_user IS NULL THEN\r\n        RAISE EXCEPTION 'LOGIN_REQUIRED';\r\n    END IF;\r\n\r\n    RETURN COALESCE(\r\n        (\r\n            SELECT jsonb_agg(\r\n                jsonb_build_object(\r\n                    'badge_code', b.badge_code,\r\n                    'awarded_at', b.awarded_at\r\n                )\r\n                ORDER BY b.awarded_at DESC\r\n            )\r\n            FROM vt_team_activity.badges b\r\n            JOIN vt_team_activity.proposals p\r\n                ON p.id = b.proposal_id\r\n            WHERE p.status = 'verified'\r\n              AND p.participation_verified\r\n              AND p.member_snapshot @>\r\n                  jsonb_build_array(\r\n                      jsonb_build_object(\r\n                          'user_id', v_user\r\n                      )\r\n                  )\r\n        ),\r\n        '[]'::jsonb\r\n    );\r\n\r\nEND;\r\n$function$\n",
+            "anon_execute": false,
+            "configuration": [
+                "search_path=\"\""
+            ],
+            "security_definer": true,
+            "service_role_execute": false,
+            "authenticated_execute": true
+        },
+        {
+            "owner": "postgres",
+            "installed": true,
+            "signature": "public.vt_propose_team_activity(uuid)",
+            "definition": "CREATE OR REPLACE FUNCTION public.vt_propose_team_activity(p_opportunity_id uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\r\nDECLARE\r\n    v_user uuid := auth.uid();\r\n    v_team uuid;\r\n    v_opportunity record;\r\n    v_snapshot jsonb;\r\n    v_proposal uuid;\r\nBEGIN\r\n    IF v_user IS NULL THEN\r\n        RAISE EXCEPTION 'LOGIN_REQUIRED';\r\n    END IF;\r\n\r\n    IF (\r\n        public.vt_my_team_eligibility()->>'eligible'\r\n    ) IS DISTINCT FROM 'true' THEN\r\n        RAISE EXCEPTION 'TEAM_ELIGIBILITY_REQUIRED';\r\n    END IF;\r\n\r\n    SELECT tm.team_id INTO v_team\r\n    FROM public.team_members tm\r\n    JOIN public.teams t ON t.id = tm.team_id\r\n    WHERE tm.user_id = v_user\r\n      AND t.is_active = true\r\n    FOR UPDATE OF t;\r\n\r\n    IF v_team IS NULL THEN\r\n        RAISE EXCEPTION 'TEAM_REQUIRED';\r\n    END IF;\r\n\r\n    v_snapshot :=\r\n        vt_team_activity.member_snapshot(v_team);\r\n\r\n    IF jsonb_array_length(v_snapshot) <> 4 THEN\r\n        RAISE EXCEPTION 'FOUR_MEMBERS_REQUIRED';\r\n    END IF;\r\n\r\n    SELECT o.* INTO v_opportunity\r\n    FROM public.volunteer_opportunities o\r\n    WHERE o.id = p_opportunity_id\r\n      AND o.status = 'approved'\r\n      AND o.archived_at IS NULL\r\n      AND (\r\n          o.registration_deadline IS NULL\r\n          OR o.registration_deadline >= CURRENT_DATE\r\n      )\r\n      AND (\r\n          o.end_date IS NULL\r\n          OR o.end_date >= CURRENT_DATE\r\n      )\r\n    FOR SHARE;\r\n\r\n    IF NOT FOUND THEN\r\n        RAISE EXCEPTION 'OPPORTUNITY_UNAVAILABLE';\r\n    END IF;\r\n\r\n    IF NOT EXISTS (\r\n        SELECT 1\r\n        FROM public.vt_my_opportunity_ages(\r\n            p_opportunity_id\r\n        ) a\r\n        WHERE a.eligibility = 'eligible'\r\n    ) THEN\r\n        RAISE EXCEPTION 'OPPORTUNITY_AGE_RESTRICTED';\r\n    END IF;\r\n\r\n    INSERT INTO vt_team_activity.proposals (\r\n        team_id,\r\n        opportunity_id,\r\n        proposed_by,\r\n        opportunity_version,\r\n        member_snapshot\r\n    )\r\n    VALUES (\r\n        v_team,\r\n        p_opportunity_id,\r\n        v_user,\r\n        v_opportunity.updated_at,\r\n        v_snapshot\r\n    )\r\n    RETURNING id INTO v_proposal;\r\n\r\n    RETURN jsonb_build_object(\r\n        'success', true,\r\n        'proposal_id', v_proposal,\r\n        'status', 'pending_screening',\r\n        'points_awarded', 0\r\n    );\r\nEND;\r\n$function$\n",
+            "anon_execute": false,
+            "configuration": [
+                "search_path=\"\""
+            ],
+            "security_definer": true,
+            "service_role_execute": false,
+            "authenticated_execute": false
+        },
+        {
+            "owner": "postgres",
+            "installed": true,
+            "signature": "public.vt_team_activity_center()",
+            "definition": "CREATE OR REPLACE FUNCTION public.vt_team_activity_center()\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\r\nDECLARE\r\n    v_user uuid := auth.uid();\r\n    v_state jsonb;\r\n    v_activities jsonb;\r\nBEGIN\r\n    IF v_user IS NULL THEN\r\n        RAISE EXCEPTION 'LOGIN_REQUIRED';\r\n    END IF;\r\n\r\n    v_state := public.vt_my_team_activities();\r\n\r\n    SELECT COALESCE(\r\n        jsonb_agg(\r\n            item.value ||\r\n            jsonb_build_object(\r\n                'my_decision',\r\n                COALESCE(\r\n                    (\r\n                        SELECT h.decision\r\n                        FROM vt_team_activity.decision_history h\r\n                        WHERE h.proposal_id =\r\n                            (item.value->>'id')::uuid\r\n                          AND h.user_id = v_user\r\n                        ORDER BY h.created_at DESC, h.id DESC\r\n                        LIMIT 1\r\n                    ),\r\n                    item.value->>'my_decision'\r\n                ),\r\n\r\n                'can_cancel',\r\n                EXISTS (\r\n                    SELECT 1\r\n                    FROM vt_team_activity.proposals p\r\n                    WHERE p.id =\r\n                        (item.value->>'id')::uuid\r\n                      AND p.proposed_by = v_user\r\n                      AND p.status IN (\r\n                          'pending_screening',\r\n                          'agreement_open'\r\n                      )\r\n                )\r\n            )\r\n        ),\r\n        '[]'::jsonb\r\n    )\r\n    INTO v_activities\r\n    FROM jsonb_array_elements(\r\n        COALESCE(\r\n            v_state->'activities',\r\n            '[]'::jsonb\r\n        )\r\n    ) AS item(value);\r\n\r\n    RETURN v_state || jsonb_build_object(\r\n        'activities', v_activities,\r\n\r\n        'badges', public.vt_my_team_badges(),\r\n\r\n        'eligibility',\r\n            public.vt_my_team_eligibility(),\r\n\r\n        'live_proposals', false,\r\n\r\n        'live_agreements', false,\r\n\r\n        'cancellation_available', true\r\n    );\r\nEND;\r\n$function$\n",
+            "anon_execute": false,
+            "configuration": [
+                "search_path=\"\""
+            ],
+            "security_definer": true,
+            "service_role_execute": false,
+            "authenticated_execute": true
+        },
+        {
+            "owner": "postgres",
+            "installed": true,
+            "signature": "public.vt_team_activity_options()",
+            "definition": "CREATE OR REPLACE FUNCTION public.vt_team_activity_options()\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\r\nBEGIN\r\n    IF auth.uid() IS NULL THEN\r\n        RAISE EXCEPTION 'LOGIN_REQUIRED';\r\n    END IF;\r\n\r\n    IF public.vt_my_team_eligibility()->>'eligible'\r\n        IS DISTINCT FROM 'true'\r\n    THEN\r\n        RETURN '[]'::jsonb;\r\n    END IF;\r\n\r\n    RETURN COALESCE((\r\n        SELECT jsonb_agg(to_jsonb(x))\r\n        FROM (\r\n            SELECT\r\n                o.id,\r\n                o.title,\r\n                o.organization_name\r\n            FROM public.volunteer_opportunities o\r\n            JOIN public.vt_my_eligible_opportunities() e\r\n                ON e.opportunity_id = o.id\r\n            WHERE o.status = 'approved'\r\n              AND o.archived_at IS NULL\r\n              AND (\r\n                  o.registration_deadline IS NULL\r\n                  OR o.registration_deadline >= CURRENT_DATE\r\n              )\r\n              AND (\r\n                  o.end_date IS NULL\r\n                  OR o.end_date >= CURRENT_DATE\r\n              )\r\n            ORDER BY o.title\r\n            LIMIT 100\r\n        ) x\r\n    ), '[]'::jsonb);\r\nEND;\r\n$function$\n",
+            "anon_execute": false,
+            "configuration": [
+                "search_path=\"\""
+            ],
+            "security_definer": true,
+            "service_role_execute": false,
+            "authenticated_execute": true
+        },
+        {
+            "owner": "postgres",
+            "installed": true,
+            "signature": "public.vt_team_activity_review_center()",
+            "definition": "CREATE OR REPLACE FUNCTION public.vt_team_activity_review_center()\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\r\nBEGIN\r\n    IF NOT public.vt_internal_is_admin(auth.uid())\r\n    THEN\r\n        RAISE EXCEPTION 'ADMIN_REQUIRED';\r\n    END IF;\r\n\r\n    RETURN COALESCE((\r\n        SELECT jsonb_agg(to_jsonb(x))\r\n        FROM (\r\n            SELECT\r\n                p.id,\r\n                o.title,\r\n                o.organization_name,\r\n                p.status,\r\n                p.created_at,\r\n                p.screened_at,\r\n                p.verified_at,\r\n                p.participation_verified,\r\n\r\n                vt_team_activity.is_current(p.id)\r\n                    AS configuration_current,\r\n\r\n                (\r\n                    SELECT count(*)\r\n                    FROM vt_team_activity.agreements a\r\n                    WHERE a.proposal_id = p.id\r\n                      AND a.decision = 'agreed'\r\n                ) AS agreed_count,\r\n\r\n                EXISTS (\r\n                    SELECT 1\r\n                    FROM vt_team_activity.participation_reviews r\r\n                    WHERE r.proposal_id = p.id\r\n                ) AS participation_review_available\r\n\r\n            FROM vt_team_activity.proposals p\r\n            JOIN public.volunteer_opportunities o\r\n                ON o.id = p.opportunity_id\r\n            ORDER BY p.created_at DESC\r\n            LIMIT 50\r\n        ) x\r\n    ), '[]'::jsonb);\r\nEND;\r\n$function$\n",
+            "anon_execute": false,
+            "configuration": [
+                "search_path=\"\""
+            ],
+            "security_definer": true,
+            "service_role_execute": false,
+            "authenticated_execute": true
+        },
+        {
+            "owner": "postgres",
+            "installed": true,
+            "signature": "vt_team_activity.check_team_eligibility(uuid,uuid)",
+            "definition": "CREATE OR REPLACE FUNCTION vt_team_activity.check_team_eligibility(p_team_id uuid, p_opportunity_id uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog'\nAS $function$\r\nDECLARE\r\n    v_team_active boolean;\r\n    v_opportunity record;\r\n\r\n    v_member_count integer;\r\n    v_age_missing integer;\r\n    v_membership_invalid integer;\r\n    v_band_mismatch integer;\r\n    v_opportunity_ineligible integer;\r\n    v_distinct_bands integer;\r\n\r\n    v_reasons text[] := ARRAY[]::text[];\r\n\r\nBEGIN\r\n\r\n    SELECT t.is_active\r\n    INTO v_team_active\r\n    FROM public.teams t\r\n    WHERE t.id = p_team_id;\r\n\r\n    IF v_team_active IS DISTINCT FROM true THEN\r\n\r\n        RETURN jsonb_build_object(\r\n            'eligible', false,\r\n            'reasons', ARRAY['TEAM_UNAVAILABLE']\r\n        );\r\n\r\n    END IF;\r\n\r\n    SELECT\r\n        o.minimum_age,\r\n        o.maximum_age,\r\n        o.start_date,\r\n        o.end_date,\r\n        o.registration_deadline,\r\n        o.status,\r\n        o.archived_at\r\n    INTO v_opportunity\r\n    FROM public.volunteer_opportunities o\r\n    WHERE o.id = p_opportunity_id;\r\n\r\n    IF NOT FOUND THEN\r\n\r\n        RETURN jsonb_build_object(\r\n            'eligible', false,\r\n            'reasons', ARRAY['OPPORTUNITY_NOT_FOUND']\r\n        );\r\n\r\n    END IF;\r\n\r\n    IF v_opportunity.status IS DISTINCT FROM 'approved'\r\n       OR v_opportunity.archived_at IS NOT NULL\r\n    THEN\r\n\r\n        v_reasons := array_append(\r\n            v_reasons,\r\n            'OPPORTUNITY_UNAVAILABLE'\r\n        );\r\n\r\n    END IF;\r\n\r\n    IF v_opportunity.minimum_age IS NULL\r\n       OR v_opportunity.minimum_age < 0\r\n       OR (\r\n           v_opportunity.maximum_age IS NOT NULL\r\n           AND v_opportunity.maximum_age <\r\n               v_opportunity.minimum_age\r\n       )\r\n    THEN\r\n\r\n        v_reasons := array_append(\r\n            v_reasons,\r\n            'INVALID_AGE_REQUIREMENTS'\r\n        );\r\n\r\n    END IF;\r\n\r\n    IF (\r\n        v_opportunity.registration_deadline IS NOT NULL\r\n        AND v_opportunity.registration_deadline <\r\n            current_date\r\n    ) OR (\r\n        v_opportunity.end_date IS NOT NULL\r\n        AND v_opportunity.end_date < current_date\r\n    )\r\n    THEN\r\n\r\n        v_reasons := array_append(\r\n            v_reasons,\r\n            'OPPORTUNITY_CLOSED'\r\n        );\r\n\r\n    END IF;\r\n\r\n    WITH members AS (\r\n\r\n        SELECT\r\n            tm.user_id,\r\n            a.birth_date,\r\n            c.member,\r\n            c.band,\r\n            c.suspended,\r\n            c.expires_at,\r\n\r\n            CASE\r\n                WHEN a.birth_date IS NULL\r\n                  OR a.birth_date > current_date\r\n                THEN NULL\r\n\r\n                ELSE extract(\r\n                    year FROM age(\r\n                        current_date,\r\n                        a.birth_date\r\n                    )\r\n                )::integer\r\n\r\n            END AS years_old\r\n\r\n        FROM public.team_members tm\r\n\r\n        LEFT JOIN vt_age.birth_records a\r\n            ON a.user_id = tm.user_id\r\n\r\n        LEFT JOIN vt_circles.members c\r\n            ON c.member = tm.user_id\r\n\r\n        WHERE tm.team_id = p_team_id\r\n\r\n    )\r\n\r\n    SELECT\r\n\r\n        count(*)::integer,\r\n\r\n        count(*) FILTER (\r\n            WHERE years_old IS NULL\r\n        )::integer,\r\n\r\n        count(*) FILTER (\r\n            WHERE member IS NULL\r\n               OR suspended IS DISTINCT FROM false\r\n               OR expires_at IS NULL\r\n               OR expires_at <= now()\r\n               OR band IS NULL\r\n               OR band NOT IN ('youth','adult')\r\n        )::integer,\r\n\r\n        count(*) FILTER (\r\n            WHERE years_old IS NOT NULL\r\n              AND band IS DISTINCT FROM\r\n                  CASE\r\n                      WHEN years_old < 18\r\n                      THEN 'youth'\r\n                      ELSE 'adult'\r\n                  END\r\n        )::integer,\r\n\r\n        count(*) FILTER (\r\n            WHERE years_old IS NULL\r\n               OR v_opportunity.minimum_age IS NULL\r\n               OR years_old <\r\n                   v_opportunity.minimum_age\r\n               OR (\r\n                   v_opportunity.maximum_age\r\n                       IS NOT NULL\r\n                   AND years_old >\r\n                       v_opportunity.maximum_age\r\n               )\r\n        )::integer,\r\n\r\n        count(DISTINCT band)::integer\r\n\r\n    INTO\r\n\r\n        v_member_count,\r\n        v_age_missing,\r\n        v_membership_invalid,\r\n        v_band_mismatch,\r\n        v_opportunity_ineligible,\r\n        v_distinct_bands\r\n\r\n    FROM members;\r\n\r\n    IF v_member_count <> 4 THEN\r\n\r\n        v_reasons := array_append(\r\n            v_reasons,\r\n            'TEAM_REQUIRES_FOUR_MEMBERS'\r\n        );\r\n\r\n    END IF;\r\n\r\n    IF v_age_missing > 0 THEN\r\n\r\n        v_reasons := array_append(\r\n            v_reasons,\r\n            'AGE_PROFILE_INCOMPLETE'\r\n        );\r\n\r\n    END IF;\r\n\r\n    IF v_membership_invalid > 0 THEN\r\n\r\n        v_reasons := array_append(\r\n            v_reasons,\r\n            'MEMBERSHIP_REQUIREMENTS_NOT_MET'\r\n        );\r\n\r\n    END IF;\r\n\r\n    IF v_band_mismatch > 0 THEN\r\n\r\n        v_reasons := array_append(\r\n            v_reasons,\r\n            'AGE_BAND_NOT_CONFIRMED'\r\n        );\r\n\r\n    END IF;\r\n\r\n    IF v_distinct_bands > 1 THEN\r\n\r\n        v_reasons := array_append(\r\n            v_reasons,\r\n            'MIXED_AGE_GROUPS_NOT_ALLOWED'\r\n        );\r\n\r\n    END IF;\r\n\r\n    IF v_opportunity_ineligible > 0 THEN\r\n\r\n        v_reasons := array_append(\r\n            v_reasons,\r\n            'OPPORTUNITY_AGE_REQUIREMENTS_NOT_MET'\r\n        );\r\n\r\n    END IF;\r\n\r\n    RETURN jsonb_build_object(\r\n\r\n        'eligible',\r\n        cardinality(v_reasons) = 0,\r\n\r\n        'member_count',\r\n        v_member_count,\r\n\r\n        'required_members',\r\n        4,\r\n\r\n        'reasons',\r\n        to_jsonb(v_reasons),\r\n\r\n        'screening_required',\r\n        true,\r\n\r\n        'participation_authorized',\r\n        false\r\n\r\n    );\r\n\r\nEND;\r\n$function$\n",
+            "anon_execute": false,
+            "configuration": [
+                "search_path=pg_catalog"
+            ],
+            "security_definer": true,
+            "service_role_execute": false,
+            "authenticated_execute": false
+        }
+    ],
+    "read_only": true,
+    "constraints": [
+        {
+            "validated": true,
+            "definition": "PRIMARY KEY (id)",
+            "table_name": "badges",
+            "schema_name": "vt_team_activity",
+            "constraint_name": "badges_pkey"
+        },
+        {
+            "validated": true,
+            "definition": "FOREIGN KEY (proposal_id) REFERENCES vt_team_activity.proposals(id)",
+            "table_name": "badges",
+            "schema_name": "vt_team_activity",
+            "constraint_name": "badges_proposal_id_fkey"
+        },
+        {
+            "validated": true,
+            "definition": "UNIQUE (proposal_id)",
+            "table_name": "badges",
+            "schema_name": "vt_team_activity",
+            "constraint_name": "badges_proposal_id_key"
+        },
+        {
+            "validated": true,
+            "definition": "UNIQUE (team_id, badge_code)",
+            "table_name": "badges",
+            "schema_name": "vt_team_activity",
+            "constraint_name": "badges_team_id_badge_code_key"
+        },
+        {
+            "validated": true,
+            "definition": "FOREIGN KEY (team_id) REFERENCES teams(id)",
+            "table_name": "badges",
+            "schema_name": "vt_team_activity",
+            "constraint_name": "badges_team_id_fkey"
+        },
+        {
+            "validated": true,
+            "definition": "FOREIGN KEY (opportunity_id) REFERENCES volunteer_opportunities(id)",
+            "table_name": "proposals",
+            "schema_name": "vt_team_activity",
+            "constraint_name": "proposals_opportunity_id_fkey"
+        },
+        {
+            "validated": true,
+            "definition": "FOREIGN KEY (participation_verified_by) REFERENCES auth.users(id)",
+            "table_name": "proposals",
+            "schema_name": "vt_team_activity",
+            "constraint_name": "proposals_participation_verified_by_fkey"
+        },
+        {
+            "validated": true,
+            "definition": "PRIMARY KEY (id)",
+            "table_name": "proposals",
+            "schema_name": "vt_team_activity",
+            "constraint_name": "proposals_pkey"
+        },
+        {
+            "validated": true,
+            "definition": "FOREIGN KEY (proposed_by) REFERENCES auth.users(id)",
+            "table_name": "proposals",
+            "schema_name": "vt_team_activity",
+            "constraint_name": "proposals_proposed_by_fkey"
+        },
+        {
+            "validated": true,
+            "definition": "FOREIGN KEY (screened_by) REFERENCES auth.users(id)",
+            "table_name": "proposals",
+            "schema_name": "vt_team_activity",
+            "constraint_name": "proposals_screened_by_fkey"
+        },
+        {
+            "validated": true,
+            "definition": "CHECK (status = ANY (ARRAY['pending_screening'::text, 'agreement_open'::text, 'verified'::text, 'rejected'::text, 'cancelled'::text]))",
+            "table_name": "proposals",
+            "schema_name": "vt_team_activity",
+            "constraint_name": "proposals_status_check"
+        },
+        {
+            "validated": true,
+            "definition": "FOREIGN KEY (team_id) REFERENCES teams(id)",
+            "table_name": "proposals",
+            "schema_name": "vt_team_activity",
+            "constraint_name": "proposals_team_id_fkey"
+        },
+        {
+            "validated": true,
+            "definition": "FOREIGN KEY (verified_by) REFERENCES auth.users(id)",
+            "table_name": "proposals",
+            "schema_name": "vt_team_activity",
+            "constraint_name": "proposals_verified_by_fkey"
+        },
+        {
+            "validated": true,
+            "definition": "PRIMARY KEY (proposal_id)",
+            "table_name": "participation_reviews",
+            "schema_name": "vt_team_activity",
+            "constraint_name": "participation_reviews_pkey"
+        },
+        {
+            "validated": true,
+            "definition": "FOREIGN KEY (proposal_id) REFERENCES vt_team_activity.proposals(id)",
+            "table_name": "participation_reviews",
+            "schema_name": "vt_team_activity",
+            "constraint_name": "participation_reviews_proposal_id_fkey"
+        },
+        {
+            "validated": true,
+            "definition": "CHECK (char_length(btrim(review_note)) >= 10 AND char_length(btrim(review_note)) <= 500)",
+            "table_name": "participation_reviews",
+            "schema_name": "vt_team_activity",
+            "constraint_name": "participation_reviews_review_note_check"
+        },
+        {
+            "validated": true,
+            "definition": "FOREIGN KEY (reviewed_by) REFERENCES auth.users(id)",
+            "table_name": "participation_reviews",
+            "schema_name": "vt_team_activity",
+            "constraint_name": "participation_reviews_reviewed_by_fkey"
+        },
+        {
+            "validated": true,
+            "definition": "CHECK (decision = ANY (ARRAY['agreed'::text, 'declined'::text, 'withdrawn'::text]))",
+            "table_name": "agreements",
+            "schema_name": "vt_team_activity",
+            "constraint_name": "agreements_decision_check"
+        },
+        {
+            "validated": true,
+            "definition": "PRIMARY KEY (proposal_id, user_id)",
+            "table_name": "agreements",
+            "schema_name": "vt_team_activity",
+            "constraint_name": "agreements_pkey"
+        },
+        {
+            "validated": true,
+            "definition": "CHECK (decision <> 'agreed'::text OR verified_band IS NOT NULL AND (verified_band = ANY (ARRAY['youth'::text, 'adult'::text])))",
+            "table_name": "agreements",
+            "schema_name": "vt_team_activity",
+            "constraint_name": "agreements_positive_band_required"
+        },
+        {
+            "validated": true,
+            "definition": "FOREIGN KEY (proposal_id) REFERENCES vt_team_activity.proposals(id)",
+            "table_name": "agreements",
+            "schema_name": "vt_team_activity",
+            "constraint_name": "agreements_proposal_id_fkey"
+        },
+        {
+            "validated": true,
+            "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id)",
+            "table_name": "agreements",
+            "schema_name": "vt_team_activity",
+            "constraint_name": "agreements_user_id_fkey"
+        },
+        {
+            "validated": true,
+            "definition": "CHECK (verified_band = ANY (ARRAY['youth'::text, 'adult'::text]))",
+            "table_name": "agreements",
+            "schema_name": "vt_team_activity",
+            "constraint_name": "agreements_verified_band_check"
+        },
+        {
+            "validated": true,
+            "definition": "CHECK (decision = ANY (ARRAY['agreed'::text, 'declined'::text, 'withdrawn'::text]))",
+            "table_name": "decision_history",
+            "schema_name": "vt_team_activity",
+            "constraint_name": "decision_history_decision_check"
+        },
+        {
+            "validated": true,
+            "definition": "PRIMARY KEY (id)",
+            "table_name": "decision_history",
+            "schema_name": "vt_team_activity",
+            "constraint_name": "decision_history_pkey"
+        },
+        {
+            "validated": true,
+            "definition": "FOREIGN KEY (proposal_id) REFERENCES vt_team_activity.proposals(id)",
+            "table_name": "decision_history",
+            "schema_name": "vt_team_activity",
+            "constraint_name": "decision_history_proposal_id_fkey"
+        },
+        {
+            "validated": true,
+            "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id)",
+            "table_name": "decision_history",
+            "schema_name": "vt_team_activity",
+            "constraint_name": "decision_history_user_id_fkey"
+        }
+    ],
+    "generated_at": "2026-12-28T17:27:33.478876+00:00",
+    "rls_policies": [
+    ],
+    "document_type": "DATABASE_CONTRACT_SNAPSHOT",
+    "database_modified": false,
+    "functions_expected": 10,
+    "functions_installed": 10,
+    "individual_review_enabled": true
+}
