@@ -5,7 +5,9 @@ import { animate } from "./voluntree-motion.js?v=willow21";
 import { supabase } from "./supabase.js";
 
 // The old personal notebook stays separate. Never broadcast its stored messages.
-export function mountDiscussion(host, team, user, language, shared=true) {
+export function mountDiscussion(host, team, user, language, shared=true, localOnly=false) {
+    // VT_E3_LOCAL_DISCUSSION
+    if (localOnly) shared = false;
     const id = language === "id";
     const t = (en, indo) => id ? indo : en;
     const prefix = "vt:discussion:1:" + encodeURIComponent(user);
@@ -347,10 +349,18 @@ export function mountDiscussion(host, team, user, language, shared=true) {
         window.removeEventListener("focus",invalidate);
     }
     const observer = new MutationObserver(()=>{ if (!root.isConnected) stop(); });
-    $("[data-mode]").onclick = ()=>{
-        stop();
-        mountDiscussion(host,team,user,language,!shared);
-    };
+    const modeButton = $("[data-mode]");
+    if (localOnly) {
+        modeButton.hidden = true;
+        modeButton.style.display = "none";
+        modeButton.disabled = true;
+        modeButton.onclick = null;
+    } else {
+        modeButton.onclick = ()=>{
+            stop();
+            mountDiscussion(host,team,user,language,!shared,localOnly);
+        };
+    }
     const retry=$("[data-reconnect]"), passport=$("[data-passport]");
     retry.onclick=()=>{
         if (busy) return;

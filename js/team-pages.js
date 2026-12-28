@@ -1351,32 +1351,37 @@ async function renderTeams() {
     if (team) {
 
         renderMyTeam(team);
-        const host = document.createElement("section");
-        host.className = "vt-card vt-section";
+        // VT_E2_DISCUSSION_RESTORE
+        const key = teamId(team);
+        const discussionUser = currentUser?.id;
 
-        const heading = document.createElement("h2");
-        heading.textContent = t(
-            "Team discussion",
-            "Diskusi tim"
-        );
+        if (key != null && discussionUser) {
+            const host = document.createElement("div");
+            host.dataset.vtTeamDiscussion = "local";
+            app.append(host);
 
-        const note = document.createElement("p");
-        note.className = "vt-muted";
-        note.textContent = t(
-            "Shared discussion is temporarily unavailable.",
-            "Diskusi bersama sementara tidak tersedia."
-        );
+            import("./discussion.js?v=vt-e2")
+                .then(({ mountDiscussion }) => {
+                    if (!host.isConnected ||
+                        currentUser?.id !== discussionUser) return;
 
-        const phrases = document.createElement("a");
-        phrases.className = "vt-button secondary";
-        phrases.href = "./global-phrases.html";
-        phrases.textContent = t(
-            "Explore Global Phrases",
-            "Jelajahi Ungkapan Global"
-        );
-
-        host.append(heading, note, phrases);
-        app.append(host);
+                    mountDiscussion(
+                        host,
+                        key,
+                        discussionUser,
+                        language,
+                        false,
+                        true
+                    );
+                })
+                .catch(() => {
+                    if (!host.isConnected) return;
+                    host.textContent = t(
+                        "Discussion unavailable.",
+                        "Diskusi tidak tersedia."
+                    );
+                });
+        }
 
     } else {
 
