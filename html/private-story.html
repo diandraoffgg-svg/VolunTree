@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1">
-    <title>Private Story | VolunTree</title>
+    <script src="../js/appearance.js"></script>
+    <title data-en="Private Story | VolunTree" data-id="Naskah privat | VolunTree">Private Story | VolunTree</title>
     <style>
         * { box-sizing: border-box; }
 
@@ -87,55 +88,39 @@
 </head>
 <body>
     <main>
-        <a href="./share-experience.html">
-            Kembali ke Share Experience
-        </a>
+        <a href="./share-experience.html" data-en="Back to Share your story" data-id="Kembali ke Bagikan ceritamu">Back to Share your story</a>
 
-        <h1>Kirim naskah pengalaman</h1>
+        <h1 data-en="Submit a story draft" data-id="Kirim naskah pengalaman">Submit a story draft</h1>
 
-        <p>
-            Bagikan pelajaran dari kegiatan relawan
-            secara privat kepada moderator.
-        </p>
+        <p data-en="Privately share what you learned while volunteering with the moderators." data-id="Bagikan pelajaran dari kegiatan relawan secara privat kepada moderator.">Privately share what you learned while volunteering with the moderators.</p>
 
-        <div class="notice">
-            Naskah tidak langsung dipublikasikan.
-            Jangan sertakan nama lengkap, sekolah,
-            alamat, lokasi spesifik, nomor telepon,
-            akun media sosial, tautan, atau undangan.
-        </div>
+        <div class="notice" data-en="Drafts are reviewed before publication. Leave out full names, schools, addresses, exact locations, phone numbers, social media accounts, links and invitations." data-id="Naskah tidak langsung dipublikasikan. Jangan sertakan nama lengkap, sekolah, alamat, lokasi spesifik, nomor telepon, akun media sosial, tautan, atau undangan.">Drafts are reviewed before publication. Leave out full names, schools, addresses, exact locations, phone numbers, social media accounts, links and invitations.</div>
 
         <p id="draft-status"
            role="status"
-           aria-live="polite">
-            Memeriksa akun...
-        </p>
+           aria-live="polite" data-en="Checking your account…" data-id="Memeriksa akun...">Checking your account…</p>
 
         <form id="private-story-form" hidden>
-            <label for="post-type">Jenis cerita</label>
+            <label for="post-type" data-en="Story type" data-id="Jenis cerita">Story type</label>
             <select id="post-type" required>
-                <option value="experience">
-                    Pengalaman
-                </option>
+                <option value="experience" data-en="Experience" data-id="Pengalaman">Experience</option>
                 <option value="tips">
                     Tips
                 </option>
             </select>
 
-            <label for="category">Kategori</label>
+            <label for="category" data-en="Category" data-id="Kategori">Category</label>
             <select id="category" required>
-                <option value="">
-                    Pilih kategori
-                </option>
+                <option value="" data-en="Choose a category" data-id="Pilih kategori">Choose a category</option>
             </select>
 
-            <label for="title">Judul</label>
+            <label for="title" data-en="Title" data-id="Judul">Title</label>
             <input id="title"
                    minlength="5"
                    maxlength="120"
                    required>
 
-            <label for="content">Isi naskah</label>
+            <label for="content" data-en="Your story" data-id="Isi naskah">Your story</label>
             <textarea id="content"
                       minlength="30"
                       maxlength="2000"
@@ -148,47 +133,26 @@
                 border-radius:16px;
                 background:rgba(160,180,110,.12);">
 
-    <h3 style="margin-bottom:12px">
-        Pedoman Komunitas VolunTree
-    </h3>
+    <h3 style="margin-bottom:12px" data-en="VolunTree community guidelines" data-id="Pedoman Komunitas VolunTree">VolunTree community guidelines</h3>
 
-    <p>
-        Bagikan pengalaman relawan secara positif,
-        aman, dan bertanggung jawab.
-    </p>
+    <p data-en="Share your volunteer experience in a positive, safe and responsible way." data-id="Bagikan pengalaman relawan secara positif, aman, dan bertanggung jawab.">Share your volunteer experience in a positive, safe and responsible way.</p>
 
     <ul style="padding-left:22px;
                margin:14px 0;
                line-height:1.8;
                list-style:disc;">
 
-        <li>
-            Tidak mengandung perundungan,
-            diskriminasi atau ujaran kebencian.
-        </li>
+        <li data-en="Do not bully, discriminate or use hate speech." data-id="Tidak mengandung perundungan, diskriminasi atau ujaran kebencian.">Do not bully, discriminate or use hate speech.</li>
 
-        <li>
-            Tidak mengandung konten seksual,
-            kekerasan atau aktivitas berbahaya.
-        </li>
+        <li data-en="Leave out sexual content, violence and dangerous activities." data-id="Tidak mengandung konten seksual, kekerasan atau aktivitas berbahaya.">Leave out sexual content, violence and dangerous activities.</li>
 
-        <li>
-            Tidak mengandung spam, penipuan,
-            atau informasi palsu.
-        </li>
+        <li data-en="Do not post spam, scams or false information." data-id="Tidak mengandung spam, penipuan, atau informasi palsu.">Do not post spam, scams or false information.</li>
 
-        <li>
-            Tidak membagikan informasi pribadi,
-            kontak, sekolah, lokasi spesifik,
-            tautan atau undangan.
-        </li>
+        <li data-en="Do not share personal or contact details, schools, exact locations, links or invitations." data-id="Tidak membagikan informasi pribadi, kontak, sekolah, lokasi spesifik, tautan atau undangan.">Do not share personal or contact details, schools, exact locations, links or invitations.</li>
 
     </ul>
 
-    <p>
-        Moderator berhak menolak naskah atau
-        menarik cerita yang melanggar pedoman.
-    </p>
+    <p data-en="Moderators may reject drafts or remove stories that violate these guidelines." data-id="Moderator berhak menolak naskah atau menarik cerita yang melanggar pedoman.">Moderators may reject drafts or remove stories that violate these guidelines.</p>
 
     <label style="display:flex;
                   align-items:flex-start;
@@ -205,21 +169,16 @@
                       margin-top:4px;
                       accent-color:#52734a;">
 
-        <span>
-            Saya memahami dan menyetujui
-            pedoman komunitas VolunTree.
-        </span>
+        <span data-en="I understand and agree to the VolunTree community guidelines." data-id="Saya memahami dan menyetujui pedoman komunitas VolunTree.">I understand and agree to the VolunTree community guidelines.</span>
 
     </label>
 
 </section>
-<button id="submit-draft" type="submit">
-                Kirim kepada moderator
-            </button>
+<button id="submit-draft" type="submit" data-en="Submit for review" data-id="Kirim kepada moderator">Submit for review</button>
         </form>
     </main>
 
     <script type="module"
-            src="../js/private-story.js?v=willow29"></script>
+            src="../js/private-story.js?v=lang47"></script>
 </body>
 </html>
