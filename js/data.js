@@ -52,7 +52,8 @@ export async function readOpportunities({ featured = false } = {}) {
     }
     const required = ["id", "title", "scope", "status"];
     const optional = ["registration_deadline", "end_date", "description", "location", "image_url", "start_date"];
-    if (!featured) optional.push("created_at", "category_id", "funding_type", "organization_name", "country_code", "participation_mode");
+    optional.push("category_id");
+    if (!featured) optional.push("created_at", "funding_type", "organization_name", "country_code", "participation_mode");
     const records = [];
     // Stop fetching once the home carousel has three current entries per scope.
     let size = featured ? 24 : 250;
