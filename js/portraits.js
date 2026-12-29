@@ -9,7 +9,79 @@ function safe(value) {
     } catch {}
     return "";
 }
+// VT44: Only use portraits authorized for these visible messages.
+async function chat44(client, ids) {
+    const result = new Map();
+    const want = [...new Set(ids.map(String).filter(x=>/^\d{1,19}$/.test(x)))].slice(-40);
+    if (!want.length) return result;
+    let rows;
+    try {
+        const {data,error}=await client.rpc("vt_chat_pictures_27",{message_ids:want});
+        if(error || !Array.isArray(data)) throw error || Error();
+        rows=data.filter(r=>want.includes(String(r.seq)));
+    } catch(e) {
+        const code=String(e?.code||"");
+        console.warn("VT44 RPC",/^[A-Z0-9]{3,12}$/.test(code)?code:"FAILED");
+        return result;
+    }
+    const origin=new URL(client.supabaseUrl).origin;
+    const trusted=value=>{
+        const src=safe(value);
+        if (!src) return "";
+        if (src.startsWith("data:image/")) return src;
+        return new URL(src).origin===origin ? src : "";
+    };
+    const test=async src=>{
+        if(!src) return "";
+        const img=new Image();
+        img.referrerPolicy="no-referrer";
+        img.src=src;
+        try {await img.decode(); return src;} catch {return "";}
+    };
+    const files=new Map();
+    let failed=0, external=0;
+    async function resolve(path) {
+        const bucket=client.storage.from("avatars");
+        try {
+            const {data,error}=await bucket.createSignedUrl(path,240);
+            if (!error) {
+                const src=await test(trusted(data?.signedUrl));
+                if(src) return src;
+            }
+        } catch {}
+        try {
+            const {data,error}=await bucket.download(path);
+            if(error || !data?.size || data.size>2097152 || !/^image\/(png|jpeg|webp)$/i.test(data.type)) throw Error();
+            const src=await new Promise((ok,no)=>{
+                const reader=new FileReader();
+                reader.onload=()=>ok(reader.result);
+                reader.onerror=no;
+                reader.readAsDataURL(data);
+            });
+            const checked=await test(trusted(src));
+            if(checked)return checked;
+        } catch {}
+        failed++;
+        return "";
+    }
+    const paths=[...new Set(rows.map(r=>r.avatar_path).filter(p=>typeof p==="string" && /^[a-z0-9_-]+\/[a-z0-9_.-]+$/i.test(p) && !p.includes("..")))];
+    for(let i=0;i<paths.length;i+=4){
+        await Promise.all(paths.slice(i,i+4).map(async p=>files.set(p,await resolve(p))));
+    }
+    for(const r of rows){
+        let avatar=files.get(r.avatar_path);
+        if(!avatar && !r.avatar_path && r.avatar){
+            const candidate=trusted(r.avatar);
+            if(!candidate)external++;
+            else avatar=await test(candidate);
+        }
+        if(avatar)result.set(String(r.seq),{avatar});
+    }
+    console.info("VT44 messages="+want.length+" rows="+rows.length+" files="+paths.length+" shown="+result.size+" failed="+failed+" external="+external);
+    return result;
+}
 export async function pictures(client, scope, ids) {
+    if(scope==="chat")return chat44(client,ids);
     const chat = scope==="chat";
     let {data,error} = chat
         ? await client.rpc("vt_chat_pictures_27",{message_ids:ids})

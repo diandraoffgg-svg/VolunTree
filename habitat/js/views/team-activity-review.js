@@ -1,3 +1,4 @@
+const copy29=(en,id)=>document.documentElement.lang==="id"?id:en;
 import { supabase } from "../../../js/supabase.js";
 
 const host = document.getElementById("activities");
@@ -17,7 +18,7 @@ async function load() {
 
     refresh.disabled = true;
     host.replaceChildren();
-    status.textContent = "Loading...";
+    status.textContent = copy29("Loading...","Memuat...");
 
     try {
         const auth = await supabase.auth.getUser();
@@ -46,7 +47,7 @@ async function load() {
         }
 
         status.textContent =
-            `${data.length} activity records`;
+            `${data.length} ${copy29("activity records","catatan kegiatan")}`;
 
         for (const item of data) {
             const card = el("article");
@@ -57,7 +58,7 @@ async function load() {
                 el("p", `Status: ${item.status}`),
                 el(
                     "p",
-                    `Agreements: ${item.agreed_count}/4`
+                    `${copy29("Agreements","Persetujuan")}: ${item.agreed_count}/4`
                 )
             );
 
@@ -71,23 +72,23 @@ async function load() {
                 el(
                     "p",
                     item.configuration_current
-                        ? "Configuration current"
-                        : "Configuration changed"
+                        ? copy29("Configuration current","Konfigurasi sesuai")
+                        : copy29("Configuration changed","Konfigurasi berubah")
                 ),
                 el(
                     "p",
                     item.participation_verified
-                        ? "Participation verified"
-                        : "Participation not verified"
+                        ? copy29("Participation verified","Partisipasi terverifikasi")
+                        : copy29("Participation not verified","Partisipasi belum terverifikasi")
                 )
             );
 
             const requirements = [
-                "Organizer independently confirmed",
-                "Appropriate supervision confirmed",
-                "All member eligibility revalidated",
-                "Guardian requirements satisfied where applicable",
-                "Actual participation independently verified"
+                copy29("Organizer independently confirmed","Penyelenggara dikonfirmasi secara independen"),
+                copy29("Appropriate supervision confirmed","Pendampingan yang sesuai sudah dikonfirmasi"),
+                copy29("All member eligibility revalidated","Kelayakan semua anggota sudah diperiksa ulang"),
+                copy29("Guardian requirements satisfied where applicable","Persyaratan wali dipenuhi jika berlaku"),
+                copy29("Actual participation independently verified","Partisipasi nyata diverifikasi secara independen")
             ];
 
             for (const requirement of requirements) {
@@ -108,7 +109,7 @@ async function load() {
 
             const verify = el(
                 "button",
-                "Verify contribution"
+                copy29("Verify contribution","Verifikasi kontribusi")
             );
 
             verify.type = "button";
@@ -117,7 +118,7 @@ async function load() {
             card.append(
                 el(
                     "p",
-                    "Read-only review. Badge awards remain locked."
+                    copy29("Read-only review. Badge awards remain locked.","Hanya dapat ditinjau. Pemberian lencana masih terkunci.")
                 ),
                 verify
             );
@@ -126,14 +127,14 @@ async function load() {
         }
 
         if (!data.length) {
-            host.append(el("p", "No activity records yet."));
+            host.append(el("p", copy29("No activity records yet.","Belum ada catatan kegiatan.")));
         }
 
     } catch (error) {
         if (ticket === version) {
             host.replaceChildren();
             status.textContent =
-                "Activity records unavailable. Admin access required.";
+                copy29("Activity records unavailable. Admin access required.","Catatan tidak tersedia. Diperlukan akses admin.");
         }
 
         console.error(
@@ -155,7 +156,7 @@ supabase.auth.onAuthStateChange((event) => {
     ) {
         version++;
         host.replaceChildren();
-        status.textContent = "Reload activities.";
+        status.textContent = copy29("Reload activities.","Muat ulang kegiatan.");
         refresh.disabled = false;
     }
 });

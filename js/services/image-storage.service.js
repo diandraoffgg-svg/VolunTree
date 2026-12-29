@@ -318,20 +318,37 @@ async function cleanupAvatar(path) {
    GET CURRENT AVATAR
    ========================================== */
 
-export async function getMyAvatar() {
+export async function getMyAvatar(verifyImage = false) {
 
     const user = await requireUser();
 
     const profile = await readProfile(user.id);
 
-    const url = profile.avatar_path
-
-        ? await createImageUrl(
-            "avatars",
-            profile.avatar_path
-        )
-
-        : safeHttpUrl(profile.avatar_url);
+    // VT41: use an authenticated download if the signed image cannot be opened.
+    let url = safeHttpUrl(profile.avatar_url);
+    if (profile.avatar_path) {
+        try {
+            url = await createImageUrl("avatars", profile.avatar_path);
+            if (!verifyImage) return { ...profile, url };
+            const check = new Image();
+            check.referrerPolicy = "no-referrer";
+            check.src = url;
+            await check.decode();
+        } catch (cause) {
+            if (!verifyImage) throw cause;
+            const { data, error } = await supabase.storage.from("avatars").download(profile.avatar_path);
+            if (error) throw error;
+            if (!data?.size || data.size > CONFIG.avatars.maxBytes || !Object.hasOwn(EXTENSIONS,data.type))
+                throw new Error("AVATAR_FORMAT");
+            url = URL.createObjectURL(data);
+            try {
+                const check = new Image();
+                check.src = url;
+                await check.decode();
+            } catch (err) { URL.revokeObjectURL(url); throw err; }
+            window.addEventListener("pagehide", () => URL.revokeObjectURL(url), { once:true });
+        }
+    }
 
     return {
         ...profile,

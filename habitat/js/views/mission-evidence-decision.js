@@ -141,6 +141,7 @@ export function createEvidenceDecision(record) {
     return Boolean(
         img &&
         !img.hidden &&
+        img.dataset.reviewReady==="yes" &&
         img.complete &&
         img.naturalWidth > 0 &&
         img.getAttribute("src")?.startsWith("blob:")
@@ -162,12 +163,15 @@ function refresh() {
                 item => item.checked
             );
 
-        reject.disabled = !allowed;
+        const ready=previewReady();
+        reject.disabled = !allowed || !ready;
+        if(!busy&&!finished&&LIVE_DECISIONS_ENABLED)
+            status.textContent=ready?"":(document.documentElement.lang==="id"?"Buka gambar untuk memulai pemeriksaan.":"Open the image to start the review.");
 
         checks.forEach(item => {
 
-            item.disabled =
-                busy || finished;
+            if(!ready)item.checked=false;
+            item.disabled = !allowed || !ready;
 
         });
     }
@@ -192,6 +196,7 @@ function refresh() {
 
             !root.isConnected ||
 
+            !previewReady() ||
             !["accepted", "rejected"]
                 .includes(decision)
 
@@ -249,6 +254,7 @@ function refresh() {
             }
 
             const actor = auth.user.id;
+            if(!previewReady())throw Error("PREVIEW_CLOSED");
 
             const { data, error } =
                 await supabase.rpc(
@@ -329,6 +335,7 @@ function refresh() {
             status.textContent =
 
                 `Evidence ${decision}. Refresh evidence list to load the updated record.`;
+            root.dispatchEvent(new CustomEvent("vt-evidence-saved",{bubbles:true}));
 
         } catch (error) { console.error("VT_EVIDENCE_DECISION_ERROR", error);
 

@@ -156,7 +156,7 @@ export function connectNavigation(report) {
                     import("./services/profile.service.js"),
                     import("./services/image-storage.service.js")
                 ]);
-                const [profile, portrait] = await Promise.allSettled([getMyProfile(), getMyAvatar()]);
+                const [profile, portrait] = await Promise.allSettled([getMyProfile(), getMyAvatar(true)]);
                 if (version === revision) {
                     ++revision;
                     paint(profile.status === "fulfilled" ? profile.value.display_name : name,

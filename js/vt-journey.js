@@ -15,7 +15,7 @@ const pages = {
 
         container: "mission-app",
 
-        module: "./mission-pages.js"
+        module: "./mission-pages.js?v=mission34"
 
     },
 
@@ -25,7 +25,7 @@ const pages = {
 
         container: "mission-app",
 
-        module: "./mission-pages.js"
+        module: "./mission-pages.js?v=mission34"
 
     },
 
@@ -35,7 +35,7 @@ const pages = {
 
         container: "mission-app",
 
-        module: "./mission-pages.js"
+        module: "./mission-pages.js?v=mission34"
 
     },
 
@@ -45,7 +45,7 @@ const pages = {
 
         container: "team-app",
 
-        module: "./team-pages.js?v=willow28"
+        module: "./team-pages.js?v=chat34"
 
     },
 

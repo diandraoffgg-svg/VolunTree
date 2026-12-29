@@ -1,3 +1,4 @@
+const copy29=(en,id)=>document.documentElement.lang==="id"?id:en;
 import { supabase } from "../supabase.js";
 
 // VT_TEAM_ACTIVITY_CENTER_V2
@@ -57,14 +58,15 @@ function mount() {
     let busy = false;
 
     const refresh = button(
-        "Load team activities",
+        copy29("Load team activities","Muat kegiatan tim"),
         load
     );
 
     async function write(name, args) {
-        if (busy || !owner) return;
+        if (busy || !owner || refresh.disabled) return;
 
         busy = true;
+        refresh.disabled=true;
         const ticket = generation;
         const actor = owner;
 
@@ -99,15 +101,13 @@ function mount() {
         } catch (error) {
             if (ticket === generation) {
                 status.textContent =
-                    "Action could not be confirmed. Reload activities.";
+                    copy29("Action could not be confirmed. Reload activities.","Tindakan belum terkonfirmasi. Muat ulang kegiatan.");
             }
 
-            console.error(
-                "VT_TEAM_ACTIVITY_ACTION_ERROR",
-                error
-            );
+            console.warn("VT_TEAM_ACTIVITY_ACTION_ERROR",error?.code||"UNCONFIRMED");
         } finally {
             busy = false;
+            refresh.disabled=false;
         }
     }
 
@@ -116,7 +116,7 @@ function mount() {
 
         refresh.disabled = true;
         content.replaceChildren();
-        status.textContent = "Loading...";
+        status.textContent = copy29("Loading...","Memuat...");
 
         try {
             const auth =
@@ -159,6 +159,21 @@ function mount() {
                 b => b.badge_code === "team-changemaker"
             );
 
+            if(page!=="passport.html"){
+                const action=el("section","","vt-card");
+                const count=Number(state.member_count)||0;
+                const next=!state.has_team?copy29("Create or join a team.","Buat atau gabung ke tim."):
+                    count!==4?copy29("Complete your team of four.","Lengkapi tim hingga empat anggota."):
+                    !state.live_proposals?copy29("New proposals are paused. Check existing proposals below.","Pengajuan baru dijeda. Periksa usulan yang sudah ada di bawah."):
+                    state.eligibility?.eligible!==true?copy29("Check the age, supervision and safety requirements below.","Cek syarat usia, pendampingan, dan keamanan di bawah."):
+                    copy29("Choose an eligible activity together and check the proposal status.","Pilih kegiatan yang memenuhi syarat bersama tim dan cek status usulan.");
+                const link=el("a",earned?copy29("View Passport","Lihat Paspor"):copy29("Manage team","Kelola tim"),"vt-button secondary");
+                link.href=earned?"./passport.html":"./teams.html";
+                action.append(el("h3",copy29("Lead Together · Next step","Lead Together · Langkah berikutnya")),el("p",earned?copy29("Team Changemaker earned.","Lencana Team Changemaker diraih."):next));
+                if(page!=="teams.html"||earned)action.append(link);
+                if(page==="teams.html"&&!state.has_team)action.append(button(copy29("Go to team forms","Ke formulir tim"),()=>document.querySelector("#create-team-form, #join-team-form")?.scrollIntoView({block:"center"})));
+                content.append(action);
+            }
             if (page === "mission-detail.html") {
 
                 // VT_LEAD_TOGETHER_STATUS_V1
@@ -183,6 +198,7 @@ function mount() {
 // Presentation only. No changes to mission completion.
 
 const missionComplete = missionStatus.completed === true;
+if(!missionComplete && !state.live_proposals)content.append(el("p",copy29("Proposals are paused. You can check membership and eligibility now.","Pengajuan ditutup sementara. Kamu masih bisa memeriksa keanggotaan dan kelayakan.")));
 
 const missionPanel = el(
     "article",
@@ -195,7 +211,7 @@ missionPanel.dataset.missionState =
 
 const missionEyebrow = el(
     "p",
-    "Collective Impact Mission",
+    copy29("Collective Impact Mission","Misi bersama"),
     "vt-lead-mission-eyebrow"
 );
 
@@ -208,16 +224,16 @@ const missionHeading = el(
 const missionIndicator = el(
     "span",
     missionComplete
-        ? "Mission completed"
-        : "Verification pending",
+        ? copy29("Mission completed","Misi selesai")
+        : copy29("Not verified","Belum diverifikasi"),
     "vt-lead-mission-status"
 );
 
 const missionMessage = el(
     "p",
     missionStatus.completed
-        ? "Mission completed - verified team contribution."
-        : "Mission pending verified team participation.",
+        ? copy29("Mission completed - verified team contribution.","Misi selesai. Kontribusi tim terverifikasi.")
+        : copy29("Mission pending verified team participation.","Misi memerlukan verifikasi partisipasi tim."),
     "vt-lead-mission-message"
 );
 
@@ -229,32 +245,32 @@ const requirements = el(
 
 const requirementsHeading = el(
     "h4",
-    "Mission requirements"
+    copy29("Mission requirements","Syarat misi")
 );
 
 const requirementsNote = el(
     "p",
-    "These requirements are informational, not a live progress tracker."
+    copy29("These requirements are informational, not a live progress tracker.","Daftar ini menjelaskan syarat misi. Status verifikasi ada di atas.")
 );
 
 const requirementList = el("ol");
 
 const requirementItems = [
     [
-        "Team membership",
-        "Appropriate team configuration."
+        copy29("Team membership","Keanggotaan tim"),
+        copy29("A team needs four members to propose an activity.","Tim perlu empat anggota untuk mengajukan kegiatan.")
     ],
     [
-        "Activity eligibility",
-        "Applicable age, supervision and safety requirements."
+        copy29("Activity eligibility","Kelayakan kegiatan"),
+        copy29("Applicable age, supervision and safety requirements.","Penuhi syarat usia, pendampingan, dan keamanan.")
     ],
     [
-        "Participation verification",
-        "Independent confirmation of actual contribution."
+        copy29("Participation verification","Verifikasi partisipasi"),
+        copy29("Independent confirmation of actual contribution.","Kontribusi nyata harus dikonfirmasi secara independen.")
     ],
     [
-        "Achievement",
-        "Team Changemaker Badge after verified participation."
+        copy29("Achievement","Pencapaian"),
+        copy29("Team Changemaker Badge after verified participation.","Lencana Team Changemaker setelah partisipasi terverifikasi.")
     ]
 ];
 
@@ -283,11 +299,11 @@ const rewardPanel = el(
 );
 
 rewardPanel.append(
-    el("h4", "Mission reward"),
+    el("h4", copy29("Mission reward","Penghargaan misi")),
     el("strong", "Team Changemaker"),
     el(
         "p",
-        "Reward: Team Changemaker Badge. No competitive team XP."
+        copy29("Reward: Team Changemaker Badge. No competitive team XP.","Dapatkan lencana Team Changemaker tanpa XP kompetitif tim.")
     )
 );
 
@@ -298,14 +314,14 @@ const safetyPanel = el(
 );
 
 safetyPanel.append(
-    el("h4", "Safety comes first"),
+    el("h4", copy29("Safety comes first","Utamakan keamanan")),
     el(
         "p",
-        "Team agreement alone does not confirm participation or complete this mission."
+        copy29("Team agreement alone does not confirm participation or complete this mission.","Persetujuan tim saja belum membuktikan partisipasi atau menyelesaikan misi.")
     ),
     el(
         "p",
-        "Applicable eligibility, supervision and organizer verification requirements remain in effect."
+        copy29("Applicable eligibility, supervision and organizer verification requirements remain in effect.","Syarat kelayakan, pendampingan, dan verifikasi penyelenggara tetap berlaku.")
     )
 );
 
@@ -320,18 +336,7 @@ missionPanel.append(
 );
 
 content.append(missionPanel);
-                content.append(
-                    el(
-                        "h3",
-                        earned
-                            ? "Lead Together - Verified"
-                            : "Lead Together - Not yet verified"
-                    ),
-                    el(
-                        "p",
-                        "Completion requires verified team participation."
-                    )
-                );
+                return;
             }
 
             // Badge history is independent of current
@@ -342,12 +347,12 @@ content.append(missionPanel);
             );
 
             badgePanel.append(
-                el("h3", "Team Achievements"),
+                el("h3", copy29("Team Achievements","Pencapaian tim")),
                 el(
                     "p",
                     earned
-                        ? "Team Changemaker earned"
-                        : "Team Changemaker locked"
+                        ? copy29("Team Changemaker earned","Team Changemaker diraih")
+                        : copy29("Team Changemaker locked","Team Changemaker terkunci")
                 )
             );
 
@@ -360,7 +365,7 @@ content.append(missionPanel);
                 badgePanel.append(
                     el(
                         "p",
-                        "Verified contribution: " +
+                        copy29("Verified contribution: ","Kontribusi terverifikasi pada ") +
                         new Date(
                             badge.awarded_at
                         ).toLocaleDateString()
@@ -405,21 +410,21 @@ content.append(missionPanel);
 
         const category = el(
             "p",
-            "Collective Impact Achievement",
+            copy29("Collective Impact Achievement","Pencapaian bersama"),
             "vt-passport-achievement-category"
         );
 
         const indicator = el(
             "span",
-            earned ? "Verified" : "Locked",
+            earned ? copy29("Verified","Terverifikasi") : copy29("Locked","Terkunci"),
             "vt-passport-achievement-status"
         );
 
         const description = el(
             "p",
             earned
-                ? "Your verified team contribution has earned this achievement."
-                : "This achievement unlocks after your team participation has been independently verified.",
+                ? copy29("Your verified team contribution has earned this achievement.","Kamu meraih lencana ini berkat kontribusi tim yang terverifikasi.")
+                : copy29("This achievement unlocks after your team participation has been independently verified.","Lencana terbuka setelah partisipasi tim kamu diverifikasi secara independen."),
             "vt-passport-achievement-description"
         );
 
@@ -448,7 +453,7 @@ content.append(missionPanel);
         badgePanel.append(
             el(
                 "p",
-                "Achievements reflect verified contributions, not competitive rankings.",
+                copy29("Achievements reflect verified contributions, not competitive rankings.","Lencana mencerminkan kontribusi terverifikasi tanpa peringkat kompetitif."),
                 "vt-passport-achievement-note"
             )
         );
@@ -460,7 +465,7 @@ content.append(missionPanel);
 
             if (!state.has_team) {
                 content.append(
-                    el("p", "Join a team first.")
+                    el("p", copy29("Join a team first.","Gabung ke tim terlebih dahulu."))
                 );
                 return;
             }
@@ -468,7 +473,7 @@ content.append(missionPanel);
             content.append(
                 el(
                     "h3",
-                    `Team members: ${state.member_count}/4`
+                    `${copy29("Team members","Anggota tim")}: ${state.member_count}/4`
                 )
             );
 
@@ -482,7 +487,7 @@ content.append(missionPanel);
                 el("h3", "Volunteer Activities"),
                 el(
                     "p",
-                    "Explore activities matching your eligibility. Team participation requires independent safety and organizer confirmation."
+                    copy29("Explore activities matching your eligibility. Team participation requires independent safety and organizer confirmation.","Pilih kegiatan sesuai syarat. Keamanan dan persetujuan penyelenggara harus dikonfirmasi secara independen.")
                 )
             );
 
@@ -490,7 +495,7 @@ content.append(missionPanel);
 
             select.setAttribute(
                 "aria-label",
-                "Select volunteer activity"
+                copy29("Select volunteer activity","Pilih kegiatan relawan")
             );
 
             select.style.cssText =
@@ -498,7 +503,7 @@ content.append(missionPanel);
 
             const placeholder = el(
                 "option",
-                "Select an eligible opportunity"
+                copy29("Select an eligible opportunity","Pilih kegiatan yang memenuhi syarat")
             );
 
             placeholder.value = "";
@@ -507,7 +512,7 @@ content.append(missionPanel);
             const eligible =
                 state.eligibility?.eligible === true;
 
-            const options = eligible
+            const options = eligible && state.live_proposals === true
                 ? await rpc("vt_team_activity_options")
                 : [];
 
@@ -516,7 +521,7 @@ content.append(missionPanel);
             for (const option of options || []) {
                 const entry = el(
                     "option",
-                    `${option.title} - ${option.organization_name || "Organizer"}`
+                    `${option.title} - ${option.organization_name || copy29("Organizer","Penyelenggara")}`
                 );
 
                 entry.value = option.id;
@@ -524,7 +529,7 @@ content.append(missionPanel);
             }
 
             const propose = button(
-                "Propose to my team",
+                copy29("Propose to my team","Ajukan ke tim"),
                 () => {
                     if (!select.value) return;
 
@@ -540,13 +545,14 @@ content.append(missionPanel);
                 !eligible
             );
 
-            proposal.append(select, propose);
+            if(state.live_proposals === true) proposal.append(select, propose);
+            if(state.member_count !== 4) proposal.append(el("p",copy29("A team needs four members to propose an activity.","Tim perlu empat anggota untuk mengajukan kegiatan.")));
 
             if (!eligible) {
                 proposal.append(
                     el(
                         "p",
-                        "Verified eligibility is required."
+                        copy29("Verified eligibility is required.","Kelayakan perlu diverifikasi.")
                     )
                 );
             }
@@ -555,7 +561,7 @@ content.append(missionPanel);
                 proposal.append(
                     el(
                         "p",
-                        "Activity proposals are currently unavailable."
+                        copy29("Activity proposals are currently unavailable.","Pengajuan kegiatan sedang ditutup.")
                     )
                 );
             }
@@ -584,11 +590,11 @@ content.append(missionPanel);
                 card.append(
                     el("h3", item.title),
                     el("p", `Status: ${item.status}`),
-                    el("p", `Member agreements: ${count}/4`),
+                    el("p", `${copy29("Member agreements","Persetujuan anggota")}: ${count}/4`),
                     progress,
                     el(
                         "p",
-                        `Your decision: ${item.my_decision || "pending"}`
+                        `${copy29("Your decision","Keputusanmu")}: ${item.my_decision || "pending"}`
                     )
                 );
 
@@ -599,9 +605,9 @@ content.append(missionPanel);
                     eligible;
 
                 for (const [decision, label] of [
-                    ["agreed", "Agree"],
-                    ["declined", "Decline"],
-                    ["withdrawn", "Withdraw"]
+                    ["agreed", copy29("Agree","Setuju")],
+                    ["declined", copy29("Decline","Tolak")],
+                    ["withdrawn", copy29("Withdraw","Tarik persetujuan")]
                 ]) {
                     card.append(
                         button(
@@ -621,10 +627,10 @@ content.append(missionPanel);
                 if (item.can_cancel === true) {
                     card.append(
                         button(
-                            "Cancel proposal",
+                            copy29("Cancel proposal","Batalkan usulan"),
                             () => {
                                 if (!window.confirm(
-                                    "Cancel this proposal?"
+                                    copy29("Cancel this proposal?","Batalkan usulan ini?")
                                 )) return;
 
                                 write(
@@ -643,7 +649,7 @@ content.append(missionPanel);
                     card.append(
                         el(
                             "p",
-                            "Interest agreement complete. Participation is not confirmed."
+                            copy29("Interest agreement complete. Participation is not confirmed.","Semua sudah setuju. Partisipasi belum dikonfirmasi.")
                         )
                     );
                 }
@@ -653,7 +659,7 @@ content.append(missionPanel);
 
             if (!state.activities?.length) {
                 content.append(
-                    el("p", "No team proposals yet.")
+                    el("p", copy29("No team proposals yet.","Belum ada usulan tim."))
                 );
             }
 
@@ -661,7 +667,7 @@ content.append(missionPanel);
             if (ticket === generation) {
                 content.replaceChildren();
                 status.textContent =
-                    "Team activities could not be loaded.";
+                    copy29("Team activities could not be loaded.","Kegiatan tim gagal dimuat. Pastikan kamu sudah masuk.");
             }
 
             console.error(
@@ -676,22 +682,19 @@ content.append(missionPanel);
         }
     }
 
-    supabase.auth.onAuthStateChange((event) => {
-        if (
-            event === "SIGNED_OUT" ||
-            event === "SIGNED_IN"
-        ) {
+    supabase.auth.onAuthStateChange((event,argumentsSession) => {
+        if (event === "SIGNED_OUT" || event === "SIGNED_IN" && owner && owner !== argumentsSession?.user?.id) {
             generation++;
             owner = null;
             content.replaceChildren();
             status.textContent =
-                "Load activities to refresh your session.";
+                copy29("Load activities to refresh your session.","Muat kegiatan untuk memperbarui sesi.");
             refresh.disabled = false;
         }
     });
 
     root.append(
-        el("h2", "Team Volunteering"),
+        el("h2", copy29("Team Volunteering","Kegiatan Tim")),
         refresh,
         status,
         content
@@ -701,6 +704,8 @@ content.append(missionPanel);
 
     if (footer) footer.before(root);
     else document.body.append(root);
+    if (location.hash === "#vt-team-activity-center") root.scrollIntoView();
+    supabase.auth.getUser().then(({data})=>{if(data?.user && !generation)load()});
 }
 
 if (document.readyState === "loading") {

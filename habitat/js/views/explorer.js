@@ -12,7 +12,7 @@ import {
 
 import {
     createMissionReviewPanel
-} from "./mission-reviews.js";
+} from "./mission-reviews.js?v=final40";
 
 // VT_NATIVE_TEAM_VERIFICATION_V1
 import {
@@ -169,7 +169,7 @@ const ui = {
     metrics, notice, dateLabel
 };
 
-export async function renderExplorer() {
+export async function renderExplorer(initialTab) {
 
     const main = document.getElementById("main-content");
 
@@ -185,7 +185,7 @@ export async function renderExplorer() {
     hero.append(
         el("p", "VOLUNTREE / HABITAT"),
         el("h1", "Explorer Administration"),
-        el("p", "Integrated administration • Read-only")
+        el("p", "Choose a section to review activity.")
     );
 
     const toolbar = el("nav", "", "vt-toolbar");
@@ -203,7 +203,11 @@ export async function renderExplorer() {
 
     for (const [id, label] of tabs) {
 
-        const control = button(label, () => render(id));
+        const control = button(label, () => {
+            const hash = "#explorer/" + id;
+            if (location.hash!==hash) history.replaceState(null,"",hash);
+            render(id);
+        });
 
         control.dataset.tab = id;
 
@@ -480,7 +484,7 @@ export async function renderExplorer() {
 
                     if (!current()) return;
 
-                    output.push(reviewPanel);
+                    output.unshift(reviewPanel);
 
                 } catch (error) {
 
@@ -522,5 +526,5 @@ export async function renderExplorer() {
         }
     }
 
-    await render("overview");
+    await render(tabs.some(([name]) => name===initialTab) ? initialTab : "overview");
 }

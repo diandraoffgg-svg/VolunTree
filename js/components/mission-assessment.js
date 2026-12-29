@@ -19,7 +19,7 @@ export function createMissionAssessment(
     language = "en"
 ) {
 
-    if (!SUPPORTED.has(mission?.slug)) {
+    if (!SUPPORTED.has(mission?.slug) && mission?.automatic34!==true) {
         return null;
     }
 
@@ -192,6 +192,7 @@ export function createMissionAssessment(
     }
 
     function learningFeedback() {
+        if(!SUPPORTED.has(mission.slug))return el("p",t("Review the mission guide and try again.","Pelajari lagi panduan misi lalu coba kembali."),"vt-notice");
 
         return el(
 

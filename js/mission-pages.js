@@ -1,4 +1,4 @@
-import { mountReviewMission } from "./components/mission-review-workflow.js";
+import { mountReviewMission } from "./components/mission-review-workflow.js?v=final40";
 import {
     createMissionReviewStatus
 } from "./components/mission-review-status.js";
@@ -596,12 +596,9 @@ languageSelect?.addEventListener(
                 ? "id"
                 : "en";
 
-        localStorage.setItem(
-            "vt-mission-language",
-            language
-        );
-
-        initialize();
+        localStorage.setItem("vt.language", language);
+        localStorage.setItem("vt-mission-language", language);
+        location.reload();
 
     }
 );
@@ -912,6 +909,23 @@ async function renderMissions() {
 
     }
 
+    if(currentUser){
+        const total=missions.filter(m=>!m.is_team_mission&&m.slug!=="lead-together");
+        const running=total.filter(m=>statusMap.get(m.id)==="in_progress");
+        const count=total.filter(m=>statusMap.get(m.id)==="completed").length;
+        const panel=document.createElement("section");
+        panel.className="vt-card";
+        const line=document.createElement("p");
+        line.textContent=t("Saved progress","Progres tersimpan")+" · "+running.length+t(" in progress"," berjalan")+" · "+count+"/"+total.length+t(" completed"," selesai");
+        const reload=document.createElement("button");
+        reload.className="vt-button secondary";reload.type="button";reload.textContent=t("Refresh progress","Perbarui progres");reload.onclick=initialize;
+        panel.append(line,reload);
+        if(running.length){
+            const link=document.createElement("a");link.className="vt-button";link.href=missionURL(running[0].slug);
+            link.textContent=t("Continue ","Lanjutkan ")+localized(running[0],"title");panel.append(link);
+        }
+        search.closest(".vt-toolbar")?.before(panel);
+    }
     search.addEventListener("input", renderCards);
 
     category.addEventListener("change", renderCards);
@@ -1411,16 +1425,79 @@ async function renderMissionDetail() {
        COMPLETED MISSION CHECK
        ========================================== */
 
+    if (progress?.id && !mission.is_team_mission && slug !== "lead-together") {
+        const receipt = document.createElement("p");
+        receipt.className = "vt-notice";
+        receipt.textContent = completed ? t("Completion saved.", "Penyelesaian tersimpan.") :
+            t("Progress saved. Continue this mission below.", "Progres tersimpan. Lanjutkan misi di bawah.");
+        if(progress.started_at){
+            const started=new Date(progress.started_at);
+            if(Number.isFinite(+started))receipt.textContent+=t(" Started "," Dimulai ")+started.toLocaleString(language==="id"?"id-ID":"en-GB");
+        }
+        guideSection.before(receipt);
+    }
     if (completed) return;
 
     // VT_FINAL_MISSION_GATE_V1
 
-    const supportedAutomatic = [
-        "global-introduction",
-        "cultural-bridge"
-    ].includes(mission.slug);
+    // Individual automatic assessments are identified by the published server policy.
+    let supportedAutomatic=false;
+    let policy34=null;
+    if(!mission.is_team_mission && mission.completion_type==="reflection" && slug!=="lead-together"){
+        if(!currentUser){
+            missionForm.hidden=true;
+            const sign=document.createElement("button");
+            sign.type="button";sign.className="vt-button";
+            sign.textContent=t("Sign in to start","Masuk untuk memulai");
+            sign.onclick=login;missionForm.before(sign);return;
+        }
+        const actor=currentUser.id;
+        missionForm.hidden=true;
+        missionForm.addEventListener("submit",event=>event.preventDefault());
+        const {data,error}=await supabase.rpc("vt_my_mission_verification_policy",{p_mission_id:mission.id});
+        if(currentUser?.id!==actor||!missionForm.isConnected)return;
+        if(!error&&data?.success===true&&data.mission_id===mission.id)policy34=data;
+        supportedAutomatic=policy34?.verification_mode==="automatic";
+        if(!policy34){
+            const retry=document.createElement("button");retry.type="button";retry.className="vt-button secondary";
+            retry.textContent=t("Policy unavailable · Retry","Aturan misi belum terbaca · Coba lagi");
+            retry.onclick=initialize;missionForm.before(retry);return;
+        }
+        if(supportedAutomatic&&!guideSection.querySelector(".vt-mission-assessment")){
+            const {createMissionAssessment}=await import("./components/mission-assessment.js?v=mission34");
+            if(currentUser?.id!==actor||!missionForm.isConnected)return;
+            const widget=createMissionAssessment({...mission,automatic34:true},language);
+            if(widget)guideSection.append(widget);
+        }
+    }
 
     // VT_MASTER_REVIEW_GATE_V1
+    if (slug === "lead-together") {
+        missionForm.hidden = true;
+        missionForm.querySelectorAll("input,textarea,button").forEach(n=>n.disabled=true);
+        const panel = document.createElement("article");
+        panel.className = "vt-card";
+        const steps = document.createElement("ol");
+        for(const step of [
+            t("Create or join a four-member team.","Buat atau gabung ke tim berisi empat anggota."),
+            t("When proposals are open, choose an eligible activity in Team Volunteering.","Jika pengajuan dibuka, pilih kegiatan yang sesuai di Kegiatan Tim."),
+            t("Review the proposal together. Wait for safety and organizer approval before participating.","Tinjau usulan bersama. Tunggu persetujuan keamanan dan penyelenggara sebelum ikut."),
+            t("After participation is verified, check the Team Changemaker badge in Passport.","Setelah partisipasi diverifikasi, cek lencana Team Changemaker di Paspor.")
+        ]) {
+            const li=document.createElement("li");li.textContent=step;steps.append(li);
+        }
+        const action=document.createElement("a");
+        action.href="./teams.html#vt-team-activity-center";
+        action.className="vt-button";
+        action.textContent=t("Open team activities","Buka kegiatan tim");
+        const title=document.createElement("h3");
+        title.textContent=t("Lead Together · How to earn the badge","Lead Together · Cara meraih lencana");
+        const note=document.createElement("p");
+        note.textContent=t("This team mission awards a badge after verified participation. It does not add leaderboard XP.","Misi tim ini memberikan lencana setelah partisipasi terverifikasi. Tidak ada tambahan XP peringkat.");
+        panel.append(title,note,steps,action);
+        missionForm.before(panel);
+        return;
+    }
     if (!supportedAutomatic && !mission.is_team_mission && mission.completion_type === "review") {
         missionForm.hidden = true;
         missionForm.querySelectorAll("input,textarea,button").forEach(node => { node.disabled = true; });
@@ -1501,12 +1578,7 @@ async function renderMissionDetail() {
 
     // VT_AUTO_CONTROLLER_V1
 
-    const automaticMission = [
-
-        "global-introduction",
-        "cultural-bridge"
-
-    ].includes(mission.slug);
+    const automaticMission=supportedAutomatic;
 
     if (automaticMission && currentUser) {
 
@@ -1538,8 +1610,7 @@ async function renderMissionDetail() {
         }
 
         if (
-            !automaticState ||
-            automaticState.preview_only !== false || automaticState.xp_enabled === true
+            automaticMission
         ) {
 
             const automaticAction =
@@ -1566,10 +1637,14 @@ async function renderMissionDetail() {
                 event => event.preventDefault()
             );
 
-            if (!automaticState || automaticState.preview_only !== false || automaticState.xp_enabled !== true) {
+            if (!automaticState || policy34?.policy_enabled!==true || automaticState.preview_only !== false || automaticState.xp_enabled !== true) {
 
                 missionForm.hidden = true;
 
+                if(policy34?.policy_enabled!==true||automaticState?.preview_only===true){
+                    automaticNotice.textContent=t("Practice only. This activity will not save progress or award XP.","Mode latihan. Kegiatan ini tidak menyimpan progres atau memberikan XP.");
+                    return;
+                }
                 automaticNotice.textContent = t(
 
                     "Mission verification is temporarily unavailable. Reload the page before continuing.",
@@ -1655,6 +1730,8 @@ async function renderMissionDetail() {
             );
 
             automaticNotice.after(start);
+            // Keep the action above the guide so users can start before loading questions.
+            guideSection.before(automaticNotice,start);
 
             const startStatus =
                 document.createElement("p");
@@ -1679,7 +1756,9 @@ async function renderMissionDetail() {
 
                     try {
 
-                        await startMission(mission.id);
+                        startStatus.textContent=t("Checking saved progress…","Memeriksa progres di server…");
+                        const confirmed=await startMission(mission.id);
+                        if(!confirmed?.id)throw Error("MISSION_WRITE_UNCONFIRMED");
 
                         if (
                             currentUser?.id !== automaticOwner
@@ -1699,6 +1778,8 @@ async function renderMissionDetail() {
 
                         );
 
+                        const code=String(error?.code||error?.message||"");
+                        if(/^[A-Z0-9_]{4,40}$/.test(code))startStatus.textContent+=" ["+code+"]";
                         start.disabled = false;
 
                     }

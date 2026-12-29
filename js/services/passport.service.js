@@ -91,7 +91,7 @@ async function resolveAvatar(profile) {
 
 export async function getMyPassport() {
 
-    await requireUser();
+    const viewer = await requireUser();
 
     const { data, error } = await supabase.rpc(
 
@@ -110,11 +110,32 @@ export async function getMyPassport() {
     }
 
 
-    const avatarUrl = await resolveAvatar(
-
-        data.profile
-
-    );
+    // VT41: Profile and Passport must refer to the same signed-in user.
+    let avatarUrl = null;
+    try {
+        const { getMyAvatar } = await import("./image-storage.service.js");
+        const own = await getMyAvatar(true);
+        if (own.id !== viewer.id) throw new Error("Account changed");
+        avatarUrl = own.url;
+        if (avatarUrl?.startsWith("blob:")) {
+            const show = () => {
+                const hero = document.querySelector(".vt-hero.vt-profile .vt-avatar");
+                if (!hero) return;
+                observer.disconnect();
+                const img = new Image();
+                img.className = "vt-avatar";
+                img.alt = "";
+                img.src = avatarUrl;
+                hero.replaceWith(img);
+            };
+            const observer = new MutationObserver(show);
+            observer.observe(document.body, {childList:true, subtree:true});
+            setTimeout(() => observer.disconnect(), 10000);
+        }
+    } catch {
+        if ((await requireUser()).id !== viewer.id) throw new Error("Account changed");
+        try { avatarUrl = await resolveAvatar(data.profile); } catch { /* initials */ }
+    }
 
 
     return {

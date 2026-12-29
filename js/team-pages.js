@@ -381,15 +381,9 @@ languageSelect.addEventListener(
 
         language = languageSelect.value;
 
-        localStorage.setItem(
-
-            "vt-mission-language",
-
-            language
-
-        );
-
-        initialize();
+        localStorage.setItem("vt.language", language);
+        localStorage.setItem("vt-mission-language", language);
+        location.reload();
 
     }
 
@@ -1356,31 +1350,22 @@ async function renderTeams() {
         const discussionUser = currentUser?.id;
 
         if (key != null && discussionUser) {
-            const host = document.createElement("div");
-            host.dataset.vtTeamDiscussion = "local";
-            app.append(host);
-
-            import("./discussion.js?v=vt-e2")
-                .then(({ mountDiscussion }) => {
-                    if (!host.isConnected ||
-                        currentUser?.id !== discussionUser) return;
-
-                    mountDiscussion(
-                        host,
-                        key,
-                        discussionUser,
-                        language,
-                        false,
-                        true
-                    );
-                })
-                .catch(() => {
-                    if (!host.isConnected) return;
-                    host.textContent = t(
-                        "Discussion unavailable.",
-                        "Diskusi tidak tersedia."
-                    );
-                });
+            const room = document.createElement("section");
+            room.id = "team-chat";
+            room.dataset.vtTeamDiscussion = "shared";
+            room.className = "vt-talk";
+            room.setAttribute("aria-label",t("Team discussion","Diskusi tim"));
+            app.append(room);
+            if (location.hash === "#team-chat") room.scrollIntoView?.({block:"start"});
+            import("./room29.js?v=chat34").then(({mountRoom}) => {
+                if (!room.isConnected || currentUser?.id !== discussionUser) return;
+                mountRoom(room, String(key), discussionUser, language);
+            }).catch(() => {
+                if (room.isConnected) room.textContent = t(
+                    "R34 · Team chat failed to load. Reload this page.",
+                    "R34 · Obrolan tim gagal dimuat. Muat ulang halaman ini."
+                );
+            });
         }
 
     } else {

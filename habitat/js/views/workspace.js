@@ -1,3 +1,4 @@
+const copy29=(en,id)=>document.documentElement.lang==="id"?id:en;
 import {
     getDashboardOverview,
     getVolunteerAnalytics
@@ -82,25 +83,25 @@ function createAttentionQueue(overview) {
         createElement(
             "p",
             "dashboard-eyebrow",
-            "NEEDS YOUR ATTENTION"
+            copy29("Community review","Tinjauan komunitas")
         ),
 
         createElement(
             "h2",
             "",
             total === 0
-                ? "You're all caught up."
-                : `${total} contribution${total === 1 ? "" : "s"} to review`
+                ? copy29("No community submissions pending.","Tidak ada kiriman komunitas yang menunggu.")
+                : copy29(`${total} contribution${total === 1 ? "" : "s"} to review`,`${total} kiriman perlu ditinjau`)
         ),
 
         createElement(
             "p",
             "",
-            `${volunteers} volunteer submissions · ${experiences} experience posts`
+            copy29(`${volunteers} volunteer submissions · ${experiences} experience posts`,`${volunteers} kegiatan · ${experiences} cerita`)
         ),
 
         createLink(
-            "Open review workspace",
+            copy29("Open review workspace","Buka tinjauan"),
             "#review",
             "btn btn-primary",
             "clipboard-check"
@@ -139,13 +140,13 @@ function createEcosystem(categories) {
         createElement(
             "h2",
             "dashboard-panel-title",
-            "Your growing ecosystem"
+            copy29("Your growing ecosystem","Perkembangan komunitas")
         ),
 
         createElement(
             "p",
             "dashboard-panel-description",
-            "Active opportunities across your categories."
+            copy29("Active opportunities across your categories.","Kegiatan aktif menurut kategori.")
         )
     );
 
@@ -172,7 +173,7 @@ function createEcosystem(categories) {
         createElement(
             "span",
             "",
-            "Categorized active opportunities"
+            copy29("Categorized active opportunities","Kegiatan aktif per kategori")
         )
     );
 
@@ -242,7 +243,7 @@ function createEcosystem(categories) {
             createElement(
                 "p",
                 "",
-                "No categories available."
+                copy29("No categories available.","Belum ada kategori.")
             )
         );
     }
@@ -266,32 +267,34 @@ function createQuickActions() {
         createElement(
             "h2",
             "dashboard-panel-title",
-            "Quick actions"
+            copy29("Quick actions","Akses cepat")
         )
     );
 
     const actions = [
+        {title:copy29("Inbox","Kotak masuk"),description:copy29("Contact, reports and membership","Kontak, laporan, dan keanggotaan"),icon:"inbox",href:"#inbox"},
+        {title:copy29("Mission reviews","Tinjauan misi"),description:copy29("Inspect evidence and submissions","Periksa bukti dan pengajuan"),icon:"clipboard-check",href:"#explorer/missions"},
         {
-            title: "Manage opportunities",
-            description: "Browse volunteer opportunities",
+            title: copy29("Manage opportunities","Kelola kegiatan"),
+            description: copy29("Browse volunteer opportunities","Lihat kegiatan relawan"),
             icon: "layers",
             href: "#collections/volunteers"
         },
         {
-            title: "Review contributions",
-            description: "Moderate community submissions",
+            title: copy29("Review contributions","Tinjau kontribusi"),
+            description: copy29("Moderate community submissions","Periksa kiriman komunitas"),
             icon: "clipboard-check",
             href: "#review"
         },
         {
-            title: "Explore insights",
-            description: "Understand community growth",
+            title: copy29("Explore insights","Buka statistik"),
+            description: copy29("Understand community growth","Lihat pertumbuhan komunitas"),
             icon: "chart-no-axes-combined",
             href: "#insights"
         },
         {
-            title: "Database health",
-            description: "Monitor your ecosystem",
+            title: copy29("Database health","Kondisi basis data"),
+            description: copy29("Monitor your ecosystem","Periksa kondisi sistem"),
             icon: "shield-check",
             href: "#system"
         }
@@ -365,11 +368,11 @@ function createRecentActivity(logs) {
         createElement(
             "h2",
             "dashboard-panel-title",
-            "Recent activity"
+            copy29("Recent activity","Aktivitas terbaru")
         ),
 
         createLink(
-            "View system",
+            copy29("View system","Buka sistem"),
             "#system",
             "dashboard-text-link"
         )
@@ -389,13 +392,13 @@ function createRecentActivity(logs) {
             createElement(
                 "h3",
                 "",
-                "A fresh start."
+                copy29("A fresh start.","Belum ada aktivitas.")
             ),
 
             createElement(
                 "p",
                 "",
-                "Administrator activity will appear here."
+                copy29("Administrator activity will appear here.","Aktivitas admin akan tampil di sini.")
             )
         );
 
@@ -427,7 +430,7 @@ function createRecentActivity(logs) {
             createElement(
                 "p",
                 "",
-                log.admin_name || "Administrator"
+                log.admin_name || copy29("Administrator","Administrator")
             )
         );
 
@@ -472,18 +475,18 @@ export async function renderWorkspace(container) {
         createElement(
             "h1",
             "page-title",
-            "Your ecosystem, at a glance."
+            copy29("Your ecosystem, at a glance.","Ringkasan komunitas")
         ),
 
         createElement(
             "p",
             "page-description",
-            "Here's what's growing in your community."
+            copy29("Here's what's growing in your community.","Pantau kegiatan, kontribusi, dan anggota.")
         )
     );
 
     const refreshButton = createButton(
-        "Refresh",
+        copy29("Refresh","Perbarui"),
         "btn btn-outline",
         "refresh-cw"
     );
@@ -506,7 +509,7 @@ export async function renderWorkspace(container) {
 
         showLoading(
             content,
-            "Gathering your ecosystem data..."
+            copy29("Gathering your ecosystem data...","Memuat data komunitas...")
         );
 
         try {
@@ -529,28 +532,28 @@ export async function renderWorkspace(container) {
 
             stats.append(
                 createStatCard(
-                    "Community members",
+                    copy29("Community members","Anggota komunitas"),
                     overview.users.members,
                     "users",
                     "#collections/users"
                 ),
 
                 createStatCard(
-                    "Active opportunities",
+                    copy29("Active opportunities","Kegiatan aktif"),
                     overview.volunteers.active_approved,
                     "hand-heart",
                     "#collections/volunteers"
                 ),
 
                 createStatCard(
-                    "Experience posts",
+                    copy29("Experience posts","Cerita pengalaman"),
                     overview.experiences.total,
                     "book-open",
                     "#collections/experiences"
                 ),
 
                 createStatCard(
-                    "Bookmarks",
+                    copy29("Bookmarks","Markah"),
                     overview.bookmarks.total,
                     "bookmark",
                     "#collections/bookmarks"
@@ -592,7 +595,7 @@ export async function renderWorkspace(container) {
 
             showError(
                 content,
-                "Unable to load workspace data.",
+                copy29("Unable to load workspace data.","Data beranda gagal dimuat."),
                 loadDashboard
             );
 

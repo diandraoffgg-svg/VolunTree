@@ -40,7 +40,7 @@ export function createMissionReviewDecision(item) {
     const reward = el(
         "p",
         Number.isFinite(points) && points >= 0
-            ? `Possible reward: ${points} XP`
+            ? (document.documentElement.lang==="id"?`Potensi penghargaan: ${points} XP`:`Possible reward: ${points} XP`)
             : "Reward determined by the server."
     );
 
@@ -56,7 +56,7 @@ export function createMissionReviewDecision(item) {
     reason.minLength = 10;
     reason.maxLength = 500;
     reason.placeholder =
-        "Explain the reason for this decision.";
+        document.documentElement.lang==="id"?"Jelaskan alasan keputusan ini.":"Explain the reason for this decision.";
 
     reason.style.cssText =
         "display:block;width:100%;margin:8px 0";
@@ -182,6 +182,7 @@ export function createMissionReviewDecision(item) {
 
             status.textContent =
                 "Decision submitted. Refresh the review list to confirm the final result.";
+            root.dispatchEvent(new CustomEvent("vt-review-saved",{bubbles:true}));
 
         } catch {
             finished = true;
@@ -199,7 +200,9 @@ export function createMissionReviewDecision(item) {
     checked.addEventListener("change", refresh);
 
     status.textContent =
-        "Preparation mode. Live mission decisions are disabled until end-to-end verification is complete.";
+        LIVE_MISSION_DECISIONS && item.can_review===true
+        ? (document.documentElement.lang==="id"?"Tinjau bukti, lalu tulis alasan sepanjang 10–500 karakter.":"Review evidence, then enter a reason of 10–500 characters.")
+        : (document.documentElement.lang==="id"?"Keputusan belum tersedia untuk akun atau pengajuan ini.":"This account or request is not eligible for a decision.");
 
     refresh();
 

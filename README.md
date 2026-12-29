@@ -13,3 +13,7 @@ Run database/community-profiles.sql once in your Supabase SQL editor before serv
 Open html/profile.html through your web server. Sign in, enter your display name and bio, choose a photo and save. Names start from Google account metadata. Email comes from the signed-in account and is never written into the public profile table. The browser crops uploads to a small square JPEG and saves the thumbnail with the profile, so no additional storage bucket is required.
 
 Profiles are editable only by their owners. Display name, bio and avatar are public. Community list, story reader and homepage experience cards request the author's current name and avatar. Reload an open community page after saving to see changes. Members without a saved profile have a fallback byline.
+
+## Competition build
+
+See [Team A release guide](docs/technical/TEAM-A.md) for supported routes, deployment checks, Supabase dependencies and recovery. The profile instructions above describe one subsystem. They do not provision a new VolunTree database.

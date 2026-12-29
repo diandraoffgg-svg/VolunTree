@@ -1,4 +1,6 @@
 
+import {renderInbox} from "./views/inbox.js?v=final40";
+import "./locale29.js?v=final40";
 import {
     checkAdminAccess,
     getAdminProfile,
@@ -24,7 +26,7 @@ import {
 
 import {
     renderWorkspace as renderWorkspaceDashboard
-} from "./views/workspace.js";
+} from "./views/workspace.js?v=final40";
 
 import {
     renderCollections
@@ -73,7 +75,7 @@ import {
 
 import {
     renderExplorer
-} from "./views/explorer.js";
+} from "./views/explorer.js?v=final40";
 
 /* ==========================================
    DOM REFERENCES
@@ -286,6 +288,7 @@ function setupRoutes() {
     let routeRequestId = 0;
 
     const routes = [
+        {key:"inbox",title:"Inbox",render:renderInbox},
         {
             key: "workspace",
             title: "Workspace",
@@ -367,7 +370,12 @@ function setupRoutes() {
             document.title =
                 "Explorer | VolunTree Habitat";
 
-            await renderExplorer();
+            await renderExplorer(route.segments[0]);
+            if (current === routeRequestId && location.hash === "#explorer/missions") {
+                requestAnimationFrame(() => {
+                    if (current === routeRequestId) document.getElementById("vt-mission-review-center")?.scrollIntoView({block:"start"});
+                });
+            }
 
             if (
                 current !== routeRequestId ||

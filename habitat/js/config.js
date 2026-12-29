@@ -12,6 +12,7 @@ export const APP_CONFIG = Object.freeze({
         "workspace",
         "collections",
         "review",
+        "inbox",
         "insights",
         "system",
         "explorer"

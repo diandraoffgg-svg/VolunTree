@@ -58,9 +58,11 @@ function publishProfile() {
     }));
 }
 
-async function refreshAvatar(version) {
-    const avatar = await getMyAvatar();
+async function refreshAvatar(version, expected) {
+    const avatar = await getMyAvatar(true);
     if (version !== generation) return;
+    if (avatar.id !== accountId || (expected && (avatar.avatar_path !== expected || !avatar.url)))
+        throw new Error("READBACK");
     savedAvatar = avatar.url;
     renderIdentity();
     publishProfile();
@@ -89,7 +91,7 @@ photo.addEventListener("change", () => {
         report(t("Choose a JPG, PNG or WebP file up to 2 MiB."));
     } else {
         if (file) previewUrl = URL.createObjectURL(file);
-        report("");
+        report(file ? (document.documentElement.lang === "id" ? "Pratinjau saja. Tekan Simpan perubahan untuk mengunggah foto." : "Preview only. Press Save changes to upload.") : "");
     }
     renderIdentity();
 });
@@ -121,7 +123,7 @@ async function openProfile(user) {
     renderIdentity();
     report(t("Loading your profile…"));
     const [profileResult, bioResult, avatarResult] = await Promise.allSettled([
-        getMyProfile(), getMyBio(), getMyAvatar()
+        getMyProfile(), getMyBio(), getMyAvatar(true)
     ]);
     if (version !== generation) return;
     if (profileResult.status === "rejected") {
@@ -166,6 +168,7 @@ form.addEventListener("submit", async event => {
     const file = photo.files[0];
     const version = generation;
     const completed = [];
+    let step = "PROFILE";
     saving = true;
     upload.disabled = fields.disabled = logout.disabled = true;
     report(t("Saving your profile…"));
@@ -186,17 +189,21 @@ form.addEventListener("submit", async event => {
             completed.push(t("Bio saved."));
         }
         if (file) {
+            step = "UPLOAD";
             const avatar = await uploadAvatar(file);
             if (version !== generation) return;
-            completed.push(t("Photo saved."));
+            step = "READBACK";
+            if (!avatar.avatar_path) throw new Error("READBACK");
             // The upload has committed. Clear selection before resolving its temporary URL.
             photo.value = "";
             clearPreview();
-            await refreshAvatar(version);
+            await refreshAvatar(version, avatar.avatar_path);
+            completed.push(t("Photo saved."));
             if (version !== generation) return;
             if (avatar.cleanupPending) completed.push(t("Previous photo cleanup is pending."));
         }
         renderIdentity();
+        step = "SETUP";
         const {error} = await client.rpc("vt_setup", {p_date:birth.value});
         if (error) throw error;
         if (version !== generation) return;
@@ -208,9 +215,20 @@ form.addEventListener("submit", async event => {
             new URL(".",destination).pathname === new URL(".",location.href).pathname;
         if (safe && back) location.replace(destination.href);
         else { history.replaceState(null,"","./passport.html"); location.reload(); }
-    } catch {
+    } catch (err) {
         if (version === generation) {
-            report([...completed, t("Remaining changes could not be confirmed. Refresh your profile before retrying.")].join(" "));
+            if (err?.uploadedPath) step = "LINK";
+            const fault = err?.cause || err;
+            const code = String(fault?.statusCode || fault?.status || fault?.code || "");
+            const tag = "[VT41 " + step + (/^[A-Z0-9]{2,10}$/.test(code) ? " " + code : "") + "]";
+            const msg = {
+              PROFILE:["Profil gagal disimpan.","Profile save failed."],
+              UPLOAD:["Unggahan belum terkonfirmasi.","Upload unconfirmed."],
+              LINK:["Foto terkirim, tetapi tautan profil belum terkonfirmasi.","Upload sent, profile link unconfirmed."],
+              READBACK:["Foto belum dapat dibaca kembali. Muat ulang sebelum mencoba lagi.","Photo unavailable. Refresh before retrying."],
+              SETUP:["Penyimpanan data akun belum terkonfirmasi.","Account update unconfirmed."]
+            };
+            report([...completed,tag,msg[step][document.documentElement.lang === "id" ? 0 : 1]].join(" "));
         }
     } finally {
         saving = false;

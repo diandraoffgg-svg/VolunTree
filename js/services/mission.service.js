@@ -236,8 +236,13 @@ export async function startMission(missionId) {
     );
 
     if (error) throw error;
-
-    return data;
+    const saved = await getMyMissionProgress(missionId);
+    const record = Array.isArray(data) ? data[0] : data;
+    if (!saved?.id || saved.id !== record?.id || saved.mission_id !== missionId ||
+        !["in_progress", "completed"].includes(saved.status)) {
+        throw new Error("MISSION_WRITE_UNCONFIRMED");
+    }
+    return saved;
 
 }
 

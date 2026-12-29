@@ -1,10 +1,10 @@
 import {
     createMissionReviewDecision
-} from "./mission-review-decision.js";
+} from "./mission-review-decision.js?v=final40";
 
 import {
     createMissionEvidenceInspector
-} from "./mission-evidence.js";
+} from "./mission-evidence.js?v=final40";
 
 import {
     explorerRead,
@@ -99,6 +99,7 @@ export async function createMissionReviewPanel(ui) {
     // LOAD REVIEW DATA
     // ==========================================
 
+    root.addEventListener("vt-review-saved",()=>{clearExplorerCache();load()});
     async function load(initial = false) {
 
         if (!initial && !root.isConnected) {
@@ -158,7 +159,7 @@ export async function createMissionReviewPanel(ui) {
 
                 data.review_enabled === true
 
-                    ? "Review engine enabled. This panel remains read-only."
+                    ? (document.documentElement.lang==="id"?"Buka pengajuan di bawah tabel. Tinjau bukti sebelum memutuskan misi.":"Open a request below the table. Review its evidence before deciding the mission.")
 
                     : "Mission review is currently disabled. Existing mission completion remains available."
 
@@ -282,14 +283,15 @@ export async function createMissionReviewPanel(ui) {
             for (const item of data.items) {
 
                 const disclosure = el("details");
+                disclosure.className="vt-request40";
 
                 const heading = el(
 
                     "summary",
 
                     `${
-                        item.title_en || "Mission"
-                    } — Attempt ${
+                        (document.documentElement.lang==="id" ? item.title_id : item.title_en) || item.title_en || "Mission"
+                    } — ${document.documentElement.lang==="id"?"Percobaan":"Attempt"} ${
                         item.attempt_number
                     }`
 
@@ -345,7 +347,8 @@ export async function createMissionReviewPanel(ui) {
                 );
 
                 disclosure.append(createMissionReviewDecision(item));
-        details.append(disclosure);
+        disclosure.querySelectorAll(":scope > p").forEach(node=>node.translate=false);
+                details.append(disclosure);
 
             }
 

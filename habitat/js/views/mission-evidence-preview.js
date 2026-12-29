@@ -112,6 +112,7 @@ root.parentElement
             objectURL = null;
         }
 
+        delete image.dataset.reviewReady;
         image.removeAttribute("src");
 
         image.hidden = true;
@@ -284,7 +285,7 @@ if (!http.ok) {
         code
     });
 
-    throw new Error(code);
+    throw new Error("HTTP_"+http.status+"_"+(/^[A-Z0-9_]{2,55}$/.test(code)?code:"PREVIEW_FAILED"));
 }
 
 const mime = (
@@ -314,7 +315,7 @@ console.log("VT_PREVIEW_RESPONSE", {
 
                 !(blob instanceof Blob) ||
 
-                blob.type !== "image/webp" ||
+                blob.type.split(";")[0].trim().toLowerCase() !== "image/webp" ||
 
                 blob.size <= 0 ||
 
@@ -364,6 +365,7 @@ console.log("VT_PREVIEW_RESPONSE", {
                 throw new Error("INVALID_IMAGE_DIMENSIONS");
             }
 
+            image.dataset.reviewReady="yes";
             image.hidden = false;
 
             image.style.display = "block";
@@ -385,14 +387,12 @@ root.parentElement
 
             release();
 
-            status.textContent =
-
-                error.message === "PREVIEW_NOT_ENABLED"
-
-                    ? "Private image preview is not enabled yet."
-
-                    : "Unable to load private evidence. No approval should be made without inspection.";
-
+            const langID=document.documentElement.lang==="id";
+            const reason=/^[A-Z0-9_]{2,85}$/.test(error.message)?error.message:
+                error.name==="EncodingError"?"DECODE_FAILED":"NETWORK_OR_CORS";
+            status.textContent=(langID?"Gambar tidak terbuka. Periksa sesi admin dan alamat server. ":"Preview unavailable. Check your admin session and site address. ")+reason;
+            if(["127.0.0.1","localhost"].includes(location.hostname)&&location.port!=="5500")
+                status.textContent+=langID?" Gunakan port 5500.":" Use port 5500.";
         } finally {
 
             if (current()) {

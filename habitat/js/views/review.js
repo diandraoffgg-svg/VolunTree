@@ -3,7 +3,7 @@ import { moderationAnalytics } from "./moderation-analytics.js";
 import { publicationStudio } from "./publication-studio.js?v=willow29";
 import { reportedExperiences } from "./reported-experiences.js";
 import { publishedExperiences } from "./published-experiences.js";
-import { inbox } from "./inbox.js";
+
 import { supabase } from "../../../js/supabase.js";
 import { reviewCover } from "../../../js/services/opportunity-cover.js";
 import { resolveExperienceImage } from "../../../js/services/image-storage.service.js";
@@ -411,7 +411,7 @@ export async function renderReview(container) {
     container.append(
         header,
         notification,
-        inbox(),
+        Object.assign(document.createElement("a"),{href:"#inbox",className:"btn btn-outline",textContent:"Inbox"}),
         publishedExperiences(),
         reportedExperiences(),
         publicationStudio(),

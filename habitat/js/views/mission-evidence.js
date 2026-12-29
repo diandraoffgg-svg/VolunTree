@@ -1,10 +1,10 @@
 import {
     createEvidenceDecision
-} from "./mission-evidence-decision.js";
+} from "./mission-evidence-decision.js?v=final40";
 
 import {
     createPrivateEvidencePreview
-} from "./mission-evidence-preview.js";
+} from "./mission-evidence-preview.js?v=final40";
 
 import { supabase } from "../../../js/supabase.js";
 
@@ -343,7 +343,7 @@ export function createMissionEvidenceInspector(
 
                 ui.notice(
 
-                    "Evidence decisions remain disabled until secure review integration is complete."
+                    document.documentElement.lang==="id"?"Buka gambar privat sebelum menilai bukti.":"Open the private image before reviewing the evidence."
 
                 )
 
@@ -362,6 +362,7 @@ export function createMissionEvidenceInspector(
     }
 
 
+    root.addEventListener("vt-evidence-saved",()=>load.click());
     load.addEventListener("click", async () => {
 
         if (loading || !root.isConnected) return;
@@ -465,7 +466,7 @@ export function createMissionEvidenceInspector(
             renderEvidence(data);
 
             status.textContent =
-                `${data.items.length} registered evidence files.`;
+                (document.documentElement.lang==="id"?`${data.items.length} bukti terdaftar.`:`${data.items.length} registered evidence files.`);
 
             load.textContent =
                 "Refresh evidence";
