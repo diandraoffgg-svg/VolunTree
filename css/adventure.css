@@ -1,0 +1,70 @@
+/* Discovery and search share the active light/dark theme tokens. */
+#vt-onboarding .vt-onboarding-grid {grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+#vt-onboarding .vt-onboarding-card {padding:24px 18px}
+#vt-onboarding .vt-onboarding-card h3 {font-weight:600;letter-spacing:-.035em}
+#vt-onboarding .vt-onboarding-card a {font-size:.9rem}
+body main #volunteer {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:34px 20px;width:min(88%,1240px)}
+body #volunteer .featured-heading {margin:0;text-align:left}
+body #volunteer .featured-heading :is(h2,p) {text-align:left;margin:0;max-width:none}
+body #volunteer .featured-heading p {margin-top:12px}
+body #volunteer .volunteer-toolbar,body #volunteer .featured-footer {margin:0}
+#volunteer :is(.opportunity-grid,.featured-footer,.team-invite) {grid-column:1/-1;min-width:0}
+body #volunteer #volunteer-card-track {display:flex;align-items:flex-end;gap:20px;overflow:visible}
+body #volunteer #volunteer-card-track .volunteer-card {
+ flex:1 1 0;min-width:0;background:none;border:none;border-radius:0;overflow:visible;
+ transition:flex-grow .42s ease;
+}
+body #volunteer #volunteer-card-track .is-featured {flex-grow:1.48}
+#volunteer .adventure-inner {text-align:left;color:var(--forest)}
+#volunteer .adventure-image {height:clamp(158px,14vw,192px);overflow:hidden;border-radius:14px 68px 0 0;margin:0;transition:height .42s ease}
+#volunteer .is-featured .adventure-image {height:clamp(242px,22vw,308px)}
+#volunteer .adventure-image img {width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
+#volunteer .volunteer-card:hover img {transform:scale(1.04)}
+#volunteer .adventure-content {
+ position:relative;margin:-42px 9px 0;padding:clamp(16px,1.6vw,24px);border-radius:12px 46px 12px 12px;
+ background:var(--surface);border:1px solid var(--border);min-height:320px;display:flex;flex-direction:column
+}
+#volunteer .is-featured .adventure-content {box-shadow:var(--shadow)}
+#volunteer .adventure-label {align-self:start;background:var(--action);color:var(--on-action);font-size:.8rem;font-weight:500;padding:6px 12px;border-radius:22px;margin:0 10px 16px 0}
+#volunteer .adventure-title {font-size:clamp(1.2rem,1.65vw,1.46rem);line-height:1.24;letter-spacing:-.035em;margin:0;text-align:left;color:var(--forest);font-weight:600}
+#volunteer .is-featured .adventure-title {font-size:clamp(1.4rem,2vw,1.8rem)}
+#volunteer .adventure-description {font-size:.94rem;line-height:1.55;color:var(--muted);margin:12px 0 20px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#volunteer .adventure-footer {margin-top:auto;background:transparent;padding:0;color:var(--muted)}
+#volunteer .adventure-details {list-style:none;margin:0;padding:0;font-size:.82rem}
+#volunteer .adventure-details li {display:flex;align-items:baseline;gap:8px;margin-top:5px}
+#volunteer .adventure-details svg {width:15px;height:15px;flex:none;align-self:flex-start;margin-top:2px}
+#volunteer .adventure-more {display:inline-flex;align-items:center;min-height:44px;color:var(--forest);text-decoration:underline;text-underline-offset:4px;font-weight:600;font-size:.95rem}
+#volunteer .team-invite {display:grid;grid-template-columns:55% 45%;background:var(--pine);border-radius:18px 78px 18px 18px;overflow:hidden;text-align:left;margin-top:16px}
+#volunteer .team-invite div {padding:clamp(26px,3.5vw,54px);align-self:center}
+#volunteer .team-invite img {width:100%;height:100%;min-height:240px;max-height:330px;object-fit:cover;object-position:center 36%;border-radius:78px 0 0}
+#volunteer .team-invite h2 {font-size:clamp(1.7rem,2.7vw,2.5rem);letter-spacing:-.045em;line-height:1.2;margin:0}
+#volunteer .team-invite :is(h2,p,.vt-word),body #content .listing-intro p {color:var(--paper)}
+#volunteer .team-invite p {margin:12px 0 0}
+body #content .adventure-link {display:inline-flex;align-items:center;justify-content:center;border-radius:60px;padding:14px 24px;font-size:.95rem;font-weight:600;text-decoration:none;color:var(--on-action);background:var(--action);margin-top:20px;transition:transform .2s}
+body #content .listing-intro .adventure-link {margin-top:6px}
+body #content .adventure-link:is(:hover,:focus-visible) {transform:translateY(-3px);outline:2px solid var(--paper);outline-offset:4px}
+@media(max-width:1160px){
+ #vt-onboarding .vt-onboarding-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #vt-onboarding .vt-onboarding-card:last-child {grid-column:1/-1}
+}
+@media(max-width:960px){
+ body main #volunteer {display:flex;flex-direction:column;align-items:stretch;gap:22px}
+ body #volunteer .volunteer-toolbar {justify-content:flex-start}
+ body #volunteer #volunteer-card-track {overflow-x:auto;scroll-snap-type:x mandatory;align-items:stretch;gap:16px;padding-bottom:14px}
+ body #volunteer #volunteer-card-track .volunteer-card {flex:0 0 min(93%,390px);scroll-snap-align:start}
+ #volunteer .adventure-inner {height:100%;display:flex;flex-direction:column}
+ #volunteer .adventure-content {flex:1;margin-inline:6px;padding:20px}
+ #volunteer .adventure-inner .adventure-image {height:210px}
+ #volunteer .adventure-inner .adventure-title {font-size:1.4rem}
+}
+@media(max-width:680px){
+ #vt-onboarding .vt-onboarding-grid {grid-template-columns:minmax(0,1fr);gap:12px}
+ #vt-onboarding .vt-onboarding-card {position:relative;padding:18px 16px 12px 68px;gap:6px}
+ #vt-onboarding .vt-onboarding-number {position:absolute;left:14px;width:40px;height:40px}
+ #volunteer .team-invite {grid-template-columns:1fr}
+ #volunteer .team-invite img {grid-row:1;min-height:0;height:180px;border-radius:0}
+ body #content .listing-intro p {max-width:88%}
+}
+@media(prefers-reduced-motion:reduce){
+ body #volunteer #volunteer-card-track :is(.volunteer-card,.adventure-image,img),body #content .adventure-link {transition:none}
+}

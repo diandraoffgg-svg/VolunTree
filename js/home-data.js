@@ -1,5 +1,5 @@
 import { t } from "./i18n.js";
-import { categoryLabel, client, connectNavigation, readOpportunities } from "./data.js";
+import { categoryLabel, client, connectNavigation, readCategories, readOpportunities } from "./data.js";
 import "./featured-volunteers.js?v=perf2";
 
 const notice = document.querySelector("#home-status");
@@ -16,8 +16,13 @@ async function loadFeatured() {
         return;
     }
     try {
-        const items = await readOpportunities({ featured: true });
-        window.setFeaturedOpportunities(items, !client);
+        // Category labels are optional. A failed lookup keeps the original scope badge.
+        const [items, categories] = await Promise.all([
+            readOpportunities({ featured: true }),
+            readCategories().catch(() => [])
+        ]);
+        const labels = new Map(categories.map(c => [c.id, categoryLabel(c)]));
+        window.setFeaturedOpportunities(items, !client, labels);
         report(client ? "" : t("Sample preview · Supabase is not connected."));
     } catch (error) {
         console.error("VolunTree featured opportunities", error);

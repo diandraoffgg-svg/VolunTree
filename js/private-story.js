@@ -8,6 +8,31 @@ const category = form.querySelector("#vt-draft-category, #category");
 // The author sees their own photo before deciding whether to attach it.
 const idLanguage = document.documentElement.lang === "id";
 const say = (en,id) => idLanguage ? id : en;
+// The standalone editor has no navbar or preferences module.
+if (!document.getElementById("vt-private-editor")) {
+    document.querySelectorAll("[data-en][data-id]").forEach(node => {
+        node.textContent = say(node.dataset.en, node.dataset.id);
+    });
+}
+
+// Browser validation normally follows the device language.
+form.addEventListener("invalid", event => {
+    const field = event.target;
+    const message = field.type === "checkbox"
+        ? say("Please agree to the community guidelines.", "Setujui pedoman komunitas terlebih dahulu.")
+        : field.tagName === "SELECT"
+        ? say("Choose an option.", "Pilih salah satu opsi.")
+        : say("Enter " + field.minLength + "–" + field.maxLength + " characters.",
+              "Masukkan " + field.minLength + "–" + field.maxLength + " karakter.");
+    field.setCustomValidity(message);
+}, true);
+for (const type of ["input", "change"]) {
+    form.addEventListener(type, event => event.target.setCustomValidity?.(""));
+}
+form.addEventListener("reset", () => {
+    for (const field of form.elements) field.setCustomValidity?.("");
+});
+
 const choice = document.createElement("label");
 choice.style.cssText = "display:flex;align-items:center;gap:14px;padding:16px 0;line-height:1.5;cursor:pointer";
 const image = new Image(48,48);
@@ -66,7 +91,7 @@ async function initialize() {
     form.reset();
     submit.disabled = true;
 
-    announce("Memeriksa akun...");
+    announce(say("Checking your account…", "Memeriksa akun..."));
 
     try {
         const { data, error } =
@@ -76,7 +101,7 @@ async function initialize() {
 
         if (error || !data?.user) {
             announce(
-                "Silakan login melalui website VolunTree."
+                say("Please sign in to VolunTree.", "Silakan login melalui website VolunTree.")
             );
             return;
         }
@@ -97,7 +122,7 @@ async function initialize() {
             )
         ) {
             announce(
-                "Pengiriman naskah belum tersedia untuk akun ini."
+                say("Story submissions are not yet available for this account.", "Pengiriman naskah belum tersedia untuk akun ini.")
             );
             return;
         }
@@ -105,26 +130,26 @@ async function initialize() {
         const categories = await supabase
             .from("volunteer_categories")
             .select("id,name_id,name_en")
-            .order("name_id");
+            .order(idLanguage ? "name_id" : "name_en");
 
         if (version !== revision) return;
         if (categories.error) throw categories.error;
 
         category.replaceChildren(
-            new Option("Pilih kategori", "")
+            new Option(say("Choose a category", "Pilih kategori"), "")
         );
 
         for (const item of categories.data ?? []) {
             category.append(
                 new Option(
-                    item.name_id || item.name_en,
+                    idLanguage ? item.name_id || item.name_en : item.name_en || item.name_id,
                     item.id
                 )
             );
         }
 
         if (category.options.length < 2) {
-            announce("Kategori belum tersedia.");
+            announce(say("No categories are available yet.", "Kategori belum tersedia."));
             return;
         }
 
@@ -144,7 +169,7 @@ async function initialize() {
         requestId = crypto.randomUUID();
 
         announce(
-            "Naskah hanya dapat ditinjau oleh moderator."
+            say("Only moderators can review your draft.", "Naskah hanya dapat ditinjau oleh moderator.")
         );
 
         form.hidden = false;
@@ -155,7 +180,7 @@ async function initialize() {
         if (version !== revision) return;
 
         announce(
-            "Form belum dapat dimuat. Muat ulang halaman."
+            say("The form could not load. Please reload the page.", "Form belum dapat dimuat. Muat ulang halaman.")
         );
     }
 }
@@ -191,7 +216,7 @@ form.addEventListener("submit", async event => {
         content.length < 30 ||
         content.length > 2000
     ) {
-        announce("Periksa panjang judul dan isi naskah.");
+        announce(say("Use 5–120 characters for the title and 30–2,000 for the story.", "Periksa panjang judul dan isi naskah."));
         return;
     }
 
@@ -200,7 +225,7 @@ form.addEventListener("submit", async event => {
 
     if (contactPattern.test(title + " " + content)) {
         announce(
-            "Hapus informasi kontak dan tautan dari naskah."
+            say("Remove contact details and links from your story.", "Hapus informasi kontak dan tautan dari naskah.")
         );
         return;
     }
@@ -211,7 +236,7 @@ form.addEventListener("submit", async event => {
     const controls = Array.from(form.elements);
     controls.forEach(control => control.disabled = true);
 
-    announce("Mengirim naskah secara privat...");
+    announce(say("Submitting your draft privately…", "Mengirim naskah secara privat..."));
 
     try {
         const current =
@@ -264,8 +289,7 @@ form.addEventListener("submit", async event => {
         form.hidden = true;
 
         announce(
-            "Naskah diterima secara privat. " +
-            "Naskah belum dipublikasikan."
+            say("Thank you! Moderators received your draft privately. It has not been published.", "Naskah diterima secara privat. Naskah belum dipublikasikan.")
         );
 
     } catch (error) {
@@ -280,38 +304,32 @@ form.addEventListener("submit", async event => {
         } else if (message.includes("DUPLICATE_EXPERIENCE")) {
 
             announce(
-                "Experience sudah pernah dikirim. " +
-                "Silakan bagikan pengalaman baru " +
-                "yang berbeda dari pengalaman sebelumnya."
+                say("You have already submitted this story. Please share a different experience.", "Cerita ini sudah pernah dikirim. Silakan bagikan pengalaman baru yang berbeda dari pengalaman sebelumnya.")
             );
 
         } else if (message.includes("CONTENT_POLICY_VIOLATION")) {
 
             announce(
-                "Naskah tidak dapat dikirim karena " +
-                "terdeteksi berpotensi melanggar " +
-                "pedoman komunitas VolunTree. " +
-                "Silakan periksa dan perbaiki isi naskah."
+                say("Your draft may violate the VolunTree community guidelines. Please review and revise it before submitting again.", "Naskah tidak dapat dikirim karena terdeteksi berpotensi melanggar pedoman komunitas VolunTree. Silakan periksa dan perbaiki isi naskah.")
             );
 
         } else if (message.includes("DAILY_LIMIT_REACHED")) {
-            announce("Batas pengiriman harian tercapai.");
+            announce(say("You have reached the daily submission limit.", "Batas pengiriman harian tercapai."));
         } else if (
             message.includes("PENDING_LIMIT_REACHED")
         ) {
-            announce("Antrean naskah akun ini sudah penuh.");
+            announce(say("You have too many drafts awaiting review. Please wait before submitting another.", "Antrean naskah akun ini sudah penuh."));
         } else if (
             message.includes("PERSONAL_CONTACT_NOT_ALLOWED")
         ) {
-            announce("Hapus informasi kontak dari naskah.");
+            announce(say("Remove contact details from your story.", "Hapus informasi kontak dari naskah."));
         } else if (
             message.includes("MEMBERSHIP_SUSPENDED")
         ) {
-            announce("Pengiriman tidak tersedia untuk akun ini.");
+            announce(say("Submissions are unavailable for this account.", "Pengiriman tidak tersedia untuk akun ini."));
         } else {
             announce(
-                "Pengiriman belum dapat dikonfirmasi. " +
-                "Silakan coba kembali."
+                say("We could not confirm your submission. Please try again.", "Pengiriman belum dapat dikonfirmasi. Silakan coba kembali.")
             );
         }
 
@@ -339,7 +357,7 @@ supabase.auth.onAuthStateChange((event, session) => {
         form.hidden = true;
         submit.disabled = true;
 
-        announce("Sesi akun berubah. Muat ulang halaman.");
+        announce(say("Your session changed. Reload the page.", "Sesi akun berubah. Muat ulang halaman."));
     }
 });
 
@@ -421,17 +439,14 @@ initialize();
     const title = document.createElement("strong");
 
     title.textContent =
-        "Bagikan pengalaman yang berbeda";
+        say("Share a different experience", "Bagikan pengalaman yang berbeda");
 
     const description = document.createElement("p");
 
     description.style.margin = "6px 0 0";
 
     description.textContent =
-        "Pastikan isi Experience tidak sama dengan " +
-        "naskah yang pernah kamu kirim sebelumnya. " +
-        "Kamu tetap boleh membagikan pengalaman baru " +
-        "dengan kategori atau topik yang sama.";
+        say("Please share a new story. You can write about the same topic or category, but the text must be different from earlier submissions.", "Pastikan isi cerita tidak sama dengan naskah yang pernah kamu kirim sebelumnya. Kamu tetap boleh membagikan pengalaman baru dengan kategori atau topik yang sama.");
 
     notice.append(title, description);
 
@@ -453,7 +468,7 @@ initialize();
         }
 
         if (
-            /sudah pernah|hapus|ditolak|gagal|tidak dapat|belum dapat|batas|tercapai|melanggar|perbaiki|ditangguhkan|required|failed|invalid/i
+            /already submitted|remove contact|may violate|limit|too many|unavailable|could not|use 5|picture changed|photo sharing|periksa|antrean|sudah pernah|hapus|ditolak|gagal|tidak dapat|belum dapat|batas|tercapai|melanggar|perbaiki|ditangguhkan|required|failed|invalid/i
                 .test(message)
         ) {
             return "error";
@@ -525,7 +540,7 @@ initialize();
             feedback.dataset.state = "loading";
 
             feedback.textContent =
-                "Memeriksa dan mengirim naskah...";
+                say("Checking and submitting your draft…", "Memeriksa dan mengirim naskah...");
 
             feedback.hidden = false;
 

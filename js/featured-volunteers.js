@@ -6,6 +6,7 @@ import { t, locale } from "./i18n.js";
   const filters = [...document.querySelectorAll('.volunteer-switch .scope-button')];
   if (!track || !filters.length) return;
   const fallback = '../assets/images/stories/classroom.webp';
+  let labels = new Map();
   let data = [], demo = true, scope = 'local';
   const normalize = value => String(value || '').trim().toLowerCase().replace(/^lokal$/, 'local');
   const pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
@@ -30,19 +31,19 @@ import { t, locale } from "./i18n.js";
     const card = document.createElement('li');
     card.className = 'volunteer-card';
     card.innerHTML = `
-        <article class="volunteer-card-inner">
-          <figure class="volunteer-card-image">
+        <article class="adventure-inner">
+          <figure class="adventure-image">
             <img loading="lazy" decoding="async" alt="">
-            <span class="volunteer-scope-label">
-            </span>
+
           </figure>
-          <section class="volunteer-card-content">
-            <h3 class="volunteer-card-title">
+          <div class="adventure-content">
+            <span class="adventure-label"></span>
+            <h3 class="adventure-title">
             </h3>
-            <p class="volunteer-card-description">
+            <p class="adventure-description">
             </p>
-            <footer class="volunteer-card-footer">
-              <ul class="volunteer-card-details">
+            <footer class="adventure-footer">
+              <ul class="adventure-details">
                 <li>
                   ${pin}
                   <span class="volunteer-location">
@@ -54,11 +55,11 @@ import { t, locale } from "./i18n.js";
                   </span>
                 </li>
               </ul>
-              <a class="volunteer-learn-more">
+              <a class="adventure-more">
                 ${t("Learn more")}
               </a>
             </footer>
-          </section>
+          </div>
         </article>
     `;
     const img = card.querySelector('img');
@@ -71,16 +72,25 @@ import { t, locale } from "./i18n.js";
       once: true
     });
     const set = (selector, value) => card.querySelector(selector).textContent = value;
-    set('.volunteer-card-title', item.title || t('Volunteer opportunity'));
-    set('.volunteer-card-description', item.description || t('More information coming soon.'));
-    set('.volunteer-scope-label', (scope === 'local' ? t('Local') : 'Global') + (demo ? t(' · Sample') : ''));
+    set('.adventure-title', item.title || t('Volunteer opportunity'));
+    set('.adventure-description', item.description || t('More information coming soon.'));
+    set('.adventure-label', (labels.get(item.category_id) || (scope === 'local' ? t('Local') : 'Global')) + (demo ? t(' · Sample') : ''));
     set('.volunteer-location', item.location || t('Location to be announced'));
     set('.volunteer-date', dateLabel(item.start_date));
-    card.querySelector('.volunteer-learn-more').href = './opportunity.html?' + new URLSearchParams({ id: item.id });
+    card.querySelector('.adventure-more').href = './opportunity.html?' + new URLSearchParams({ id: item.id });
+    // Keep the real detail link usable by keyboard and touch.
+    const activate = () => {
+      if (card.classList.contains('is-featured')) return;
+      track.querySelector('.is-featured')?.classList.remove('is-featured');
+      card.classList.add('is-featured');
+    };
+    card.addEventListener('pointerenter', activate);
+    card.addEventListener('focusin', activate);
     return card;
   }
   function render() {
     const cards = data.filter(item => normalize(item.scope) === scope).map(createCard);
+    cards[Math.floor(cards.length / 2)]?.classList.add('is-featured');
     if (!cards.length) {
       const empty = document.createElement('li');
       empty.className = 'volunteer-empty-state';
@@ -99,7 +109,8 @@ import { t, locale } from "./i18n.js";
     });
     render();
   });
-  window.setFeaturedOpportunities = (items, preview = false) => {
+  window.setFeaturedOpportunities = (items, preview = false, categories = new Map()) => {
+    labels = categories;
     demo = preview;
     data = Array.isArray(items) ? items.filter(item => item && normalize(item.status) === 'approved') : [];
     render();
