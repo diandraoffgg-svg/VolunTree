@@ -14,8 +14,10 @@ export function inbox() {
     const status=createElement("p");
     status.role="status";
     const refresh=createButton(copy29("Refresh","Perbarui")),next=createButton(copy29("Next","Berikutnya")),previous=createButton(copy29("Previous","Sebelumnya"));
-    toolbar.append(select,refresh,previous,next);
-    section.append(createElement("h2","",copy29("Community inbox","Pesan dan laporan")),toolbar,status,rows);
+    toolbar.append(select,refresh);
+    const pagination=createElement("div","hab-pagination");
+    pagination.append(previous,next);
+    section.append(createElement("h2","",copy29("Community inbox","Pesan dan laporan")),toolbar,status,rows,pagination);
     let page=0,busy=false;
     async function load(decision="list",item_id=null){
         if(busy)return;

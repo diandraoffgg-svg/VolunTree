@@ -100,7 +100,10 @@ export function createDataTable({
 
             cell.textContent = value ?? "—";
 
-            if (column.status) {
+            if (column.status || column.key === "status") {
+                const badge = document.createElement("span");
+                badge.textContent = cell.textContent;
+                cell.replaceChildren(badge);
                 cell.classList.add("table-status");
 
                 cell.dataset.status =

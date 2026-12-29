@@ -408,16 +408,16 @@ export async function renderReview(container) {
 
     notification.hidden = true;
 
+    const tools = createElement("div", "page-header-actions");
+    tools.append(
+        Object.assign(document.createElement("a"), {href:"#inbox",className:"btn btn-outline",textContent:"Inbox"}),
+        refreshButton
+    );
+    header.append(tools);
     container.append(
-        header,
-        notification,
-        Object.assign(document.createElement("a"),{href:"#inbox",className:"btn btn-outline",textContent:"Inbox"}),
-        publishedExperiences(),
-        reportedExperiences(),
-        publicationStudio(),
-        moderationAnalytics(),
-        aiModerationStatus(),
-        content
+        header, notification, content,
+        publishedExperiences(), reportedExperiences(), publicationStudio(),
+        moderationAnalytics(), aiModerationStatus()
     );
 
     function showNotification(
@@ -630,7 +630,7 @@ export async function renderReview(container) {
             createElement(
                 "p",
                 "",
-                `${state[state.type].length} submissions awaiting review`
+                `${state[state.type].length} submission${state[state.type].length === 1 ? "" : "s"} awaiting review`
             )
 
         );

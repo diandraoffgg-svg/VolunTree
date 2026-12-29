@@ -3,9 +3,10 @@ export function updateNavigation(activeRoute) {
         "[data-route]"
     );
 
+    const exact = Array.from(links).find(link => link.hash === location.hash);
     links.forEach(link => {
         const isActive =
-            link.dataset.route === activeRoute;
+            exact ? link === exact : link.dataset.route === activeRoute;
 
         link.classList.toggle(
             "is-active",

@@ -70,7 +70,7 @@ function createAttentionQueue(overview) {
     const experiences =
         overview.experiences.pending;
 
-    const total = volunteers + experiences;
+    const total = Number(volunteers) + Number(experiences);
 
     const section = createElement(
         "section",
@@ -210,7 +210,7 @@ function createEcosystem(categories) {
             createElement(
                 "span",
                 "",
-                category.name_en || category.slug
+                copy29(category.name_en,category.name_id) || category.name_en || category.slug
             ),
 
             createElement(
@@ -257,7 +257,7 @@ function createEcosystem(categories) {
    QUICK ACTIONS
    ========================================== */
 
-function createQuickActions() {
+function createQuickActions(bookmarks) {
     const section = createElement(
         "section",
         "card dashboard-panel"
@@ -272,6 +272,7 @@ function createQuickActions() {
     );
 
     const actions = [
+        {title:copy29("Bookmarks","Markah"),description:copy29(formatNumber(bookmarks)+" saved opportunities",formatNumber(bookmarks)+" kegiatan tersimpan"),icon:"bookmark",href:"#collections/bookmarks"},
         {title:copy29("Inbox","Kotak masuk"),description:copy29("Contact, reports and membership","Kontak, laporan, dan keanggotaan"),icon:"inbox",href:"#inbox"},
         {title:copy29("Mission reviews","Tinjauan misi"),description:copy29("Inspect evidence and submissions","Periksa bukti dan pengajuan"),icon:"clipboard-check",href:"#explorer/missions"},
         {
@@ -475,13 +476,13 @@ export async function renderWorkspace(container) {
         createElement(
             "h1",
             "page-title",
-            copy29("Your ecosystem, at a glance.","Ringkasan komunitas")
+            copy29("Community overview","Ringkasan komunitas")
         ),
 
         createElement(
             "p",
             "page-description",
-            copy29("Here's what's growing in your community.","Pantau kegiatan, kontribusi, dan anggota.")
+            copy29("Monitor opportunities, members and community submissions.","Pantau kegiatan, kontribusi, dan anggota.")
         )
     );
 
@@ -553,10 +554,10 @@ export async function renderWorkspace(container) {
                 ),
 
                 createStatCard(
-                    copy29("Bookmarks","Markah"),
-                    overview.bookmarks.total,
-                    "bookmark",
-                    "#collections/bookmarks"
+                    copy29("Pending contributions","Kiriman tertunda"),
+                    Number(overview.volunteers.pending_review) + Number(overview.experiences.pending),
+                    "clipboard-check",
+                    "#review"
                 )
             );
 
@@ -567,19 +568,20 @@ export async function renderWorkspace(container) {
 
             grid.append(
                 createEcosystem(volunteers.categories),
-                createQuickActions()
+                createQuickActions(overview.bookmarks.total)
             );
 
+            const priority = createElement("section", "dashboard-grid hab-priority");
+            priority.append(createAttentionQueue(overview), createRecentActivity(logs));
             content.replaceChildren(
-                createAttentionQueue(overview),
                 stats,
+                priority,
                 grid,
-                createRecentActivity(logs),
 
                 createElement(
                     "p",
                     "dashboard-updated",
-                    `Last updated: ${formatDateTime(new Date().toISOString())}`
+                    copy29("Last updated · ","Diperbarui · ") + formatDateTime(new Date().toISOString())
                 )
             );
 
