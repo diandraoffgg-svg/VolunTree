@@ -39,7 +39,24 @@ export async function withOpportunityAges(request) {
     return result;
 }
 
-export async function readOpportunities({ featured = false } = {}) {
+// Only coalesce concurrent reads of the public approved directory. Never retain results.
+const pendingPublic = new Map();
+function duringRead(key, load) {
+    if (!pendingPublic.has(key)) {
+        const task = Promise.resolve().then(load).finally(() => pendingPublic.delete(key));
+        pendingPublic.set(key, task);
+    }
+    return pendingPublic.get(key).then(rows => rows.map(row => ({...row})));
+}
+function boundedRead(build) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 25000);
+    return Promise.resolve().then(() => build().abortSignal(controller.signal)).finally(() => clearTimeout(timer));
+}
+export function readOpportunities({featured = false} = {}) {
+    return duringRead(featured ? "featured" : "directory", () => loadOpportunities({featured}));
+}
+async function loadOpportunities({ featured = false } = {}) {
     if (!client) {
         const preview = ["localhost", "127.0.0.1"].includes(location.hostname)
             && new URLSearchParams(location.search).get("demo") === "1";
@@ -62,9 +79,9 @@ export async function readOpportunities({ featured = false } = {}) {
         // Retry only when Postgres identifies an unavailable optional column.
         // Keep approval, identity and scope mandatory on every request.
         for (;;) {
-            const request = ages => client.from("volunteer_opportunities")
+            const request = ages => boundedRead(() => client.from("volunteer_opportunities")
                 .select([...required, ...optional, ages].filter(Boolean).join(","))
-                .eq("status", "approved").order("id").range(offset, offset + size - 1);
+                .eq("status", "approved").order("id").range(offset, offset + size - 1));
             result = featured ? await request("") : await withOpportunityAges(request);
             const missing = result.error?.code === "42703" &&
                 result.error.message.match(/column (?:[\w"]+\.)*"?([\w]+)"? does not exist/i)?.[1];
@@ -92,10 +109,13 @@ export async function readOpportunities({ featured = false } = {}) {
     }
 }
 
-export async function readCategories() {
+export function readCategories() {
+    return duringRead("categories", loadCategories);
+}
+async function loadCategories() {
     if (!client) return categories;
-    const { data, error } = await client.from("volunteer_categories")
-        .select("id,slug,name_en,name_id").order("name_en");
+    const { data, error } = await boundedRead(() => client.from("volunteer_categories")
+        .select("id,slug,name_en,name_id").order("name_en"));
     if (error) throw error;
     return data;
 }

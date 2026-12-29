@@ -1,6 +1,6 @@
 import { t } from "./i18n.js";
 import { categoryLabel, client, connectNavigation, readOpportunities } from "./data.js";
-import "./featured-volunteers.js";
+import "./featured-volunteers.js?v=perf2";
 
 const notice = document.querySelector("#home-status");
 const storyStatus = document.querySelector("#home-story-status");
@@ -71,7 +71,7 @@ if (more && storyStatus && client) {
             if (!entries.some(entry => entry.isIntersecting)) return;
             observer.disconnect();
             loadStories();
-        }, { rootMargin: "500px" });
+        }, { rootMargin: navigator.connection?.saveData || /^(slow-2g|2g|3g)$/.test(navigator.connection?.effectiveType) ? "80px" : "500px" });
         observer.observe(document.getElementById("experience-track"));
     } else {
         loadStories();

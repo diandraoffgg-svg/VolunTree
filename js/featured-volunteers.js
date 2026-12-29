@@ -32,7 +32,7 @@ import { t, locale } from "./i18n.js";
     card.innerHTML = `
         <article class="volunteer-card-inner">
           <figure class="volunteer-card-image">
-            <img alt="">
+            <img loading="lazy" decoding="async" alt="">
             <span class="volunteer-scope-label">
             </span>
           </figure>

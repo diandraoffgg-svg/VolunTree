@@ -140,7 +140,22 @@ export function onAuthStateChange(callback) {
    ========================================== */
 
 export async function getAdminProfile() {
-    const user = await requireAdmin();
+    return profileFor(await requireAdmin());
+}
+
+// Single access check for this startup only. Never accept an access object from callers.
+export async function openWorkspace() {
+    const access = await checkAdminAccess();
+    if (!access.isAuthenticated || !access.isAdmin) return null;
+    const profile = await profileFor(access.user);
+    const current = await getSession();
+    if (!current || current.user.id !== access.user.id || profile.id !== current.user.id) {
+        throw Error("Session changed. Reload to continue.");
+    }
+    return { user: current.user, profile };
+}
+
+async function profileFor(user) {
 
     const { data, error } = await supabase
         .from("profiles")

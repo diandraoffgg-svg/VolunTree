@@ -67,6 +67,8 @@ function createCard(item) {
     const find = selector => card.querySelector(selector);
     const image = find("img");
     image.addEventListener("error", () => { image.src = fallback; }, { once: true });
+    image.loading = "lazy";
+    image.decoding = "async";
     image.src = item.image_url || fallback;
     showCover(image, item);
     const link = document.createElement("a");

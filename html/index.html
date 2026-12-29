@@ -8,8 +8,8 @@
     <!-- VT_MASTER_E5B_PERFORMANCE_V1 -->
     <link rel="preload"
           as="image"
-          imagesrcset="../assets/images/hero/forest-900.webp 900w, ../assets/images/hero/forest-1920.webp 1920w"
-          imagesizes="100vw"
+          imagesrcset="../assets/images/hero/forest-900.webp?vt=0889fc5701592090 900w, ../assets/images/hero/forest-1920.webp?vt=7528be3715022457 1920w"
+          imagesizes="(max-width: 900px) 300px, 100vw"
           fetchpriority="high">
 
     <meta name="description" content="Discover meaningful volunteering opportunities and grow your positive impact with VolunTree.">
@@ -31,18 +31,25 @@
     <script src="../js/main.js" defer></script>
 
     <script type="module" src="../js/shared-experiences.js"></script>
-    <script type="module" src="../js/home-data.js?v=willow29"></script>
-    <script type="module" src="../js/voluntree-motion.js?v=willow20"></script>
+    <script type="module" src="../js/home-data.js?v=perf2"></script>
+    
     <link rel="stylesheet" href="../css/why-volunteer.css">
 
     <link rel="stylesheet" href="../css/connect.css">
-    <script defer src="../js/vendor/gsap@3.13.0/dist/gsap.min.js"></script>
+    
     <script type="module" src="../js/connect.js"></script>
     <link rel="stylesheet" href="../css/field.css?v=willow11">
 <link rel="stylesheet" href="../css/poppins.css">
 <link rel="stylesheet" href="../css/canopy.css?v=merge-20261228-211646">
 
     <link rel="stylesheet" href="../css/onboarding.css?v=e4-1">
+<!-- VT_LITE_01 -->
+<style>
+.hero-track.vt-wait .hero-slide{animation:none!important;opacity:0!important}
+.hero-track.vt-wait .hero-slide:first-child{opacity:1!important}
+html:is([data-vt-mode="offline"],[data-vt-mode="lite"]) .hero-track .hero-slide{animation:none!important;opacity:0!important}
+html:is([data-vt-mode="offline"],[data-vt-mode="lite"]) .hero-track .hero-slide:first-child{opacity:1!important}
+</style><script defer src="../js/vt-performance.js?v=2" data-motion="./voluntree-motion.js?v=willow20" data-public-cache></script>
 </head>
 
 <body data-screen="index">
@@ -66,7 +73,43 @@
         <!-- Hero -->
         <section id="home" class="home-section">
 
-<header class="hero field-banner"><section class="hero-slideshow" aria-label="Volunteering photographs"><ul class="hero-track"><li class="hero-slide"><img src="../assets/images/hero/forest-1920.webp" srcSet="../assets/images/hero/forest-900.webp 900w, ../assets/images/hero/forest-1920.webp 1920w" sizes="100vw" fetchPriority="high" alt=""/></li><li class="hero-slide"><img src="../assets/images/hero/plant-1984.webp" srcSet="../assets/images/hero/plant-960.webp 900w, ../assets/images/hero/plant-1984.webp 1920w" sizes="100vw" fetchPriority="low" alt=""/></li><li class="hero-slide"><img src="../assets/images/hero/valley-1920.webp" srcSet="../assets/images/hero/valley-900.webp 900w, ../assets/images/hero/valley-1920.webp 1920w" sizes="100vw" fetchPriority="low" alt=""/></li></ul></section><div class="field-copy relative z-10"><h1><span data-en="Grow kindness." data-id="Tumbuhkan kebaikan.">Grow kindness.</span><br/><span data-en="Make a " data-id="Ciptakan ">Make a </span><em data-en="difference." data-id="perubahan.">difference.</em></h1><p class="field-sub" data-en="Find a local project, join a team, or share a cause that needs a hand." data-id="Temukan kegiatan lokal, bergabung dengan tim, atau bagikan kegiatan yang butuh bantuan.">Find a local project, join a team, or share a cause that needs a hand.</p><div class="field-actions flex flex-wrap items-center gap-4 md:gap-7"><a class="field-find inline-flex items-center gap-3" href="./volunteers.html"><span data-en="Find opportunities" data-id="Cari kegiatan">Find opportunities</span></a><a href="./contribute.html" id="contribute-button" class="field-leaf"><svg viewBox="0 0 150 70" width="150" height="70" focusable="false"><defs><path id="leaf-label" d="M9 57 Q73 30 141 23"></path></defs><text fill="currentColor" text-anchor="middle"><textPath href="#leaf-label" startOffset="50%" data-en="Contribute now" data-id="Berkontribusi">Contribute now</textPath></text></svg></a></div></div><div aria-hidden="true" class="hero-branch pointer-events-none select-none"><img class="block w-full h-auto" src="../assets/images/hero/branch.webp" alt="" loading="eager"/><span aria-hidden="true" class="sparrow block shrink-0 perched absolute"></span></div></header>
+<header class="hero field-banner"><section class="hero-slideshow" aria-label="Volunteering photographs"><ul class="hero-track vt-wait"><li class="hero-slide"><img src="../assets/images/hero/forest-1920.webp?vt=7528be3715022457" srcSet="../assets/images/hero/forest-900.webp?vt=0889fc5701592090 900w, ../assets/images/hero/forest-1920.webp?vt=7528be3715022457 1920w" sizes="(max-width: 900px) 300px, 100vw" fetchPriority="high" alt=""/></li><li class="hero-slide"><img data-src="../assets/images/hero/plant-1984.webp?vt=616db276f395f707" data-srcSet="../assets/images/hero/plant-960.webp?vt=4bb29e11cd6e1c40 900w, ../assets/images/hero/plant-1984.webp?vt=616db276f395f707 1920w" sizes="(max-width: 900px) 300px, 100vw" fetchPriority="low" alt=""/></li><li class="hero-slide"><img data-src="../assets/images/hero/valley-1920.webp?vt=ae78e63be235871f" data-srcSet="../assets/images/hero/valley-900.webp?vt=21252c98500aa166 900w, ../assets/images/hero/valley-1920.webp?vt=ae78e63be235871f 1920w" sizes="(max-width: 900px) 300px, 100vw" fetchPriority="low" alt=""/></li></ul>
+<script>
+(()=>{
+ const track=document.querySelector('.hero-track.vt-wait');
+ const hero=track.querySelector('img');
+ let busy=false;
+ const start=async()=>{
+  if(busy||!track.classList.contains('vt-wait')||!navigator.onLine)return;
+  const net=navigator.connection;
+  const timing=performance.getEntriesByName(hero.currentSrc)[0];
+  if(net?.saveData || ['slow-2g','2g','3g'].includes(net?.effectiveType)
+    || matchMedia('(prefers-reduced-motion: reduce)').matches
+    || (timing ? timing.duration>1800 : performance.now()>3500))return;
+  busy=true;
+  try{
+   for(const img of track.querySelectorAll('[data-srcset]')){
+    if(!navigator.onLine || document.hidden || track.getBoundingClientRect().bottom<0)return;
+    img.srcset=img.dataset.srcset;
+    img.src=img.dataset.src;
+    await img.decode();
+   }
+   track.classList.remove('vt-wait');
+  }catch{} finally{busy=false}
+ };
+ const schedule=()=>setTimeout(start,1000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule()});
+ window.addEventListener('online',schedule);
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+   if(!track.classList.contains('vt-wait'))observer.disconnect();
+   else if(hero.complete && entries.some(e=>e.isIntersecting))schedule();
+  });
+  observer.observe(track);
+ }
+ if(hero.complete)schedule();else hero.addEventListener('load',schedule,{once:true});
+})();
+</script></section><div class="field-copy relative z-10"><h1><span data-en="Grow kindness." data-id="Tumbuhkan kebaikan.">Grow kindness.</span><br/><span data-en="Make a " data-id="Ciptakan ">Make a </span><em data-en="difference." data-id="perubahan.">difference.</em></h1><p class="field-sub" data-en="Find a local project, join a team, or share a cause that needs a hand." data-id="Temukan kegiatan lokal, bergabung dengan tim, atau bagikan kegiatan yang butuh bantuan.">Find a local project, join a team, or share a cause that needs a hand.</p><div class="field-actions flex flex-wrap items-center gap-4 md:gap-7"><a class="field-find inline-flex items-center gap-3" href="./volunteers.html"><span data-en="Find opportunities" data-id="Cari kegiatan">Find opportunities</span></a><a href="./contribute.html" id="contribute-button" class="field-leaf"><svg viewBox="0 0 150 70" width="150" height="70" focusable="false"><defs><path id="leaf-label" d="M9 57 Q73 30 141 23"></path></defs><text fill="currentColor" text-anchor="middle"><textPath href="#leaf-label" startOffset="50%" data-en="Contribute now" data-id="Berkontribusi">Contribute now</textPath></text></svg></a></div></div><div aria-hidden="true" class="hero-branch pointer-events-none select-none"><img class="block w-full h-auto" src="../assets/images/hero/branch.webp?vt=a4077a5e91fe28c5" alt="" loading="eager"/><span aria-hidden="true" class="sparrow block shrink-0 perched absolute"></span></div></header>
 <nav class="pathways grid grid-cols-2 md:grid-cols-4" aria-label="Volunteer tools"><div class="flex items-center justify-center gap-3"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h18M12 3v18M4 4l16 16M4 20 20 4"></path></svg><a href="./missions.html" data-en="Missions" data-id="Misi">Missions</a></div><div class="flex items-center justify-center gap-3"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M2 21v-2a6 6 0 0 1 12 0v2M20 21v-2a6 6 0 0 0-4-6M12 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M16 3a4 4 0 0 1 0 8"></path></svg><a href="./teams.html" data-en="Teams" data-id="Tim">Teams</a></div><div class="flex items-center justify-center gap-3"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h18v13H9l-6 4ZM7 9h10M7 13h6"></path></svg><a href="./global-phrases.html" data-en="Global Phrases" data-id="Ungkapan Global">Global Phrases</a></div><div class="flex items-center justify-center gap-3"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 2h14v20H5zM8 17h8M16 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0"></path></svg><a href="./passport.html" data-en="Passport" data-id="Paspor">Passport</a></div></nav>
 
 <!-- VT_MASTER_E4_ONBOARDING_V1 -->
@@ -209,52 +252,52 @@
             <ul class="image-slider" id="scrolling-photos">
 
                 <li>
-                    <img src="../assets/images/stories/coast-480.webp" width="480" height="320" alt="Volunteers collecting litter on a beach" loading="lazy">
+                    <img data-vt-src="../assets/images/stories/coast-480.webp?vt=ca70bdddf5167af8" decoding="async"  width="480" height="320" alt="Volunteers collecting litter on a beach" loading="lazy"><noscript><img src="../assets/images/stories/coast-480.webp?vt=ca70bdddf5167af8"  width="480" height="320" alt="Volunteers collecting litter on a beach" loading="lazy"></noscript>
                 </li>
 
                 <li>
-                    <img src="../assets/images/stories/classroom-480.webp" width="480" height="320" alt="Reading together in a library" loading="lazy">
+                    <img data-vt-src="../assets/images/stories/classroom-480.webp?vt=0f3a775250ebe069" decoding="async"  width="480" height="320" alt="Reading together in a library" loading="lazy"><noscript><img src="../assets/images/stories/classroom-480.webp?vt=0f3a775250ebe069"  width="480" height="320" alt="Reading together in a library" loading="lazy"></noscript>
                 </li>
 
                 <li>
-                    <img src="../assets/images/stories/planting-480.webp" width="480" height="320" alt="Volunteers planting a sapling" loading="lazy">
+                    <img data-vt-src="../assets/images/stories/planting-480.webp?vt=3b0696217b128775" decoding="async"  width="480" height="320" alt="Volunteers planting a sapling" loading="lazy"><noscript><img src="../assets/images/stories/planting-480.webp?vt=3b0696217b128775"  width="480" height="320" alt="Volunteers planting a sapling" loading="lazy"></noscript>
                 </li>
 
                 <li>
-                    <img src="../assets/images/stories/wildlife-480.webp" width="480" height="320" alt="Watching wildlife in a conservation area" loading="lazy">
+                    <img data-vt-src="../assets/images/stories/wildlife-480.webp?vt=edf81746a14e9db1" decoding="async"  width="480" height="320" alt="Watching wildlife in a conservation area" loading="lazy"><noscript><img src="../assets/images/stories/wildlife-480.webp?vt=edf81746a14e9db1"  width="480" height="320" alt="Watching wildlife in a conservation area" loading="lazy"></noscript>
                 </li>
 
                 <li>
-                    <img src="../assets/images/stories/pantry-480.webp" width="480" height="320" alt="Packing groceries at a food pantry" loading="lazy">
+                    <img data-vt-src="../assets/images/stories/pantry-480.webp?vt=5457a77f772848cc" decoding="async"  width="480" height="320" alt="Packing groceries at a food pantry" loading="lazy"><noscript><img src="../assets/images/stories/pantry-480.webp?vt=5457a77f772848cc"  width="480" height="320" alt="Packing groceries at a food pantry" loading="lazy"></noscript>
                 </li>
 
                 <li>
-                    <img src="../assets/images/stories/planning-480.webp" width="480" height="320" alt="Planning a lesson together" loading="lazy">
+                    <img data-vt-src="../assets/images/stories/planning-480.webp?vt=df3882e82026d4c2" decoding="async"  width="480" height="320" alt="Planning a lesson together" loading="lazy"><noscript><img src="../assets/images/stories/planning-480.webp?vt=df3882e82026d4c2"  width="480" height="320" alt="Planning a lesson together" loading="lazy"></noscript>
                 </li>
 
                 <!-- Duplicate images for seamless scrolling -->
                 <li aria-hidden="true">
-                    <img src="../assets/images/stories/coast-480.webp" width="480" height="320" alt="" loading="lazy">
+                    <img data-vt-src="../assets/images/stories/coast-480.webp?vt=ca70bdddf5167af8" decoding="async"  width="480" height="320" alt="" loading="lazy"><noscript><img src="../assets/images/stories/coast-480.webp?vt=ca70bdddf5167af8"  width="480" height="320" alt="" loading="lazy"></noscript>
                 </li>
 
                 <li aria-hidden="true">
-                    <img src="../assets/images/stories/classroom-480.webp" width="480" height="320" alt="" loading="lazy">
+                    <img data-vt-src="../assets/images/stories/classroom-480.webp?vt=0f3a775250ebe069" decoding="async"  width="480" height="320" alt="" loading="lazy"><noscript><img src="../assets/images/stories/classroom-480.webp?vt=0f3a775250ebe069"  width="480" height="320" alt="" loading="lazy"></noscript>
                 </li>
 
                 <li aria-hidden="true">
-                    <img src="../assets/images/stories/planting-480.webp" width="480" height="320" alt="" loading="lazy">
+                    <img data-vt-src="../assets/images/stories/planting-480.webp?vt=3b0696217b128775" decoding="async"  width="480" height="320" alt="" loading="lazy"><noscript><img src="../assets/images/stories/planting-480.webp?vt=3b0696217b128775"  width="480" height="320" alt="" loading="lazy"></noscript>
                 </li>
 
                 <li aria-hidden="true">
-                    <img src="../assets/images/stories/wildlife-480.webp" width="480" height="320" alt="" loading="lazy">
+                    <img data-vt-src="../assets/images/stories/wildlife-480.webp?vt=edf81746a14e9db1" decoding="async"  width="480" height="320" alt="" loading="lazy"><noscript><img src="../assets/images/stories/wildlife-480.webp?vt=edf81746a14e9db1"  width="480" height="320" alt="" loading="lazy"></noscript>
                 </li>
 
                 <li aria-hidden="true">
-                    <img src="../assets/images/stories/pantry-480.webp" width="480" height="320" alt="" loading="lazy">
+                    <img data-vt-src="../assets/images/stories/pantry-480.webp?vt=5457a77f772848cc" decoding="async"  width="480" height="320" alt="" loading="lazy"><noscript><img src="../assets/images/stories/pantry-480.webp?vt=5457a77f772848cc"  width="480" height="320" alt="" loading="lazy"></noscript>
                 </li>
 
                 <li aria-hidden="true">
-                    <img src="../assets/images/stories/planning-480.webp" width="480" height="320" alt="" loading="lazy">
+                    <img data-vt-src="../assets/images/stories/planning-480.webp?vt=df3882e82026d4c2" decoding="async"  width="480" height="320" alt="" loading="lazy"><noscript><img src="../assets/images/stories/planning-480.webp?vt=df3882e82026d4c2"  width="480" height="320" alt="" loading="lazy"></noscript>
                 </li>
             </ul>
 
@@ -266,7 +309,7 @@
         <!-- About VolunTree -->
             <!-- Introduction -->
             <div class="woodland">
-            <div aria-hidden="true" class="branch branch-left pointer-events-none select-none"><img class="block w-full h-auto" src="../assets/images/hero/branch.webp" alt="" loading="lazy"/><span aria-hidden="true" class="sparrow block shrink-0 perched absolute"></span></div><div aria-hidden="true" class="branch branch-right pointer-events-none select-none"><img class="block w-full h-auto" src="../assets/images/hero/branch.webp" alt="" loading="lazy"/><span class="orchid-twig absolute"></span></div>
+            <div aria-hidden="true" class="branch branch-left pointer-events-none select-none"><img class="block w-full h-auto" src="../assets/images/hero/branch.webp?vt=a4077a5e91fe28c5" alt="" loading="lazy"/><span aria-hidden="true" class="sparrow block shrink-0 perched absolute"></span></div><div aria-hidden="true" class="branch branch-right pointer-events-none select-none"><img class="block w-full h-auto" src="../assets/images/hero/branch.webp?vt=a4077a5e91fe28c5" alt="" loading="lazy"/><span class="orchid-twig absolute"></span></div>
             <article class="introduction page-container">
 
                 
@@ -298,7 +341,7 @@
             <figure class="about-image">
                 
 
-                <img src="../assets/images/stories/visit.webp" loading="lazy" alt="A volunteer sharing memories with an older neighbor">
+                <img data-vt-src="../assets/images/stories/visit.webp?vt=687cf1e7a6656758" decoding="async"  loading="lazy" alt="A volunteer sharing memories with an older neighbor"><noscript><img src="../assets/images/stories/visit.webp?vt=687cf1e7a6656758"  loading="lazy" alt="A volunteer sharing memories with an older neighbor"></noscript>
             </figure>
 
             <!-- About content -->
@@ -336,7 +379,7 @@
         </section>
 
         <!-- Why volunteer -->
-        <section id="why-volunteer" class="why-section grid items-center gap-8 md:grid-cols-2" aria-labelledby="why-title"><article class="why-copy grid gap-5"><h2 id="why-title" data-en="Why volunteer?" data-id="Mengapa jadi relawan?">Why volunteer?</h2><p data-id="Waktu yang kamu luangkan bisa membantu tetangga mendapatkan bahan makanan atau menemani anak belajar membaca. Mulailah dengan satu kegiatan yang sesuai dengan jadwalmu." data-en="An hour of your time can help a neighbor bring home groceries or give a child someone to read with. Start with one activity that fits your schedule.">An hour of your time can help a neighbor bring home groceries or give a child someone to read with. Start with one activity that fits your schedule.</p><p data-id="Saat bekerja bersama, kamu bisa mengenal orang baru, mendengar pengalaman mereka, dan menemukan keterampilan yang ingin kamu bagikan lagi." data-en="Working alongside other volunteers gives you a chance to meet people, hear their stories, and discover which skills you want to share again.">Working alongside other volunteers gives you a chance to meet people, hear their stories, and discover which skills you want to share again.</p></article><figure class="why-photo"><img src="../assets/images/stories/pantry.webp" alt="Volunteers packing fresh groceries for a neighbor" loading="lazy" decoding="async"/></figure></section>
+        <section id="why-volunteer" class="why-section grid items-center gap-8 md:grid-cols-2" aria-labelledby="why-title"><article class="why-copy grid gap-5"><h2 id="why-title" data-en="Why volunteer?" data-id="Mengapa jadi relawan?">Why volunteer?</h2><p data-id="Waktu yang kamu luangkan bisa membantu tetangga mendapatkan bahan makanan atau menemani anak belajar membaca. Mulailah dengan satu kegiatan yang sesuai dengan jadwalmu." data-en="An hour of your time can help a neighbor bring home groceries or give a child someone to read with. Start with one activity that fits your schedule.">An hour of your time can help a neighbor bring home groceries or give a child someone to read with. Start with one activity that fits your schedule.</p><p data-id="Saat bekerja bersama, kamu bisa mengenal orang baru, mendengar pengalaman mereka, dan menemukan keterampilan yang ingin kamu bagikan lagi." data-en="Working alongside other volunteers gives you a chance to meet people, hear their stories, and discover which skills you want to share again.">Working alongside other volunteers gives you a chance to meet people, hear their stories, and discover which skills you want to share again.</p></article><figure class="why-photo"><img src="../assets/images/stories/pantry.webp?vt=256589241c2a92b1" alt="Volunteers packing fresh groceries for a neighbor" loading="lazy" decoding="async"/></figure></section>
 
         <!-- Featured volunteer opportunities -->
         <section id="volunteer" class="featured-section page-container">
@@ -425,7 +468,7 @@
             <!-- Background photograph -->
             <figure class="experience-background">
 
-                <img src="../assets/images/stories/planning.webp" alt="" loading="lazy">
+                <img src="../assets/images/stories/planning.webp?vt=fe42cfe601541159" alt="" loading="lazy">
             </figure>
 
             <!-- Experience heading -->
@@ -490,7 +533,7 @@
         </section>
 
         <!-- Volunteer interest quiz -->
-        <section id="resources" class="quiz-section page-container" aria-labelledby="quiz-invite"><article class="quiz-banner"><figure class="quiz-background"><img src="../assets/images/stories/pond.webp" alt="" loading="lazy"/></figure><header class="quiz-content"><h2 id="quiz-invite" data-en="Where could you make a difference?" data-id="Di mana kamu bisa berkontribusi?">Where could you make a difference?</h2><p data-en="Answer five questions to find a cause that fits your interests." data-id="Jawab lima pertanyaan untuk menemukan bidang yang cocok dengan minatmu.">Answer five questions to find a cause that fits your interests.</p></header><footer class="quiz-actions"><a href="./quiz.html" class="quiz-start-button inline-flex items-center gap-4 rounded-full" id="start-quiz"><svg class="quiz-bird block shrink-0" aria-hidden="true" width="36" height="36" viewBox="-30 -10 380 370" overflow="visible"><defs><clipPath id="quiz-original-wing" clipPathUnits="userSpaceOnUse"><path d="M-20-20H8L117 123Q157 178 165 252Q145 276 120 277Q82 273 54 242H-20Z"></path></clipPath><clipPath id="quiz-original-body" clipPathUnits="userSpaceOnUse"><path clip-rule="evenodd" d="M-30-30H350V390H-30Z M-20-20H8L117 123Q157 178 165 252Q145 276 120 277Q82 273 54 242H-20Z"></path></clipPath></defs><image data-bird-rest="" href="../assets/icons/quiz-logo-bird.png" width="320" height="350"></image><g data-bird-moving="" opacity="0"><image href="../assets/icons/quiz-logo-bird.png" width="320" height="350" clip-path="url(#quiz-original-body)"></image><g data-wing=""><image href="../assets/icons/quiz-logo-bird.png" width="320" height="350" clip-path="url(#quiz-original-wing)"></image></g></g></svg><span data-en="Take the interest quiz" data-id="Ikuti kuis minat">Take the interest quiz</span></a></footer></article></section>
+        <section id="resources" class="quiz-section page-container" aria-labelledby="quiz-invite"><article class="quiz-banner"><figure class="quiz-background"><img src="../assets/images/stories/pond.webp?vt=703c776e7ac5fb88" alt="" loading="lazy"/></figure><header class="quiz-content"><h2 id="quiz-invite" data-en="Where could you make a difference?" data-id="Di mana kamu bisa berkontribusi?">Where could you make a difference?</h2><p data-en="Answer five questions to find a cause that fits your interests." data-id="Jawab lima pertanyaan untuk menemukan bidang yang cocok dengan minatmu.">Answer five questions to find a cause that fits your interests.</p></header><footer class="quiz-actions"><a href="./quiz.html" class="quiz-start-button inline-flex items-center gap-4 rounded-full" id="start-quiz"><svg class="quiz-bird block shrink-0" aria-hidden="true" width="36" height="36" viewBox="-30 -10 380 370" overflow="visible"><defs><clipPath id="quiz-original-wing" clipPathUnits="userSpaceOnUse"><path d="M-20-20H8L117 123Q157 178 165 252Q145 276 120 277Q82 273 54 242H-20Z"></path></clipPath><clipPath id="quiz-original-body" clipPathUnits="userSpaceOnUse"><path clip-rule="evenodd" d="M-30-30H350V390H-30Z M-20-20H8L117 123Q157 178 165 252Q145 276 120 277Q82 273 54 242H-20Z"></path></clipPath></defs><image data-bird-rest="" href="../assets/icons/quiz-logo-bird.png" width="320" height="350"></image><g data-bird-moving="" opacity="0"><image href="../assets/icons/quiz-logo-bird.png" width="320" height="350" clip-path="url(#quiz-original-body)"></image><g data-wing=""><image href="../assets/icons/quiz-logo-bird.png" width="320" height="350" clip-path="url(#quiz-original-wing)"></image></g></g></svg><span data-en="Take the interest quiz" data-id="Ikuti kuis minat">Take the interest quiz</span></a></footer></article></section>
     </main>
 
     <!-- Website footer -->
@@ -738,5 +781,22 @@
             </span>
         </section>
     </footer>
+<script>
+(() => {
+ const images = document.querySelectorAll('img[data-vt-src]');
+ const show = img => {
+    img.src = img.dataset.vtSrc;
+    img.removeAttribute('data-vt-src');
+ };
+ if (!('IntersectionObserver' in window)) return images.forEach(show);
+ const observer = new IntersectionObserver(entries => {
+   for (const entry of entries) if (entry.isIntersecting) {
+     observer.unobserve(entry.target);
+     show(entry.target);
+   }
+ }, {rootMargin:'420px'});
+ images.forEach(img => observer.observe(img));
+})();
+</script>
 </body>
 </html>

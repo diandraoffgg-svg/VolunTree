@@ -1,9 +1,8 @@
 
-import {renderInbox} from "./views/inbox.js?v=final40";
+
 import "./locale29.js?v=final40";
 import {
-    checkAdminAccess,
-    getAdminProfile,
+    openWorkspace,
     signOut,
     redirectToLogin,
     onAuthStateChange
@@ -28,21 +27,13 @@ import {
     renderWorkspace as renderWorkspaceDashboard
 } from "./views/workspace.js?v=final40";
 
-import {
-    renderCollections
-} from "./views/collections.js";
 
-import {
-    renderReview
-} from "./views/review.js?v=willow29";
 
-import {
-    renderInsights
-} from "./views/insights.js";
 
-import {
-    renderSystem
-} from "./views/system.js";
+
+
+
+
 
 import {
     closeInspector
@@ -73,9 +64,7 @@ import {
     reportError
 } from "./utils/errors.js";
 
-import {
-    renderExplorer
-} from "./views/explorer.js?v=final40";
+
 
 /* ==========================================
    DOM REFERENCES
@@ -283,9 +272,48 @@ function renderProfile(profile) {
 
 
 
+let routeRequestId = 0;
 function setupRoutes() {
 
-    let routeRequestId = 0;
+    // VT_LITE_01
+    routeRequestId++;
+    function lazyView(load, name) {
+        return async (...args) => {
+            const id = routeRequestId;
+            const current = () => id === routeRequestId && !appShell.hidden;
+            const status = document.createElement('p');
+            status.setAttribute('role','status');
+            const indo = document.documentElement.lang.startsWith('id');
+            status.textContent = indo ? 'Memuat halaman…' : 'Loading page…';
+            mainContent.replaceChildren(status);
+            let view;
+            try {
+                let timer;
+                try {
+                    const deadline = new Promise((_, reject) => {
+                        timer = setTimeout(() => reject(Error("Module timeout")), 20000);
+                    });
+                    view = (await Promise.race([load(), deadline]))[name];
+                } finally { clearTimeout(timer); }
+                if (typeof view !== 'function') throw Error(name);
+            } catch {
+                if (!current()) return;
+                status.textContent = indo ? 'Halaman gagal dimuat. ' : 'Page failed to load. ';
+                const retry = document.createElement('button');
+                retry.textContent = indo ? 'Coba lagi' : 'Retry';
+                retry.onclick = () => location.reload();
+                status.append(retry);
+                return;
+            }
+            if (current()) return view(...args);
+        };
+    }
+    const renderInbox = lazyView(() => import("./views/inbox.js?v=final40"), "renderInbox");
+    const renderCollections = lazyView(() => import("./views/collections.js"), "renderCollections");
+    const renderReview = lazyView(() => import("./views/review.js?v=willow29"), "renderReview");
+    const renderInsights = lazyView(() => import("./views/insights.js"), "renderInsights");
+    const renderSystem = lazyView(() => import("./views/system.js"), "renderSystem");
+    const renderExplorer = lazyView(() => import("./views/explorer.js?v=final40"), "renderExplorer");
 
     const routes = [
         {key:"inbox",title:"Inbox",render:renderInbox},
@@ -412,6 +440,7 @@ function clearApplication() {
 
     mainContent.replaceChildren();
 
+    routeRequestId++;
     destroyRouter();
 
     resetState();
@@ -428,6 +457,13 @@ function showApplicationError(message) {
     spinner.hidden = true;
     loadingMessage.textContent = message;
     returnLogin.hidden = false;
+    if (!document.getElementById("vt-reload")) {
+        const button = document.createElement("button");
+        button.id = "vt-reload";
+        button.textContent = document.documentElement.lang.startsWith("id") ? "Coba lagi" : "Retry";
+        button.onclick = () => location.reload();
+        loadingMessage.after(button);
+    }
 }
 
 /* ==========================================
@@ -484,9 +520,9 @@ document.getElementById("skip-to-content")
 
 async function initializeApplication() {
     try {
-        const access = await checkAdminAccess();
+        const access = await openWorkspace();
 
-        if (!access.isAuthenticated || !access.isAdmin) {
+        if (!access) {
             redirectToLogin();
             return;
         }
@@ -494,7 +530,7 @@ async function initializeApplication() {
         loadingMessage.textContent =
             "Loading administrator profile...";
 
-        const profile = await getAdminProfile();
+        const profile = access.profile;
 
         setState({
             user: access.user,
