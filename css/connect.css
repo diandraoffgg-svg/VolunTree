@@ -115,3 +115,98 @@ body.interest-quiz-page { background:var(--ivory) }
 .vt-journey .vt-stamp-grid .vt-stamp { border:2px dashed var(--border); justify-content:center }
 .vt-journey .vt-stamp-grid .unlocked { border:2px solid var(--leaf); background:var(--sage) }
 .vt-journey .vt-stamp-grid .unlocked::before { content:""; width:24px; height:30px; margin:0 auto; background:var(--moss); border-radius:90% 0 90% 0 }
+
+:root {
+    --vt-bar: 80px;
+    --vt-top: env(safe-area-inset-top, 0px);
+    --vt-bottom: env(safe-area-inset-bottom, 0px);
+    scroll-padding-top: calc(var(--vt-bar) + var(--vt-top) + 12px);
+}
+html body[data-screen] > header.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding: var(--vt-top) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+html body[data-screen=index] > header.site-header {
+    margin-bottom: calc(0px - var(--vt-bar) - var(--vt-top));
+}
+html body[data-screen] > header.site-header[data-scrolled] {
+    background: var(--ivory);
+    box-shadow: 0 1px var(--border);
+}
+html body[data-screen] > header.site-header .vt-nav {
+    min-height: var(--vt-bar);
+    padding-block: 6px;
+}
+html body[data-screen=index] .site-header[data-scrolled] .vt-nav {
+    border-color: transparent;
+}
+html:not([data-theme=dark]) body[data-screen=index] .site-header[data-scrolled] .brand img {
+    filter: none;
+}
+html body[data-screen=index] .site-header[data-scrolled] .vt-primary a,
+html body[data-screen=index] .site-header[data-scrolled] .nav-actions button:not([data-auth]) {
+    color: var(--forest);
+}
+html body[data-screen=index] .site-header[data-scrolled] .nav-actions button:not([data-auth]) {
+    background: var(--sage);
+    border-color: var(--border);
+}
+html body[data-screen=index] .site-header[data-scrolled] .nav-actions [data-auth] {
+    background: var(--forest);
+    color: var(--ivory);
+}
+body .site-header .vt-nav #nav-list {
+    max-height: calc(100vh - var(--menu-offset, calc(var(--vt-bar) + var(--vt-top))) - var(--vt-bottom) - 18px);
+    max-height: calc(100dvh - var(--menu-offset, calc(var(--vt-bar) + var(--vt-top))) - var(--vt-bottom) - 18px);
+    overscroll-behavior: contain;
+}
+@media (max-width: 900px), (pointer: coarse) {
+    html body .site-header .vt-nav .vt-primary a { min-width: 44px; text-align: center; }
+    html body .site-header .vt-nav .nav-actions :is(button, .account-avatar),
+    html body .site-header .vt-nav .brand {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    html body :is(input, select, textarea):not([type=checkbox],[type=radio]) {
+        font-size: max(1rem, 16px);
+    }
+    body #content :is(.story-row button, .gallery-tools button, .introduction a, .story-controls button) {
+        min-height: 44px;
+    }
+    body .woodland .introduction a {
+        display: inline-flex;
+        align-items: center;
+    }
+}
+@media (max-width: 767px) {
+    :root { --vt-bar: 66px; }
+    html body .site-header .vt-nav {
+        width: calc(100% - 24px);
+        gap: 4px;
+    }
+    html body .site-header .vt-nav .brand img {
+        width: min(19vw, 74px);
+        height: auto;
+    }
+    html body .site-header .vt-nav .nav-actions { gap: 4px; }
+    html body .site-header .vt-nav .nav-actions [data-auth] {
+        padding-inline: 10px !important;
+        font-size: .84rem;
+    }
+    html body main .woodland .branch-left { top: 0; }
+    .woodland .branch img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 850 / 567;
+    }
+    body main .woodland .branch {
+        animation: none;
+        translate: none;
+    }
+}

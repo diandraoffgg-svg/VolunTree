@@ -1,4 +1,3 @@
-import { portrait } from "./portraits.js";
 import { createExperienceReport } from "./experience-report.js";
 import { t, locale } from "./i18n.js";
 import { categoryLabel, categories as defaultCategories, client, connectNavigation, readCategories } from "./data.js";
@@ -40,7 +39,7 @@ function meta(post) {
     const author = post.story_author;
     const name = author?.display_name || say("VolunTree Community", "Komunitas VolunTree");
     const byline = element("span", "", "story-author");
-    byline.append(portrait(name, author?.avatar, "vt-story-photo"), name);
+    byline.textContent = name;
 
     row.append(byline);
 
@@ -99,13 +98,15 @@ function meta(post) {
 function row(post) {
     const item = element("li");
     const article = element("article", "", "story-row");
-    const photo = element("figure");
-
-    photo.classList.add("circle-initial");
-
-    photo.setAttribute("aria-hidden", "true");
-
-    photo.textContent = "V";
+    const icon = element("span", "", "story-user-icon");
+    icon.setAttribute("aria-hidden", "true");
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    const outline = document.createElementNS(ns, "path");
+    outline.setAttribute("d", "M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0");
+    svg.append(outline);
+    icon.append(svg);
     const header = element("header");
     const heading = element("h2");
     const title = element("a", post.title);
@@ -123,7 +124,7 @@ function row(post) {
         read,
         createExperienceReport(post)
     );
-    article.append(photo, header);
+    article.append(icon, header);
     item.append(article);
     return item;
 }

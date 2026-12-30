@@ -9,6 +9,17 @@ const theme = document.querySelector('[data-theme-button]');
 const language = document.querySelector('[data-language-button]');
 const menu = document.querySelector('[data-menu]');
 const links = document.querySelector('.nav-links');
+const header = document.querySelector('header.site-header');
+
+if (header) {
+    const syncHeader = () => {
+        header.toggleAttribute('data-scrolled', window.scrollY > 0);
+        if (menu?.getAttribute('aria-expanded') === 'true') fitMenu();
+    };
+    syncHeader();
+    window.addEventListener('scroll', syncHeader, { passive: true });
+    window.addEventListener('pageshow', syncHeader);
+}
 
 if (language && indonesian) language.textContent = 'EN';
 
@@ -38,7 +49,17 @@ language?.addEventListener('click', () => {
     location.reload();
 });
 
+function fitMenu() {
+    const bottom = menu.closest('nav').getBoundingClientRect().bottom;
+    links.style.setProperty('--menu-offset', Math.ceil(bottom) + 'px');
+}
+
+window.addEventListener('resize', () => {
+    if (menu?.getAttribute('aria-expanded') === 'true') fitMenu();
+});
+
 function setMenu(open) {
+    if (open) fitMenu();
     menu.setAttribute('aria-expanded', String(open));
     menu.setAttribute('aria-label', open ? t('Close menu') : t('Open menu'));
     links.classList.toggle('is-open', open);
