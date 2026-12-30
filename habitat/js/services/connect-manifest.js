@@ -39,7 +39,7 @@ export const files = {
   "html/passport.html": "5b3df47bbc4340dec5a2f513b3a1ad97ceae942d97fa2fddc87e256b8fe2900c",
   "html/private-story.html": "f2c69916efa28d41c98bbe52f3e15587faf9b2698908146c2c725276d1818470",
   "html/profile.html": "d972b79c85d7304f52cbfd9e384ba79b1b3db7ed979d5fcc7ce82ab8071d4fa5",
-  "html/quiz.html": "97968cc6e5d8069a039c2d9af0541344b48ec1cc4f033d3f1747226ad2a11a06",
+  "html/quiz.html": "1ce3fbe27f9dda2674bb8c3c3ff6c86cbc750d5f70641f02e57af55d8a6674d6",
   "html/share-experience.html": "9a1f2f5b064e26c357810239e794deb375471cedc7ea48982e3a075d1206bab5",
   "html/submission-test.html": "7ce3deeb779f3d618cfa1ab18ea5f7b788fc632211ce94d800ff48da67c805cb",
   "html/teams.html": "1890f4df1e357c2d1f5ccace027416692d0d03164be6144259a76d7e1b485f80",
