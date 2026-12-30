@@ -18,7 +18,7 @@
 
     <link rel="stylesheet" href="../css/style.css">
 
-    <link rel="stylesheet" href="../css/quiz.css?v=willow20">
+    <link rel="stylesheet" href="../css/quiz.css?v=quiz53">
     <link rel="stylesheet" href="../css/theme.css">
     <link rel="stylesheet" href="../css/vt-refinements.css?v=20261215">
     <script type="module" src="../js/preferences.js"></script>
@@ -51,8 +51,8 @@
     <main id="content" class="interest-quiz" tabindex="-1">
         <header class="interest-intro">
             
-            <h1>There’s a place for your passion.</h1>
-            <p>Five small choices. A meaningful place to start.</p>
+            <h1 data-en="Find your volunteering interests" data-id="Temukan minat relawanmu">Find your volunteering interests</h1>
+            <p data-en="Answer five questions to find opportunities that fit you." data-id="Jawab lima pertanyaan untuk menemukan kegiatan yang cocok untukmu.">Answer five questions to find opportunities that fit you.</p>
         </header>
         <section class="interest-stage" aria-label="Volunteer interest quiz">
             <form id="interest-form" class="interest-panel">
@@ -89,28 +89,36 @@
                 <p class="chart-note">Your first choice carries the most weight. These shares reflect your selected causes, while the preferences below shape your search.</p>
                 <dl id="quiz-preferences" class="quiz-preferences"></dl>
                 <section class="match-panel" aria-labelledby="match-title">
-                    <h3 id="match-title">Find your matches</h3>
-                    <p>Each matching preference adds 5 points to the cause score shown above. Mark any requirements you cannot compromise on.</p>
-                    <form id="match-controls" autocomplete="off">
-                        <label><span>Your age (optional, never saved)</span>
-                            <input type="number" name="years" min="1" max="120" inputmode="numeric">
-                        </label>
+                    <h3 id="match-title" data-en="Refine your recommendations" data-id="Sesuaikan rekomendasi">Refine your recommendations</h3>
+                    <p id="match-help" data-en="Each preference that matches adds 5 points to your category score. Check the ones you require." data-id="Setiap preferensi yang cocok menambah 5 poin pada skor kategori. Centang yang wajib dipenuhi.">Each preference that matches adds 5 points to your category score. Check the ones you require.</p>
+                    <form id="match-controls" autocomplete="off" aria-describedby="match-help">
+                        <div class="match-age">
+                            <div>
+                                <label for="match-years" data-en="Age (optional)" data-id="Usia (opsional)">Age (optional)</label>
+                                <small id="match-age-note" data-en="Your age is never saved." data-id="Usiamu tidak disimpan.">Your age is never saved.</small>
+                            </div>
+                            <input id="match-years" type="number" name="years" min="1" max="120" inputmode="numeric" aria-describedby="match-age-note">
+                        </div>
                         <fieldset>
-                            <legend>Must match</legend>
-                            <label><input type="checkbox" name="required" value="scope" checked> Scope</label>
-                            <label><input type="checkbox" name="required" value="funding" checked> Funding</label>
-                            <label><input type="checkbox" name="required" value="participation" checked> Event type</label>
+                            <legend data-en="Required preferences" data-id="Syarat wajib">Required preferences</legend>
+                            <div class="match-options">
+                                <label><input type="checkbox" name="required" value="scope" checked> Scope</label>
+                                <label><input type="checkbox" name="required" value="funding" checked> Funding</label>
+                                <label><input type="checkbox" name="required" value="participation" checked> Event type</label>
+                            </div>
                         </fieldset>
-                        <button type="submit" class="quiz-next">Check matches</button>
+                        <button type="submit" class="quiz-next" data-en="Show recommendations" data-id="Lihat rekomendasi">Show recommendations</button>
                     </form>
                     <section id="matches" role="status"></section>
                 </section>
                 <footer class="result-actions">
-                    <a id="quiz-opportunities" class="quiz-next" href="./volunteers.html">Find my opportunities <span aria-hidden="true"></span></a>
+                    <a id="quiz-opportunities" class="quiz-next" href="./volunteers.html" data-en="Open filtered search" data-id="Buka hasil pencarian">Open filtered search</a>
                     <button id="retake-quiz" type="button" class="quiz-back">Take it again</button>
                 </footer>
-                <p id="quiz-save-status" role="status" class="quiz-save-status"></p>
+                <div class="result-save">
+                    <p id="quiz-save-status" role="status" class="quiz-save-status"></p>
                 <button id="save-quiz" type="button" class="quiz-save" hidden>Save my result</button>
+                </div>
             </section>
             <noscript><p class="quiz-noscript">Enable JavaScript to take this quiz and see your interests.</p></noscript>
         </section>
