@@ -104,7 +104,7 @@ function journey54(state,earned){
         link("./volunteers.html",t("Explore activities","Jelajahi kegiatan"));
         link(page==="teams.html"?"#team-chat":"./teams.html#team-chat",t("Team chat","Obrolan tim"));
     }else if(page==="teams.html"){
-        const go=button(t("Find team forms","Ke formulir tim"),()=>{
+        const go=button(eligible?t("Find team forms","Ke formulir tim"):t("Check verification","Cek verifikasi"),()=>{
             const form=document.querySelector("#create-team-form, #join-team-form, #team-app, #journey-content");
             form?.scrollIntoView({block:"center"});
         });actions.append(go);
@@ -116,8 +116,8 @@ function journey54(state,earned){
     const steps=el("ol");
     steps.style.cssText="padding-inline-start:1.5em;line-height:1.6";
     for(const line of [
-        t("Form a team of four and check each member’s eligibility.","Bentuk tim berisi empat orang dan periksa kelayakan setiap anggota."),
-        t("Choose a suitable activity. Propose it once submissions are open.","Pilih kegiatan yang sesuai. Ajukan saat pengajuan dibuka."),
+        t("Form a team of four verified members from at least two schools in one age group.","Bentuk tim berisi empat anggota terverifikasi dari minimal dua sekolah dalam kelompok usia yang sama."),
+        t("The leader proposes one eligible activity.","Ketua tim mengajukan satu kegiatan yang sesuai."),
         t("Wait for safety screening. Each member decides independently when agreements open.","Tunggu pemeriksaan keamanan. Setiap anggota memutuskan sendiri saat persetujuan dibuka."),
         t("Confirm organizer permission, supervision and any guardian requirements before participating.","Sebelum ikut, pastikan izin penyelenggara, pendampingan, dan izin wali jika diperlukan."),
         t("An independent administrator must verify actual participation. Four agreements alone do not earn the badge.","Admin independen harus memverifikasi partisipasi nyata. Empat persetujuan saja belum menghasilkan lencana.")
@@ -581,7 +581,9 @@ content.append(missionPanel);
             const eligible =
                 state.eligibility?.eligible === true;
 
-            const options = eligible && state.live_proposals === true
+            const openProposal = state.activities.some(x => ["pending_screening","agreement_open"].includes(x.status));
+            const ready = state.can_propose === true && !openProposal;
+            const options = eligible && ready && state.live_proposals === true
                 ? await rpc("vt_team_activity_options")
                 : [];
 
@@ -610,11 +612,14 @@ content.append(missionPanel);
                     );
                 },
                 state.live_proposals !== true ||
-                state.member_count !== 4 ||
+                !ready || !options.length || state.member_count !== 4 ||
                 !eligible
             );
 
-            if(state.live_proposals === true) proposal.append(select, propose);
+            if (ready && options.length) proposal.append(select, propose);
+            else proposal.append(el("p", openProposal
+                ? copy29("Review your open proposal below.","Lihat usulan aktif di bawah.")
+                : copy29("The leader can propose an eligible activity for four verified members in one age group from at least two schools. If no options appear, check availability.","Ketua dapat mengajukan kegiatan untuk empat anggota terverifikasi dalam kelompok usia yang sama dari minimal dua sekolah. Jika pilihan kosong, cek ketersediaan kegiatan.")));
             if(state.member_count !== 4) proposal.append(el("p",copy29("A team needs four members to propose an activity.","Tim perlu empat anggota untuk mengajukan kegiatan.")));
 
             if (!eligible) {
@@ -651,6 +656,7 @@ content.append(missionPanel);
                     ))
                 );
 
+                card.style.overflowWrap = "anywhere";
                 const progress = el("progress");
                 progress.max = 4;
                 progress.value = count;
@@ -658,6 +664,7 @@ content.append(missionPanel);
 
                 card.append(
                     el("h3", item.title),
+                    el("p", copy29("Proposal ID · ","ID usulan · ") + item.id),
                     el("p", `Status: ${label54(item.status)}`),
                     el("p", `${copy29("Member agreements","Persetujuan anggota")}: ${count}/4`),
                     progress,
@@ -667,6 +674,11 @@ content.append(missionPanel);
                     )
                 );
 
+                if (item.opportunity_id) {
+                    const detail = el("a",copy29("View organizer and registration","Lihat penyelenggara dan pendaftaran"));
+                    detail.href = "./opportunity.html?id=" + encodeURIComponent(item.opportunity_id);
+                    card.append(detail);
+                }
                 const canAgree =
                     state.live_agreements === true &&
                     item.status === "agreement_open" &&
@@ -688,7 +700,7 @@ content.append(missionPanel);
                                     p_decision: decision
                                 }
                             ),
-                            !canAgree
+                            decision === "agreed" ? !canAgree : item.status !== "agreement_open"
                         )
                     );
                 }
@@ -714,11 +726,11 @@ content.append(missionPanel);
                     );
                 }
 
-                if (count === 4) {
+                if (count === 4 && item.status === "agreement_open") {
                     card.append(
                         el(
                             "p",
-                            copy29("Interest agreement complete. Participation is not confirmed.","Semua sudah setuju. Partisipasi belum dikonfirmasi.")
+                            copy29("Four members agreed. Confirm registration with the organizer and arrange supervision and guardian permission before taking part. Habitat reviews actual participation.","Empat anggota setuju. Pastikan pendaftaran ke penyelenggara, pendampingan dan izin wali sebelum ikut. Habitat akan memeriksa bukti partisipasi.")
                         )
                     );
                 }

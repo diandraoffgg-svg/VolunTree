@@ -918,7 +918,7 @@ function renderMyTeam(team) {
 
     );
 
-    const ready = schoolCount >= 2;
+    const ready = schoolCount >= 2 && Number(team.member_count) === 4;
 
     const inviteCode = team.invite_code ?? "";
 
@@ -985,8 +985,8 @@ function renderMyTeam(team) {
                 </span>
 
                 ${t(
-                    "Mission eligibility",
-                    "Kelayakan misi"
+                    "Team size and schools",
+                    "Jumlah anggota dan sekolah"
                 )}
 
             </article>
@@ -1120,8 +1120,8 @@ function renderMyTeam(team) {
                     <p class="vt-muted">
 
                         ${t(
-                            "Lead a meaningful collaborative action with students from at least two schools.",
-                            "Pimpin aksi kolaboratif bersama pelajar dari minimal dua sekolah."
+                            "Form a team of four from at least two schools. Choose an activity below, wait for Habitat review, then each member decides. The Team Changemaker badge requires verified participation.",
+                            "Bentuk tim berisi empat anggota dari minimal dua sekolah. Pilih kegiatan di bawah, tunggu tinjauan Habitat, lalu tiap anggota memilih. Lencana Team Changemaker memerlukan bukti partisipasi yang sudah diperiksa."
                         )}
 
                     </p>
@@ -1160,8 +1160,8 @@ function renderMyTeam(team) {
                                 )
 
                                 : t(
-                                    "More schools needed",
-                                    "Membutuhkan sekolah lain"
+                                    "Four members from at least two schools needed",
+                                    "Perlu empat anggota dari minimal dua sekolah"
                                 )}
 
                         </strong>
@@ -1184,6 +1184,9 @@ function renderMyTeam(team) {
                         Math.min(100, schoolCount / 2 * 100)
                     )}
 
+                    <a class="vt-button" href="#vt-team-activity-center">
+                        ${t("Plan a team activity","Rencanakan kegiatan tim")}
+                    </a>
                     <a href="./mission-detail.html?slug=lead-together"
 
                        class="vt-button vt-full">
@@ -1367,6 +1370,84 @@ function progressBar(value) {
    TEAM PAGE
    ========================================== */
 
+// Teams and Habitat share the existing membership review queue.
+async function membershipGate(actor) {
+    const card = document.createElement("section");
+    card.className = "vt-card vt-stack";
+    card.id = "team-verification";
+    const add = (tag, label, style = "") => {
+        const node = document.createElement(tag);
+        node.textContent = label;
+        node.className = style;
+        card.append(node);
+        return node;
+    };
+    add("h1", t("Before joining a team", "Sebelum bergabung ke tim"));
+    add("p", t(
+        "Habitat needs to review your age group before you can create or join a team. Do not send identity documents in chat.",
+        "Habitat perlu memeriksa kelompok usiamu sebelum kamu membuat atau bergabung ke tim. Jangan kirim dokumen identitas lewat chat."
+    ));
+    const status = add("p", t("Checking eligibility…","Memeriksa kelayakan…"));
+    status.setAttribute("role", "status");
+    app.replaceChildren(card);
+    const active = () => card.isConnected && currentUser?.id === actor;
+    const control = (label, action) => {
+        const b = add("button",label,"vt-button");
+        b.type = "button";
+        b.onclick = action;
+        return b;
+    };
+    const refresh = () => location.reload();
+    function pending(data) {
+        const code = String(data.request_id || "").slice(0,8);
+        status.textContent = t("Waiting for Habitat review","Menunggu pemeriksaan Habitat") + (code ? " · #" + code : "");
+    }
+    try {
+        const [elig, age, queue] = await Promise.all(
+            ["vt_my_team_eligibility","vt_my_age_classification","vt_my_access_request"].map(name => supabase.rpc(name))
+        );
+        if (!active()) return;
+        if ([elig,age,queue].some(r => r.error || !r.data)) throw Error();
+        const band = age.data.age_group;
+        if (elig.data.eligible === true && ["adult","youth"].includes(band) && elig.data.verified_band === band) {
+            renderNoTeam();
+            return;
+        }
+        if (elig.data.reason === "membership_suspended") {
+            status.textContent = t("Membership suspended. Contact Habitat.","Keanggotaan ditangguhkan. Hubungi Habitat.");
+        } else if (!age.data.profile_complete || band === "unknown") {
+            status.textContent = t("Complete your date of birth in Passport first.","Lengkapi tanggal lahir di Paspor terlebih dahulu.");
+            add("a",t("Open Passport","Buka Paspor"),"vt-button").href = "./passport.html";
+        } else if (!["adult","youth"].includes(band)) {
+            status.textContent = t("Your account does not meet the age requirement.","Akunmu belum memenuhi syarat usia.");
+        } else if (["pending","under_review"].includes(queue.data.status)) {
+            pending(queue.data);
+        } else if (elig.data.reason === "membership_review_required") {
+            status.textContent = t("Ask Habitat to recheck your age group.","Hubungi Habitat untuk pemeriksaan ulang kelompok usia.");
+        } else {
+            status.textContent = t("Send your age group review request to Habitat. Approval is separate.","Kirim permintaan pemeriksaan kelompok usia ke Habitat. Admin akan meninjaunya terlebih dahulu.");
+            const request = control(t("Request age verification","Ajukan verifikasi usia"), async () => {
+                if (request.disabled || !active()) return;
+                request.disabled = true;
+                try {
+                    const auth = await supabase.auth.getUser();
+                    if (!active() || auth.error || auth.data?.user?.id !== actor) throw Error();
+                    const r = await supabase.rpc("vt_request34");
+                    if (!active()) return;
+                    if (r.error || !["pending","under_review"].includes(r.data?.status)) throw Error();
+                    pending(r.data);
+                    request.remove();
+                } catch {
+                    status.textContent = t("Request unconfirmed. Check status before retrying.","Permintaan belum terkonfirmasi. Cek status sebelum mencoba lagi.");
+                }
+            });
+        }
+    } catch {
+        status.textContent = t("Could not check membership. Try again.","Status keanggotaan belum terbaca. Coba lagi.");
+    }
+    if (active()) control(t("Check status","Cek status"),refresh);
+}
+
 async function renderTeams() {
 
     document.title = "Teams | VolunTree";
@@ -1379,7 +1460,9 @@ async function renderTeams() {
 
     }
 
+    const actor = currentUser.id;
     const team = await getMyTeam();
+    if (actor !== currentUser?.id) return;
 
     if (team) {
 
@@ -1409,7 +1492,7 @@ async function renderTeams() {
 
     } else {
 
-        renderNoTeam();
+        await membershipGate(actor);
 
     }
 

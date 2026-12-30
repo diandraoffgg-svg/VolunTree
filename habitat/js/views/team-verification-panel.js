@@ -57,9 +57,14 @@ export function createTeamVerificationPanel(ui, current) {
 
     const mode = el(
         "p",
-        (isID531 ? "Hanya dapat dilihat. Verifikasi dan pemberian lencana masih terkunci." : "Read-only review. Verification and badge awards remain locked."),
+        (isID531 ? "Buka halaman verifikasi tim untuk mengambil keputusan." : "Open Team Verification to review and decide."),
         "vt-team-review-notice"
     );
+
+    const openReview = document.createElement("a");
+    openReview.href = "./team-activities.html";
+    openReview.textContent = isID531 ? "Tinjau usulan tim" : "Review team proposals";
+    mode.append(" ", openReview);
 
     const summary = el(
         "div",

@@ -22,7 +22,7 @@ const guide54=el("aside");
 guide54.style.cssText="border:1px solid currentColor;padding:16px 20px;border-radius:16px;margin:18px 0;line-height:1.55";
 guide54.append(
     el("strong",copy29("Team review guide","Panduan tinjauan tim")),
-    el("p",copy29("This page is read-only. Load activities to see proposal status, agreements and verified participation.","Halaman ini hanya untuk melihat data. Pilih Muat kegiatan untuk memeriksa status usulan, persetujuan, dan partisipasi.")),
+    el("p",copy29("Match the proposal ID with independent organizer evidence. Never approve your own team.","Cocokkan ID usulan dengan bukti independen dari penyelenggara. Jangan menilai tim sendiri.")),
     el("p",copy29("Four agreements indicate consent only. The badge requires an independent review of the organizer, supervision, eligibility, guardian requirements and actual participation.","Empat persetujuan hanya menunjukkan kesediaan anggota. Lencana memerlukan pemeriksaan independen atas penyelenggara, pendampingan, kelayakan, syarat wali, dan partisipasi nyata."))
 );
 refresh.before(guide54);
@@ -120,6 +120,68 @@ async function load() {
                 ? copy29("An independent review record exists. Check the participation status above.","Catatan pemeriksaan tersedia. Periksa status partisipasi di atas.")
                 : copy29("No participation review is on record yet.","Belum ada catatan pemeriksaan partisipasi.")));
 
+            const ref = el("p", "ID · " + item.id);
+            ref.style.overflowWrap = "anywhere";
+            const info = el("a",copy29("Review organizer and activity","Periksa penyelenggara dan kegiatan"));
+            info.href = "../html/opportunity.html?id=" + encodeURIComponent(item.opportunity_id);
+            card.append(ref, info);
+            if (["pending_screening", "agreement_open"].includes(item.status)) {
+                const screening = item.status === "pending_screening";
+                const group = el("fieldset");
+                group.style.cssText = "margin-top:1rem;min-width:0;border:1px solid #b4c8bd;border-radius:12px";
+                group.append(el("legend",screening ? copy29("Safety review","Tinjau keamanan") : copy29("Participation review","Tinjau partisipasi")));
+                const checks = requirements.slice(0,screening ? 4 : 5).map(text => {
+                    const label = el("label");
+                    label.style.cssText = "display:block;margin:10px 0";
+                    const input = el("input");
+                    input.type = "checkbox";
+                    label.append(input," ",text);
+                    group.append(label);
+                    return input;
+                });
+                const reason = el("textarea");
+                reason.placeholder = copy29("Review note, 10–500 characters. No personal data.","Catatan 10–500 karakter. Jangan tulis data pribadi.");
+                reason.setAttribute("aria-label",reason.placeholder);
+                reason.maxLength = 500;
+                reason.style.cssText = "display:block;box-sizing:border-box;width:100%;margin:12px 0";
+                const msg = el("p");
+                msg.setAttribute("role","status");
+                group.append(reason,msg);
+                const decide = (action,label) => {
+                    const b = el("button",label);
+                    b.type = "button";
+                    b.onclick = async () => {
+                        if (ticket !== version || group.disabled) return;
+                        const note = reason.value.trim();
+                        if (note.length < 10 || (action !== "reject" && !checks.every(c => c.checked))) {
+                            msg.textContent = copy29("Add a review note and confirm the applicable checks before approval.","Isi catatan dan konfirmasi semua pemeriksaan sebelum menyetujui.");
+                            return;
+                        }
+                        if (!confirm(label + " — " + item.title + "?")) return;
+                        group.disabled = true;
+                        try {
+                            const auth = await supabase.auth.getUser();
+                            if (auth.error || auth.data?.user?.id !== actor || ticket !== version) throw Error();
+                            const res = await supabase.rpc("vt_review_team55", {
+                                p_id:item.id, p_action:action, p_note:note,
+                                p_checks:checks.map(c => c.checked)
+                            });
+                            if (res.error || !res.data?.success) throw Error();
+                            if (ticket === version) await load();
+                        } catch {
+                            msg.textContent = copy29("Unconfirmed. Reload and check eligibility, dates, reviewer independence and agreements.","Belum terkonfirmasi. Muat ulang dan periksa kelayakan, tanggal, independensi admin dan persetujuan.");
+                            group.disabled = false;
+                        }
+                    };
+                    group.append(b);
+                };
+                if (item.configuration_current && (screening || Number(item.agreed_count) === 4)) {
+                    if (screening) decide("screen",copy29("Open member decisions","Buka persetujuan anggota"));
+                    else decide("verify",copy29("Verify participation and award badge","Verifikasi partisipasi dan berikan lencana"));
+                }
+                decide("reject",copy29("Reject proposal","Tolak usulan"));
+                card.append(group);
+            }
             host.append(card);
         }
 
