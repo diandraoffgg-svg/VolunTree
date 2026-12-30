@@ -413,8 +413,7 @@ export function createMembershipView(ui) {
                                 data.items.map(item => [
                                     item.display_name ?? (isID531 ? "Tidak diketahui" : "Unknown"),
                                     display531(item.status),
-                                    item.age_profile_available
-                                        ? (isID531 ? "Tersedia" : "Available") : (isID531 ? "Belum lengkap" : "Incomplete"),
+                                    ({youth:isID531 ? "Remaja (13–17) · deklarasi" : "Youth (13–17) · self-reported",adult:isID531 ? "Dewasa (18+) · deklarasi" : "Adult (18+) · self-reported",restricted:isID531 ? "Di bawah 13" : "Under 13"}[item.declared_age_group] ?? (isID531 ? "Tidak diketahui" : "Unknown")),
                                     dateLabel(item.created_at)
                                 ])
                             )

@@ -1064,7 +1064,46 @@ function renderMyTeam(team) {
 
                     </article>
 
-                ` : ""}
+                ` : team.my_role === "member" ? `
+
+    <article class="vt-card team-invite-leader-notice">
+
+        <h2>
+            ${t("Invite your friends", "Undang temanmu")}
+        </h2>
+
+        <div class="team-invitation">
+
+            <span class="vt-tag leadership">
+                ${t("Leader only", "Khusus pemimpin")}
+            </span>
+
+            <h3 style="margin-top:16px">
+                ${t(
+                    "Invitation code restricted",
+                    "Kode undangan khusus pemimpin"
+                )}
+            </h3>
+
+            <p class="vt-muted">
+                ${t(
+                    "Only the team leader can view and share the invitation code. Contact your team leader if you want to invite a new member.",
+                    "Hanya pemimpin tim yang dapat melihat dan membagikan kode undangan. Hubungi pemimpin tim jika kamu ingin mengundang anggota baru."
+                )}
+            </p>
+
+        </div>
+
+        <p class="vt-muted" style="margin-top:16px">
+            ${t(
+                "This restriction helps keep team membership secure.",
+                "Pembatasan ini membantu menjaga keamanan keanggotaan tim."
+            )}
+        </p>
+
+    </article>
+
+` : ""}
 
             </div>
 

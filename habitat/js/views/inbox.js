@@ -142,7 +142,10 @@ export function verificationQueue34(t){
         const title=mk("strong",(item.display_name||t("Member","Anggota"))+" · #"+item.request_id.slice(0,8));
         title.translate=false;
         row.append(title,mk("small",new Date(item.updated_at||item.created_at).toLocaleString()));
+        const ageLabels={youth:t("Youth (13–17)","Remaja (13–17)"),adult:t("Adult (18+)","Dewasa (18+)"),restricted:t("Under 13","Di bawah 13"),unknown:t("Unknown","Tidak diketahui")};
+        row.append(mk("p",t("Declared age group: ","Kelompok usia deklaratif: ")+(ageLabels[item.declared_age_group]||ageLabels.unknown)),mk("small",t("Self-reported; not independent proof. Do not approve without legitimate independent confirmation.","Deklarasi pengguna; bukan bukti independen. Jangan setujui tanpa konfirmasi independen yang sah.")));
         if(item.status==="closed")return row;
+        if(!["youth","adult"].includes(item.declared_age_group)){row.append(mk("p",t("Age review unavailable or ineligible.","Peninjauan usia belum tersedia atau tidak memenuhi syarat.")));return row;}
         if(!item.age_profile_available){row.append(mk("p",t("Passport incomplete","Paspor belum lengkap")));return row}
         const band=mk("select"),reason=mk("textarea"),check=mk("input"),label=mk("label");
         band.add(new Option(t("Choose confirmed group","Pilih kelompok yang terkonfirmasi"),""));
@@ -156,7 +159,7 @@ export function verificationQueue34(t){
         msg.role="status";
         approve.onclick=async()=>{
             if(busy)return;
-            if(!check.checked||!band.value||reason.value.trim().length<5){msg.textContent=t("Complete all three fields.","Lengkapi ketiga isian.");return}
+            if(!check.checked||band.value!==item.declared_age_group||reason.value.trim().length<5){msg.textContent=t("Complete all three fields.","Lengkapi ketiga isian.");return}
             if(!confirm(t("Approve this request?","Setujui permintaan ini?")+" #"+item.request_id.slice(0,8)+" · "+band.value))return;
             lock(true);
             try{
