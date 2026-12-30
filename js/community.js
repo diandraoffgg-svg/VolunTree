@@ -1,3 +1,4 @@
+import { setPhoto } from "./portraits.js";
 import { createExperienceReport } from "./experience-report.js";
 import { t, locale } from "./i18n.js";
 import { categoryLabel, categories as defaultCategories, client, connectNavigation, readCategories } from "./data.js";
@@ -41,6 +42,16 @@ function meta(post) {
     const byline = element("span", "", "story-author");
     byline.textContent = name;
 
+    const icon = element("span", "", "story-user-icon");
+    icon.setAttribute("aria-hidden", "true");
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    const outline = document.createElementNS(svg.namespaceURI, "path");
+    outline.setAttribute("d", "M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0");
+    svg.append(outline);
+    icon.append(svg);
+    if (author?.avatar) setPhoto(icon, author.avatar);
+    byline.prepend(icon);
     row.append(byline);
 
     const curated = element(
@@ -98,15 +109,6 @@ function meta(post) {
 function row(post) {
     const item = element("li");
     const article = element("article", "", "story-row");
-    const icon = element("span", "", "story-user-icon");
-    icon.setAttribute("aria-hidden", "true");
-    const ns = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(ns, "svg");
-    svg.setAttribute("viewBox", "0 0 24 24");
-    const outline = document.createElementNS(ns, "path");
-    outline.setAttribute("d", "M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0");
-    svg.append(outline);
-    icon.append(svg);
     const header = element("header");
     const heading = element("h2");
     const title = element("a", post.title);
@@ -117,14 +119,10 @@ function row(post) {
     read.setAttribute("aria-label", t("Read more about ") + post.title);
     read.textContent = say('Read more','Baca selengkapnya');
 
-    header.append(
-        heading,
-        meta(post),
-        element("p", post.content, "excerpt"),
-        read,
-        createExperienceReport(post)
-    );
-    article.append(icon, header);
+    const actions = element("div", "", "story-actions");
+    actions.append(read, createExperienceReport(post));
+    header.append(meta(post), heading, element("p", post.content, "excerpt"), actions);
+    article.append(header);
     item.append(article);
     return item;
 }

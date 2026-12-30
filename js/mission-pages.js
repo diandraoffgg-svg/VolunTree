@@ -1464,7 +1464,7 @@ async function renderMissionDetail() {
             retry.onclick=initialize;missionForm.before(retry);return;
         }
         if(supportedAutomatic&&!guideSection.querySelector(".vt-mission-assessment")){
-            const {createMissionAssessment}=await import("./components/mission-assessment.js?v=mission34");
+            const {createMissionAssessment}=await import("./components/mission-assessment.js?v=avatarfix1");
             if(currentUser?.id!==actor||!missionForm.isConnected)return;
             const widget=createMissionAssessment({...mission,automatic34:true},language);
             if(widget)guideSection.append(widget);

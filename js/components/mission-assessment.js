@@ -65,7 +65,7 @@ export function createMissionAssessment(
 
     status.setAttribute("aria-live", "polite");
 
-    const content = el("div");
+    const content = el("div", "", "vt-assessment-content");
 
     const load = el(
         "button",
@@ -74,6 +74,7 @@ export function createMissionAssessment(
     );
 
     load.type = "button";
+    load.classList.add("vt-assessment-reload");
 
     root.append(
 
@@ -519,7 +520,8 @@ export function createMissionAssessment(
 
                         passport.href = "./passport.html";
 
-                        content.append(passport);
+                        const actions = el("div", "", "vt-assessment-actions");
+                        actions.append(passport);
 
                         const refreshMission = el(
                             "button",
@@ -537,7 +539,9 @@ export function createMissionAssessment(
                             () => location.reload()
                         );
 
-                        content.append(refreshMission);
+                        refreshMission.classList.add("secondary");
+                        actions.append(refreshMission);
+                        content.append(actions);
 
                         status.textContent = t(
                             "Mission completed successfully.",

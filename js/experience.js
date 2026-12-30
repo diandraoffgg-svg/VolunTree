@@ -123,18 +123,11 @@ async function withAuthors(posts) {
     try {
         const byId = await pictures(supabase,"stories",posts.map(post=>post.id));
         return posts.map(post=>({...post, story_author:byId.get(String(post.id)) || null}));
-    } catch { /* Preserve the older byline API during installation. */ }
-    try {
-        const { data, error } = await supabase.rpc("voluntree_story_authors", {
-            story_ids: posts.map(post => post.id)
-        });
-        if (error) throw error;
-        const authors = new Map(data.map(author => [author.story_id, author]));
-        return posts.map(post => ({ ...post, story_author: authors.get(post.id) || null }));
     } catch (error) {
-        console.warn("Optional story bylines are unavailable.", error.message);
-        return posts;
+        console.warn("Consent-aware story portraits unavailable.");
+        return posts.map(post => ({...post, story_author:null}));
     }
+
 }
 
 // Fetch one extra record to detect a next page without a separate count query.

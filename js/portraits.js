@@ -86,9 +86,7 @@ export async function pictures(client, scope, ids) {
     let {data,error} = chat
         ? await client.rpc("vt_chat_pictures_27",{message_ids:ids})
         : await client.rpc("vt_story_pictures_29",{story_ids:ids});
-    if (!chat && (error?.code==="PGRST202" || error?.code==="42883")) {
-        ({data,error} = await client.rpc("vt_story_pictures_27",{story_ids:ids}));
-    }
+    // Do not fall back to a legacy story portrait endpoint without verified consent semantics.
     if (error || !Array.isArray(data)) throw Error("Profile pictures unavailable");
     for (const [key,entry] of links) if (entry.until<Date.now()) links.delete(key);
     const paths = [...new Set(data.map(row=>row.avatar_path).filter(path=>path && !links.has(path)))];

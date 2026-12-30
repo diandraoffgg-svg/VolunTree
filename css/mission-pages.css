@@ -515,3 +515,8 @@ input[type="checkbox"] {
         transition: none !important;
     }
 }
+/* VT assessment action spacing */
+.vt-mission-assessment .vt-assessment-actions { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 220px),1fr)); gap:12px; margin-top:16px; }
+.vt-mission-assessment .vt-assessment-actions > .vt-button { width:100%; min-height:44px; box-sizing:border-box; margin:0; text-align:center; white-space:normal; }
+.vt-mission-assessment > .vt-assessment-reload:not([hidden]) { display:flex; justify-content:center; margin-top:12px; min-height:44px; width:100%; box-sizing:border-box; }
+.vt-mission-assessment > .vt-assessment-reload[hidden] { display:none !important; }

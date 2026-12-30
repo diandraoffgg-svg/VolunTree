@@ -458,3 +458,17 @@ body #content.story-editor > p { color: var(--muted); margin: 0; }
 @media (max-width: 760px) {
     #content [data-panel=community] .vt-safety-metric { gap: 3px; }
 }
+
+/* VT community responsive byline and actions */
+body #content .story-row { display:block; padding-block:clamp(20px,3vw,36px); }
+body #content .story-row header { display:grid; gap:12px; }
+body #content .story-row h2 { display:block; min-height:0; margin:0; }
+body #content .story-row .story-meta { margin:0; gap:8px; }
+#content .story-meta .story-author { display:inline-flex; align-items:center; gap:10px; max-width:100%; overflow-wrap:anywhere; }
+#content .story-meta .story-user-icon { display:grid; float:none; margin:0; width:40px; height:40px; flex:0 0 40px; overflow:hidden; }
+#content .story-meta .story-user-icon img { width:100%; height:100%; object-fit:cover; border-radius:50%; }
+#content .story-actions { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:8px 16px; }
+#content .story-actions > .story-link { display:inline-flex; align-items:center; min-height:44px; font-weight:600; }
+#content .story-actions .experience-report { margin:0 !important; min-width:0; max-width:100%; }
+#content .story-actions .experience-report > button { min-height:44px; }
+#content .story-actions .experience-report:has(section:not([hidden])) { flex-basis:100%; }
