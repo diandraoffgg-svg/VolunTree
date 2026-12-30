@@ -348,10 +348,10 @@ async function previewByline(account, version) {
         const { getMyAvatar } = await import("./services/image-storage.service.js");
         const profile = await getMyAvatar();
         if (version !== revision || account !== profile.id || !profile.url?.startsWith("https://")) return;
-        const img = new Image(42,42);
+        const img = new Image(42, 42);
         img.referrerPolicy = "no-referrer";
-        img.alt = say("Your profile picture","Foto profil Anda");
-        img.style.cssText="border-radius:50%;object-fit:cover;margin-inline-end:12px;vertical-align:middle";
+        img.alt = say("Your profile picture", "Foto profil Anda");
+        img.style.cssText = "border-radius:50%;object-fit:cover;margin-inline-end:12px;vertical-align:middle";
         img.src = profile.url;
         await img.decode();
         if (version === revision) document.getElementById("circle-editor").prepend(img);
@@ -369,7 +369,7 @@ async function openEditor(account) {
     try {
         const band = await audience();
         if (version !== revision) return;
-        if (!['adult','youth'].includes(band)) {
+        if (!['adult', 'youth'].includes(band)) {
             announce(say('Posting requires a verified age group. Please do not send ID documents.',
                 'Kelompok usiamu perlu diverifikasi dulu. Jangan kirim dokumen identitas.'));
             await showAccessRequest(account, version);

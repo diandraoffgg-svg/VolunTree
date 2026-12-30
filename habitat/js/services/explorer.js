@@ -161,14 +161,14 @@ export function sanitizeExplorerArgs(name, args = {}) {
 
     if ("p_limit" in result &&
         (!Number.isInteger(result.p_limit) ||
-         result.p_limit < 1 ||
-         result.p_limit > LIMIT)) {
+            result.p_limit < 1 ||
+            result.p_limit > LIMIT)) {
         throw new Error("INVALID_PAGE_LIMIT");
     }
 
     if ("p_offset" in result &&
         (!Number.isSafeInteger(result.p_offset) ||
-         result.p_offset < 0)) {
+            result.p_offset < 0)) {
         throw new Error("INVALID_PAGE_OFFSET");
     }
 
@@ -179,7 +179,7 @@ export function sanitizeExplorerArgs(name, args = {}) {
 
     if ("p_search" in result &&
         (typeof result.p_search !== "string" ||
-         result.p_search.length > 100)) {
+            result.p_search.length > 100)) {
         throw new Error("INVALID_SEARCH");
     }
 
@@ -317,7 +317,7 @@ async function request(name, args, context, force = false) {
 
             assertSession(context);
 
-             // Review submissions may contain sensitive participant text.
+            // Review submissions may contain sensitive participant text.
             // Do not retain review responses in the application cache.
 
             if (!["vt_admin_mission_reviews", "vt_admin_access_requests"].includes(name)) {

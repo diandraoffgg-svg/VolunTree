@@ -475,8 +475,8 @@ export function createLineChart(
             records.length === 1
                 ? plotWidth / 2
                 : index /
-                  (records.length - 1) *
-                  plotWidth
+                (records.length - 1) *
+                plotWidth
         );
 
     const y = value =>

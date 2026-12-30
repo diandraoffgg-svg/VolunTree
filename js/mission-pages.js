@@ -269,16 +269,16 @@ function showError(error) {
 
             <h2 class="vt-error">
                 ${t(
-                    "Unable to load this page",
-                    "Halaman gagal dimuat"
-                )}
+        "Unable to load this page",
+        "Halaman gagal dimuat"
+    )}
             </h2>
 
             <p>
                 ${t(
-                    "Please try again.",
-                    "Silakan coba kembali."
-                )}
+        "Please try again.",
+        "Silakan coba kembali."
+    )}
             </p>
 
             <button class="vt-button"
@@ -457,16 +457,16 @@ function loginRequired() {
 
             <h2>
                 ${t(
-                    "Your journey starts here",
-                    "Perjalananmu dimulai di sini"
-                )}
+        "Your journey starts here",
+        "Perjalananmu dimulai di sini"
+    )}
             </h2>
 
             <p>
                 ${t(
-                    "Sign in to track your missions and earn stamps.",
-                    "Masuk untuk mencatat misi dan mendapatkan stempel."
-                )}
+        "Sign in to track your missions and earn stamps.",
+        "Masuk untuk mencatat misi dan mendapatkan stempel."
+    )}
             </p>
 
             <button id="page-login"
@@ -567,7 +567,7 @@ function setupLanguage() {
             (
                 page === "mission-detail.html" &&
                 link.getAttribute("href") ===
-                    "./missions.html"
+                "./missions.html"
             );
 
         if (active) {
@@ -627,7 +627,7 @@ async function renderMissions() {
         progress.map(item => [
 
             item.mission_id
-                ?? item.missions?.id,
+            ?? item.missions?.id,
 
             item.status
 
@@ -641,16 +641,16 @@ async function renderMissions() {
 
             <h1>
                 ${t(
-                    "Small actions. Real impact.",
-                    "Aksi kecil. Dampak nyata."
-                )}
+        "Small actions. Real impact.",
+        "Aksi kecil. Dampak nyata."
+    )}
             </h1>
 
             <p>
                 ${t(
-                    "Discover missions in leadership, technology and language. Complete meaningful actions and record your contribution in your Digital Passport.",
-                    "Temukan misi kepemimpinan, teknologi, dan bahasa. Selesaikan aksi bermakna dan catat kontribusimu di Digital Passport."
-                )}
+        "Discover missions in leadership, technology and language. Complete meaningful actions and record your contribution in your Digital Passport.",
+        "Temukan misi kepemimpinan, teknologi, dan bahasa. Selesaikan aksi bermakna dan catat kontribusimu di Digital Passport."
+    )}
             </p>
 
         </section>
@@ -660,63 +660,63 @@ async function renderMissions() {
             <input type="search"
                    id="mission-search"
                    aria-label="${t(
-                       "Search missions",
-                       "Cari misi"
-                   )}"
+        "Search missions",
+        "Cari misi"
+    )}"
                    placeholder="${t(
-                       "Search missions...",
-                       "Cari misi..."
-                   )}">
+        "Search missions...",
+        "Cari misi..."
+    )}">
 
             <select id="category-filter"
                     aria-label="${t(
-                        "Mission category",
-                        "Kategori misi"
-                    )}">
+        "Mission category",
+        "Kategori misi"
+    )}">
 
                 <option value="">
                     ${t(
-                        "All categories",
-                        "Semua kategori"
-                    )}
+        "All categories",
+        "Semua kategori"
+    )}
                 </option>
 
                 ${Object.keys(categories).map(
-                    slug => `
+        slug => `
                         <option value="${slug}">
                             ${categoryName(slug)}
                         </option>
                     `
-                ).join("")}
+    ).join("")}
 
             </select>
 
             <select id="difficulty-filter"
                     aria-label="${t(
-                        "Difficulty",
-                        "Tingkat kesulitan"
-                    )}">
+        "Difficulty",
+        "Tingkat kesulitan"
+    )}">
 
                 <option value="">
                     ${t(
-                        "All difficulties",
-                        "Semua tingkat kesulitan"
-                    )}
+        "All difficulties",
+        "Semua tingkat kesulitan"
+    )}
                 </option>
 
                 ${[
-                    ...new Set(
-                        missions
-                            .map(m => m.difficulty)
-                            .filter(Boolean)
-                    )
-                ].map(value => `
+            ...new Set(
+                missions
+                    .map(m => m.difficulty)
+                    .filter(Boolean)
+            )
+        ].map(value => `
 
                     <option value="${escapeHTML(value)}">
 
                         ${escapeHTML(
-                            difficultyName(value)
-                        )}
+            difficultyName(value)
+        )}
 
                     </option>
 
@@ -769,13 +769,13 @@ async function renderMissions() {
 
                 (!category.value ||
                     categorySlug(mission) ===
-                        category.value)
+                    category.value)
 
                 &&
 
                 (!difficulty.value ||
                     mission.difficulty ===
-                        difficulty.value)
+                    difficulty.value)
 
             );
 
@@ -792,48 +792,47 @@ async function renderMissions() {
             "mission-grid"
         ).innerHTML = filtered.length
 
-            ? filtered.map(mission => {
+                ? filtered.map(mission => {
 
-                const slug = categorySlug(mission);
+                    const slug = categorySlug(mission);
 
-                const status =
-                    statusMap.get(mission.id);
+                    const status =
+                        statusMap.get(mission.id);
 
-                const label =
+                    const label =
 
-                    status === "completed"
+                        status === "completed"
 
-                        ? t("Completed", "Selesai")
+                            ? t("Completed", "Selesai")
 
-                        : status === "in_progress"
+                            : status === "in_progress"
 
-                            ? t(
-                                "Continue mission",
-                                "Lanjutkan misi"
-                            )
+                                ? t(
+                                    "Continue mission",
+                                    "Lanjutkan misi"
+                                )
 
-                            : t(
-                                "Explore mission",
-                                "Lihat misi"
-                            );
+                                : t(
+                                    "Explore mission",
+                                    "Lihat misi"
+                                );
 
-                return `
+                    return `
 
                     <article class="vt-card vt-mission-card">
 
                         <div class="vt-icon">
                             ${icons[mission.stamp_icon]
-                                ?? categories[slug]?.icon
-                                ?? "🌱"}
+                        ?? categories[slug]?.icon
+                        ?? "🌱"}
                         </div>
 
                         <div class="vt-tags">
 
-                            <span class="vt-tag ${
-                                Object.hasOwn(categories, slug)
-                                    ? slug
-                                    : ""
-                            }">
+                            <span class="vt-tag ${Object.hasOwn(categories, slug)
+                            ? slug
+                            : ""
+                        }">
 
                                 ${escapeHTML(categoryName(slug))}
 
@@ -844,10 +843,10 @@ async function renderMissions() {
                             </span>
 
                             ${mission.is_team_mission
-                                ? `<span class="vt-tag">
+                            ? `<span class="vt-tag">
                                     ${t("Team", "Tim")}
                                    </span>`
-                                : ""}
+                            : ""}
 
                         </div>
 
@@ -887,8 +886,8 @@ async function renderMissions() {
                         <a class="vt-button vt-full"
 
                            href="${escapeHTML(
-                               missionURL(mission.slug)
-                           )}">
+                                missionURL(mission.slug)
+                            )}">
 
                            ${label}
 
@@ -898,9 +897,9 @@ async function renderMissions() {
 
                 `;
 
-            }).join("")
+                }).join("")
 
-            : `<div class="vt-empty">
+                : `<div class="vt-empty">
                 ${t(
                     "No matching missions.",
                     "Tidak ada misi yang cocok."
@@ -909,20 +908,20 @@ async function renderMissions() {
 
     }
 
-    if(currentUser){
-        const total=missions.filter(m=>!m.is_team_mission&&m.slug!=="lead-together");
-        const running=total.filter(m=>statusMap.get(m.id)==="in_progress");
-        const count=total.filter(m=>statusMap.get(m.id)==="completed").length;
-        const panel=document.createElement("section");
-        panel.className="vt-card";
-        const line=document.createElement("p");
-        line.textContent=t("Saved progress","Progres tersimpan")+" · "+running.length+t(" in progress"," berjalan")+" · "+count+"/"+total.length+t(" completed"," selesai");
-        const reload=document.createElement("button");
-        reload.className="vt-button secondary";reload.type="button";reload.textContent=t("Refresh progress","Perbarui progres");reload.onclick=initialize;
-        panel.append(line,reload);
-        if(running.length){
-            const link=document.createElement("a");link.className="vt-button";link.href=missionURL(running[0].slug);
-            link.textContent=t("Continue ","Lanjutkan ")+localized(running[0],"title");panel.append(link);
+    if (currentUser) {
+        const total = missions.filter(m => !m.is_team_mission && m.slug !== "lead-together");
+        const running = total.filter(m => statusMap.get(m.id) === "in_progress");
+        const count = total.filter(m => statusMap.get(m.id) === "completed").length;
+        const panel = document.createElement("section");
+        panel.className = "vt-card";
+        const line = document.createElement("p");
+        line.textContent = t("Saved progress", "Progres tersimpan") + " · " + running.length + t(" in progress", " berjalan") + " · " + count + "/" + total.length + t(" completed", " selesai");
+        const reload = document.createElement("button");
+        reload.className = "vt-button secondary"; reload.type = "button"; reload.textContent = t("Refresh progress", "Perbarui progres"); reload.onclick = initialize;
+        panel.append(line, reload);
+        if (running.length) {
+            const link = document.createElement("a"); link.className = "vt-button"; link.href = missionURL(running[0].slug);
+            link.textContent = t("Continue ", "Lanjutkan ") + localized(running[0], "title"); panel.append(link);
         }
         search.closest(".vt-toolbar")?.before(panel);
     }
@@ -1044,8 +1043,8 @@ async function renderMissionDetail() {
                 <span class="vt-tag">
 
                     ${escapeHTML(
-                        categoryName(categorySlug(mission))
-                    )}
+        categoryName(categorySlug(mission))
+    )}
 
                 </span>
 
@@ -1056,8 +1055,8 @@ async function renderMissionDetail() {
                 <span class="vt-tag">
 
                     ${escapeHTML(
-                        difficultyName(mission.difficulty)
-                    )}
+        difficultyName(mission.difficulty)
+    )}
 
                 </span>
 
@@ -1065,14 +1064,14 @@ async function renderMissionDetail() {
 
             <h1>
                 ${escapeHTML(
-                    localized(mission, "title")
-                )}
+        localized(mission, "title")
+    )}
             </h1>
 
             <p>
                 ${escapeHTML(
-                    localized(mission, "description")
-                )}
+        localized(mission, "description")
+    )}
             </p>
 
         </section>
@@ -1089,8 +1088,8 @@ async function renderMissionDetail() {
 
                     <p>
                         ${escapeHTML(
-                            localized(mission, "objective")
-                        )}
+        localized(mission, "objective")
+    )}
                     </p>
 
                 </section>
@@ -1115,11 +1114,10 @@ async function renderMissionDetail() {
 
                                        ${completed ? "checked" : ""}
 
-                                       ${
-                                           status !== "in_progress"
-                                               ? "disabled"
-                                               : ""
-                                       }>
+                                       ${status !== "in_progress"
+            ? "disabled"
+            : ""
+        }>
 
                                 <span>
 
@@ -1140,18 +1138,18 @@ async function renderMissionDetail() {
                             <h3 class="vt-section">
 
                                 ${t(
-                                    "Your reflection",
-                                    "Refleksi kegiatan"
-                                )}
+            "Your reflection",
+            "Refleksi kegiatan"
+        )}
 
                             </h3>
 
                             <label for="reflection">
 
                                 ${t(
-                                    "What did you do, what did you learn, and what impact did you make?",
-                                    "Apa yang kamu lakukan, pelajari, dan dampak apa yang kamu hasilkan?"
-                                )}
+            "What did you do, what did you learn, and what impact did you make?",
+            "Apa yang kamu lakukan, pelajari, dan dampak apa yang kamu hasilkan?"
+        )}
 
                             </label>
 
@@ -1177,9 +1175,9 @@ async function renderMissionDetail() {
                             <p class="vt-notice">
 
                                 ${t(
-                                    "Your submission is self-reported. Submit only activities you have actually completed.",
-                                    "Penyelesaian dicatat berdasarkan laporan mandiri. Laporkan hanya kegiatan yang benar-benar sudah dilakukan."
-                                )}
+            "Your submission is self-reported. Submit only activities you have actually completed.",
+            "Penyelesaian dicatat berdasarkan laporan mandiri. Laporkan hanya kegiatan yang benar-benar sudah dilakukan."
+        )}
 
                             </p>
 
@@ -1190,9 +1188,9 @@ async function renderMissionDetail() {
                             <p class="vt-success">
 
                                 ${t(
-                                    "Mission completed",
-                                    "Misi telah selesai"
-                                )}
+            "Mission completed",
+            "Misi telah selesai"
+        )}
 
                             </p>
 
@@ -1200,9 +1198,9 @@ async function renderMissionDetail() {
                                class="vt-button vt-full">
 
                                 ${t(
-                                    "View Digital Passport",
-                                    "Lihat Digital Passport"
-                                )}
+            "View Digital Passport",
+            "Lihat Digital Passport"
+        )}
 
                             </a>
 
@@ -1214,38 +1212,35 @@ async function renderMissionDetail() {
 
                                 class="vt-button vt-full"
 
-                                type="${
-                                    status === "in_progress"
-                                    ? "submit"
-                                    : "button"
-                                }"
+                                type="${status === "in_progress"
+            ? "submit"
+            : "button"
+        }"
 
-                                ${
-                                    currentUser && !teamReady
-                                        ? "disabled"
-                                        : ""
-                                }>
+                                ${currentUser && !teamReady
+            ? "disabled"
+            : ""
+        }>
 
-                                ${
-                                    !currentUser
+                                ${!currentUser
 
-                                    ? t(
-                                        "Sign in to start",
-                                        "Masuk untuk memulai"
-                                    )
+            ? t(
+                "Sign in to start",
+                "Masuk untuk memulai"
+            )
 
-                                    : status === "in_progress"
+            : status === "in_progress"
 
-                                        ? t(
-                                            "Complete mission",
-                                            "Selesaikan misi"
-                                        )
+                ? t(
+                    "Complete mission",
+                    "Selesaikan misi"
+                )
 
-                                        : t(
-                                            "Start mission",
-                                            "Mulai misi"
-                                        )
-                                }
+                : t(
+                    "Start mission",
+                    "Mulai misi"
+                )
+        }
 
                             </button>
 
@@ -1278,8 +1273,8 @@ async function renderMissionDetail() {
                     <h3 style="text-align:center">
 
                         ${escapeHTML(
-                            localized(mission, "stamp_name")
-                        )}
+            localized(mission, "stamp_name")
+        )}
 
                     </h3>
 
@@ -1292,8 +1287,8 @@ async function renderMissionDetail() {
                     <p class="vt-muted">
 
                         ${escapeHTML(
-                            mission.estimated_minutes
-                        )}
+            mission.estimated_minutes
+        )}
 
                         ${t("minutes", "menit")}
 
@@ -1311,30 +1306,28 @@ async function renderMissionDetail() {
 
                         <p>
                             ${t(
-                                "Your team must include members from at least two different schools.",
-                                "Tim harus memiliki anggota dari minimal dua sekolah berbeda."
-                            )}
+            "Your team must include members from at least two different schools.",
+            "Tim harus memiliki anggota dari minimal dua sekolah berbeda."
+        )}
                         </p>
 
-                        <p class="${
-                            teamReady
-                                ? "vt-success"
-                                : "vt-muted"
-                        }">
+                        <p class="${teamReady
+                ? "vt-success"
+                : "vt-muted"
+            }">
 
-                            ${
-                                teamReady
+                            ${teamReady
 
-                                ? t(
-                                    "Requirement met",
-                                    "Syarat terpenuhi"
-                                )
+                ? t(
+                    "Requirement met",
+                    "Syarat terpenuhi"
+                )
 
-                                : t(
-                                    "Requirement not met",
-                                    "Syarat belum terpenuhi"
-                                )
-                            }
+                : t(
+                    "Requirement not met",
+                    "Syarat belum terpenuhi"
+                )
+            }
 
                         </p>
 
@@ -1354,33 +1347,33 @@ async function renderMissionDetail() {
 
                         <h2>
                             ${t(
-                                "Related opportunities",
-                                "Peluang relawan terkait"
-                            )}
+                "Related opportunities",
+                "Peluang relawan terkait"
+            )}
                         </h2>
 
                         <p class="vt-muted">
 
                             ${escapeHTML(
-                                relatedCategories.join(", ")
-                            )}
+                relatedCategories.join(", ")
+            )}
 
                         </p>
 
                         <p>
                             ${t(
-                                "Find volunteering opportunities to continue making an impact.",
-                                "Temukan peluang relawan untuk melanjutkan kontribusimu."
-                            )}
+                "Find volunteering opportunities to continue making an impact.",
+                "Temukan peluang relawan untuk melanjutkan kontribusimu."
+            )}
                         </p>
 
                         <a href="./volunteers.html"
                            class="vt-button secondary vt-full">
 
                             ${t(
-                                "Explore volunteers",
-                                "Cari volunteer"
-                            )}
+                "Explore volunteers",
+                "Cari volunteer"
+            )}
 
                         </a>
 
@@ -1430,9 +1423,9 @@ async function renderMissionDetail() {
         receipt.className = "vt-notice";
         receipt.textContent = completed ? t("Completion saved.", "Penyelesaian tersimpan.") :
             t("Progress saved. Continue this mission below.", "Progres tersimpan. Lanjutkan misi di bawah.");
-        if(progress.started_at){
-            const started=new Date(progress.started_at);
-            if(Number.isFinite(+started))receipt.textContent+=t(" Started "," Dimulai ")+started.toLocaleString(language==="id"?"id-ID":"en-GB");
+        if (progress.started_at) {
+            const started = new Date(progress.started_at);
+            if (Number.isFinite(+started)) receipt.textContent += t(" Started ", " Dimulai ") + started.toLocaleString(language === "id" ? "id-ID" : "en-GB");
         }
         guideSection.before(receipt);
     }
@@ -1441,60 +1434,60 @@ async function renderMissionDetail() {
     // VT_FINAL_MISSION_GATE_V1
 
     // Individual automatic assessments are identified by the published server policy.
-    let supportedAutomatic=false;
-    let policy34=null;
-    if(!mission.is_team_mission && mission.completion_type==="reflection" && slug!=="lead-together"){
-        if(!currentUser){
-            missionForm.hidden=true;
-            const sign=document.createElement("button");
-            sign.type="button";sign.className="vt-button";
-            sign.textContent=t("Sign in to start","Masuk untuk memulai");
-            sign.onclick=login;missionForm.before(sign);return;
+    let supportedAutomatic = false;
+    let policy34 = null;
+    if (!mission.is_team_mission && mission.completion_type === "reflection" && slug !== "lead-together") {
+        if (!currentUser) {
+            missionForm.hidden = true;
+            const sign = document.createElement("button");
+            sign.type = "button"; sign.className = "vt-button";
+            sign.textContent = t("Sign in to start", "Masuk untuk memulai");
+            sign.onclick = login; missionForm.before(sign); return;
         }
-        const actor=currentUser.id;
-        missionForm.hidden=true;
-        missionForm.addEventListener("submit",event=>event.preventDefault());
-        const {data,error}=await supabase.rpc("vt_my_mission_verification_policy",{p_mission_id:mission.id});
-        if(currentUser?.id!==actor||!missionForm.isConnected)return;
-        if(!error&&data?.success===true&&data.mission_id===mission.id)policy34=data;
-        supportedAutomatic=policy34?.verification_mode==="automatic";
-        if(!policy34){
-            const retry=document.createElement("button");retry.type="button";retry.className="vt-button secondary";
-            retry.textContent=t("Policy unavailable · Retry","Aturan misi belum terbaca · Coba lagi");
-            retry.onclick=initialize;missionForm.before(retry);return;
+        const actor = currentUser.id;
+        missionForm.hidden = true;
+        missionForm.addEventListener("submit", event => event.preventDefault());
+        const { data, error } = await supabase.rpc("vt_my_mission_verification_policy", { p_mission_id: mission.id });
+        if (currentUser?.id !== actor || !missionForm.isConnected) return;
+        if (!error && data?.success === true && data.mission_id === mission.id) policy34 = data;
+        supportedAutomatic = policy34?.verification_mode === "automatic";
+        if (!policy34) {
+            const retry = document.createElement("button"); retry.type = "button"; retry.className = "vt-button secondary";
+            retry.textContent = t("Policy unavailable · Retry", "Aturan misi belum terbaca · Coba lagi");
+            retry.onclick = initialize; missionForm.before(retry); return;
         }
-        if(supportedAutomatic&&!guideSection.querySelector(".vt-mission-assessment")){
-            const {createMissionAssessment}=await import("./components/mission-assessment.js?v=avatarfix1");
-            if(currentUser?.id!==actor||!missionForm.isConnected)return;
-            const widget=createMissionAssessment({...mission,automatic34:true},language);
-            if(widget)guideSection.append(widget);
+        if (supportedAutomatic && !guideSection.querySelector(".vt-mission-assessment")) {
+            const { createMissionAssessment } = await import("./components/mission-assessment.js?v=avatarfix1");
+            if (currentUser?.id !== actor || !missionForm.isConnected) return;
+            const widget = createMissionAssessment({ ...mission, automatic34: true }, language);
+            if (widget) guideSection.append(widget);
         }
     }
 
     // VT_MASTER_REVIEW_GATE_V1
     if (slug === "lead-together") {
         missionForm.hidden = true;
-        missionForm.querySelectorAll("input,textarea,button").forEach(n=>n.disabled=true);
+        missionForm.querySelectorAll("input,textarea,button").forEach(n => n.disabled = true);
         const panel = document.createElement("article");
         panel.className = "vt-card";
         const steps = document.createElement("ol");
-        for(const step of [
-            t("Create or join a four-member team.","Buat atau gabung ke tim berisi empat anggota."),
-            t("When proposals are open, choose an eligible activity in Team Volunteering.","Jika pengajuan dibuka, pilih kegiatan yang sesuai di Kegiatan Tim."),
-            t("Review the proposal together. Wait for safety and organizer approval before participating.","Tinjau usulan bersama. Tunggu persetujuan keamanan dan penyelenggara sebelum ikut."),
-            t("After participation is verified, check the Team Changemaker badge in Passport.","Setelah partisipasi diverifikasi, cek lencana Team Changemaker di Paspor.")
+        for (const step of [
+            t("Create or join a four-member team.", "Buat atau gabung ke tim berisi empat anggota."),
+            t("When proposals are open, choose an eligible activity in Team Volunteering.", "Jika pengajuan dibuka, pilih kegiatan yang sesuai di Kegiatan Tim."),
+            t("Review the proposal together. Wait for safety and organizer approval before participating.", "Tinjau usulan bersama. Tunggu persetujuan keamanan dan penyelenggara sebelum ikut."),
+            t("After participation is verified, check the Team Changemaker badge in Passport.", "Setelah partisipasi diverifikasi, cek lencana Team Changemaker di Paspor.")
         ]) {
-            const li=document.createElement("li");li.textContent=step;steps.append(li);
+            const li = document.createElement("li"); li.textContent = step; steps.append(li);
         }
-        const action=document.createElement("a");
-        action.href="./teams.html#vt-team-activity-center";
-        action.className="vt-button";
-        action.textContent=t("Open team activities","Buka kegiatan tim");
-        const title=document.createElement("h3");
-        title.textContent=t("Lead Together · How to earn the badge","Lead Together · Cara meraih lencana");
-        const note=document.createElement("p");
-        note.textContent=t("This team mission awards a badge after verified participation. It does not add leaderboard XP.","Misi tim ini memberikan lencana setelah partisipasi terverifikasi. Tidak ada tambahan XP peringkat.");
-        panel.append(title,note,steps,action);
+        const action = document.createElement("a");
+        action.href = "./teams.html#vt-team-activity-center";
+        action.className = "vt-button";
+        action.textContent = t("Open team activities", "Buka kegiatan tim");
+        const title = document.createElement("h3");
+        title.textContent = t("Lead Together · How to earn the badge", "Lead Together · Cara meraih lencana");
+        const note = document.createElement("p");
+        note.textContent = t("This team mission awards a badge after verified participation. It does not add leaderboard XP.", "Misi tim ini memberikan lencana setelah partisipasi terverifikasi. Tidak ada tambahan XP peringkat.");
+        panel.append(title, note, steps, action);
         missionForm.before(panel);
         return;
     }
@@ -1578,7 +1571,7 @@ async function renderMissionDetail() {
 
     // VT_AUTO_CONTROLLER_V1
 
-    const automaticMission=supportedAutomatic;
+    const automaticMission = supportedAutomatic;
 
     if (automaticMission && currentUser) {
 
@@ -1637,12 +1630,12 @@ async function renderMissionDetail() {
                 event => event.preventDefault()
             );
 
-            if (!automaticState || policy34?.policy_enabled!==true || automaticState.preview_only !== false || automaticState.xp_enabled !== true) {
+            if (!automaticState || policy34?.policy_enabled !== true || automaticState.preview_only !== false || automaticState.xp_enabled !== true) {
 
                 missionForm.hidden = true;
 
-                if(policy34?.policy_enabled!==true||automaticState?.preview_only===true){
-                    automaticNotice.textContent=t("Practice only. This activity will not save progress or award XP.","Mode latihan. Kegiatan ini tidak menyimpan progres atau memberikan XP.");
+                if (policy34?.policy_enabled !== true || automaticState?.preview_only === true) {
+                    automaticNotice.textContent = t("Practice only. This activity will not save progress or award XP.", "Mode latihan. Kegiatan ini tidak menyimpan progres atau memberikan XP.");
                     return;
                 }
                 automaticNotice.textContent = t(
@@ -1731,7 +1724,7 @@ async function renderMissionDetail() {
 
             automaticNotice.after(start);
             // Keep the action above the guide so users can start before loading questions.
-            guideSection.before(automaticNotice,start);
+            guideSection.before(automaticNotice, start);
 
             const startStatus =
                 document.createElement("p");
@@ -1756,9 +1749,9 @@ async function renderMissionDetail() {
 
                     try {
 
-                        startStatus.textContent=t("Checking saved progress…","Memeriksa progres di server…");
-                        const confirmed=await startMission(mission.id);
-                        if(!confirmed?.id)throw Error("MISSION_WRITE_UNCONFIRMED");
+                        startStatus.textContent = t("Checking saved progress…", "Memeriksa progres di server…");
+                        const confirmed = await startMission(mission.id);
+                        if (!confirmed?.id) throw Error("MISSION_WRITE_UNCONFIRMED");
 
                         if (
                             currentUser?.id !== automaticOwner
@@ -1778,8 +1771,8 @@ async function renderMissionDetail() {
 
                         );
 
-                        const code=String(error?.code||error?.message||"");
-                        if(/^[A-Z0-9_]{4,40}$/.test(code))startStatus.textContent+=" ["+code+"]";
+                        const code = String(error?.code || error?.message || "");
+                        if (/^[A-Z0-9_]{4,40}$/.test(code)) startStatus.textContent += " [" + code + "]";
                         start.disabled = false;
 
                     }
@@ -2113,19 +2106,18 @@ async function renderPassport() {
 
         <section class="vt-hero vt-profile">
 
-            ${
-                avatar
+            ${avatar
 
-                    ? `<img class="vt-avatar"
+            ? `<img class="vt-avatar"
 
                             src="${escapeHTML(avatar)}"
 
                             alt="Profile">`
 
-                    : `<div class="vt-avatar">
+            : `<div class="vt-avatar">
                            ${escapeHTML(initial)}
                        </div>`
-            }
+        }
 
             <div>
 
@@ -2210,21 +2202,21 @@ async function renderPassport() {
                         <div class="vt-icon">
 
                             ${categories[category.slug]?.icon
-                                ?? "🌱"}
+            ?? "🌱"}
 
                         </div>
 
                         <h3>
                             ${escapeHTML(
-                                localized(category, "name")
-                            )}
+                localized(category, "name")
+            )}
                         </h3>
 
                         <p>
 
                             ${Number(
-                                category.completed_missions
-                            )}
+                category.completed_missions
+            )}
 
                             /
 
@@ -2235,14 +2227,14 @@ async function renderPassport() {
                         </p>
 
                         ${progressBar(
-                            category.progress_percentage
-                        )}
+                category.progress_percentage
+            )}
 
                         <p class="vt-muted">
 
                             ${Number(
-                                category.progress_percentage
-                            ).toFixed(0)}%
+                category.progress_percentage
+            ).toFixed(0)}%
 
                             ·
 
@@ -2271,14 +2263,13 @@ async function renderPassport() {
                     <a
 
                         href="${escapeHTML(
-                            missionURL(stamp.mission_slug)
-                        )}"
+                missionURL(stamp.mission_slug)
+            )}"
 
-                        class="vt-card vt-stamp ${
-                            stamp.unlocked
-                                ? "unlocked"
-                                : "locked"
-                        }">
+                        class="vt-card vt-stamp ${stamp.unlocked
+                    ? "unlocked"
+                    : "locked"
+                }">
 
                         <div class="vt-stamp-icon">
 
@@ -2288,17 +2279,17 @@ async function renderPassport() {
 
                         <h3>
                             ${escapeHTML(
-                                localized(stamp, "name")
-                            )}
+                    localized(stamp, "name")
+                )}
                         </h3>
 
                         <p class="vt-muted">
 
                             ${stamp.unlocked
 
-                                ? t("Earned", "Diperoleh")
+                    ? t("Earned", "Diperoleh")
 
-                                : t("Locked", "Terkunci")}
+                    : t("Locked", "Terkunci")}
 
                         </p>
 
@@ -2359,9 +2350,9 @@ async function renderPassport() {
 
             <h2>
                 ${t(
-                    "Contribution history",
-                    "Riwayat kontribusi"
-                )}
+                        "Contribution history",
+                        "Riwayat kontribusi"
+                    )}
             </h2>
 
             ${history.length ? history.map(item => `
@@ -2371,14 +2362,14 @@ async function renderPassport() {
                     <div>
 
                         <a href="${escapeHTML(
-                            missionURL(item.mission_slug)
-                        )}">
+                        missionURL(item.mission_slug)
+                    )}">
 
                             <strong>
 
                                 ${escapeHTML(
-                                    localized(item, "title")
-                                )}
+                        localized(item, "title")
+                    )}
 
                             </strong>
 
@@ -2391,15 +2382,15 @@ async function renderPassport() {
                             <span
                                 class="vt-passport-verification"
                                 data-method="${escapeHTML(
-                                    item.completion_method || "unknown"
-                                )}"
+                        item.completion_method || "unknown"
+                    )}"
                                 style="display:block;margin-top:0.35rem;font-weight:600;"
                             >
                                 ${escapeHTML(
-                                    passportVerificationLabel(
-                                        item.completion_method
-                                    )
-                                )}
+                        passportVerificationLabel(
+                            item.completion_method
+                        )
+                    )}
                             </span>
 
                         </p>
@@ -2421,9 +2412,9 @@ async function renderPassport() {
                     <p>
 
                         ${t(
-                            "Your contribution journey begins with your first mission.",
-                            "Perjalanan kontribusimu dimulai dari misi pertama."
-                        )}
+                        "Your contribution journey begins with your first mission.",
+                        "Perjalanan kontribusimu dimulai dari misi pertama."
+                    )}
 
                     </p>
 
@@ -2431,9 +2422,9 @@ async function renderPassport() {
                        class="vt-button">
 
                         ${t(
-                            "Explore missions",
-                            "Jelajahi misi"
-                        )}
+                        "Explore missions",
+                        "Jelajahi misi"
+                    )}
 
                     </a>
 
@@ -2514,13 +2505,13 @@ async function initialize() {
 
             }
 
-        /* MISSION DETAIL */
+            /* MISSION DETAIL */
 
         } else if (page === "mission-detail.html") {
 
             await renderMissionDetail();
 
-        /* MISSIONS DIRECTORY */
+            /* MISSIONS DIRECTORY */
 
         } else {
 

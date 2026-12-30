@@ -6,56 +6,56 @@ const COPY = {
 
     en: {
 
-        title:"Volunteer Readiness",
+        title: "Volunteer Readiness",
 
         subtitle:
             "Learn, prepare and participate responsibly.",
 
-        loading:"Loading your learning progress...",
+        loading: "Loading your learning progress...",
 
-        learning:"Learning journey",
+        learning: "Learning journey",
 
-        completed:"Completed missions",
+        completed: "Completed missions",
 
-        inProgress:"In progress",
+        inProgress: "In progress",
 
-        notStarted:"Not started",
+        notStarted: "Not started",
 
-        points:"Total XP",
+        points: "Total XP",
 
-        stamps:"Earned stamps",
+        stamps: "Earned stamps",
 
-        age:"Age requirements",
+        age: "Age requirements",
 
-        ageComplete:"Age profile completed",
+        ageComplete: "Age profile completed",
 
-        ageIncomplete:"Age profile incomplete",
+        ageIncomplete: "Age profile incomplete",
 
-        community:"Community membership",
+        community: "Community membership",
 
-        verified:"Verified membership",
+        verified: "Verified membership",
 
-        unverified:"Verification not confirmed",
+        unverified: "Verification not confirmed",
 
-        team:"Team eligibility",
+        team: "Team eligibility",
 
-        teamEligible:"Eligible according to current assessment",
+        teamEligible: "Eligible according to current assessment",
 
-        teamUnavailable:"Eligibility not confirmed",
+        teamUnavailable: "Eligibility not confirmed",
 
-        deferred:"Team enforcement is not active.",
+        deferred: "Team enforcement is not active.",
 
-        opportunities:"Volunteer opportunities",
+        opportunities: "Volunteer opportunities",
 
-        assessed:"Assessed opportunities",
+        assessed: "Assessed opportunities",
 
-        eligible:"Returned as eligible",
+        eligible: "Returned as eligible",
 
-        unknown:"Unavailable",
+        unknown: "Unavailable",
 
-        refresh:"Refresh progress",
+        refresh: "Refresh progress",
 
-        error:"Unable to load readiness information.",
+        error: "Unable to load readiness information.",
 
         disclaimer:
             "Mission progress does not certify participation or override age, safety and organizer requirements."
@@ -64,56 +64,56 @@ const COPY = {
 
     id: {
 
-        title:"Kesiapan Relawan",
+        title: "Kesiapan Relawan",
 
         subtitle:
             "Belajar, bersiap, dan berpartisipasi secara bertanggung jawab.",
 
-        loading:"Memuat perkembangan belajar...",
+        loading: "Memuat perkembangan belajar...",
 
-        learning:"Perjalanan belajar",
+        learning: "Perjalanan belajar",
 
-        completed:"Misi selesai",
+        completed: "Misi selesai",
 
-        inProgress:"Sedang berlangsung",
+        inProgress: "Sedang berlangsung",
 
-        notStarted:"Belum dimulai",
+        notStarted: "Belum dimulai",
 
-        points:"Total XP",
+        points: "Total XP",
 
-        stamps:"Stempel diperoleh",
+        stamps: "Stempel diperoleh",
 
-        age:"Persyaratan umur",
+        age: "Persyaratan umur",
 
-        ageComplete:"Profil umur sudah lengkap",
+        ageComplete: "Profil umur sudah lengkap",
 
-        ageIncomplete:"Profil umur belum lengkap",
+        ageIncomplete: "Profil umur belum lengkap",
 
-        community:"Keanggotaan komunitas",
+        community: "Keanggotaan komunitas",
 
-        verified:"Keanggotaan terverifikasi",
+        verified: "Keanggotaan terverifikasi",
 
-        unverified:"Verifikasi belum terkonfirmasi",
+        unverified: "Verifikasi belum terkonfirmasi",
 
-        team:"Eligibility tim",
+        team: "Eligibility tim",
 
-        teamEligible:"Memenuhi penilaian eligibility saat ini",
+        teamEligible: "Memenuhi penilaian eligibility saat ini",
 
-        teamUnavailable:"Eligibility belum terkonfirmasi",
+        teamUnavailable: "Eligibility belum terkonfirmasi",
 
-        deferred:"Aturan eligibility tim belum diaktifkan.",
+        deferred: "Aturan eligibility tim belum diaktifkan.",
 
-        opportunities:"Kesempatan relawan",
+        opportunities: "Kesempatan relawan",
 
-        assessed:"Kesempatan yang diperiksa",
+        assessed: "Kesempatan yang diperiksa",
 
-        eligible:"Memenuhi eligibility berdasarkan respons",
+        eligible: "Memenuhi eligibility berdasarkan respons",
 
-        unknown:"Tidak tersedia",
+        unknown: "Tidak tersedia",
 
-        refresh:"Perbarui progres",
+        refresh: "Perbarui progres",
 
-        error:"Informasi kesiapan tidak dapat dimuat.",
+        error: "Informasi kesiapan tidak dapat dimuat.",
 
         disclaimer:
             "Perkembangan misi bukan sertifikasi partisipasi dan tidak menggantikan persyaratan umur, keselamatan, maupun penyelenggara."
@@ -122,7 +122,7 @@ const COPY = {
 
 };
 
-function el(tag,text="",className="") {
+function el(tag, text = "", className = "") {
 
     const node = document.createElement(tag);
 
@@ -136,15 +136,15 @@ function el(tag,text="",className="") {
 
 }
 
-function metric(label,value) {
+function metric(label, value) {
 
-    const item = el("div","","vt-ready-metric");
+    const item = el("div", "", "vt-ready-metric");
 
     item.append(
 
-        el("span",label),
+        el("span", label),
 
-        el("strong",value)
+        el("strong", value)
 
     );
 
@@ -152,7 +152,7 @@ function metric(label,value) {
 
 }
 
-function statusCard(title,message) {
+function statusCard(title, message) {
 
     const section = el(
         "section",
@@ -162,9 +162,9 @@ function statusCard(title,message) {
 
     section.append(
 
-        el("h3",title),
+        el("h3", title),
 
-        el("p",message)
+        el("p", message)
 
     );
 
@@ -172,7 +172,7 @@ function statusCard(title,message) {
 
 }
 
-function display(value,t) {
+function display(value, t) {
 
     return value === null ||
         value === undefined
@@ -201,7 +201,7 @@ export function renderReadinessModel(
 
     const t = COPY[lang];
 
-    const body = el("div","","vt-ready-body");
+    const body = el("div", "", "vt-ready-body");
 
     const learning = el(
         "section",
@@ -224,7 +224,7 @@ export function renderReadinessModel(
 
     learning.append(
 
-        el("h3",t.learning),
+        el("h3", t.learning),
 
         el(
             "strong",
@@ -236,10 +236,8 @@ export function renderReadinessModel(
 
         el(
             "p",
-            `${
-                model.learning.completed_missions
-            } / ${
-                model.learning.total_missions
+            `${model.learning.completed_missions
+            } / ${model.learning.total_missions
             } — ${t.completed}`
         )
 
@@ -255,15 +253,13 @@ export function renderReadinessModel(
 
         metric(
             t.points,
-            display(model.passport.total_points,t)
+            display(model.passport.total_points, t)
         ),
 
         metric(
             t.stamps,
-            `${
-                display(model.passport.earned_stamps,t)
-            } / ${
-                display(model.passport.total_stamps,t)
+            `${display(model.passport.earned_stamps, t)
+            } / ${display(model.passport.total_stamps, t)
             }`
         ),
 
@@ -295,9 +291,9 @@ export function renderReadinessModel(
 
         model.community.verified === true &&
 
-        model.community.suspended === false &&
+            model.community.suspended === false &&
 
-        model.community.expired === false
+            model.community.expired === false
 
             ? t.verified
 
@@ -379,7 +375,7 @@ export function renderReadinessModel(
 
     opportunities.append(
 
-        el("h3",t.opportunities),
+        el("h3", t.opportunities),
 
         opportunityGrid
 
@@ -414,10 +410,10 @@ export function renderReadinessModel(
 export function createReadinessCenter({
 
     language =
-        document.documentElement.lang,
+    document.documentElement.lang,
 
     loadModel =
-        getMyVolunteerReadiness
+    getMyVolunteerReadiness
 
 } = {}) {
 
@@ -446,9 +442,9 @@ export function createReadinessCenter({
 
     header.append(
 
-        el("h2",t.title),
+        el("h2", t.title),
 
-        el("p",t.subtitle)
+        el("p", t.subtitle)
 
     );
 
@@ -490,7 +486,7 @@ export function createReadinessCenter({
         refresh.disabled = true;
 
         content.replaceChildren(
-            el("p",t.loading)
+            el("p", t.loading)
         );
 
         try {
@@ -511,7 +507,7 @@ export function createReadinessCenter({
 
             root.dataset.status = "ready";
 
-        } catch(error) {
+        } catch (error) {
 
             if (
                 disposed ||
@@ -521,7 +517,7 @@ export function createReadinessCenter({
             // Do not expose backend or account details.
 
             content.replaceChildren(
-                el("p",t.error)
+                el("p", t.error)
             );
 
             root.dataset.status = "error";
@@ -580,7 +576,7 @@ export function createReadinessCenter({
 
     return {
 
-        element:root,
+        element: root,
 
         load,
 

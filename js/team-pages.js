@@ -171,17 +171,17 @@ function showError(error) {
             <h2 class="vt-error">
 
                 ${t(
-                    "Unable to load the page",
-                    "Halaman gagal dimuat"
-                )}
+        "Unable to load the page",
+        "Halaman gagal dimuat"
+    )}
 
             </h2>
 
             <p>
 
                 ${escapeHTML(
-                    getErrorMessage(error)
-                )}
+        getErrorMessage(error)
+    )}
 
             </p>
 
@@ -277,18 +277,18 @@ function renderLoginRequired() {
             <h1>
 
                 ${t(
-                    "Grow together. Lead together.",
-                    "Tumbuh bersama. Memimpin bersama."
-                )}
+        "Grow together. Lead together.",
+        "Tumbuh bersama. Memimpin bersama."
+    )}
 
             </h1>
 
             <p>
 
                 ${t(
-                    "Connect with other students and collaborate on meaningful missions.",
-                    "Terhubung dengan pelajar lain dan berkolaborasi dalam misi bermakna."
-                )}
+        "Connect with other students and collaborate on meaningful missions.",
+        "Terhubung dengan pelajar lain dan berkolaborasi dalam misi bermakna."
+    )}
 
             </p>
 
@@ -299,18 +299,18 @@ function renderLoginRequired() {
             <h2>
 
                 ${t(
-                    "Sign in to continue",
-                    "Masuk untuk melanjutkan"
-                )}
+        "Sign in to continue",
+        "Masuk untuk melanjutkan"
+    )}
 
             </h2>
 
             <p>
 
                 ${t(
-                    "Create or join a team and discover your community.",
-                    "Buat atau bergabung dengan tim dan temukan komunitasmu."
-                )}
+        "Create or join a team and discover your community.",
+        "Buat atau bergabung dengan tim dan temukan komunitasmu."
+    )}
 
             </p>
 
@@ -472,18 +472,18 @@ function renderNoTeam() {
             <h1>
 
                 ${t(
-                    "Grow together. Lead together.",
-                    "Tumbuh bersama. Memimpin bersama."
-                )}
+        "Grow together. Lead together.",
+        "Tumbuh bersama. Memimpin bersama."
+    )}
 
             </h1>
 
             <p>
 
                 ${t(
-                    "Build meaningful connections with students from different schools and create a positive impact together.",
-                    "Bangun hubungan dengan pelajar dari berbagai sekolah dan ciptakan dampak positif bersama."
-                )}
+        "Build meaningful connections with students from different schools and create a positive impact together.",
+        "Bangun hubungan dengan pelajar dari berbagai sekolah dan ciptakan dampak positif bersama."
+    )}
 
             </p>
 
@@ -502,9 +502,9 @@ function renderNoTeam() {
                 <p class="vt-muted">
 
                     ${t(
-                        "Start your own team and invite other students.",
-                        "Bentuk timmu dan undang pelajar lainnya."
-                    )}
+        "Start your own team and invite other students.",
+        "Bentuk timmu dan undang pelajar lainnya."
+    )}
 
                 </p>
 
@@ -528,18 +528,18 @@ function renderNoTeam() {
                     <label>
 
                         ${t(
-                            "Team description (optional)",
-                            "Deskripsi tim (opsional)"
-                        )}
+        "Team description (optional)",
+        "Deskripsi tim (opsional)"
+    )}
 
                         <textarea
 
                             name="description"
 
                             placeholder="${t(
-                                "What is your team's goal?",
-                                "Apa tujuan timmu?"
-                            )}">
+        "What is your team's goal?",
+        "Apa tujuan timmu?"
+    )}">
 
                         </textarea>
 
@@ -548,9 +548,9 @@ function renderNoTeam() {
                     <label>
 
                         ${t(
-                            "Your school name",
-                            "Nama sekolahmu"
-                        )}
+        "Your school name",
+        "Nama sekolahmu"
+    )}
 
                         <input type="text"
 
@@ -591,9 +591,9 @@ function renderNoTeam() {
                 <p class="vt-muted">
 
                     ${t(
-                        "Use an invitation code from your team leader.",
-                        "Gunakan kode undangan dari pemimpin tim."
-                    )}
+        "Use an invitation code from your team leader.",
+        "Gunakan kode undangan dari pemimpin tim."
+    )}
 
                 </p>
 
@@ -603,9 +603,9 @@ function renderNoTeam() {
                     <label>
 
                         ${t(
-                            "Invitation code",
-                            "Kode undangan"
-                        )}
+        "Invitation code",
+        "Kode undangan"
+    )}
 
                         <input type="text"
 
@@ -622,9 +622,9 @@ function renderNoTeam() {
                     <label>
 
                         ${t(
-                            "Your school name",
-                            "Nama sekolahmu"
-                        )}
+        "Your school name",
+        "Nama sekolahmu"
+    )}
 
                         <input type="text"
 
@@ -661,9 +661,9 @@ function renderNoTeam() {
             <h2>
 
                 ${t(
-                    "Why collaborate?",
-                    "Mengapa berkolaborasi?"
-                )}
+        "Why collaborate?",
+        "Mengapa berkolaborasi?"
+    )}
 
             </h2>
 
@@ -674,18 +674,18 @@ function renderNoTeam() {
                     <strong>
 
                         ${t(
-                            "Cross-school collaboration",
-                            "Kolaborasi antar sekolah"
-                        )}
+        "Cross-school collaboration",
+        "Kolaborasi antar sekolah"
+    )}
 
                     </strong>
 
                     <p class="vt-muted">
 
                         ${t(
-                            "Connect with students from different backgrounds.",
-                            "Terhubung dengan pelajar dari berbagai latar belakang."
-                        )}
+        "Connect with students from different backgrounds.",
+        "Terhubung dengan pelajar dari berbagai latar belakang."
+    )}
 
                     </p>
 
@@ -702,9 +702,9 @@ function renderNoTeam() {
                     <p class="vt-muted">
 
                         ${t(
-                            "Explore a collaborative team mission.",
-                            "Jelajahi misi kolaboratif bersama tim."
-                        )}
+        "Explore a collaborative team mission.",
+        "Jelajahi misi kolaboratif bersama tim."
+    )}
 
                     </p>
 
@@ -817,9 +817,9 @@ function renderMembers(team) {
             <p class="vt-muted">
 
                 ${t(
-                    "Member details are unavailable.",
-                    "Detail anggota tidak tersedia."
-                )}
+            "Member details are unavailable.",
+            "Detail anggota tidak tersedia."
+        )}
 
             </p>
 
@@ -834,9 +834,9 @@ function renderMembers(team) {
             <p class="vt-muted">
 
                 ${t(
-                    "No team members available.",
-                    "Belum ada data anggota."
-                )}
+            "No team members available.",
+            "Belum ada data anggota."
+        )}
 
             </p>
 
@@ -883,8 +883,8 @@ function renderMembers(team) {
                     <p class="vt-muted">
 
                         ${escapeHTML(
-                            member.school_name ?? ""
-                        )}
+            member.school_name ?? ""
+        )}
 
                     </p>
 
@@ -893,8 +893,8 @@ function renderMembers(team) {
                 <span class="vt-tag">
 
                     ${escapeHTML(
-                        roleName(member.role)
-                    )}
+            roleName(member.role)
+        )}
 
                 </span>
 
@@ -929,8 +929,8 @@ function renderMyTeam(team) {
             <span class="vt-tag leadership">
 
                 ${escapeHTML(
-                    roleName(team.my_role)
-                )}
+        roleName(team.my_role)
+    )}
 
             </span>
 
@@ -951,8 +951,8 @@ function renderMyTeam(team) {
                 <span class="vt-stat-value">
 
                     ${formatNumber(
-                        team.member_count
-                    )}
+        team.member_count
+    )}
 
                 </span>
 
@@ -965,8 +965,8 @@ function renderMyTeam(team) {
                 <span class="vt-stat-value">
 
                     ${formatNumber(
-                        team.school_count
-                    )}
+        team.school_count
+    )}
 
                 </span>
 
@@ -980,14 +980,14 @@ function renderMyTeam(team) {
 
                 <span class="vt-stat-value">
 
-                    ${ready ? t("Yes","Ya") : "—"}
+                    ${ready ? t("Yes", "Ya") : "—"}
 
                 </span>
 
                 ${t(
-                    "Team size and schools",
-                    "Jumlah anggota dan sekolah"
-                )}
+        "Team size and schools",
+        "Jumlah anggota dan sekolah"
+    )}
 
             </article>
 
@@ -1016,18 +1016,18 @@ function renderMyTeam(team) {
                         <h2>
 
                             ${t(
-                                "Invite your friends",
-                                "Undang temanmu"
-                            )}
+        "Invite your friends",
+        "Undang temanmu"
+    )}
 
                         </h2>
 
                         <p class="vt-muted">
 
                             ${t(
-                                "Share this code only with people you want to invite.",
-                                "Bagikan kode ini hanya kepada orang yang ingin kamu undang."
-                            )}
+        "Share this code only with people you want to invite.",
+        "Bagikan kode ini hanya kepada orang yang ingin kamu undang."
+    )}
 
                         </p>
 
@@ -1046,9 +1046,9 @@ function renderMyTeam(team) {
                                     class="vt-button vt-full">
 
                                 ${t(
-                                    "Copy invitation code",
-                                    "Salin kode undangan"
-                                )}
+        "Copy invitation code",
+        "Salin kode undangan"
+    )}
 
                             </button>
 
@@ -1080,25 +1080,25 @@ function renderMyTeam(team) {
 
             <h3 style="margin-top:16px">
                 ${t(
-                    "Invitation code restricted",
-                    "Kode undangan khusus pemimpin"
-                )}
+        "Invitation code restricted",
+        "Kode undangan khusus pemimpin"
+    )}
             </h3>
 
             <p class="vt-muted">
                 ${t(
-                    "Only the team leader can view and share the invitation code. Contact your team leader if you want to invite a new member.",
-                    "Hanya pemimpin tim yang dapat melihat dan membagikan kode undangan. Hubungi pemimpin tim jika kamu ingin mengundang anggota baru."
-                )}
+        "Only the team leader can view and share the invitation code. Contact your team leader if you want to invite a new member.",
+        "Hanya pemimpin tim yang dapat melihat dan membagikan kode undangan. Hubungi pemimpin tim jika kamu ingin mengundang anggota baru."
+    )}
             </p>
 
         </div>
 
         <p class="vt-muted" style="margin-top:16px">
             ${t(
-                "This restriction helps keep team membership secure.",
-                "Pembatasan ini membantu menjaga keamanan keanggotaan tim."
-            )}
+        "This restriction helps keep team membership secure.",
+        "Pembatasan ini membantu menjaga keamanan keanggotaan tim."
+    )}
         </p>
 
     </article>
@@ -1120,9 +1120,9 @@ function renderMyTeam(team) {
                     <p class="vt-muted">
 
                         ${t(
-                            "Form a team of four from at least two schools. Choose an activity below, wait for Habitat review, then each member decides. The Team Changemaker badge requires verified participation.",
-                            "Bentuk tim berisi empat anggota dari minimal dua sekolah. Pilih kegiatan di bawah, tunggu tinjauan Habitat, lalu tiap anggota memilih. Lencana Team Changemaker memerlukan bukti partisipasi yang sudah diperiksa."
-                        )}
+        "Form a team of four from at least two schools. Choose an activity below, wait for Habitat review, then each member decides. The Team Changemaker badge requires verified participation.",
+        "Bentuk tim berisi empat anggota dari minimal dua sekolah. Pilih kegiatan di bawah, tunggu tinjauan Habitat, lalu tiap anggota memilih. Lencana Team Changemaker memerlukan bukti partisipasi yang sudah diperiksa."
+    )}
 
                     </p>
 
@@ -1144,33 +1144,32 @@ function renderMyTeam(team) {
 
                     <div class="vt-notice">
 
-                        <strong class="${
-                            ready
+                        <strong class="${ready
 
-                                ? "vt-success"
+            ? "vt-success"
 
-                                : "vt-muted"
-                        }">
+            : "vt-muted"
+        }">
 
                             ${ready
 
-                                ? t(
-                                    " Requirement met",
-                                    " Syarat terpenuhi"
-                                )
+            ? t(
+                " Requirement met",
+                " Syarat terpenuhi"
+            )
 
-                                : t(
-                                    "Four members from at least two schools needed",
-                                    "Perlu empat anggota dari minimal dua sekolah"
-                                )}
+            : t(
+                "Four members from at least two schools needed",
+                "Perlu empat anggota dari minimal dua sekolah"
+            )}
 
                         </strong>
 
                         <p style="margin-bottom:0">
 
                             ${formatNumber(
-                                team.school_count
-                            )}
+                team.school_count
+            )}
 
                             / 2
 
@@ -1181,11 +1180,11 @@ function renderMyTeam(team) {
                     </div>
 
                     ${progressBar(
-                        Math.min(100, schoolCount / 2 * 100)
-                    )}
+                Math.min(100, schoolCount / 2 * 100)
+            )}
 
                     <a class="vt-button" href="#vt-team-activity-center">
-                        ${t("Plan a team activity","Rencanakan kegiatan tim")}
+                        ${t("Plan a team activity", "Rencanakan kegiatan tim")}
                     </a>
                     <a href="./mission-detail.html?slug=lead-together"
 
@@ -1204,9 +1203,9 @@ function renderMyTeam(team) {
                     <h2>
 
                         ${t(
-                            "Team membership",
-                            "Keanggotaan tim"
-                        )}
+                "Team membership",
+                "Keanggotaan tim"
+            )}
 
                     </h2>
 
@@ -1348,9 +1347,9 @@ function progressBar(value) {
              role="progressbar"
 
              aria-label="${t(
-                 "School requirement",
-                 "Persyaratan sekolah"
-             )}"
+        "School requirement",
+        "Persyaratan sekolah"
+    )}"
 
              aria-valuemin="0"
 
@@ -1387,46 +1386,46 @@ async function membershipGate(actor) {
         "Habitat needs to review your age group before you can create or join a team. Do not send identity documents in chat.",
         "Habitat perlu memeriksa kelompok usiamu sebelum kamu membuat atau bergabung ke tim. Jangan kirim dokumen identitas lewat chat."
     ));
-    const status = add("p", t("Checking eligibility…","Memeriksa kelayakan…"));
+    const status = add("p", t("Checking eligibility…", "Memeriksa kelayakan…"));
     status.setAttribute("role", "status");
     app.replaceChildren(card);
     const active = () => card.isConnected && currentUser?.id === actor;
     const control = (label, action) => {
-        const b = add("button",label,"vt-button");
+        const b = add("button", label, "vt-button");
         b.type = "button";
         b.onclick = action;
         return b;
     };
     const refresh = () => location.reload();
     function pending(data) {
-        const code = String(data.request_id || "").slice(0,8);
-        status.textContent = t("Waiting for Habitat review","Menunggu pemeriksaan Habitat") + (code ? " · #" + code : "");
+        const code = String(data.request_id || "").slice(0, 8);
+        status.textContent = t("Waiting for Habitat review", "Menunggu pemeriksaan Habitat") + (code ? " · #" + code : "");
     }
     try {
         const [elig, age, queue] = await Promise.all(
-            ["vt_my_team_eligibility","vt_my_age_classification","vt_my_access_request"].map(name => supabase.rpc(name))
+            ["vt_my_team_eligibility", "vt_my_age_classification", "vt_my_access_request"].map(name => supabase.rpc(name))
         );
         if (!active()) return;
-        if ([elig,age,queue].some(r => r.error || !r.data)) throw Error();
+        if ([elig, age, queue].some(r => r.error || !r.data)) throw Error();
         const band = age.data.age_group;
-        if (elig.data.eligible === true && ["adult","youth"].includes(band) && elig.data.verified_band === band) {
+        if (elig.data.eligible === true && ["adult", "youth"].includes(band) && elig.data.verified_band === band) {
             renderNoTeam();
             return;
         }
         if (elig.data.reason === "membership_suspended") {
-            status.textContent = t("Membership suspended. Contact Habitat.","Keanggotaan ditangguhkan. Hubungi Habitat.");
+            status.textContent = t("Membership suspended. Contact Habitat.", "Keanggotaan ditangguhkan. Hubungi Habitat.");
         } else if (!age.data.profile_complete || band === "unknown") {
-            status.textContent = t("Complete your date of birth in Passport first.","Lengkapi tanggal lahir di Paspor terlebih dahulu.");
-            add("a",t("Open Passport","Buka Paspor"),"vt-button").href = "./passport.html";
-        } else if (!["adult","youth"].includes(band)) {
-            status.textContent = t("Your account does not meet the age requirement.","Akunmu belum memenuhi syarat usia.");
-        } else if (["pending","under_review"].includes(queue.data.status)) {
+            status.textContent = t("Complete your date of birth in Passport first.", "Lengkapi tanggal lahir di Paspor terlebih dahulu.");
+            add("a", t("Open Passport", "Buka Paspor"), "vt-button").href = "./passport.html";
+        } else if (!["adult", "youth"].includes(band)) {
+            status.textContent = t("Your account does not meet the age requirement.", "Akunmu belum memenuhi syarat usia.");
+        } else if (["pending", "under_review"].includes(queue.data.status)) {
             pending(queue.data);
         } else if (elig.data.reason === "membership_review_required") {
-            status.textContent = t("Ask Habitat to recheck your age group.","Hubungi Habitat untuk pemeriksaan ulang kelompok usia.");
+            status.textContent = t("Ask Habitat to recheck your age group.", "Hubungi Habitat untuk pemeriksaan ulang kelompok usia.");
         } else {
-            status.textContent = t("Send your age group review request to Habitat. Approval is separate.","Kirim permintaan pemeriksaan kelompok usia ke Habitat. Admin akan meninjaunya terlebih dahulu.");
-            const request = control(t("Request age verification","Ajukan verifikasi usia"), async () => {
+            status.textContent = t("Send your age group review request to Habitat. Approval is separate.", "Kirim permintaan pemeriksaan kelompok usia ke Habitat. Admin akan meninjaunya terlebih dahulu.");
+            const request = control(t("Request age verification", "Ajukan verifikasi usia"), async () => {
                 if (request.disabled || !active()) return;
                 request.disabled = true;
                 try {
@@ -1434,18 +1433,18 @@ async function membershipGate(actor) {
                     if (!active() || auth.error || auth.data?.user?.id !== actor) throw Error();
                     const r = await supabase.rpc("vt_request34");
                     if (!active()) return;
-                    if (r.error || !["pending","under_review"].includes(r.data?.status)) throw Error();
+                    if (r.error || !["pending", "under_review"].includes(r.data?.status)) throw Error();
                     pending(r.data);
                     request.remove();
                 } catch {
-                    status.textContent = t("Request unconfirmed. Check status before retrying.","Permintaan belum terkonfirmasi. Cek status sebelum mencoba lagi.");
+                    status.textContent = t("Request unconfirmed. Check status before retrying.", "Permintaan belum terkonfirmasi. Cek status sebelum mencoba lagi.");
                 }
             });
         }
     } catch {
-        status.textContent = t("Could not check membership. Try again.","Status keanggotaan belum terbaca. Coba lagi.");
+        status.textContent = t("Could not check membership. Try again.", "Status keanggotaan belum terbaca. Coba lagi.");
     }
-    if (active()) control(t("Check status","Cek status"),refresh);
+    if (active()) control(t("Check status", "Cek status"), refresh);
 }
 
 async function renderTeams() {
@@ -1476,10 +1475,10 @@ async function renderTeams() {
             room.id = "team-chat";
             room.dataset.vtTeamDiscussion = "shared";
             room.className = "vt-talk";
-            room.setAttribute("aria-label",t("Team discussion","Diskusi tim"));
+            room.setAttribute("aria-label", t("Team discussion", "Diskusi tim"));
             app.append(room);
-            if (location.hash === "#team-chat") room.scrollIntoView?.({block:"start"});
-            import("./room29.js?v=chat34").then(({mountRoom}) => {
+            if (location.hash === "#team-chat") room.scrollIntoView?.({ block: "start" });
+            import("./room29.js?v=chat34").then(({ mountRoom }) => {
                 if (!room.isConnected || currentUser?.id !== discussionUser) return;
                 mountRoom(room, String(key), discussionUser, language);
             }).catch(() => {

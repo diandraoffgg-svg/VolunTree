@@ -197,7 +197,7 @@ export function showToast({
         entry.remaining = Math.max(
             0,
             entry.remaining -
-                (Date.now() - entry.startedAt)
+            (Date.now() - entry.startedAt)
         );
 
         entry.timer = null;

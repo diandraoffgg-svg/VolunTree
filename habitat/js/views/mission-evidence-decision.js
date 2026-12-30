@@ -1,4 +1,4 @@
-const t533=(en,id)=>document.documentElement.lang==="id"?id:en;
+const t533 = (en, id) => document.documentElement.lang === "id" ? id : en;
 import { supabase } from "../../../js/supabase.js";
 
 // VT_EVIDENCE_DECISION_V1
@@ -135,21 +135,21 @@ export function createEvidenceDecision(record) {
     let finished = false;
 
     function previewReady() {
-    const img = root.parentElement?.querySelector(
-        ".vt-evidence-preview img"
-    );
+        const img = root.parentElement?.querySelector(
+            ".vt-evidence-preview img"
+        );
 
-    return Boolean(
-        img &&
-        !img.hidden &&
-        img.dataset.reviewReady==="yes" &&
-        img.complete &&
-        img.naturalWidth > 0 &&
-        img.getAttribute("src")?.startsWith("blob:")
-    );
-}
+        return Boolean(
+            img &&
+            !img.hidden &&
+            img.dataset.reviewReady === "yes" &&
+            img.complete &&
+            img.naturalWidth > 0 &&
+            img.getAttribute("src")?.startsWith("blob:")
+        );
+    }
 
-function refresh() {
+    function refresh() {
 
         const allowed =
             LIVE_DECISIONS_ENABLED &&
@@ -164,14 +164,14 @@ function refresh() {
                 item => item.checked
             );
 
-        const ready=previewReady();
+        const ready = previewReady();
         reject.disabled = !allowed || !ready;
-        if(!busy&&!finished&&LIVE_DECISIONS_ENABLED)
-            status.textContent=ready?"":(document.documentElement.lang==="id"?"Buka gambar untuk memulai pemeriksaan.":"Open the image to start the review.");
+        if (!busy && !finished && LIVE_DECISIONS_ENABLED)
+            status.textContent = ready ? "" : (document.documentElement.lang === "id" ? "Buka gambar untuk memulai pemeriksaan." : "Open the image to start the review.");
 
         checks.forEach(item => {
 
-            if(!ready)item.checked=false;
+            if (!ready) item.checked = false;
             item.disabled = !allowed || !ready;
 
         });
@@ -255,7 +255,7 @@ function refresh() {
             }
 
             const actor = auth.user.id;
-            if(!previewReady())throw Error("PREVIEW_CLOSED");
+            if (!previewReady()) throw Error("PREVIEW_CLOSED");
 
             const { data, error } =
                 await supabase.rpc(
@@ -335,10 +335,11 @@ function refresh() {
 
             status.textContent =
 
-                t533("Evidence saved. Updating the list…","Keputusan bukti tersimpan. Memperbarui daftar…");
-            root.dispatchEvent(new CustomEvent("vt-evidence-saved",{bubbles:true}));
+                t533("Evidence saved. Updating the list…", "Keputusan bukti tersimpan. Memperbarui daftar…");
+            root.dispatchEvent(new CustomEvent("vt-evidence-saved", { bubbles: true }));
 
-        } catch (error) { console.error("VT_EVIDENCE_DECISION_ERROR", error);
+        } catch (error) {
+            console.error("VT_EVIDENCE_DECISION_ERROR", error);
 
             // Do not automatically retry a decision
             // whose server-side outcome is uncertain.

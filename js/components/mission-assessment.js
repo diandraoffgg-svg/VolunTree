@@ -19,7 +19,7 @@ export function createMissionAssessment(
     language = "en"
 ) {
 
-    if (!SUPPORTED.has(mission?.slug) && mission?.automatic34!==true) {
+    if (!SUPPORTED.has(mission?.slug) && mission?.automatic34 !== true) {
         return null;
     }
 
@@ -193,7 +193,7 @@ export function createMissionAssessment(
     }
 
     function learningFeedback() {
-        if(!SUPPORTED.has(mission.slug))return el("p",t("Review the mission guide and try again.","Pelajari lagi panduan misi lalu coba kembali."),"vt-notice");
+        if (!SUPPORTED.has(mission.slug)) return el("p", t("Review the mission guide and try again.", "Pelajari lagi panduan misi lalu coba kembali."), "vt-notice");
 
         return el(
 
@@ -334,10 +334,9 @@ export function createMissionAssessment(
 
                 el(
                     "legend",
-                    `${index + 1}. ${
-                        isID
-                            ? question.question_id
-                            : question.question_en
+                    `${index + 1}. ${isID
+                        ? question.question_id
+                        : question.question_en
                     }`
                 )
             );

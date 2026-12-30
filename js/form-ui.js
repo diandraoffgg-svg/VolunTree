@@ -25,7 +25,7 @@ export function cleanValues(form) {
 export function confirmSubmission(form, title, message, href, label) {
     const confirmation = document.createElement("section");
     confirmation.className = "form-card received";
-    confirmation.setAttribute("role","status");
+    confirmation.setAttribute("role", "status");
     const heading = document.createElement("h2");
     heading.tabIndex = -1;
     heading.textContent = statusText(title);

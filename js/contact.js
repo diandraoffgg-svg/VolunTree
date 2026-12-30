@@ -9,7 +9,7 @@ const send = form.querySelector('[type="submit"]');
 function newRequest() {
     if (crypto.randomUUID) return crypto.randomUUID();
     return "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c =>
-        (Number(c) ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (Number(c)/4)))).toString(16));
+        (Number(c) ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (Number(c) / 4)))).toString(16));
 }
 let request = newRequest();
 form.addEventListener("input", () => { if (!send.disabled) request = newRequest(); });
@@ -31,7 +31,7 @@ form.addEventListener("submit", async () => {
         return announce(t("Please enter your name, email and a message."));
     }
     send.disabled = true;
-    form.setAttribute("aria-busy","true");
+    form.setAttribute("aria-busy", "true");
     announce(t("Sending…"));
     try {
         const { error } = await client.rpc("send_voluntree_message", {
@@ -39,12 +39,12 @@ form.addEventListener("submit", async () => {
             p_phone: phone || null, p_message: message
         });
         if (error) throw error;
-        confirmSubmission(form, t("Message received"), (document.documentElement.lang==="id" ? "Terima kasih! Masukanmu sudah dikirim secara pribadi kepada tim VolunTree." : "Thank you! Your feedback was sent privately to the VolunTree team."),
+        confirmSubmission(form, t("Message received"), (document.documentElement.lang === "id" ? "Terima kasih! Masukanmu sudah dikirim secara pribadi kepada tim VolunTree." : "Thank you! Your feedback was sent privately to the VolunTree team."),
             "./index.html", t("Back to home"));
     } catch (error) {
-        const code=String(error?.code||"");
-        const suffix=/^(PGRST[0-9]{3}|[0-9]{5})$/.test(code)?" ["+code+"]":"";
-        announce((document.documentElement.lang==="id"?"Pesan belum terkonfirmasi. Isi formulir tetap tersimpan di halaman ini.":"Message not confirmed. Your entries are still on this page.")+suffix);
+        const code = String(error?.code || "");
+        const suffix = /^(PGRST[0-9]{3}|[0-9]{5})$/.test(code) ? " [" + code + "]" : "";
+        announce((document.documentElement.lang === "id" ? "Pesan belum terkonfirmasi. Isi formulir tetap tersimpan di halaman ini." : "Message not confirmed. Your entries are still on this page.") + suffix);
     } finally {
         form.removeAttribute("aria-busy");
         send.disabled = false;

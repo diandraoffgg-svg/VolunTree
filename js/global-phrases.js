@@ -1,4 +1,4 @@
-import {categories, phrases} from "./phrase-library.js";
+import { categories, phrases } from "./phrase-library.js";
 /* ==========================================
    GLOBAL PHRASES
    VOLUNTREE LANGUAGE LEARNING
@@ -171,25 +171,24 @@ function renderDailyPhrase() {
                 <span class="vt-tag language">
 
                     ${t(
-                        "Phrase of the day",
-                        "Ungkapan hari ini"
-                    )}
+        "Phrase of the day",
+        "Ungkapan hari ini"
+    )}
 
                 </span>
 
                 <span class="vt-tag">
 
                     ${escapeHTML(
-                        categoryName(phrase.category)
-                    )}
+        categoryName(phrase.category)
+    )}
 
                 </span>
 
             </div>
 
-            <h2 lang="${
-                language === "id" ? "id" : "en"
-            }">
+            <h2 lang="${language === "id" ? "id" : "en"
+        }">
 
                 ${escapeHTML(mainPhrase(phrase))}
 
@@ -197,9 +196,8 @@ function renderDailyPhrase() {
 
             <p class="vt-muted"
 
-               lang="${
-                   language === "id" ? "en" : "id"
-               }">
+               lang="${language === "id" ? "en" : "id"
+        }">
 
                 ${escapeHTML(translation(phrase))}
 
@@ -228,16 +226,15 @@ function renderPhraseCard(phrase) {
                 <span class="vt-tag language">
 
                     ${escapeHTML(
-                        categoryName(phrase.category)
-                    )}
+        categoryName(phrase.category)
+    )}
 
                 </span>
 
             </div>
 
-            <h3 lang="${
-                language === "id" ? "id" : "en"
-            }">
+            <h3 lang="${language === "id" ? "id" : "en"
+        }">
 
                 ${escapeHTML(mainPhrase(phrase))}
 
@@ -248,21 +245,20 @@ function renderPhraseCard(phrase) {
                 <summary style="cursor:pointer">
 
                     ${t(
-                        "Reveal translation",
-                        "Tampilkan terjemahan"
-                    )}
+            "Reveal translation",
+            "Tampilkan terjemahan"
+        )}
 
                 </summary>
 
                 <p style="margin:12px 0 0"
 
-                   lang="${
-                       language === "id" ? "en" : "id"
-                   }">
+                   lang="${language === "id" ? "en" : "id"
+        }">
 
                     ${escapeHTML(
-                        translation(phrase)
-                    )}
+            translation(phrase)
+        )}
 
                 </p>
 
@@ -298,18 +294,18 @@ function renderPage() {
             <h1>
 
                 ${t(
-                    "Different languages. One shared purpose.",
-                    "Berbeda bahasa. Satu tujuan bersama."
-                )}
+        "Different languages. One shared purpose.",
+        "Berbeda bahasa. Satu tujuan bersama."
+    )}
 
             </h1>
 
             <p>
 
                 ${t(
-                    "Build your confidence in communicating with volunteers and changemakers around the world.",
-                    "Bangun kepercayaan dirimu dalam berkomunikasi dengan relawan dan penggerak perubahan dari seluruh dunia."
-                )}
+        "Build your confidence in communicating with volunteers and changemakers around the world.",
+        "Bangun kepercayaan dirimu dalam berkomunikasi dengan relawan dan penggerak perubahan dari seluruh dunia."
+    )}
 
             </p>
 
@@ -322,9 +318,9 @@ function renderPage() {
             <h2>
 
                 ${t(
-                    "Explore useful phrases",
-                    "Jelajahi ungkapan bermanfaat"
-                )}
+        "Explore useful phrases",
+        "Jelajahi ungkapan bermanfaat"
+    )}
 
             </h2>
 
@@ -337,34 +333,34 @@ function renderPage() {
                        id="phrase-search"
 
                        aria-label="${t(
-                           "Search phrases",
-                           "Cari ungkapan"
-                       )}"
+        "Search phrases",
+        "Cari ungkapan"
+    )}"
 
                        placeholder="${t(
-                           "Search phrases...",
-                           "Cari ungkapan..."
-                       )}">
+        "Search phrases...",
+        "Cari ungkapan..."
+    )}">
 
                 <select id="phrase-category"
 
                         aria-label="${t(
-                            "Phrase category",
-                            "Kategori ungkapan"
-                        )}">
+        "Phrase category",
+        "Kategori ungkapan"
+    )}">
 
                     <option value="">
 
                         ${t(
-                            "All categories",
-                            "Semua kategori"
-                        )}
+        "All categories",
+        "Semua kategori"
+    )}
 
                     </option>
 
                     ${Object.keys(categories).map(
 
-                        slug => `
+        slug => `
 
                             <option value="${slug}">
 
@@ -374,7 +370,7 @@ function renderPage() {
 
                         `
 
-                    ).join("")}
+    ).join("")}
 
                 </select>
 
@@ -383,9 +379,9 @@ function renderPage() {
                         class="vt-button secondary">
 
                     ${t(
-                        "Reveal all translations",
-                        "Tampilkan semua terjemahan"
-                    )}
+        "Reveal all translations",
+        "Tampilkan semua terjemahan"
+    )}
 
                 </button>
 
@@ -412,18 +408,18 @@ function renderPage() {
             <h2>
 
                 ${t(
-                    "Put your language skills into action.",
-                    "Terapkan kemampuan bahasamu."
-                )}
+        "Put your language skills into action.",
+        "Terapkan kemampuan bahasamu."
+    )}
 
             </h2>
 
             <p>
 
                 ${t(
-                    "Practice intercultural communication through VolunTree's Language missions.",
-                    "Praktikkan komunikasi lintas budaya melalui misi Bahasa VolunTree."
-                )}
+        "Practice intercultural communication through VolunTree's Language missions.",
+        "Praktikkan komunikasi lintas budaya melalui misi Bahasa VolunTree."
+    )}
 
             </p>
 
@@ -567,9 +563,9 @@ function bindFilters() {
                 <div class="vt-empty">
 
                     ${t(
-                        "No matching phrases.",
-                        "Tidak ada ungkapan yang cocok."
-                    )}
+                "No matching phrases.",
+                "Tidak ada ungkapan yang cocok."
+            )}
 
                 </div>
 

@@ -26,7 +26,7 @@ const statusLabels531 = {
     "recovered": "Dipulihkan",
     "recovery_required": "Perlu pemulihan"
 };
-const display531 = value => isID531 && Object.hasOwn(statusLabels531,value) ? statusLabels531[value] : value;
+const display531 = value => isID531 && Object.hasOwn(statusLabels531, value) ? statusLabels531[value] : value;
 // VT_NATIVE_TEAM_VERIFICATION_V1
 
 import { supabase } from "../../../js/supabase.js";

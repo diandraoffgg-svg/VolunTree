@@ -70,7 +70,7 @@ export function scoreAnswers(answers) {
     if (!validAnswers(answers)) throw new Error(t("Please answer all five questions."));
     const weights = { 1: [100], 2: [70, 30], 3: [60, 25, 15] }[answers.category.length];
     return Object.fromEntries(causes.map(cause => [cause.slug,
-        weights[answers.category.indexOf(cause.slug)] || 0]));
+    weights[answers.category.indexOf(cause.slug)] || 0]));
 }
 
 export function volunteerLink(answers) {

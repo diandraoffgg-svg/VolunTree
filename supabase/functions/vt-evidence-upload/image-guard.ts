@@ -268,7 +268,7 @@ function inspectWebP(
         ascii(bytes, 0, 4) !== "RIFF" ||
         ascii(bytes, 8, 4) !== "WEBP" ||
         view.getUint32(4, true) + 8 !==
-            bytes.length
+        bytes.length
     ) {
         return invalid();
     }

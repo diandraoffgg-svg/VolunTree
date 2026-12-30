@@ -99,7 +99,7 @@ export async function createMissionReviewPanel(ui) {
     // LOAD REVIEW DATA
     // ==========================================
 
-    root.addEventListener("vt-review-saved",()=>{clearExplorerCache();load()});
+    root.addEventListener("vt-review-saved", () => { clearExplorerCache(); load() });
     async function load(initial = false) {
 
         if (!initial && !root.isConnected) {
@@ -159,7 +159,7 @@ export async function createMissionReviewPanel(ui) {
 
                 data.review_enabled === true
 
-                    ? (document.documentElement.lang==="id"?"Buka pengajuan di bawah tabel. Tinjau bukti sebelum memutuskan misi.":"Open a request below the table. Review its evidence before deciding the mission.")
+                    ? (document.documentElement.lang === "id" ? "Buka pengajuan di bawah tabel. Tinjau bukti sebelum memutuskan misi." : "Open a request below the table. Review its evidence before deciding the mission.")
 
                     : "Mission review is currently disabled. Existing mission completion remains available."
 
@@ -283,16 +283,14 @@ export async function createMissionReviewPanel(ui) {
             for (const item of data.items) {
 
                 const disclosure = el("details");
-                disclosure.className="vt-request40";
+                disclosure.className = "vt-request40";
 
                 const heading = el(
 
                     "summary",
 
-                    `${
-                        (document.documentElement.lang==="id" ? item.title_id : item.title_en) || item.title_en || "Mission"
-                    } — ${document.documentElement.lang==="id"?"Percobaan":"Attempt"} ${
-                        item.attempt_number
+                    `${(document.documentElement.lang === "id" ? item.title_id : item.title_en) || item.title_en || "Mission"
+                    } — ${document.documentElement.lang === "id" ? "Percobaan" : "Attempt"} ${item.attempt_number
                     }`
 
                 );
@@ -347,7 +345,7 @@ export async function createMissionReviewPanel(ui) {
                 );
 
                 disclosure.append(createMissionReviewDecision(item));
-        disclosure.querySelectorAll(":scope > p").forEach(node=>node.translate=false);
+                disclosure.querySelectorAll(":scope > p").forEach(node => node.translate = false);
                 if (item.review_status === "pending" && item.can_review === true) {
                     function openEvidence533() {
                         if (!disclosure.open || !disclosure.isConnected) return;

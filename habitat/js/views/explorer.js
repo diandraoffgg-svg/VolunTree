@@ -207,7 +207,7 @@ export async function renderExplorer(initialTab) {
 
         const control = button(label, () => {
             const hash = "#explorer/" + id;
-            if (location.hash!==hash) history.replaceState(null,"",hash);
+            if (location.hash !== hash) history.replaceState(null, "", hash);
             render(id);
         });
 
@@ -288,7 +288,7 @@ export async function renderExplorer(initialTab) {
                         ["Opportunities",
                             data.general.volunteers?.active_approved],
                         [ui53("Verified members"),
-                            data.community.verified_members]
+                        data.community.verified_members]
                     ]),
 
                     panel(ui53("Mission activity"), [
@@ -299,8 +299,8 @@ export async function renderExplorer(initialTab) {
                                 [ui53("Completed"), s.completed_submissions],
                                 [ui53("In progress"), s.in_progress_submissions],
                                 [ui53("Discussions"),
-                                    data.community.discussions_enabled
-                                        ? ui53("ON") : ui53("OFF")]
+                                data.community.discussions_enabled
+                                    ? ui53("ON") : ui53("OFF")]
                             ]
                         )
                     ])
@@ -364,7 +364,7 @@ export async function renderExplorer(initialTab) {
                     metrics([
                         [ui53("Data requests"), m.network_requests],
                         [ui53("Authorization requests"),
-                            m.authorization_requests],
+                        m.authorization_requests],
                         [ui53("Cache hits"), m.cache_hits],
                         [ui53("Deduplicated"), m.deduplicated_requests],
                         [ui53("Average RPC"), `${m.average_rpc_ms ?? "—"} ms`],
@@ -475,7 +475,7 @@ export async function renderExplorer(initialTab) {
                 ];
             }
 
-                        if (tab === "missions") {
+            if (tab === "missions") {
 
                 if (!current()) return;
 
@@ -499,7 +499,7 @@ export async function renderExplorer(initialTab) {
                     );
 
                 }
-        }
+            }
 
             if (!current()) return;
 
@@ -528,5 +528,5 @@ export async function renderExplorer(initialTab) {
         }
     }
 
-    await render(tabs.some(([name]) => name===initialTab) ? initialTab : "overview");
+    await render(tabs.some(([name]) => name === initialTab) ? initialTab : "overview");
 }

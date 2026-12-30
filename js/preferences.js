@@ -84,6 +84,6 @@ window.addEventListener('pageshow', event => {
         try {
             applyTheme(localStorage.getItem('vt.theme') || root.dataset.theme);
             if ((localStorage.getItem('vt.language') || root.lang) !== root.lang) location.reload();
-        } catch {}
+        } catch { }
     }
 });

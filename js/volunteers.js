@@ -6,17 +6,17 @@ import { categoryLabel, optionLabel, client, connectNavigation, readCategories, 
 // R53.5: describe organizer requirements without inferring personal eligibility.
 function ageInfo55(item) {
     const id = locale.startsWith("id");
-    const parse = x => x == null || String(x).trim()==="" ? null :
+    const parse = x => x == null || String(x).trim() === "" ? null :
         /^\d+$/.test(String(x).trim()) && Number.isSafeInteger(Number(x)) ? Number(x) : NaN;
     const lo = parse(item.min_age ?? item.minimum_age);
     const hi = parse(item.max_age ?? item.maximum_age);
     const unknown = Number.isNaN(lo) || Number.isNaN(hi) ||
         (lo == null && hi == null) || (lo != null && hi != null && lo > hi);
-    if (unknown) return {unknown:true, label:id?"Cek syarat usia":"Check age limits"};
-    const label = lo == null ? (id?"Maks. ":"Max. ")+hi :
-        hi == null ? "Min. "+lo :
-        (id?"Usia ":"Ages ")+(lo===hi ? String(lo) : lo+"–"+hi);
-    return {lo,hi,label,unknown:false};
+    if (unknown) return { unknown: true, label: id ? "Cek syarat usia" : "Check age limits" };
+    const label = lo == null ? (id ? "Maks. " : "Max. ") + hi :
+        hi == null ? "Min. " + lo :
+            (id ? "Usia " : "Ages ") + (lo === hi ? String(lo) : lo + "–" + hi);
+    return { lo, hi, label, unknown: false };
 }
 
 const byId = id => document.getElementById(id);
@@ -62,11 +62,11 @@ if (teen55) {
         ? "Filter remaja mencakup kegiatan untuk sebagian atau seluruh usia 13–17 tahun. Periksa batas usia setiap kegiatan."
         : "This filter includes activities for some or all ages 13–17. Check the exact limits on each listing.";
     teen55.closest("fieldset")?.append(hint);
-    teen55.setAttribute("aria-describedby",hint.id);
+    teen55.setAttribute("aria-describedby", hint.id);
 }
 
 function eligibility(item) {
-    const { lo:min, hi:max, unknown } = ageInfo55(item);
+    const { lo: min, hi: max, unknown } = ageInfo55(item);
     if (unknown) return "";
     if (min >= 18) return "adult";
     if ((min != null || max != null) && (min ?? 0) <= 17 && (max ?? Infinity) >= 13) return "teen";
@@ -369,7 +369,7 @@ async function load() {
         for (const item of items) {
             const category = categories.get(item.category_id);
             searchText.set(item, [item.title, item.description, item.organization_name, item.location,
-                item.country_code, category?.name_en, category?.name_id].join(" ").toLowerCase());
+            item.country_code, category?.name_en, category?.name_id].join(" ").toLowerCase());
         }
         buildCategoryOptions(rows);
         restore();

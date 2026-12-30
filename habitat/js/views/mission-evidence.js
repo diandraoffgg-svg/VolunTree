@@ -6,7 +6,7 @@ import {
     createPrivateEvidencePreview
 } from "./mission-evidence-preview.js?v=final40";
 
-const t533=(en,id)=>document.documentElement.lang==="id"?id:en;
+const t533 = (en, id) => document.documentElement.lang === "id" ? id : en;
 import { supabase } from "../../../js/supabase.js";
 
 // VT_MISSION_EVIDENCE_INSPECTOR_V1
@@ -166,7 +166,7 @@ export function createMissionEvidenceInspector(
                         owner !== null &&
 
                         owner !==
-                            session?.user?.id
+                        session?.user?.id
                     )
 
                 ) {
@@ -218,8 +218,8 @@ export function createMissionEvidenceInspector(
 
         const records = data.items;
         const guide = element("div", "", "vt-notice");
-        guide.style.cssText="padding:12px 16px;margin:12px 0;border:1px solid currentColor;border-radius:14px";
-        guide.setAttribute("role","status");
+        guide.style.cssText = "padding:12px 16px;margin:12px 0;border:1px solid currentColor;border-radius:14px";
+        guide.setAttribute("role", "status");
 
         const accepted = records.filter(
 
@@ -250,7 +250,7 @@ export function createMissionEvidenceInspector(
 
             ui.metrics([
 
-                [t533("Registered","Terdaftar"), records.length],
+                [t533("Registered", "Terdaftar"), records.length],
 
                 [t533("Accepted", "Diterima"), accepted],
 
@@ -268,11 +268,11 @@ export function createMissionEvidenceInspector(
             const hint = rejected
                 ? t533("Rejected evidence. Check whether a revision is needed.", "Ada bukti yang ditolak. Periksa apakah perlu meminta revisi.")
                 : pending
-                ? t533("Open each pending file and check privacy and relevance.", "Buka setiap bukti yang menunggu. Periksa privasi dan kesesuaiannya.")
-                : allChecked
-                ? t533("All listed files accepted. Check the mission requirements before deciding.", "Semua berkas yang tampil sudah diterima. Periksa syarat misi sebelum memutuskan.")
-                : t533("Check the evidence requirements for this mission.", "Periksa persyaratan bukti untuk misi ini.");
-            guide.append(element("strong", t533("Evidence reviewed: ", "Bukti ditinjau: ") + (accepted+rejected) + "/" + records.length), element("p",hint));
+                    ? t533("Open each pending file and check privacy and relevance.", "Buka setiap bukti yang menunggu. Periksa privasi dan kesesuaiannya.")
+                    : allChecked
+                        ? t533("All listed files accepted. Check the mission requirements before deciding.", "Semua berkas yang tampil sudah diterima. Periksa syarat misi sebelum memutuskan.")
+                        : t533("Check the evidence requirements for this mission.", "Periksa persyaratan bukti untuk misi ini.");
+            guide.append(element("strong", t533("Evidence reviewed: ", "Bukti ditinjau: ") + (accepted + rejected) + "/" + records.length), element("p", hint));
             content.prepend(guide);
         }
 
@@ -314,7 +314,7 @@ export function createMissionEvidenceInspector(
                     "h4",
 
                     TYPES[record.evidence_type] ||
-                        "Evidence"
+                    "Evidence"
 
                 ),
 
@@ -323,7 +323,7 @@ export function createMissionEvidenceInspector(
                     "p",
 
                     record.description ||
-                        "No description available"
+                    "No description available"
 
                 ),
 
@@ -331,7 +331,7 @@ export function createMissionEvidenceInspector(
 
                     "p",
 
-                    `Status: ${t533(record.review_status, {accepted:"Diterima",pending:"Menunggu",rejected:"Ditolak"}[record.review_status])}`
+                    `Status: ${t533(record.review_status, { accepted: "Diterima", pending: "Menunggu", rejected: "Ditolak" }[record.review_status])}`
 
                 ),
 
@@ -351,8 +351,7 @@ export function createMissionEvidenceInspector(
 
                     "p",
 
-                    `${t533("Registered","Terdaftar")}: ${
-                        ui.dateLabel(record.created_at)
+                    `${t533("Registered", "Terdaftar")}: ${ui.dateLabel(record.created_at)
                     }`,
 
                     "vt-muted"
@@ -361,7 +360,7 @@ export function createMissionEvidenceInspector(
 
                 ui.notice(
 
-                    document.documentElement.lang==="id"?"Buka gambar privat sebelum menilai bukti.":"Open the private image before reviewing the evidence."
+                    document.documentElement.lang === "id" ? "Buka gambar privat sebelum menilai bukti." : "Open the private image before reviewing the evidence."
 
                 )
 
@@ -380,7 +379,7 @@ export function createMissionEvidenceInspector(
     }
 
 
-    root.addEventListener("vt-evidence-saved",()=>load.click());
+    root.addEventListener("vt-evidence-saved", () => load.click());
     load.addEventListener("click", async () => {
 
         if (loading || !root.isConnected) return;
@@ -464,7 +463,7 @@ export function createMissionEvidenceInspector(
                     ) ||
 
                     typeof record.privacy_checked
-                        !== "boolean" ||
+                    !== "boolean" ||
 
                     Object.hasOwn(
                         record,
@@ -485,20 +484,20 @@ export function createMissionEvidenceInspector(
             renderEvidence(data);
             if (item.review_status === "pending" && item.can_review === true) {
                 const next = content.querySelector('[data-pending533="true"]');
-                const go = element("button", next ? t533("Go to next pending file", "Ke bukti yang menunggu") : t533("Go to mission decision", "Ke keputusan misi"),"vt-button");
-                go.type="button";
-                go.onclick=()=>{
-                    const target=next || root.closest("details")?.querySelector(".vt-mission-review-decision");
+                const go = element("button", next ? t533("Go to next pending file", "Ke bukti yang menunggu") : t533("Go to mission decision", "Ke keputusan misi"), "vt-button");
+                go.type = "button";
+                go.onclick = () => {
+                    const target = next || root.closest("details")?.querySelector(".vt-mission-review-decision");
                     if (!target) return;
-                    target.tabIndex=-1;
-                    target.focus({preventScroll:true});
-                    target.scrollIntoView({block:"center"});
+                    target.tabIndex = -1;
+                    target.focus({ preventScroll: true });
+                    target.scrollIntoView({ block: "center" });
                 };
                 content.querySelector(".vt-notice")?.append(go);
             }
 
             status.textContent =
-                (document.documentElement.lang==="id"?`${data.items.length} bukti terdaftar.`:`${data.items.length} registered evidence files.`);
+                (document.documentElement.lang === "id" ? `${data.items.length} bukti terdaftar.` : `${data.items.length} registered evidence files.`);
 
             load.textContent =
                 t533("Refresh evidence", "Perbarui bukti");

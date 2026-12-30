@@ -407,7 +407,7 @@ Deno.serve(async req => {
                 reservation.upload_id !== uploadId ||
 
                 reservation.bucket !==
-                    "voluntree-mission-evidence" ||
+                "voluntree-mission-evidence" ||
 
                 !UUID.test(
                     reservation.request_id || ""
@@ -902,10 +902,10 @@ Deno.serve(async req => {
             if (
 
                 record.state !==
-                    "registration_required" ||
+                "registration_required" ||
 
                 record.registration_recovery_available
-                    !== true
+                !== true
 
             ) {
 
@@ -957,10 +957,10 @@ Deno.serve(async req => {
                 permission.data.upload_id !== uploadId ||
 
                 permission.data.request_id !==
-                    record.request_id ||
+                record.request_id ||
 
                 permission.data.bucket !==
-                    "voluntree-mission-evidence"
+                "voluntree-mission-evidence"
 
             ) {
 
@@ -1069,7 +1069,7 @@ Deno.serve(async req => {
                 verified.data.state !== "registered" ||
 
                 verified.data.evidence_id !==
-                    registration.data.evidence_id
+                registration.data.evidence_id
 
             ) {
 
@@ -1369,10 +1369,10 @@ Deno.serve(async req => {
                 permission.data?.success !== true ||
 
                 permission.data.evidence_id !==
-                    body.evidence_id ||
+                body.evidence_id ||
 
                 permission.data.bucket !==
-                    "voluntree-mission-evidence"
+                "voluntree-mission-evidence"
 
             ) {
 

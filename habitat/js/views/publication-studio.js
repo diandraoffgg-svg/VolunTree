@@ -366,15 +366,15 @@ export function publicationStudio() {
                 await requireAdmin();
 
                 const args = {
-                            p_draft_id: draft.id,
-                            p_title: finalTitle,
-                            p_content: finalContent,
-                            p_privacy_confirmed: true
-                        };
-                let {data,error} = await supabase.rpc("vt_admin_publish_story_draft_29",args);
+                    p_draft_id: draft.id,
+                    p_title: finalTitle,
+                    p_content: finalContent,
+                    p_privacy_confirmed: true
+                };
+                let { data, error } = await supabase.rpc("vt_admin_publish_story_draft_29", args);
                 // Only a missing endpoint is safe to retry. Preserve older installations.
                 if (error?.code === "PGRST202") {
-                    ({data,error} = await supabase.rpc("vt_admin_publish_story_draft",args));
+                    ({ data, error } = await supabase.rpc("vt_admin_publish_story_draft", args));
                 }
 
                 if (error) throw error;

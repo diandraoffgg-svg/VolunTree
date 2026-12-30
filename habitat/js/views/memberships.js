@@ -26,7 +26,7 @@ const statusLabels531 = {
     "recovered": "Dipulihkan",
     "recovery_required": "Perlu pemulihan"
 };
-const display531 = value => isID531 && Object.hasOwn(statusLabels531,value) ? statusLabels531[value] : value;
+const display531 = value => isID531 && Object.hasOwn(statusLabels531, value) ? statusLabels531[value] : value;
 import {
     getAccessRequests,
     getMembershipDirectory,
@@ -323,9 +323,9 @@ export function createMembershipView(ui) {
                         [(isID531 ? "Akun" : "Accounts"), data.total],
                         [(isID531 ? "Belum terverifikasi" : "Unverified"), data.summary?.unverified],
                         [(isID531 ? "Siap ditinjau" : "Ready for review"),
-                            data.summary?.ready_for_review],
+                        data.summary?.ready_for_review],
                         [(isID531 ? "Perlu pemulihan" : "Recovery required"),
-                            data.summary?.suspended_and_expired]
+                        data.summary?.suspended_and_expired]
                     ]),
 
                     panel((isID531 ? "Direktori anggota" : "Membership directory"), [
@@ -413,7 +413,7 @@ export function createMembershipView(ui) {
                                 data.items.map(item => [
                                     item.display_name ?? (isID531 ? "Tidak diketahui" : "Unknown"),
                                     display531(item.status),
-                                    ({youth:isID531 ? "Remaja (13–17) · deklarasi" : "Youth (13–17) · self-reported",adult:isID531 ? "Dewasa (18+) · deklarasi" : "Adult (18+) · self-reported",restricted:isID531 ? "Di bawah 13" : "Under 13"}[item.declared_age_group] ?? (isID531 ? "Tidak diketahui" : "Unknown")),
+                                    ({ youth: isID531 ? "Remaja (13–17) · deklarasi" : "Youth (13–17) · self-reported", adult: isID531 ? "Dewasa (18+) · deklarasi" : "Adult (18+) · self-reported", restricted: isID531 ? "Di bawah 13" : "Under 13" }[item.declared_age_group] ?? (isID531 ? "Tidak diketahui" : "Unknown")),
                                     dateLabel(item.created_at)
                                 ])
                             )

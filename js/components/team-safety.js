@@ -223,7 +223,7 @@ export function renderTeamSafety(
             t.join,
 
             confirmed &&
-            team.can_join_after_activation === true
+                team.can_join_after_activation === true
 
                 ? t.confirmed
 
@@ -238,7 +238,7 @@ export function renderTeamSafety(
             t.create,
 
             confirmed &&
-            team.can_create_after_activation === true
+                team.can_create_after_activation === true
 
                 ? t.confirmed
 

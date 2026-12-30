@@ -46,8 +46,8 @@ function statusOrNull(value) {
 
     return typeof value === "string" &&
         value.length <= 100
-            ? value
-            : null;
+        ? value
+        : null;
 
 }
 

@@ -301,7 +301,7 @@ Deno.test("23. Processor rejects dimensions before decode", async () => {
         assert(
             error instanceof Error &&
             error.message ===
-                "IMAGE_DIMENSIONS_TOO_LARGE",
+            "IMAGE_DIMENSIONS_TOO_LARGE",
 
             `Unexpected error: ${error}`
         );

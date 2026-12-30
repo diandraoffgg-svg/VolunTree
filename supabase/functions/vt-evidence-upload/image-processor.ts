@@ -264,10 +264,10 @@ export async function processEvidenceImage(
                 1,
 
                 MAX_OUTPUT_DIMENSION /
-                    image.width,
+                image.width,
 
                 MAX_OUTPUT_DIMENSION /
-                    image.height
+                image.height
 
             );
 

@@ -46,15 +46,15 @@ function duringRead(key, load) {
         const task = Promise.resolve().then(load).finally(() => pendingPublic.delete(key));
         pendingPublic.set(key, task);
     }
-    return pendingPublic.get(key).then(rows => rows.map(row => ({...row})));
+    return pendingPublic.get(key).then(rows => rows.map(row => ({ ...row })));
 }
 function boundedRead(build) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 25000);
     return Promise.resolve().then(() => build().abortSignal(controller.signal)).finally(() => clearTimeout(timer));
 }
-export function readOpportunities({featured = false} = {}) {
-    return duringRead(featured ? "featured" : "directory", () => loadOpportunities({featured}));
+export function readOpportunities({ featured = false } = {}) {
+    return duringRead(featured ? "featured" : "directory", () => loadOpportunities({ featured }));
 }
 async function loadOpportunities({ featured = false } = {}) {
     if (!client) {
@@ -75,11 +75,11 @@ async function loadOpportunities({ featured = false } = {}) {
     // Stop fetching once the home carousel has three current entries per scope.
     let size = featured ? 24 : 250;
     const counts = { local: 0, global: 0 };
-    for (let offset = 0; ; ) {
+    for (let offset = 0; ;) {
         let result;
         // Retry only when Postgres identifies an unavailable optional column.
         // Keep approval, identity and scope mandatory on every request.
-        for (;;) {
+        for (; ;) {
             const request = ages => boundedRead(() => client.from("volunteer_opportunities")
                 .select([...required, ...optional, ages].filter(Boolean).join(","))
                 .eq("status", "approved").order("id").range(offset, offset + size - 1));

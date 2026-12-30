@@ -29,11 +29,11 @@ body #home .field-banner .hero-slide{height:100%;top:0;opacity:0;animation:none}
 body #home .field-banner .hero-slide:first-child{opacity:1}
 body #home .hero-slide img{object-fit:cover;object-position:65% 44%}
 @media(prefers-reduced-motion:no-preference){
- body #home .field-banner .hero-slide{animation:forest-cycle 36s linear infinite}
- body #home .field-banner .hero-slide:first-child{animation-delay:-2s}
- body #home .field-banner .hero-slide:nth-child(2){animation-delay:10s}
- body #home .field-banner .hero-slide:nth-child(3){animation-delay:22s}
- @keyframes forest-cycle{0%,38%,100%{opacity:0}5%,33%{opacity:1}}
+    body #home .field-banner .hero-slide{animation:forest-cycle 36s linear infinite}
+    body #home .field-banner .hero-slide:first-child{animation-delay:-2s}
+    body #home .field-banner .hero-slide:nth-child(2){animation-delay:10s}
+    body #home .field-banner .hero-slide:nth-child(3){animation-delay:22s}
+    @keyframes forest-cycle{0%,38%,100%{opacity:0}5%,33%{opacity:1}}
 }
 body #home .field-copy{width:min(87%,1300px);padding:154px 0 126px}
 body #home .field-copy h1{font-size:clamp(3.5rem,5.4vw,6.4rem);line-height:1.07;font-weight:500;letter-spacing:-.055em}
@@ -67,8 +67,8 @@ body[data-screen=index] main #why-volunteer{background:var(--pine);color:var(--p
 body #why-volunteer .why-copy :is(h2,p,em){color:var(--paper)}
 /* The shared masthead keeps high-contrast text away from the lit edge. */
 body #content :is(.vt-hero,.listing-intro,.interest-intro,.saved-heading){
- background:linear-gradient(90deg,#102110f7,#20301bbd 52%,#22321b26),var(--valley-photo) center 52%/cover;
- isolation:isolate;position:relative;overflow:hidden;border-radius:6px;min-height:clamp(220px,23vw,360px);padding:clamp(30px,5vw,84px);padding-right:33%;color:var(--paper)}
+    background:linear-gradient(90deg,#102110f7,#20301bbd 52%,#22321b26),var(--valley-photo) center 52%/cover;
+    isolation:isolate;position:relative;overflow:hidden;border-radius:6px;min-height:clamp(220px,23vw,360px);padding:clamp(30px,5vw,84px);padding-right:33%;color:var(--paper)}
 body #content :is(.vt-hero,.listing-intro,.interest-intro,.saved-heading)::before{content:"";display:block;position:absolute;inset:auto -4% -24% auto;width:34%;height:90%;background:var(--trunk) right bottom/contain no-repeat;transform:scaleX(-1);pointer-events:none;z-index:-1;border-radius:0;opacity:.94}
 body #content :is(.vt-hero,.listing-intro,.interest-intro,.saved-heading) h1{color:var(--paper);font-weight:500;letter-spacing:-.045em}
 body #content :is(.vt-card,.form-card,.op-card,.saved-card,.vt-stat,.story-card,.vt-safety-panel,#community-needs){border-radius:10px;border:1px solid var(--border);background-color:var(--surface);box-shadow:none;overflow-wrap:anywhere}
@@ -82,89 +82,89 @@ body :is(.site-footer,.vt-footer){background:var(--pine);color:var(--paper)}
 body :is(.site-footer,.vt-footer) :is(a,h2,h3,p,span){color:var(--paper)}
 body :is(button,a,summary):focus-visible{outline:3px solid currentColor;outline-offset:4px}
 @media(max-width:900px){
- :root{--forest-photo:url(../assets/images/hero/forest-900.webp);--valley-photo:url(../assets/images/hero/valley-900.webp)}
- body .site-header .vt-nav{width:92%}
- body #home .field-copy h1{font-size:clamp(2.7rem,6.6vw,4rem)}
- body #content :is(.vt-hero,.listing-intro,.interest-intro,.saved-heading){padding-right:19%}
- body #about .about-content{padding:32px}
+    :root{--forest-photo:url(../assets/images/hero/forest-900.webp);--valley-photo:url(../assets/images/hero/valley-900.webp)}
+    body .site-header .vt-nav{width:92%}
+    body #home .field-copy h1{font-size:clamp(2.7rem,6.6vw,4rem)}
+    body #content :is(.vt-hero,.listing-intro,.interest-intro,.saved-heading){padding-right:19%}
+    body #about .about-content{padding:32px}
 }
 @media(max-width:767px){
- body .site-header .vt-nav .brand img{height:42px}
- body .site-header .vt-nav{min-height:66px;gap:6px}
- body #home .pathways{margin-top:-38px;width:92%;padding:8px 0}
- .pathways div{gap:7px;min-height:46px;font-size:.82rem}
- .pathways div:nth-child(even){border:0}
- .pathways a::after{inset:0}
- body #home .field-banner::after{background:linear-gradient(#0a180ebb,transparent 20%,#091609eb 87%)}
- body[data-screen=index] #home .field-banner{min-height:clamp(570px,84svh,780px);align-items:flex-end}
- body #home .field-copy{width:89%;padding:175px 0 106px}
- body #home .field-copy h1{font-size:clamp(1.85rem,8.6vw,3.4rem)}
- body #home .field-copy .field-sub{margin:18px 0 22px;font-size:1rem}
- body #home .field-actions{gap:10px}
- body #home .field-actions a{font-size:.8rem}
- body #home .field-actions .field-find{padding:15px 13px}
- body #home .field-actions .field-leaf{min-height:60px;width:116px}
- .hero-branch{bottom:1%;right:-11%;width:54%}
- body main .woodland .introduction{width:82%}
- body main .woodland .branch{width:33vw}
- body[data-screen=index] main #about{grid-template-columns:1fr}
- body #about .about-image{min-height:280px}
- body #about .about-content{padding:36px 6%}
- body #content :is(.vt-hero,.listing-intro,.interest-intro,.saved-heading){padding:32px 23px 55px;background-color:var(--pine)}
- body #content :is(.vt-hero,.listing-intro,.interest-intro,.saved-heading)::before{width:42%;bottom:-18%;opacity:.62}
+    body .site-header .vt-nav .brand img{height:42px}
+    body .site-header .vt-nav{min-height:66px;gap:6px}
+    body #home .pathways{margin-top:-38px;width:92%;padding:8px 0}
+    .pathways div{gap:7px;min-height:46px;font-size:.82rem}
+    .pathways div:nth-child(even){border:0}
+    .pathways a::after{inset:0}
+    body #home .field-banner::after{background:linear-gradient(#0a180ebb,transparent 20%,#091609eb 87%)}
+    body[data-screen=index] #home .field-banner{min-height:clamp(570px,84svh,780px);align-items:flex-end}
+    body #home .field-copy{width:89%;padding:175px 0 106px}
+    body #home .field-copy h1{font-size:clamp(1.85rem,8.6vw,3.4rem)}
+    body #home .field-copy .field-sub{margin:18px 0 22px;font-size:1rem}
+    body #home .field-actions{gap:10px}
+    body #home .field-actions a{font-size:.8rem}
+    body #home .field-actions .field-find{padding:15px 13px}
+    body #home .field-actions .field-leaf{min-height:60px;width:116px}
+    .hero-branch{bottom:1%;right:-11%;width:54%}
+    body main .woodland .introduction{width:82%}
+    body main .woodland .branch{width:33vw}
+    body[data-screen=index] main #about{grid-template-columns:1fr}
+    body #about .about-image{min-height:280px}
+    body #about .about-content{padding:36px 6%}
+    body #content :is(.vt-hero,.listing-intro,.interest-intro,.saved-heading){padding:32px 23px 55px;background-color:var(--pine)}
+    body #content :is(.vt-hero,.listing-intro,.interest-intro,.saved-heading)::before{width:42%;bottom:-18%;opacity:.62}
 }
 @media(max-width:365px){
- body .vt-nav .nav-actions [data-auth]{padding-inline:10px!important}
- body #home .field-actions .field-find{padding-inline:10px}
- body #home .field-actions .field-leaf{width:102px}
- body .site-header .vt-nav .brand img{height:36px}
+    body .vt-nav .nav-actions [data-auth]{padding-inline:10px!important}
+    body #home .field-actions .field-find{padding-inline:10px}
+    body #home .field-actions .field-leaf{width:102px}
+    body .site-header .vt-nav .brand img{height:36px}
 }
 /* Keep the community discussion controls on solid paper below the photo. */
 body[data-screen=community] .reading-column #page-heading{
- background:linear-gradient(95deg,#122411e6,#1b351f5e),var(--valley-photo) center/cover;
- color:var(--paper);border-radius:8px;padding:clamp(26px,5vw,72px) clamp(18px,3vw,44px);
- font-size:clamp(1.7rem,3.7vw,3.8rem);line-height:1.12
+    background:linear-gradient(95deg,#122411e6,#1b351f5e),var(--valley-photo) center/cover;
+    color:var(--paper);border-radius:8px;padding:clamp(26px,5vw,72px) clamp(18px,3vw,44px);
+    font-size:clamp(1.7rem,3.7vw,3.8rem);line-height:1.12
 }
 body #content .story-row{border-radius:10px}
 body .gallery-tools button:focus-visible{outline-offset:2px}
 html[data-theme=dark] body #home .field-find{color:#1f321f;background:#f6f1e6}
 @media(prefers-reduced-motion:reduce){
- body #home .field-banner .hero-track{top:0;height:100%;transform:none}
+    body #home .field-banner .hero-track{top:0;height:100%;transform:none}
 }
 
 /* Keep Canopy's leaf measurements and centre the label inside the taper. */
 body #home .field-actions #contribute-button {
-  box-sizing: border-box;
-  padding: 6px 10px;
-  color: #132516;
+    box-sizing: border-box;
+    padding: 6px 10px;
+    color: #132516;
 }
 body #home #contribute-button span {
-  font-size: .95rem;
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: normal;
-  color: #132516;
-  text-align: center;
+    font-size: .95rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: normal;
+    color: #132516;
+    text-align: center;
 }
 @media(max-width:767px) {
-  body #home #contribute-button span {font-size:.85rem}
+    body #home #contribute-button span {font-size:.85rem}
 }
 @media(max-width:365px) {
-  body #home #contribute-button span {font-size:.8rem}
+    body #home #contribute-button span {font-size:.8rem}
 }
 /* The bird has an alpha channel. Retain Canopy's light treatment on dark surfaces. */
 body .site-header .vt-nav .brand, body .site-header .vt-nav .brand img,
 body .site-footer .footer-logo, body .site-footer .footer-logo img {
-  background:transparent!important;
-  border:none;
-  box-shadow:none;
-  padding:0;
+    background:transparent!important;
+    border:none;
+    box-shadow:none;
+    padding:0;
 }
 body .site-footer .footer-logo img {width:120px;height:auto}
 /* Plain, unmarked copy is isolated from the site's decorative heading treatments. */
 body[data-screen=index] main #why-volunteer{background:var(--pine);color:var(--paper);border:none;grid-template-columns:1fr 1fr;gap:6vw}
 body #why-volunteer .why-copy :is(h2,p),body #why-volunteer .why-copy .vt-word{
- color:var(--paper);font-style:normal;font-weight:400;text-shadow:none;text-decoration:none;background:none;padding:0;margin:0
+    color:var(--paper);font-style:normal;font-weight:400;text-shadow:none;text-decoration:none;background:none;padding:0;margin:0
 }
 body #why-volunteer .why-copy :is(h2,p)::before,body #why-volunteer .why-copy :is(h2,p)::after{content:none}
 body #why-volunteer .why-copy h2{font-size:clamp(1.8rem,3.2vw,3.3rem);line-height:1.16}
@@ -182,35 +182,35 @@ body #resources #start-quiz{display:inline-flex;align-items:center;gap:14px;padd
 body #resources #start-quiz svg{flex:none;overflow:visible}
 body #resources #start-quiz:is(:hover,:focus-visible){background:var(--pine);color:var(--paper);outline-color:var(--olive)}
 @media(max-width:800px){
- body[data-screen=index] main #why-volunteer{grid-template-columns:1fr;max-width:none;gap:28px}
- body #why-volunteer .why-photo{grid-row:auto}
- body #resources .quiz-banner::after{background:#1f321fbf}
- body #resources #start-quiz{padding:12px 16px;gap:10px;font-size:.92rem}
+    body[data-screen=index] main #why-volunteer{grid-template-columns:1fr;max-width:none;gap:28px}
+    body #why-volunteer .why-photo{grid-row:auto}
+    body #resources .quiz-banner::after{background:#1f321fbf}
+    body #resources #start-quiz{padding:12px 16px;gap:10px;font-size:.92rem}
 }
 /* Keep the pond inside the crop throughout the parallax travel. */
 body #resources .quiz-banner .quiz-background {
-  inset: -16% 0;
-  width: 100%;
-  height: 132%;
-  overflow: hidden;
+    inset: -16% 0;
+    width: 100%;
+    height: 132%;
+    overflow: hidden;
 }
 body #resources .quiz-banner .quiz-background img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  animation: none;
-  transform: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: none;
+    transform: none;
 }
 
 /* Give the first letter room at the curved edge without widening the leaf. */
 body #home #contribute-button span {position:relative;left:5px}
 @media(max-width:767px) {
-  body #home #contribute-button span {left:6px;font-size:.81rem}
+    body #home #contribute-button span {left:6px;font-size:.81rem}
 }
 @media(max-width:365px) {
-  body #home #contribute-button span {left:6px;font-size:.75rem}
+    body #home #contribute-button span {left:6px;font-size:.75rem}
 }
 
 /* The main branch keeps this panel disabled pending safety validation. */
@@ -218,72 +218,72 @@ body #home #contribute-button span {position:relative;left:5px}
 
 /* Keep the tap target clear of the notice as its text wraps. */
 #vt-safety:not([hidden]) {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) 44px;
-  align-items: start;
-  gap: 12px;
-  padding-block: 10px;
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 44px;
+    align-items: start;
+    gap: 12px;
+    padding-block: 10px;
 }
 #vt-safety > span {align-self:center; overflow-wrap:anywhere}
 #vt-safety .notice-close {
-  display:grid; place-items:center; width:44px; height:44px;
-  margin:0; padding:0; border:0; border-radius:50%;
-  background:transparent; color:inherit; font:500 26px/1 system-ui; cursor:pointer;
+    display:grid; place-items:center; width:44px; height:44px;
+    margin:0; padding:0; border:0; border-radius:50%;
+    background:transparent; color:inherit; font:500 26px/1 system-ui; cursor:pointer;
 }
 #vt-safety .notice-close:hover {background:#233e3114}
 #vt-safety .notice-close:focus-visible {outline:2px solid currentColor}
 body[data-screen=index] #community.community-invitation > .section-title {
-  width:100%; margin-inline:auto; text-align:center; text-wrap:balance;
+    width:100%; margin-inline:auto; text-align:center; text-wrap:balance;
 }
 
 /* Keep Berkontribusi on one line, clear of both tapered ends. */
 html:lang(id) body #home .field-actions #contribute-button {
-  width: max-content; min-width: 10.6rem; flex: none;
-  padding-inline: 1.75rem;
-  border-radius: 61% 7% 61% 7% / 86% 14% 86% 14%;
+    width: max-content; min-width: 10.6rem; flex: none;
+    padding-inline: 1.75rem;
+    border-radius: 61% 7% 61% 7% / 86% 14% 86% 14%;
 }
 html:lang(id) body #home #contribute-button span {
-  left: auto; max-width: none; white-space: nowrap; font-size: .94rem;
+    left: auto; max-width: none; white-space: nowrap; font-size: .94rem;
 }
 @media(max-width:767px) {
-  html:lang(id) body #home .field-actions #contribute-button {min-width: 8.8rem; padding-inline: 1.25rem}
-  html:lang(id) body #home #contribute-button span {font-size:.82rem}
+    html:lang(id) body #home .field-actions #contribute-button {min-width: 8.8rem; padding-inline: 1.25rem}
+    html:lang(id) body #home #contribute-button span {font-size:.82rem}
 }
 body #resources #start-quiz .quiz-bird {width:36px;height:36px}
 
 /* All offsets are relative to the moss photograph. Parallax still moves the parent. */
 .sparrow, .orchid-twig {
-  background: url("../assets/images/hero/tree-sparrow.webp") no-repeat 0 0 / 200% 200%;
-  aspect-ratio: 1;
-  pointer-events: none;
+    background: url("../assets/images/hero/tree-sparrow.webp") no-repeat 0 0 / 200% 200%;
+    aspect-ratio: 1;
+    pointer-events: none;
 }
 .sparrow.perched {
-  width: 25.4%;
-  left: 32.4%;
-  top: 18.7%;
-  transform-origin: 58% 81%;
+    width: 25.4%;
+    left: 32.4%;
+    top: 18.7%;
+    transform-origin: 58% 81%;
 }
 .orchid-twig {
-  width: 16%;
-  left: 66%;
-  top: 37%;
-  background-position: 100% 100%;
-  transform-origin: 15% 89%;
+    width: 16%;
+    left: 66%;
+    top: 37%;
+    background-position: 100% 100%;
+    transform-origin: 15% 89%;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .sparrow.perched {
-    animation: sparrow-poses 10s steps(1,end) infinite, sparrow-breath 3.2s ease-in-out infinite;
-  }
-  .branch-left .sparrow {animation-delay:-3.1s,-1s}
-  .orchid-twig {animation: orchid-sway 6s ease-in-out infinite alternate}
-  /* Change the entire painted pose at once to avoid sliding through neighboring cells. */
-  @keyframes sparrow-poses {
-    0%, 18.3%, 54%, 76.2%, 100% { background-position:0 0 }
-    17%, 75% { background-position:100% 0 }
-    44% { background-position:0 100% }
-  }
-  @keyframes sparrow-breath {50% {transform:scaleY(1.012)}}
-  @keyframes orchid-sway {to {transform:rotate(2deg)}}
+    .sparrow.perched {
+        animation: sparrow-poses 10s steps(1,end) infinite, sparrow-breath 3.2s ease-in-out infinite;
+    }
+    .branch-left .sparrow {animation-delay:-3.1s,-1s}
+    .orchid-twig {animation: orchid-sway 6s ease-in-out infinite alternate}
+    /* Change the entire painted pose at once to avoid sliding through neighboring cells. */
+    @keyframes sparrow-poses {
+        0%, 18.3%, 54%, 76.2%, 100% { background-position:0 0 }
+        17%, 75% { background-position:100% 0 }
+        44% { background-position:0 100% }
+    }
+    @keyframes sparrow-breath {50% {transform:scaleY(1.012)}}
+    @keyframes orchid-sway {to {transform:rotate(2deg)}}
 }
 
 /* The question number stays intact when the quiz updates its label. */
@@ -300,12 +300,12 @@ body #home #contribute-button text {font:700 14px Poppins,sans-serif;letter-spac
 
 /* Keyboard phrase picker. Keep the field visible as results change. */
 #team-app .vt-talk input[role=combobox] {
-  box-sizing:border-box; flex:1; min-width:0; width:100%; height:48px;
-  padding:10px 12px; border:1px solid #87976e; border-radius:12px;
-  background:#fffef9; color:#23361a; font:inherit; font-size:16px;
+    box-sizing:border-box; flex:1; min-width:0; width:100%; height:48px;
+    padding:10px 12px; border:1px solid #87976e; border-radius:12px;
+    background:#fffef9; color:#23361a; font:inherit; font-size:16px;
 }
 #team-app #phrase-results {position:relative;max-height:190px;overflow:auto;overscroll-behavior:contain;
-  border:1px solid #c9d0bb;border-radius:12px;margin-top:8px;background:#fffef9}
+    border:1px solid #c9d0bb;border-radius:12px;margin-top:8px;background:#fffef9}
 #team-app #phrase-results [role=option] {padding:11px 14px;cursor:pointer;overflow-wrap:anywhere}
 #team-app #phrase-results [aria-selected=true] {background:#23361a;color:#fffef9}
 #team-app #phrase-results [role=option]:hover {box-shadow:inset 0 0 0 2px #87976e}
@@ -313,10 +313,10 @@ body #home #contribute-button text {font:700 14px Poppins,sans-serif;letter-spac
 @media(max-width:600px){#team-app .vt-talk input[role=combobox]{flex:none}}
 
 .story-author .vt-story-photo {
- display:inline-grid;place-items:center;flex:none;width:32px;height:32px;
- background:#556f30;color:#fffef9;font-weight:600;border-radius:50%;overflow:hidden
+    display:inline-grid;place-items:center;flex:none;width:32px;height:32px;
+    background:#556f30;color:#fffef9;font-weight:600;border-radius:50%;overflow:hidden
 }
 #team-app .vt-talk .avatar {overflow:hidden}
 #team-app .vt-talk .avatar img,body .story-author .vt-story-photo img,body #reader .story-author .vt-story-photo img {
- display:block;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:50%;margin:0
+    display:block;width:100%;height:100%;max-width:none;object-fit:cover;border-radius:50%;margin:0
 }

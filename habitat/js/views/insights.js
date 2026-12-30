@@ -679,7 +679,7 @@ export async function renderInsights(container) {
             showError(
                 target,
                 error.message ||
-                    ui53("Unable to load activity trends."),
+                ui53("Unable to load activity trends."),
                 loadTrends
             );
         }
@@ -794,29 +794,29 @@ export async function renderInsights(container) {
                 trendContainer
             );
 
-           const quizContainer = document.createElement("div");
+            const quizContainer = document.createElement("div");
 
             quizContainer.id = "quiz-analytics";
 
-                content.replaceChildren(
-                    createOverview(overview),
-                    trendSection,
-                    createVolunteerSection(volunteers),
-                    createCommunitySection(community),
-                    createEngagementSection(engagement),
-                    createModerationSection(moderation),
-                    quizContainer,
+            content.replaceChildren(
+                createOverview(overview),
+                trendSection,
+                createVolunteerSection(volunteers),
+                createCommunitySection(community),
+                createEngagementSection(engagement),
+                createModerationSection(moderation),
+                quizContainer,
 
-                    createElement(
-                        "p",
-                        "analytics-updated",
-                        `${isID531 ? "Terakhir diperbarui" : "Last updated"}: ${formatDateTime(
-                            new Date().toISOString()
-                        )}`
-                    )
-                );
+                createElement(
+                    "p",
+                    "analytics-updated",
+                    `${isID531 ? "Terakhir diperbarui" : "Last updated"}: ${formatDateTime(
+                        new Date().toISOString()
+                    )}`
+                )
+            );
 
-                refreshIcons();
+            refreshIcons();
 
             await renderQuizAnalytics(quizContainer);
 
@@ -833,7 +833,7 @@ export async function renderInsights(container) {
             showError(
                 content,
                 error.message ||
-                    ui53("Unable to load analytics."),
+                ui53("Unable to load analytics."),
                 loadInsights
             );
 

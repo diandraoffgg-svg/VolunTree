@@ -231,7 +231,7 @@ async function inspectSearchRecord(item) {
                 "p",
                 "command-error",
                 error.message ||
-                    "Search Inspector."
+                "Search Inspector."
             )
         );
     }
@@ -500,12 +500,12 @@ export function openCommandPalette() {
 
         try {
             await executeCommand(item);
-       } catch (error) {
-    toast.error(
-        "Unable to execute command",
-        reportError(error, "Command Palette")
-    );
-}
+        } catch (error) {
+            toast.error(
+                "Unable to execute command",
+                reportError(error, "Command Palette")
+            );
+        }
     }
 
     /* ======================================
@@ -717,8 +717,7 @@ export function openCommandPalette() {
 
                     const message =
                         data.failedCollections.length
-                            ? `Some results are unavailable: ${
-                                data.failedCollections.join(", ")
+                            ? `Some results are unavailable: ${data.failedCollections.join(", ")
                             }.`
                             : `${data.records.length} database results found.`;
 
@@ -742,7 +741,7 @@ export function openCommandPalette() {
                         commands,
                         [],
                         error.message ||
-                            "Database search failed."
+                        "Database search failed."
                     );
                 }
             },

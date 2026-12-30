@@ -7,13 +7,13 @@ const panel = document.querySelector("#nav-list");
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 if (menu && panel) new MutationObserver(() => {
     if (menu.ariaExpanded !== "true" || motion.matches) return;
-    window.gsap?.fromTo(panel, {y:-8, opacity:.6}, {y:0, opacity:1, duration:.23, overwrite:true, clearProps:"opacity,transform"});
-}).observe(menu, {attributeFilter:["aria-expanded"]});
+    window.gsap?.fromTo(panel, { y: -8, opacity: .6 }, { y: 0, opacity: 1, duration: .23, overwrite: true, clearProps: "opacity,transform" });
+}).observe(menu, { attributeFilter: ["aria-expanded"] });
 document.addEventListener("focusin", event => {
     if (!event.target.closest(".navbar") && menu?.ariaExpanded === "true") menu.click();
 });
 for (const link of document.querySelectorAll(".navbar a")) {
-    if (link.pathname === location.pathname && !link.hash) link.setAttribute("aria-current","page");
+    if (link.pathname === location.pathname && !link.hash) link.setAttribute("aria-current", "page");
 }
 const passport = document.querySelector("#edit-passport");
 const safety = document.querySelector("#vt-safety");
@@ -46,7 +46,7 @@ if (safety) {
     close.addEventListener("click", () => {
         safety.hidden = true;
         try { sessionStorage.setItem(noticeKey, identity); } catch { /* Page-only dismissal. */ }
-        document.querySelector(".vt-nav .brand")?.focus({preventScroll:true});
+        document.querySelector(".vt-nav .brand")?.focus({ preventScroll: true });
         window.ScrollTrigger?.refresh();
     });
     safety.replaceChildren(message, close);
@@ -60,7 +60,7 @@ const lock = () => {
 if (gate) gate.oncancel = event => event.preventDefault();
 if (gate) gate.querySelector("button").onclick = () => location.reload();
 if (gate) gate.querySelector("[data-exit]").onclick = async () => {
-    await supabase.auth.signOut({scope:"local"});
+    await supabase.auth.signOut({ scope: "local" });
     location.replace("./index.html");
 };
 if (passport) {
@@ -84,7 +84,7 @@ async function check(user, version) {
     }
     lock();
     try {
-        const {data, error} = await supabase.rpc("vt_setup");
+        const { data, error } = await supabase.rpc("vt_setup");
         if (version !== revision) return;
         if (error || !data) throw error;
         if (!data.birthday && !passport) {

@@ -8,13 +8,13 @@ export function coverPicker(form) {
     const remove = form.querySelector("#cover-remove");
     const status = form.querySelector("#cover-status");
     const url = form.querySelector("#cover-url");
-    const say = (en,id) => document.documentElement.lang==="id" ? id : en;
+    const say = (en, id) => document.documentElement.lang === "id" ? id : en;
     let timer, active;
     let image = null;
     let revision = 0;
     let state = "empty";
 
-    function reset(keepLink=false) {
+    function reset(keepLink = false) {
         clearTimeout(timer);
         if (active) active.onload = active.onerror = null;
         if (!keepLink) url.value = "";
@@ -31,40 +31,40 @@ export function coverPicker(form) {
     // A URL is stored as a link. A file uses the existing private WebP upload.
     function checkLink() {
         reset(true);
-        const value=url.value.trim();
+        const value = url.value.trim();
         if (!value) return;
-        const token=revision;
-        state="invalid";
-        remove.hidden=false;
-        status.textContent=say("Use a direct public HTTPS image link.","Gunakan tautan langsung gambar HTTPS publik.");
+        const token = revision;
+        state = "invalid";
+        remove.hidden = false;
+        status.textContent = say("Use a direct public HTTPS image link.", "Gunakan tautan langsung gambar HTTPS publik.");
         let parsed;
-        try { parsed=new URL(value); } catch { return; }
-        if (parsed.protocol!=="https:" || parsed.username || parsed.password || parsed.port ||
+        try { parsed = new URL(value); } catch { return; }
+        if (parsed.protocol !== "https:" || parsed.username || parsed.password || parsed.port ||
             !/^(?:[a-z0-9-]+\.)+[a-z]{2,63}$/i.test(parsed.hostname) ||
-            /\.(local|localhost|internal)$/i.test(parsed.hostname) || parsed.pathname==="/" ||
-            parsed.href.length>2048 || /[\s\\]/.test(value)) return;
-        state="checking";
-        status.textContent=say("Checking image…","Memeriksa gambar…");
-        timer=setTimeout(()=>{
-            const photo=active=new Image();
-            photo.referrerPolicy="no-referrer";
-            const done=ok=>{
-                if (token!==revision || state!=="checking") return;
+            /\.(local|localhost|internal)$/i.test(parsed.hostname) || parsed.pathname === "/" ||
+            parsed.href.length > 2048 || /[\s\\]/.test(value)) return;
+        state = "checking";
+        status.textContent = say("Checking image…", "Memeriksa gambar…");
+        timer = setTimeout(() => {
+            const photo = active = new Image();
+            photo.referrerPolicy = "no-referrer";
+            const done = ok => {
+                if (token !== revision || state !== "checking") return;
                 clearTimeout(timer);
-                state=ok?"linked":"invalid";
+                state = ok ? "linked" : "invalid";
                 if (ok) {
-                    preview.src=parsed.href;
-                    preview.hidden=false;
-                    status.textContent=say("Image link ready.","Tautan gambar siap.");
-                } else status.textContent=say("Cannot load this image. Use a direct link or choose a file.","Gambar tidak dapat dimuat. Gunakan tautan langsung atau pilih berkas.");
+                    preview.src = parsed.href;
+                    preview.hidden = false;
+                    status.textContent = say("Image link ready.", "Tautan gambar siap.");
+                } else status.textContent = say("Cannot load this image. Use a direct link or choose a file.", "Gambar tidak dapat dimuat. Gunakan tautan langsung atau pilih berkas.");
             };
-            timer=setTimeout(()=>done(false),10000);
-            photo.onload=()=>done(photo.naturalWidth>0);
-            photo.onerror=()=>done(false);
-            photo.src=parsed.href;
-        },400);
+            timer = setTimeout(() => done(false), 10000);
+            photo.onload = () => done(photo.naturalWidth > 0);
+            photo.onerror = () => done(false);
+            photo.src = parsed.href;
+        }, 400);
     }
-    url.addEventListener("input",checkLink);
+    url.addEventListener("input", checkLink);
 
     remove.addEventListener("click", () => {
         reset();

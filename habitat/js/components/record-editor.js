@@ -172,14 +172,14 @@ function renderEditor(
         try {
             await save(values);
             toast.success(
-            "Changes saved",
-            "The record has been saved successfully."
-        );
+                "Changes saved",
+                "The record has been saved successfully."
+            );
 
         } catch (error) {
             reportError(error, "Record Editor");
             console.error(error);
-            
+
 
             status.className =
                 "status-message status-error";
@@ -393,7 +393,7 @@ export async function openVolunteerEditor(
                     return updateVolunteer(
                         record.id,
                         values
-                        
+
                     );
                 }
 

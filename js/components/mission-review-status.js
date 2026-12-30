@@ -6,75 +6,75 @@ const COPY = {
 
     en: {
 
-        title:"Mission Review",
+        title: "Mission Review",
 
-        disabled:"Mission review is currently unavailable.",
+        disabled: "Mission review is currently unavailable.",
 
-        not_started:"Start this mission first.",
+        not_started: "Start this mission first.",
 
-        not_submitted:"No review has been submitted.",
+        not_submitted: "No review has been submitted.",
 
-        pending:"Waiting for an independent reviewer.",
+        pending: "Waiting for an independent reviewer.",
 
-        approved:"Mission review approved.",
+        approved: "Mission review approved.",
 
-        revision_required:"Revision required.",
+        revision_required: "Revision required.",
 
-        rejected:"This review has been closed without approval.",
+        rejected: "This review has been closed without approval.",
 
-        cancelled:"Previous review cancelled.",
+        cancelled: "Previous review cancelled.",
 
-        unknown:"Review status unavailable.",
+        unknown: "Review status unavailable.",
 
-        loading:"Loading review status...",
+        loading: "Loading review status...",
 
-        points:"XP awarded",
+        points: "XP awarded",
 
-        feedback:"Review feedback",
+        feedback: "Review feedback",
 
-        refresh:"Refresh status",
+        refresh: "Refresh status",
 
-        error:"Unable to load review status."
+        error: "Unable to load review status."
 
     },
 
     id: {
 
-        title:"Verifikasi Misi",
+        title: "Verifikasi Misi",
 
-        disabled:"Verifikasi misi belum tersedia.",
+        disabled: "Verifikasi misi belum tersedia.",
 
-        not_started:"Mulai misi terlebih dahulu.",
+        not_started: "Mulai misi terlebih dahulu.",
 
-        not_submitted:"Belum ada pengajuan verifikasi.",
+        not_submitted: "Belum ada pengajuan verifikasi.",
 
-        pending:"Menunggu pemeriksaan independen.",
+        pending: "Menunggu pemeriksaan independen.",
 
-        approved:"Verifikasi misi disetujui.",
+        approved: "Verifikasi misi disetujui.",
 
-        revision_required:"Perbaikan diperlukan.",
+        revision_required: "Perbaikan diperlukan.",
 
-        rejected:"Verifikasi ditutup tanpa persetujuan.",
+        rejected: "Verifikasi ditutup tanpa persetujuan.",
 
-        cancelled:"Pengajuan sebelumnya dibatalkan.",
+        cancelled: "Pengajuan sebelumnya dibatalkan.",
 
-        unknown:"Status verifikasi tidak tersedia.",
+        unknown: "Status verifikasi tidak tersedia.",
 
-        loading:"Memuat status verifikasi...",
+        loading: "Memuat status verifikasi...",
 
-        points:"XP diperoleh",
+        points: "XP diperoleh",
 
-        feedback:"Masukan pemeriksa",
+        feedback: "Masukan pemeriksa",
 
-        refresh:"Perbarui status",
+        refresh: "Perbarui status",
 
-        error:"Status verifikasi gagal dimuat."
+        error: "Status verifikasi gagal dimuat."
 
     }
 
 };
 
-function el(tag,text="",className="") {
+function el(tag, text = "", className = "") {
 
     const node = document.createElement(tag);
 
@@ -188,7 +188,7 @@ export function renderMissionReviewStatus(
 
         body.append(
 
-            el("h3",t.feedback),
+            el("h3", t.feedback),
 
             el(
                 "p",
@@ -209,10 +209,10 @@ export function createMissionReviewStatus({
     missionId,
 
     language =
-        document.documentElement.lang,
+    document.documentElement.lang,
 
     loadStatus =
-        getMyMissionReview
+    getMyMissionReview
 
 } = {}) {
 
@@ -262,7 +262,7 @@ export function createMissionReviewStatus({
         refresh.disabled = true;
 
         content.replaceChildren(
-            el("p",t.loading)
+            el("p", t.loading)
         );
 
         try {
@@ -299,7 +299,7 @@ export function createMissionReviewStatus({
             ) return;
 
             content.replaceChildren(
-                el("p",t.error)
+                el("p", t.error)
             );
 
             root.dataset.status = "error";
@@ -333,7 +333,7 @@ export function createMissionReviewStatus({
 
     root.append(
 
-        el("h2",t.title),
+        el("h2", t.title),
 
         content,
 
@@ -360,7 +360,7 @@ export function createMissionReviewStatus({
 
     return {
 
-        element:root,
+        element: root,
 
         load,
 

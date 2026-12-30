@@ -1,7 +1,7 @@
 import { client } from "./data.js";
 
 export const bucket = "experience-photos";
-export const formats = new Map([["image/jpeg","jpg"], ["image/png","png"], ["image/webp","webp"]]);
+export const formats = new Map([["image/jpeg", "jpg"], ["image/png", "png"], ["image/webp", "webp"]]);
 export const maxBytes = 5 * 1024 * 1024;
 
 export async function showPhoto(figure, value) {

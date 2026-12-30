@@ -260,16 +260,16 @@ export async function getMyVolunteerReadiness() {
         i += 3
     ) {
 
-        const batch = entries.slice(i,i+3);
+        const batch = entries.slice(i, i + 3);
 
         const results = await Promise.all(
 
-            batch.map(async ([key,rpc]) => {
+            batch.map(async ([key, rpc]) => {
 
-                const {data,error} = await supabase.rpc(
+                const { data, error } = await supabase.rpc(
                     rpc,
                     {},
-                    {get:true}
+                    { get: true }
                 );
 
                 if (error) {
@@ -280,7 +280,7 @@ export async function getMyVolunteerReadiness() {
 
                 }
 
-                return [key,data];
+                return [key, data];
 
             })
 
@@ -297,7 +297,7 @@ export async function getMyVolunteerReadiness() {
 
         }
 
-        for (const [key,value] of results) {
+        for (const [key, value] of results) {
             data[key] = value;
         }
 

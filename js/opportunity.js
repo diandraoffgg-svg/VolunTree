@@ -6,17 +6,17 @@ import { categoryLabel, optionLabel, client, connectNavigation, readCategories, 
 // R53.5: describe organizer requirements without inferring personal eligibility.
 function ageInfo55(item) {
     const id = locale.startsWith("id");
-    const parse = x => x == null || String(x).trim()==="" ? null :
+    const parse = x => x == null || String(x).trim() === "" ? null :
         /^\d+$/.test(String(x).trim()) && Number.isSafeInteger(Number(x)) ? Number(x) : NaN;
     const lo = parse(item.min_age ?? item.minimum_age);
     const hi = parse(item.max_age ?? item.maximum_age);
     const unknown = Number.isNaN(lo) || Number.isNaN(hi) ||
         (lo == null && hi == null) || (lo != null && hi != null && lo > hi);
-    if (unknown) return {unknown:true, label:id?"Cek syarat usia":"Check age limits"};
-    const label = lo == null ? (id?"Maks. ":"Max. ")+hi :
-        hi == null ? "Min. "+lo :
-        (id?"Usia ":"Ages ")+(lo===hi ? String(lo) : lo+"–"+hi);
-    return {lo,hi,label,unknown:false};
+    if (unknown) return { unknown: true, label: id ? "Cek syarat usia" : "Check age limits" };
+    const label = lo == null ? (id ? "Maks. " : "Max. ") + hi :
+        hi == null ? "Min. " + lo :
+            (id ? "Usia " : "Ages ") + (lo === hi ? String(lo) : lo + "–" + hi);
+    return { lo, hi, label, unknown: false };
 }
 
 const byId = id => document.getElementById(id);
@@ -85,28 +85,28 @@ function render(item) {
     fact(t("Participation"), optionLabel(item.participation_mode));
     const ages55 = ageInfo55(item);
     const id55 = locale.startsWith("id");
-    const say55 = (en,id) => id55 ? id : en;
+    const say55 = (en, id) => id55 ? id : en;
     const note55 = document.createElement("aside");
     note55.id = "age-note55";
     note55.style.cssText = "margin:16px 0;padding:14px 16px;border:1px solid currentColor;border-radius:14px;line-height:1.55;overflow-wrap:anywhere";
     const title55 = document.createElement("strong");
-    title55.textContent = say55("Age requirements","Syarat usia");
+    title55.textContent = say55("Age requirements", "Syarat usia");
     const body55 = document.createElement("p");
     body55.style.cssText = "margin:6px 0;font-size:inherit;line-height:inherit";
-    const {lo,hi,unknown} = ages55;
+    const { lo, hi, unknown } = ages55;
     body55.textContent = unknown
         ? say55("Age limits are unclear. Confirm them with the organizer before registering.",
-                "Batas usia belum jelas. Konfirmasikan kepada penyelenggara sebelum mendaftar.")
-        : (lo == null ? say55("Maximum age: ","Usia maksimal ") + hi :
-           hi == null ? say55("Minimum age: ","Usia minimal ") + lo :
-           lo === hi ? say55("Required age: ","Usia peserta harus ") + lo :
-           say55("Participant age: ","Usia peserta ") + lo + "–" + hi)
-           + say55(" years. Only register if you meet the organizer’s requirements.",
-                   " tahun. Daftar hanya jika kamu memenuhi syarat penyelenggara.");
+            "Batas usia belum jelas. Konfirmasikan kepada penyelenggara sebelum mendaftar.")
+        : (lo == null ? say55("Maximum age: ", "Usia maksimal ") + hi :
+            hi == null ? say55("Minimum age: ", "Usia minimal ") + lo :
+                lo === hi ? say55("Required age: ", "Usia peserta harus ") + lo :
+                    say55("Participant age: ", "Usia peserta ") + lo + "–" + hi)
+        + say55(" years. Only register if you meet the organizer’s requirements.",
+            " tahun. Daftar hanya jika kamu memenuhi syarat penyelenggara.");
     note55.append(title55, body55);
     if (unknown || lo >= 18 || hi < 13 && hi != null) {
         const alternatives = document.createElement("a");
-        alternatives.textContent = say55("Explore opportunities for teens","Cari kegiatan untuk remaja");
+        alternatives.textContent = say55("Explore opportunities for teens", "Cari kegiatan untuk remaja");
         alternatives.href = "./volunteers.html?age=teen";
         alternatives.style.cssText = "color:inherit;text-decoration:underline";
         note55.append(alternatives);

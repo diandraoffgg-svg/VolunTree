@@ -103,7 +103,7 @@ export function getSafetyPolicy({
         team_enforcement_enabled:
 
             teamEligibility?.enforcement_enabled
-                === true,
+            === true,
 
         eligible_after_team_activation:
 

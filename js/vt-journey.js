@@ -393,7 +393,7 @@ function synchronizeJourneyAccessibility() {
 
         if (
             languageControl.getAttribute("aria-label")
-                !== label
+            !== label
         ) {
 
             languageControl.setAttribute(

@@ -9,17 +9,17 @@ const userAvatar = document.getElementById('user-avatar');
 
 // Google Login
 loginBtn.addEventListener('click', async () => {
-   const { error } = await supabase.auth.signInWithOAuth({
-    provider: 'google',
-    options: {
-        redirectTo: window.location.origin
-            + '/html/login-test.html',
+    const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+            redirectTo: window.location.origin
+                + '/html/login-test.html',
 
-        queryParams: {
-            prompt: 'select_account'
+            queryParams: {
+                prompt: 'select_account'
+            }
         }
-    }
-});
+    });
 
     if (error) {
         alert(error.message);

@@ -319,16 +319,16 @@ function createExperienceImagePreview(post) {
    ========================================== */
 
 // R53.2: display hints only. Decisions still go through the existing validation and RPC.
-const t532 = (en,id) => isID53 ? id : en;
+const t532 = (en, id) => isID53 ? id : en;
 const types532 = Object.keys(REVIEW_TYPES);
 function checkFields532(type, row) {
     const missing = [];
     const blank = value => typeof value !== "string" || !value.trim();
-    if (blank(row.title)) missing.push(t532("title","judul"));
+    if (blank(row.title)) missing.push(t532("title", "judul"));
     if (type === "volunteers") {
-        if (blank(row.organization_name)) missing.push(t532("organization","penyelenggara"));
-        if ("description" in row && blank(row.description)) missing.push(t532("description","deskripsi"));
-    } else if (blank(row.content)) missing.push(t532("story text","isi cerita"));
+        if (blank(row.organization_name)) missing.push(t532("organization", "penyelenggara"));
+        if ("description" in row && blank(row.description)) missing.push(t532("description", "deskripsi"));
+    } else if (blank(row.content)) missing.push(t532("story text", "isi cerita"));
     return missing;
 }
 
@@ -428,7 +428,7 @@ export async function renderReview(container, route) {
 
     const tools = createElement("div", "page-header-actions");
     tools.append(
-        Object.assign(document.createElement("a"), {href:"#inbox",className:"btn btn-outline",textContent:"Inbox"}),
+        Object.assign(document.createElement("a"), { href: "#inbox", className: "btn btn-outline", textContent: "Inbox" }),
         refreshButton
     );
     header.append(tools);
@@ -746,7 +746,7 @@ export async function renderReview(container, route) {
                         "review-item-title",
 
                         record.title ||
-                            ui53("Untitled submission")
+                        ui53("Untitled submission")
 
                     ),
 
@@ -759,7 +759,7 @@ export async function renderReview(container, route) {
                         state.type === "volunteers"
 
                             ? record.organization_name ||
-                                ui53("Volunteer opportunity")
+                            ui53("Volunteer opportunity")
 
                             : formatLabel(
                                 record.post_type ||
@@ -784,8 +784,8 @@ export async function renderReview(container, route) {
 
                 const hints = checkFields532(state.type, record);
                 if (hints.length) {
-                    const hint = createElement("small","form-help",
-                        t532("Check: ","Periksa: ") + hints.join(", "));
+                    const hint = createElement("small", "form-help",
+                        t532("Check: ", "Periksa: ") + hints.join(", "));
                     hint.style.display = "block";
                     itemContent.append(hint);
                 }
@@ -895,7 +895,7 @@ export async function renderReview(container, route) {
                     "",
 
                     selected.title ||
-                        ui53("Untitled submission")
+                    ui53("Untitled submission")
 
                 ),
 
@@ -1286,7 +1286,7 @@ export async function renderReview(container, route) {
 
                     );
 
-                    lastDecision532 = {type: reviewType, id: recordId};
+                    lastDecision532 = { type: reviewType, id: recordId };
                     state.selectedId = null;
 
                     setBusy(false);
@@ -1379,19 +1379,19 @@ export async function renderReview(container, route) {
 
             );
 
-            const missing532 = checkFields532(state.type,selected);
-            const tip532 = createElement("aside","form-help");
+            const missing532 = checkFields532(state.type, selected);
+            const tip532 = createElement("aside", "form-help");
             tip532.style.cssText = "padding:12px 16px;border:1px solid currentColor;border-radius:12px;margin:12px 0;line-height:1.55";
             const guidance532 = {
                 volunteers: t532("Check the organizer, link, age requirements and cover.", "Periksa penyelenggara, tautan, syarat usia, dan sampul."),
                 experiences: t532("Check privacy, images and community guidelines.", "Periksa privasi, foto, dan kepatuhan pada pedoman komunitas."),
                 drafts: t532("Check privacy. Approving a draft does not publish it.", "Periksa privasi. Draf yang disetujui belum diterbitkan.")
             };
-            tip532.append(createElement("strong","",missing532.length
-                ? t532("Missing or not shown: ","Kosong atau tidak ditampilkan: ") + missing532.join(", ")
-                : t532("Basic fields filled","Kolom dasar terisi")),
-                createElement("div","",guidance532[state.type]));
-            preview.append(previewHeader,tip532);
+            tip532.append(createElement("strong", "", missing532.length
+                ? t532("Missing or not shown: ", "Kosong atau tidak ditampilkan: ") + missing532.join(", ")
+                : t532("Basic fields filled", "Kolom dasar terisi")),
+                createElement("div", "", guidance532[state.type]));
+            preview.append(previewHeader, tip532);
 
             if (state.type === "volunteers" && !selected.image_url) {
                 preview.append(cover);
@@ -1556,7 +1556,7 @@ export async function renderReview(container, route) {
                 if (next) {
                     state.type = next;
                     state.selectedId = null;
-                    if (previous532) notification.textContent += t532(" Next queue: "," Antrean berikutnya: ") + REVIEW_TYPES[next].label;
+                    if (previous532) notification.textContent += t532(" Next queue: ", " Antrean berikutnya: ") + REVIEW_TYPES[next].label;
                 }
             }
             first532 = false;

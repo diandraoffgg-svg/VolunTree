@@ -30,7 +30,7 @@ function link(label, href = './teams.html') {
     return a;
 }
 async function request(name, args = {}) {
-    const {data, error} = await client.rpc(name, args);
+    const { data, error } = await client.rpc(name, args);
     if (error) throw error;
     return data;
 }
@@ -41,13 +41,13 @@ const label = band => band === 'adult' ? say('Adults · 18+', 'Dewasa · 18+') :
 
 export async function audience() {
     if (!client) throw Error('offline');
-    const {data,error} = await client.auth.getSession();
+    const { data, error } = await client.auth.getSession();
     if (error) throw error;
     if (!data.session) return 'guest';
-    const {getMySafetySnapshot} = await import('./services/safety.service.js');
+    const { getMySafetySnapshot } = await import('./services/safety.service.js');
     const snapshot = await getMySafetySnapshot();
     const community = snapshot.community;
-    return community?.verified === true && ['adult','youth'].includes(community.circle)
+    return community?.verified === true && ['adult', 'youth'].includes(community.circle)
         ? community.circle : 'unverified';
 }
 
@@ -159,45 +159,45 @@ async function renderAgeClassification(box) {
 export function gate(box, band) {
     box.replaceChildren();
     if (band === 'guest') {
-        box.append(el('p',say('Sign in to check your discussion access.', 'Masuk untuk cek akses diskusimu.')),
-            button(say('Sign in','Masuk'), () => signIn().catch(() => box.append(el('p',errorText)))));
-    } else if (!['adult','youth'].includes(band)) {
+        box.append(el('p', say('Sign in to check your discussion access.', 'Masuk untuk cek akses diskusimu.')),
+            button(say('Sign in', 'Masuk'), () => signIn().catch(() => box.append(el('p', errorText)))));
+    } else if (!['adult', 'youth'].includes(band)) {
         void renderAgeClassification(box);
-        box.append(el('p',say('Your account needs a verified age group to post or comment. Never send identity documents here.',
+        box.append(el('p', say('Your account needs a verified age group to post or comment. Never send identity documents here.',
             'Kelompok usiamu perlu diverifikasi sebelum kamu bisa menulis atau berkomentar. Jangan kirim dokumen identitas di sini.')),
-            link(say('Ask about access','Tanya soal akses'),'./contact.html'));
+            link(say('Ask about access', 'Tanya soal akses'), './contact.html'));
     } else {
-        box.append(el('strong',label(band)),el('p',safety));
+        box.append(el('strong', label(band)), el('p', safety));
         return true;
     }
     return false;
 }
 
 export function invite(code) {
-    const panel = el('aside','','circle-invite');
-    const field = el('code',code);
-    const copy = button(say('Copy code','Salin kode'),async () => {
+    const panel = el('aside', '', 'circle-invite');
+    const field = el('code', code);
+    const copy = button(say('Copy code', 'Salin kode'), async () => {
         try {
             await navigator.clipboard.writeText(code);
-            copy.textContent = say('Copied','Tersalin');
+            copy.textContent = say('Copied', 'Tersalin');
         } catch {
             const range = document.createRange();
             range.selectNodeContents(field);
             getSelection().removeAllRanges();
             getSelection().addRange(range);
-            copy.textContent = say('Copy manually','Salin manual');
+            copy.textContent = say('Copy manually', 'Salin manual');
         }
     });
-    panel.append(el('strong',say('Team invitation','Undangan tim')),field,copy,
-        link(say('Open Teams','Buka Tim')),el('small',say('Paste the code in Join a team. Teams may include other age groups.',
-        'Tempel kode di Gabung tim. Anggota tim bisa berasal dari kelompok usia lain.')));
+    panel.append(el('strong', say('Team invitation', 'Undangan tim')), field, copy,
+        link(say('Open Teams', 'Buka Tim')), el('small', say('Paste the code in Join a team. Teams may include other age groups.',
+            'Tempel kode di Gabung tim. Anggota tim bisa berasal dari kelompok usia lain.')));
     return panel;
 }
 
 // Fetch only on explicit opt-in. The database checks the code again on save.
 export async function myCode(input) {
     if (!input.checked) return null;
-    const {getMyTeam} = await import('./services/team.service.js');
+    const { getMyTeam } = await import('./services/team.service.js');
     const team = await getMyTeam();
     if (!team?.invite_code) throw Error('invalid_invite');
     return team.invite_code;
@@ -205,20 +205,20 @@ export async function myCode(input) {
 export const inviteError = say('No active invite found. Check your team or untick Share my code.',
     'Kode belum tersedia. Cek timmu atau hapus centang Bagikan kode tim.');
 export function optIn() {
-    const line = el('label','','circle-check');
+    const line = el('label', '', 'circle-check');
     const input = el('input');
     input.type = 'checkbox';
     input.name = 'share_code';
-    line.append(input,say('Share my code with this age group. Teams may include other ages.',
+    line.append(input, say('Share my code with this age group. Teams may include other ages.',
         'Bagikan kode ke kelompok usiaku. Usia anggota tim bisa berbeda.'));
     return line;
 }
 export function editorTools(band) {
     const box = document.querySelector('#circle-editor');
-    const note = el('aside','','circle-note');
-    const group = el('fieldset','','circle-topics');
-    group.append(el('legend',say('Conversation tags · up to 3','Topik obrolan · maksimal 3')));
-    for (const [key,title] of Object.entries(topics)) {
+    const note = el('aside', '', 'circle-note');
+    const group = el('fieldset', '', 'circle-topics');
+    group.append(el('legend', say('Conversation tags · up to 3', 'Topik obrolan · maksimal 3')));
+    for (const [key, title] of Object.entries(topics)) {
         const chip = el('label');
         const input = el('input');
         input.type = 'checkbox';
@@ -228,10 +228,10 @@ export function editorTools(band) {
             const full = group.querySelectorAll(':checked').length >= 3;
             for (const other of group.querySelectorAll('input')) other.disabled = full && !other.checked;
         });
-        chip.append(input,title);
+        chip.append(input, title);
         group.append(chip);
     }
-    gate(note,band);
+    gate(note, band);
     const share = optIn();
     const include = share.querySelector('input');
     const team = group.querySelector('[value=team]');
@@ -242,14 +242,14 @@ export function editorTools(band) {
         } else if (include.checked && !team.checked) team.click();
     };
     team.onchange = () => { if (!team.checked) include.checked = false; };
-    box.replaceChildren(note,group,share,link(say('Create or manage a team','Buat atau kelola tim')));
+    box.replaceChildren(note, group, share, link(say('Create or manage a team', 'Buat atau kelola tim')));
 }
 
-export function discussion(post,band) {
+export function discussion(post, band) {
     const root = document.querySelector('#circle-thread');
     root.hidden = false;
-    const note = el('aside','','circle-note');
-    root.replaceChildren(el('h2',say('Join the conversation','Ikut ngobrol')),note);
+    const note = el('aside', '', 'circle-note');
+    root.replaceChildren(el('h2', say('Join the conversation', 'Ikut ngobrol')), note);
     if (!gate(note, band)) return;
     const form = el('form');
     const message = el('textarea');
@@ -257,31 +257,31 @@ export function discussion(post,band) {
     message.maxLength = 800;
     message.rows = 3;
     message.placeholder = say('What could you work on together?', 'Apa yang ingin kamu kerjakan bareng?');
-    message.setAttribute('aria-label',say('Comment','Komentar'));
-    const send = el('button',say('Post comment','Kirim komentar'),'ink-button');
+    message.setAttribute('aria-label', say('Comment', 'Komentar'));
+    const send = el('button', say('Post comment', 'Kirim komentar'), 'ink-button');
     const feedback = el('p');
     feedback.role = 'status';
     const list = el('ol');
-    const refresh = button(say('Refresh','Muat ulang'),()=>load());
-    const more = button(say('Older comments','Komentar sebelumnya'),()=>load(last));
+    const refresh = button(say('Refresh', 'Muat ulang'), () => load());
+    const more = button(say('Older comments', 'Komentar sebelumnya'), () => load(last));
     more.hidden = true;
     const controls = el('footer');
-    controls.append(send,refresh);
-    form.append(message,optIn(),controls);
-    root.append(form,feedback,list,more);
+    controls.append(send, refresh);
+    form.append(message, optIn(), controls);
+    root.append(form, feedback, list, more);
     let last = null;
     let version = 0;
     async function load(before = null) {
         const current = ++version;
         more.disabled = true;
         try {
-            const rows = await request('vt_thread',{pid:post.id,before_id:before});
+            const rows = await request('vt_thread', { pid: post.id, before_id: before });
             if (current !== version) return;
             if (!before) list.replaceChildren();
-            for (const row of rows.slice(0,20)) list.append(comment(row));
+            for (const row of rows.slice(0, 20)) list.append(comment(row));
             last = rows[19]?.cid;
             more.hidden = rows.length <= 20;
-            if (!list.children.length) list.append(el('li',say('Be the first to start a conversation.', 'Yuk, mulai obrolan pertama.')));
+            if (!list.children.length) list.append(el('li', say('Be the first to start a conversation.', 'Yuk, mulai obrolan pertama.')));
         } catch { feedback.textContent = errorText; }
         finally { if (current === version) more.disabled = false; }
     }
@@ -291,7 +291,7 @@ export function discussion(post,band) {
         send.disabled = true;
         message.readOnly = true;
         try {
-            await request('vt_say',{pid:post.id,message_text:message.value,team_code:await myCode(form.elements.share_code)});
+            await request('vt_say', { pid: post.id, message_text: message.value, team_code: await myCode(form.elements.share_code) });
             form.reset();
             feedback.textContent = say('Comment posted.', 'Komentar terkirim.');
             await load();
@@ -306,18 +306,18 @@ export function discussion(post,band) {
     };
 
     function comment(row) {
-        const item = el('li','','circle-comment');
-        const time = el('time',new Date(row.created).toLocaleString(locale,{dateStyle:'medium',timeStyle:'short'}));
+        const item = el('li', '', 'circle-comment');
+        const time = el('time', new Date(row.created).toLocaleString(locale, { dateStyle: 'medium', timeStyle: 'short' }));
         time.dateTime = row.created;
-        item.append(el('strong',row.byline || say('Member','Anggota')),time,el('p',row.body));
+        item.append(el('strong', row.byline || say('Member', 'Anggota')), time, el('p', row.body));
         if (row.invite_code) item.append(invite(row.invite_code));
-        async function moderate(operation,reason = null) {
+        async function moderate(operation, reason = null) {
             if (item.hidden) return;
             item.hidden = true;
             ++version;
             more.disabled = false;
             try {
-                await request('vt_moderate',{cid:row.cid,operation,reason_code:reason});
+                await request('vt_moderate', { cid: row.cid, operation, reason_code: reason });
                 if (operation === 'block' || operation === 'both') {
                     location.replace('./community.html?blocked=1');
                     return;
@@ -331,23 +331,23 @@ export function discussion(post,band) {
             }
         }
         if (row.mine) {
-            item.append(button(say('Delete','Hapus'),()=> {
+            item.append(button(say('Delete', 'Hapus'), () => {
                 if (confirm(say('Delete this comment?', 'Hapus komentar ini?'))) moderate('delete');
             }));
         } else {
             const tools = el('details');
             const reason = el('select');
-            reason.setAttribute('aria-label',say('Report reason','Alasan laporan'));
-            for (const [key,text] of Object.entries({
-                harassment:say('Harassment','Pelecehan'),contact:say('Asking for personal details','Meminta data pribadi'),
-                unsafe:say('Unsafe invitation','Ajakan berbahaya'),spam:'Spam'
-            })) reason.add(new Option(text,key));
-            tools.append(el('summary',say('Report or block','Laporkan atau blokir')),
-                el('p',say('Blocking hides your posts and comments from each other in Community.',
-                'Blokir agar kalian tidak saling melihat unggahan dan komentar di Komunitas.')),reason,
-                button(say('Report & hide','Laporkan dan sembunyikan'),()=>moderate('report',reason.value)),
-                button(say('Report & block','Laporkan dan blokir'),()=>moderate('both',reason.value)));
-            item.append(tools,button(say('Block member','Blokir anggota'),()=>{
+            reason.setAttribute('aria-label', say('Report reason', 'Alasan laporan'));
+            for (const [key, text] of Object.entries({
+                harassment: say('Harassment', 'Pelecehan'), contact: say('Asking for personal details', 'Meminta data pribadi'),
+                unsafe: say('Unsafe invitation', 'Ajakan berbahaya'), spam: 'Spam'
+            })) reason.add(new Option(text, key));
+            tools.append(el('summary', say('Report or block', 'Laporkan atau blokir')),
+                el('p', say('Blocking hides your posts and comments from each other in Community.',
+                    'Blokir agar kalian tidak saling melihat unggahan dan komentar di Komunitas.')), reason,
+                button(say('Report & hide', 'Laporkan dan sembunyikan'), () => moderate('report', reason.value)),
+                button(say('Report & block', 'Laporkan dan blokir'), () => moderate('both', reason.value)));
+            item.append(tools, button(say('Block member', 'Blokir anggota'), () => {
                 if (confirm(say('Block this member in Community?', 'Blokir anggota ini di Komunitas?'))) moderate('block');
             }));
         }
@@ -357,27 +357,27 @@ export function discussion(post,band) {
 }
 
 export function blockedMembers() {
-    const panel = el('details','', 'circle-blocks');
+    const panel = el('details', '', 'circle-blocks');
     const list = el('ul');
-    panel.append(el('summary',say('Blocked members','Anggota yang diblokir')),list);
+    panel.append(el('summary', say('Blocked members', 'Anggota yang diblokir')), list);
     panel.ontoggle = async () => {
         if (!panel.open) return;
-        list.replaceChildren(el('li',say('Loading…','Memuat…')));
+        list.replaceChildren(el('li', say('Loading…', 'Memuat…')));
         try {
             const rows = await request('vt_blocks');
             list.replaceChildren();
-            if (!rows.length) list.append(el('li',say('No blocked members.', 'Belum ada anggota yang diblokir.')));
+            if (!rows.length) list.append(el('li', say('No blocked members.', 'Belum ada anggota yang diblokir.')));
             for (const row of rows) {
-                const li = el('li',row.nickname || say('Member','Anggota'));
-                li.append(button(say('Unblock','Buka blokir'), async () => {
+                const li = el('li', row.nickname || say('Member', 'Anggota'));
+                li.append(button(say('Unblock', 'Buka blokir'), async () => {
                     try {
-                        await request('vt_unblock',{block_handle:row.handle});
+                        await request('vt_unblock', { block_handle: row.handle });
                         location.reload();
-                    } catch { li.append(el('p',errorText)); }
-                },'ink-button'));
+                    } catch { li.append(el('p', errorText)); }
+                }, 'ink-button'));
                 list.append(li);
             }
-        } catch { list.replaceChildren(el('li',errorText)); }
+        } catch { list.replaceChildren(el('li', errorText)); }
     };
     return panel;
 }

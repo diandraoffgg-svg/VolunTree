@@ -736,9 +736,8 @@ function createActivityWorkspace() {
             createElement(
                 "p",
                 "",
-                `${formatLabel(record.action)} · ${
-                    record.admin_name ||
-                    ui53("Unknown administrator")
+                `${formatLabel(record.action)} · ${record.admin_name ||
+                ui53("Unknown administrator")
                 }`
             ),
 
@@ -917,7 +916,7 @@ function createActivityWorkspace() {
             showError(
                 results,
                 error.message ||
-                    ui53("Unable to load activity logs."),
+                ui53("Unable to load activity logs."),
                 loadActivity
             );
 
@@ -1080,7 +1079,7 @@ export async function renderSystem(container) {
             showError(
                 healthContent,
                 error.message ||
-                    ui53("Unable to check database health."),
+                ui53("Unable to check database health."),
                 loadHealth
             );
 

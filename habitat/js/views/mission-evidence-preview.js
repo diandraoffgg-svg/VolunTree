@@ -75,9 +75,9 @@ export function createPrivateEvidencePreview(record) {
 
     image.style.display = "none";
 
-root.parentElement
-    ?.querySelector(".vt-evidence-decision")
-    ?.dispatchEvent(new Event("vt-preview-change"));
+    root.parentElement
+        ?.querySelector(".vt-evidence-decision")
+        ?.dispatchEvent(new Event("vt-preview-change"));
 
     root.append(
         status,
@@ -119,9 +119,9 @@ root.parentElement
 
         image.style.display = "none";
 
-root.parentElement
-    ?.querySelector(".vt-evidence-decision")
-    ?.dispatchEvent(new Event("vt-preview-change"));
+        root.parentElement
+            ?.querySelector(".vt-evidence-decision")
+            ?.dispatchEvent(new Event("vt-preview-change"));
     }
 
     function reset(message) {
@@ -237,79 +237,79 @@ root.parentElement
 
             const sessionResult = await supabase.auth.getSession();
 
-if (!current()) return;
+            if (!current()) return;
 
-const session = sessionResult.data?.session;
+            const session = sessionResult.data?.session;
 
-if (
-    sessionResult.error ||
-    !session?.access_token ||
-    session.user?.id !== owner
-) {
-    throw new Error("SESSION_CHANGED");
-}
+            if (
+                sessionResult.error ||
+                !session?.access_token ||
+                session.user?.id !== owner
+            ) {
+                throw new Error("SESSION_CHANGED");
+            }
 
-// VT_BINARY_PREVIEW_V2
+            // VT_BINARY_PREVIEW_V2
 
-const http = await fetch(
-    "https://hxfyftqaagyvsgksjeok.supabase.co/functions/v1/vt-evidence-upload",
-    {
-        method: "POST",
-        headers: {
-            "Authorization": `Bearer ${session.access_token}`,
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            mode: "preview_image",
-            evidence_id: record.id
-        }),
-        cache: "no-store",
-        redirect: "error",
-        referrerPolicy: "no-referrer"
-    }
-);
+            const http = await fetch(
+                "https://hxfyftqaagyvsgksjeok.supabase.co/functions/v1/vt-evidence-upload",
+                {
+                    method: "POST",
+                    headers: {
+                        "Authorization": `Bearer ${session.access_token}`,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        mode: "preview_image",
+                        evidence_id: record.id
+                    }),
+                    cache: "no-store",
+                    redirect: "error",
+                    referrerPolicy: "no-referrer"
+                }
+            );
 
-if (!current()) return;
+            if (!current()) return;
 
-if (!http.ok) {
+            if (!http.ok) {
 
-    let code = "PREVIEW_UNAVAILABLE";
+                let code = "PREVIEW_UNAVAILABLE";
 
-    try {
-        const errorBody = await http.json();
-        code = errorBody.error || code;
-    } catch {}
+                try {
+                    const errorBody = await http.json();
+                    code = errorBody.error || code;
+                } catch { }
 
-    console.error("VT_PREVIEW_HTTP_ERROR", {
-        status: http.status,
-        code
-    });
+                console.error("VT_PREVIEW_HTTP_ERROR", {
+                    status: http.status,
+                    code
+                });
 
-    throw new Error("HTTP_"+http.status+"_"+(/^[A-Z0-9_]{2,55}$/.test(code)?code:"PREVIEW_FAILED"));
-}
+                throw new Error("HTTP_" + http.status + "_" + (/^[A-Z0-9_]{2,55}$/.test(code) ? code : "PREVIEW_FAILED"));
+            }
 
-const mime = (
-    http.headers.get("content-type") || ""
-).split(";")[0].trim().toLowerCase();
+            const mime = (
+                http.headers.get("content-type") || ""
+            ).split(";")[0].trim().toLowerCase();
 
-if (mime !== "image/webp") {
-    throw new Error("INVALID_IMAGE_CONTENT_TYPE");
-}
+            if (mime !== "image/webp") {
+                throw new Error("INVALID_IMAGE_CONTENT_TYPE");
+            }
 
-const result = {
-    data: await http.blob()
-};
+            const result = {
+                data: await http.blob()
+            };
 
-if (!current()) return;
+            if (!current()) return;
 
-const blob = result.data;
+            const blob = result.data;
 
-console.log("VT_PREVIEW_RESPONSE", {
-    constructor: blob?.constructor?.name,
-    isBlob: blob instanceof Blob,
-    mime: blob?.type,
-    size: blob?.size
-});
+            console.log("VT_PREVIEW_RESPONSE", {
+                constructor: blob?.constructor?.name,
+                isBlob: blob instanceof Blob,
+                mime: blob?.type,
+                size: blob?.size
+            });
 
             if (
 
@@ -365,14 +365,14 @@ console.log("VT_PREVIEW_RESPONSE", {
                 throw new Error("INVALID_IMAGE_DIMENSIONS");
             }
 
-            image.dataset.reviewReady="yes";
+            image.dataset.reviewReady = "yes";
             image.hidden = false;
 
             image.style.display = "block";
 
-root.parentElement
-    ?.querySelector(".vt-evidence-decision")
-    ?.dispatchEvent(new Event("vt-preview-change"));
+            root.parentElement
+                ?.querySelector(".vt-evidence-decision")
+                ?.dispatchEvent(new Event("vt-preview-change"));
 
             close.hidden = false;
 
@@ -381,18 +381,19 @@ root.parentElement
             status.textContent =
                 "Private image loaded. Inspect privacy and suitability before making a decision.";
 
-        } catch (error) { console.error("VT_PREVIEW_ERROR", error.message);
+        } catch (error) {
+            console.error("VT_PREVIEW_ERROR", error.message);
 
             if (!current()) return;
 
             release();
 
-            const langID=document.documentElement.lang==="id";
-            const reason=/^[A-Z0-9_]{2,85}$/.test(error.message)?error.message:
-                error.name==="EncodingError"?"DECODE_FAILED":"NETWORK_OR_CORS";
-            status.textContent=(langID?"Gambar tidak terbuka. Periksa sesi admin dan alamat server. ":"Preview unavailable. Check your admin session and site address. ")+reason;
-            if(["127.0.0.1","localhost"].includes(location.hostname)&&location.port!=="5500")
-                status.textContent+=langID?" Gunakan port 5500.":" Use port 5500.";
+            const langID = document.documentElement.lang === "id";
+            const reason = /^[A-Z0-9_]{2,85}$/.test(error.message) ? error.message :
+                error.name === "EncodingError" ? "DECODE_FAILED" : "NETWORK_OR_CORS";
+            status.textContent = (langID ? "Gambar tidak terbuka. Periksa sesi admin dan alamat server. " : "Preview unavailable. Check your admin session and site address. ") + reason;
+            if (["127.0.0.1", "localhost"].includes(location.hostname) && location.port !== "5500")
+                status.textContent += langID ? " Gunakan port 5500." : " Use port 5500.";
         } finally {
 
             if (current()) {

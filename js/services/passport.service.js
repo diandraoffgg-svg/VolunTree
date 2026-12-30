@@ -129,7 +129,7 @@ export async function getMyPassport() {
                 hero.replaceWith(img);
             };
             const observer = new MutationObserver(show);
-            observer.observe(document.body, {childList:true, subtree:true});
+            observer.observe(document.body, { childList: true, subtree: true });
             setTimeout(() => observer.disconnect(), 10000);
         }
     } catch {

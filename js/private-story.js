@@ -7,7 +7,7 @@ const category = form.querySelector("#vt-draft-category, #category");
 
 // The author sees their own photo before deciding whether to attach it.
 const idLanguage = document.documentElement.lang === "id";
-const say = (en,id) => idLanguage ? id : en;
+const say = (en, id) => idLanguage ? id : en;
 // The standalone editor has no navbar or preferences module.
 if (!document.getElementById("vt-private-editor")) {
     document.querySelectorAll("[data-en][data-id]").forEach(node => {
@@ -21,9 +21,9 @@ form.addEventListener("invalid", event => {
     const message = field.type === "checkbox"
         ? say("Please agree to the community guidelines.", "Setujui pedoman komunitas terlebih dahulu.")
         : field.tagName === "SELECT"
-        ? say("Choose an option.", "Pilih salah satu opsi.")
-        : say("Enter " + field.minLength + "–" + field.maxLength + " characters.",
-              "Masukkan " + field.minLength + "–" + field.maxLength + " karakter.");
+            ? say("Choose an option.", "Pilih salah satu opsi.")
+            : say("Enter " + field.minLength + "–" + field.maxLength + " characters.",
+                "Masukkan " + field.minLength + "–" + field.maxLength + " karakter.");
     field.setCustomValidity(message);
 }, true);
 for (const type of ["input", "change"]) {
@@ -35,8 +35,8 @@ form.addEventListener("reset", () => {
 
 const choice = document.createElement("label");
 choice.style.cssText = "display:flex;align-items:center;gap:14px;padding:16px 0;line-height:1.5;cursor:pointer";
-const image = new Image(48,48);
-image.alt = say("Your profile picture","Foto profil Anda");
+const image = new Image(48, 48);
+image.alt = say("Your profile picture", "Foto profil Anda");
 image.referrerPolicy = "no-referrer";
 image.style.cssText = "width:48px;height:48px;object-fit:cover;border-radius:50%;flex:none";
 const consent = document.createElement("input");
@@ -48,7 +48,7 @@ copy.textContent = say(
     "Show this profile photo if my story is published. Readers may recognize me. Leave unchecked to stay anonymous.",
     "Tampilkan foto profil ini jika cerita saya diterbitkan. Pembaca bisa mengenali saya. Biarkan kosong agar tetap anonim."
 );
-choice.append(image,copy,consent);
+choice.append(image, copy, consent);
 let photoRef = null;
 function clearChoice() {
     choice.remove();
@@ -56,7 +56,7 @@ function clearChoice() {
     image.removeAttribute("src");
     photoRef = null;
 }
-async function previewPhoto(account,version) {
+async function previewPhoto(account, version) {
     try {
         const { getMyAvatar } = await import("./services/image-storage.service.js");
         const profile = await getMyAvatar();
@@ -173,7 +173,7 @@ async function initialize() {
         );
 
         form.hidden = false;
-        void previewPhoto(account,version);
+        void previewPhoto(account, version);
         submit.disabled = false;
 
     } catch {
@@ -255,7 +255,7 @@ form.addEventListener("submit", async event => {
             consent.checked && photoRef ? "vt_submit_story_draft_29" : "vt_submit_story_draft",
             {
                 p_request_id: requestId,
-                ...(consent.checked && photoRef ? {p_photo_ref: photoRef} : {}),
+                ...(consent.checked && photoRef ? { p_photo_ref: photoRef } : {}),
                 p_title: title,
                 p_content: content,
                 p_post_type: postType,
@@ -298,9 +298,9 @@ form.addEventListener("submit", async event => {
         const message = String(error?.message ?? "");
 
         if (message.includes("PHOTO_CHANGED")) {
-            announce(say("Your picture changed. Reload before submitting.","Foto berubah. Muat ulang sebelum mengirim."));
-        } else if (consent.checked && ["PGRST202","42883"].includes(error?.code)) {
-            announce(say("Photo sharing needs the Community 29 SQL update. You can still submit anonymously.","Fitur foto perlu pembaruan SQL Community 29. Anda tetap bisa mengirim secara anonim."));
+            announce(say("Your picture changed. Reload before submitting.", "Foto berubah. Muat ulang sebelum mengirim."));
+        } else if (consent.checked && ["PGRST202", "42883"].includes(error?.code)) {
+            announce(say("Photo sharing needs the Community 29 SQL update. You can still submit anonymously.", "Fitur foto perlu pembaruan SQL Community 29. Anda tetap bisa mengirim secara anonim."));
         } else if (message.includes("DUPLICATE_EXPERIENCE")) {
 
             announce(

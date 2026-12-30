@@ -39,10 +39,10 @@
 .hg-library{grid-template-columns:repeat(2,minmax(0,1fr))}
 #app-shell .hg-library .hg-link{display:grid;gap:4px}
 @media(min-width:1120px){
-#app-shell #main-content.hg-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,34%);column-gap:18px;align-items:start}
-#main-content.hg-side>*{grid-column:1/-1}
-#main-content.hg-side>.vt-inbox{grid-column:1;grid-row:4;min-width:0}
-#main-content.hg-side>.hg-guide{grid-column:2;grid-row:4;margin-top:16px}
+    #app-shell #main-content.hg-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,34%);column-gap:18px;align-items:start}
+    #main-content.hg-side>*{grid-column:1/-1}
+    #main-content.hg-side>.vt-inbox{grid-column:1;grid-row:4;min-width:0}
+    #main-content.hg-side>.hg-guide{grid-column:2;grid-row:4;margin-top:16px}
 }
 @media(max-width:1280px){.hg-icon{width:35px;height:35px}#app-shell .hg-grid .hg-link{padding:12px;gap:8px}.hg-link strong{font-size:14px}}
 @media(max-width:950px){.hg-grid,.hg-library{grid-template-columns:1fr}}

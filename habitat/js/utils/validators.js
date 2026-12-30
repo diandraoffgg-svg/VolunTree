@@ -113,7 +113,7 @@ export function validateVolunteer(values) {
         if (
             !isNonNegativeInteger(values.maximum_age) ||
             Number(values.maximum_age) <
-                Number(values.minimum_age)
+            Number(values.minimum_age)
         ) {
             errors.maximum_age =
                 "Maximum age must not be below minimum age.";

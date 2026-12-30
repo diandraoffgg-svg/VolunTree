@@ -66,7 +66,7 @@ async function requireUser() {
 
     if (error || !data?.user) {
         throw error ||
-            new Error("Authentication required.");
+        new Error("Authentication required.");
     }
 
     return data.user;
@@ -106,7 +106,7 @@ export async function prepareImage(
         const scale = Math.min(
             1,
             config.maxSide /
-                Math.max(bitmap.width, bitmap.height)
+            Math.max(bitmap.width, bitmap.height)
         );
 
         const canvas =
@@ -338,7 +338,7 @@ export async function getMyAvatar(verifyImage = false) {
             if (!verifyImage) throw cause;
             const { data, error } = await supabase.storage.from("avatars").download(profile.avatar_path);
             if (error) throw error;
-            if (!data?.size || data.size > CONFIG.avatars.maxBytes || !Object.hasOwn(EXTENSIONS,data.type))
+            if (!data?.size || data.size > CONFIG.avatars.maxBytes || !Object.hasOwn(EXTENSIONS, data.type))
                 throw new Error("AVATAR_FORMAT");
             url = URL.createObjectURL(data);
             try {
@@ -346,7 +346,7 @@ export async function getMyAvatar(verifyImage = false) {
                 check.src = url;
                 await check.decode();
             } catch (err) { URL.revokeObjectURL(url); throw err; }
-            window.addEventListener("pagehide", () => URL.revokeObjectURL(url), { once:true });
+            window.addEventListener("pagehide", () => URL.revokeObjectURL(url), { once: true });
         }
     }
 

@@ -138,7 +138,7 @@ export function getReviewPresentation(data) {
         awarded_points:
 
             completed &&
-            Number.isInteger(data?.points_awarded)
+                Number.isInteger(data?.points_awarded)
 
                 ? data.points_awarded
 

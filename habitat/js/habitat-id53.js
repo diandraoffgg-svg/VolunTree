@@ -1,6 +1,6 @@
 // Localize UI literals only. Keep submitted data and API values intact.
 let language = "en";
-try { language = localStorage.getItem("vt.language"); } catch {}
+try { language = localStorage.getItem("vt.language"); } catch { }
 export const isID53 = language === "id";
 const idLabels = {
     "A different administrator must publish this material.": "Materi harus diterbitkan oleh administrator lain.",
@@ -450,5 +450,5 @@ const idLabels = {
     "Youth": "Remaja"
 };
 export function ui53(text) {
-    return isID53 && Object.hasOwn(idLabels,text) ? idLabels[text] : text;
+    return isID53 && Object.hasOwn(idLabels, text) ? idLabels[text] : text;
 }

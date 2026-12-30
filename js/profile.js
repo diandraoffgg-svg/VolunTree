@@ -7,7 +7,7 @@ import { getCurrentUser, signOut, subscribeToSession } from "./services/auth.ser
 
 
 const birth = document.getElementById("birthday");
-birth.max = new Date().toISOString().slice(0,10);
+birth.max = new Date().toISOString().slice(0, 10);
 birth.defaultValue = birth.value;
 const field = id => document.getElementById(id);
 const form = field("profile-form");
@@ -70,14 +70,14 @@ async function refreshAvatar(version, expected) {
     if (avatar.avatar_path) {
         avatarTimer = setTimeout(() => {
             if (document.hidden) return;
-            refreshAvatar(version).catch(() => {});
+            refreshAvatar(version).catch(() => { });
         }, 240000);
     }
 }
 
 document.addEventListener("visibilitychange", () => {
     if (!document.hidden && accountId && !saving) {
-        refreshAvatar(generation).catch(() => {});
+        refreshAvatar(generation).catch(() => { });
     }
 });
 
@@ -145,7 +145,7 @@ async function openProfile(user) {
     if (avatarResult.status === "fulfilled") {
         savedAvatar = avatarResult.value.url;
         if (avatarResult.value.avatar_path) {
-            avatarTimer = setTimeout(() => refreshAvatar(version).catch(() => {}), 240000);
+            avatarTimer = setTimeout(() => refreshAvatar(version).catch(() => { }), 240000);
         }
     } else {
         notes.push(t("Your saved photo could not be loaded. Refresh to retry."));
@@ -204,17 +204,19 @@ form.addEventListener("submit", async event => {
         }
         renderIdentity();
         step = "SETUP";
-        const {error} = await client.rpc("vt_setup", {p_date:birth.value});
+        const { error } = await client.rpc("vt_setup", { p_date: birth.value });
         if (error) throw error;
         if (version !== generation) return;
-        let back; try { back = sessionStorage.getItem("vt.setupReturn");
-        sessionStorage.removeItem("vt.setupReturn"); } catch { back = null; }
-        const destination = new URL(back || "./passport.html",location.href);
+        let back; try {
+            back = sessionStorage.getItem("vt.setupReturn");
+            sessionStorage.removeItem("vt.setupReturn");
+        } catch { back = null; }
+        const destination = new URL(back || "./passport.html", location.href);
         const safe = destination.origin === location.origin &&
             /^\w[\w-]*\.html$/.test(destination.pathname.split("/").pop()) &&
-            new URL(".",destination).pathname === new URL(".",location.href).pathname;
+            new URL(".", destination).pathname === new URL(".", location.href).pathname;
         if (safe && back) location.replace(destination.href);
-        else { history.replaceState(null,"","./passport.html"); location.reload(); }
+        else { history.replaceState(null, "", "./passport.html"); location.reload(); }
     } catch (err) {
         if (version === generation) {
             if (err?.uploadedPath) step = "LINK";
@@ -222,13 +224,13 @@ form.addEventListener("submit", async event => {
             const code = String(fault?.statusCode || fault?.status || fault?.code || "");
             const tag = "[VT41 " + step + (/^[A-Z0-9]{2,10}$/.test(code) ? " " + code : "") + "]";
             const msg = {
-              PROFILE:["Profil gagal disimpan.","Profile save failed."],
-              UPLOAD:["Unggahan belum terkonfirmasi.","Upload unconfirmed."],
-              LINK:["Foto terkirim, tetapi tautan profil belum terkonfirmasi.","Upload sent, profile link unconfirmed."],
-              READBACK:["Foto belum dapat dibaca kembali. Muat ulang sebelum mencoba lagi.","Photo unavailable. Refresh before retrying."],
-              SETUP:["Penyimpanan data akun belum terkonfirmasi.","Account update unconfirmed."]
+                PROFILE: ["Profil gagal disimpan.", "Profile save failed."],
+                UPLOAD: ["Unggahan belum terkonfirmasi.", "Upload unconfirmed."],
+                LINK: ["Foto terkirim, tetapi tautan profil belum terkonfirmasi.", "Upload sent, profile link unconfirmed."],
+                READBACK: ["Foto belum dapat dibaca kembali. Muat ulang sebelum mencoba lagi.", "Photo unavailable. Refresh before retrying."],
+                SETUP: ["Penyimpanan data akun belum terkonfirmasi.", "Account update unconfirmed."]
             };
-            report([...completed,tag,msg[step][document.documentElement.lang === "id" ? 0 : 1]].join(" "));
+            report([...completed, tag, msg[step][document.documentElement.lang === "id" ? 0 : 1]].join(" "));
         }
     } finally {
         saving = false;

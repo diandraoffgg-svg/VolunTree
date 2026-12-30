@@ -235,7 +235,7 @@ export async function runFoundationTests() {
     await test("Session subscription", () => {
 
         const unsubscribe =
-            subscribeToSession(() => {});
+            subscribeToSession(() => { });
 
         if (typeof unsubscribe !== "function") {
             return false;

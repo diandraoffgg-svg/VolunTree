@@ -283,7 +283,7 @@ function setupRoutes() {
             const id = routeRequestId;
             const current = () => id === routeRequestId && !appShell.hidden;
             const status = document.createElement('p');
-            status.setAttribute('role','status');
+            status.setAttribute('role', 'status');
             const indo = document.documentElement.lang.startsWith('id');
             status.textContent = indo ? 'Memuat halaman…' : 'Loading page…';
             mainContent.replaceChildren(status);
@@ -317,7 +317,7 @@ function setupRoutes() {
     const renderExplorer = lazyView(() => import("./views/explorer.js?v=final40"), "renderExplorer");
 
     const routes = [
-        {key:"inbox",title:"Inbox",render:renderInbox},
+        { key: "inbox", title: "Inbox", render: renderInbox },
         {
             key: "workspace",
             title: "Workspace",
@@ -402,7 +402,7 @@ function setupRoutes() {
             await renderExplorer(route.segments[0]);
             if (current === routeRequestId && location.hash === "#explorer/missions") {
                 requestAnimationFrame(() => {
-                    if (current === routeRequestId) document.getElementById("vt-mission-review-center")?.scrollIntoView({block:"start"});
+                    if (current === routeRequestId) document.getElementById("vt-mission-review-center")?.scrollIntoView({ block: "start" });
                 });
             }
 
@@ -428,7 +428,7 @@ function setupRoutes() {
    ========================================== */
 
 function clearApplication() {
-    
+
     closeConfirmation();
     clearToasts();
 
@@ -543,18 +543,18 @@ async function initializeApplication() {
 
         setupRoutes();
 
-    monitorAuthentication();
+        monitorAuthentication();
 
-    appLoading.hidden = true;
-    appShell.hidden = false;
+        appLoading.hidden = true;
+        appShell.hidden = false;
 
-    initializeAccessibility();
+        initializeAccessibility();
 
-    initializeCommandPalette();
+        initializeCommandPalette();
 
-    await initializeRouter();
+        await initializeRouter();
 
-    refreshIcons();
+        refreshIcons();
 
     } catch (error) {
         console.error(error);

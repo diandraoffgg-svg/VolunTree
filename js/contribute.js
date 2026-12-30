@@ -94,16 +94,16 @@ for (const button of document.querySelectorAll("[data-auth], [data-register]")) 
 }
 
 // The existing RPC creates the pending listing first. Retrying only sends the file.
-const say = (en,id) => document.documentElement.lang === "id" ? id : en;
+const say = (en, id) => document.documentElement.lang === "id" ? id : en;
 function problem(error) {
     const reason = String(error?.message || "");
     const code = String(error?.statusCode || error?.status || "");
-    if (/bucket not found/i.test(reason)) return "BUCKET · "+say("Run Batch 26 in the connected project.","Jalankan Batch 26 di proyek yang terhubung.");
-    if (/session|jwt/i.test(reason) || code==="401") return "AUTH · "+say("Sign in with the original account.","Masuk dengan akun semula.");
-    if (/policy|permission|security|unauthorized/i.test(reason) || code==="403") return "RLS · "+say("Check Batch 26 and that the listing is still pending.","Periksa Batch 26 dan status pengajuan.");
-    if (/duplicate|already exists/i.test(reason) || code==="409") return "EXISTS · "+say("A different photo already exists. Check Habitat.","Foto lain sudah ada. Periksa Habitat.");
-    if (/mime|size|limit/i.test(reason)) return "FORMAT · "+say("Check the bucket’s WebP and size settings.","Periksa pengaturan WebP dan batas ukuran.");
-    return (/^\d{3}$/.test(code)?code:"UPLOAD")+" · "+say("Upload unconfirmed. Check the connection and retry.","Unggahan belum terkonfirmasi. Periksa koneksi dan coba lagi.");
+    if (/bucket not found/i.test(reason)) return "BUCKET · " + say("Run Batch 26 in the connected project.", "Jalankan Batch 26 di proyek yang terhubung.");
+    if (/session|jwt/i.test(reason) || code === "401") return "AUTH · " + say("Sign in with the original account.", "Masuk dengan akun semula.");
+    if (/policy|permission|security|unauthorized/i.test(reason) || code === "403") return "RLS · " + say("Check Batch 26 and that the listing is still pending.", "Periksa Batch 26 dan status pengajuan.");
+    if (/duplicate|already exists/i.test(reason) || code === "409") return "EXISTS · " + say("A different photo already exists. Check Habitat.", "Foto lain sudah ada. Periksa Habitat.");
+    if (/mime|size|limit/i.test(reason)) return "FORMAT · " + say("Check the bucket’s WebP and size settings.", "Periksa pengaturan WebP dan batas ukuran.");
+    return (/^\d{3}$/.test(code) ? code : "UPLOAD") + " · " + say("Upload unconfirmed. Check the connection and retry.", "Unggahan belum terkonfirmasi. Periksa koneksi dan coba lagi.");
 }
 async function sendFile(id, owner, image) {
     let timer;
@@ -113,8 +113,8 @@ async function sendFile(id, owner, image) {
             if (error || data?.user?.id !== owner) throw new Error("Session changed");
             await uploadCover(client, id, image);
         };
-        await Promise.race([upload(),new Promise((_,reject)=>{
-            timer=setTimeout(()=>reject(new Error("Timeout")),30000);
+        await Promise.race([upload(), new Promise((_, reject) => {
+            timer = setTimeout(() => reject(new Error("Timeout")), 30000);
         })]);
     } finally { clearTimeout(timer); }
 }
@@ -149,7 +149,7 @@ async function attachPhoto(id, owner, image) {
             retry.remove();
             retry.removeEventListener("click", send);
         } catch (error) {
-            status.textContent = problem(error)+" "+t("Your opportunity was submitted. We could not confirm the photo upload. Retry here while the listing is pending. Do not submit the form again.");
+            status.textContent = problem(error) + " " + t("Your opportunity was submitted. We could not confirm the photo upload. Retry here while the listing is pending. Do not submit the form again.");
         } finally {
             controls.hidden = false;
             retry.disabled = false;
@@ -204,7 +204,7 @@ form.addEventListener("submit", async () => {
             p_request: request, p_person: personal, p_event: event
         });
         if (linked && error?.code === "PGRST202") {
-            announce(document.documentElement.lang==="id" ? "Pembaruan SQL URL gambar belum terpasang. Pilih berkas atau hubungi admin." : "Image URL support is missing in Supabase. Choose a file or ask the admin to install the SQL update.");
+            announce(document.documentElement.lang === "id" ? "Pembaruan SQL URL gambar belum terpasang. Pilih berkas atau hubungi admin." : "Image URL support is missing in Supabase. Choose a file or ask the admin to install the SQL update.");
             return;
         }
         if (error || !id) throw error || new Error("Missing submission ID");
@@ -215,7 +215,7 @@ form.addEventListener("submit", async () => {
             return;
         }
         confirmSubmission(form, t("Submitted for review"),
-            (document.documentElement.lang==="id" ? "Terima kasih! Tim kami akan meninjau kegiatanmu sebelum diterbitkan." : "Thank you! We’ll review your opportunity before publishing it."),
+            (document.documentElement.lang === "id" ? "Terima kasih! Tim kami akan meninjau kegiatanmu sebelum diterbitkan." : "Thank you! We’ll review your opportunity before publishing it."),
             "./volunteers.html", t("Browse opportunities"));
     } catch (error) {
         announce(editingEvent ? failureMessage(error) : t("Categories could not be loaded. Select Next Page to retry."));
@@ -238,49 +238,49 @@ if (client) {
 
 // This optional repair panel never resubmits the contribution or exposes someone else's listings.
 async function recoverPhotos() {
-    const {data} = await client.auth.getSession();
+    const { data } = await client.auth.getSession();
     const owner = data?.session?.user?.id;
     if (!owner) return;
-    const {data:rows,error}=await client.rpc("vt_missing_covers_26");
+    const { data: rows, error } = await client.rpc("vt_missing_covers_26");
     if (error || !Array.isArray(rows) || !rows.length || !form.isConnected) return;
-    const box=document.createElement("details");
-    box.id="recover-cover";
-    box.innerHTML=`<summary>${say("Add a photo to a pending submission","Tambahkan foto ke pengajuan tertunda")}</summary>
-       <fieldset><label>${say("Pending opportunity","Kegiatan tertunda")}<select></select></label>
-       <label>${say("Choose photo · JPG, PNG or WebP up to 5 MB","Pilih foto · JPG, PNG, atau WebP hingga 5 MB")}<input type="file" accept="image/jpeg,image/png,image/webp"></label>
-       <button type="button" class="btn btn-primary" disabled>${say("Attach photo","Lampirkan foto")}</button></fieldset>
+    const box = document.createElement("details");
+    box.id = "recover-cover";
+    box.innerHTML = `<summary>${say("Add a photo to a pending submission", "Tambahkan foto ke pengajuan tertunda")}</summary>
+       <fieldset><label>${say("Pending opportunity", "Kegiatan tertunda")}<select></select></label>
+       <label>${say("Choose photo · JPG, PNG or WebP up to 5 MB", "Pilih foto · JPG, PNG, atau WebP hingga 5 MB")}<input type="file" accept="image/jpeg,image/png,image/webp"></label>
+       <button type="button" class="btn btn-primary" disabled>${say("Attach photo", "Lampirkan foto")}</button></fieldset>
        <p role="status"></p>`;
-    const select=box.querySelector("select"), input=box.querySelector("input");
-    const button=box.querySelector("button"), result=box.querySelector("p");
-    for (const row of rows) select.add(new Option(row.title+" · "+row.id.slice(0,8),row.id));
-    input.onchange=()=>{button.disabled=!input.files.length;result.textContent="";};
-    button.onclick=async()=>{
-        const photo=input.files[0], key=select.value;
+    const select = box.querySelector("select"), input = box.querySelector("input");
+    const button = box.querySelector("button"), result = box.querySelector("p");
+    for (const row of rows) select.add(new Option(row.title + " · " + row.id.slice(0, 8), row.id));
+    input.onchange = () => { button.disabled = !input.files.length; result.textContent = ""; };
+    button.onclick = async () => {
+        const photo = input.files[0], key = select.value;
         if (!photo || !key) return;
-        const group=box.querySelector("fieldset");
-        group.disabled=true;
-        advance.disabled=true;
-        result.textContent=t("Uploading photo…");
+        const group = box.querySelector("fieldset");
+        group.disabled = true;
+        advance.disabled = true;
+        result.textContent = t("Uploading photo…");
         try {
-            const {prepareImage}=await import("./services/image-storage.service.js");
-            const image=await prepareImage(photo,bucket);
-            if (image.type!=="image/webp") throw new Error("MIME");
-            await sendFile(key,owner,image);
-            result.textContent=t("Photo uploaded. Your opportunity and photo will appear after approval.");
+            const { prepareImage } = await import("./services/image-storage.service.js");
+            const image = await prepareImage(photo, bucket);
+            if (image.type !== "image/webp") throw new Error("MIME");
+            await sendFile(key, owner, image);
+            result.textContent = t("Photo uploaded. Your opportunity and photo will appear after approval.");
             select.remove(select.selectedIndex);
-            input.value="";
-            button.disabled=true;
-            group.hidden=!select.length;
-        } catch(error) {
-            result.textContent=/image|jpeg|webp/i.test(error.message||"") ? t("Choose a valid JPG, PNG or WebP up to 5 MB, or remove the photo.") : problem(error);
+            input.value = "";
+            button.disabled = true;
+            group.hidden = !select.length;
+        } catch (error) {
+            result.textContent = /image|jpeg|webp/i.test(error.message || "") ? t("Choose a valid JPG, PNG or WebP up to 5 MB, or remove the photo.") : problem(error);
         } finally {
-            group.disabled=false;
-            advance.disabled=false;
+            group.disabled = false;
+            advance.disabled = false;
         }
     };
     person.prepend(box);
-    box.addEventListener("keydown",e=>{
-        if (e.key==="Enter" && e.target===input) e.stopPropagation();
+    box.addEventListener("keydown", e => {
+        if (e.key === "Enter" && e.target === input) e.stopPropagation();
     });
 }
-if (client) recoverPhotos().catch(()=>{ /* Standard submissions remain available. */ });
+if (client) recoverPhotos().catch(() => { /* Standard submissions remain available. */ });

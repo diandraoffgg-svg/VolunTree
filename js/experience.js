@@ -121,11 +121,11 @@ function validateExperience(post) {
 async function withAuthors(posts) {
     if (!posts.length) return posts;
     try {
-        const byId = await pictures(supabase,"stories",posts.map(post=>post.id));
-        return posts.map(post=>({...post, story_author:byId.get(String(post.id)) || null}));
+        const byId = await pictures(supabase, "stories", posts.map(post => post.id));
+        return posts.map(post => ({ ...post, story_author: byId.get(String(post.id)) || null }));
     } catch (error) {
         console.warn("Consent-aware story portraits unavailable.");
-        return posts.map(post => ({...post, story_author:null}));
+        return posts.map(post => ({ ...post, story_author: null }));
     }
 
 }
@@ -174,9 +174,9 @@ export async function getExperiences() {
 
 // Staff may review both groups in Habitat. The public UI still shows one.
 function restrictFeed(request, band) {
-    return ['adult','youth'].includes(band)
+    return ['adult', 'youth'].includes(band)
         ? request.or('audience_band.is.null,audience_band.eq.' + band)
-        : request.is('audience_band',null);
+        : request.is('audience_band', null);
 }
 
 export async function getExperienceById(postId, band) {

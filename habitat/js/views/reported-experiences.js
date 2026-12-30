@@ -284,7 +284,7 @@ export function reportedExperiences() {
                     data?.success !== true ||
                     data?.status !== expectedStatus ||
                     data?.removed_from_feed !==
-                        (action === "remove")
+                    (action === "remove")
                 ) {
                     throw new Error("INVALID_RESPONSE");
                 }

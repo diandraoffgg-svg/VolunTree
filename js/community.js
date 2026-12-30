@@ -117,7 +117,7 @@ function row(post) {
     const read = element("a", t("Read more"), "story-link");
     read.href = title.href;
     read.setAttribute("aria-label", t("Read more about ") + post.title);
-    read.textContent = say('Read more','Baca selengkapnya');
+    read.textContent = say('Read more', 'Baca selengkapnya');
 
     const actions = element("div", "", "story-actions");
     actions.append(read, createExperienceReport(post));

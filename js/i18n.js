@@ -600,7 +600,7 @@ export function translatePage() {
         }
         if (node.nodeType === Node.ELEMENT_NODE) {
             if (node.matches('script,style,svg')) return;
-            for (const name of ['aria-label','placeholder','alt','title']) {
+            for (const name of ['aria-label', 'placeholder', 'alt', 'title']) {
                 if (node.hasAttribute(name)) node.setAttribute(name, translate(node.getAttribute(name)));
             }
             if (node instanceof HTMLTemplateElement) visit(node.content);
