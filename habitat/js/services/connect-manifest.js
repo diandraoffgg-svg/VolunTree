@@ -1,6 +1,6 @@
 export const files = {
   "css/canopy.css": "2a21badc7fea816437036a45e4ad99d9e059ea8edf3cccaa61da13064bc3e4f9",
-  "css/connect.css": "18ad348716c790a244bc3313f678840e487b1106707b8e3971c82ee6bb81461d",
+  "css/connect.css": "05319f9278fcb1afbddcbd2b22179a078f386772bf3fe3011d65a0fdcddae4be",
   "css/field.css": "b6b84cd9c23578c0afd341d6df6e71a410499384ae70f59b689f91b424191dcb",
   "css/lab.css": "260a36773a6f67ef8cd9dc1bac0103e578e6ca57e45ac2462a3df82a07919ab0",
   "css/mission-pages.css": "ca7d0b8386940dd6bc544e3b4ce3c5427e92219e5da7139c7f3dd6b6d5523d2d",

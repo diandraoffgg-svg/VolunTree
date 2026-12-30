@@ -210,3 +210,20 @@ body .site-header .vt-nav #nav-list {
         translate: none;
     }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+    html body[data-screen] > header.site-header {
+        --vt-nav-fade: 280ms cubic-bezier(.4, 0, .2, 1);
+        transition: background-color var(--vt-nav-fade), box-shadow var(--vt-nav-fade);
+    }
+    html body[data-screen] > header.site-header .vt-nav {
+        transition: border-color var(--vt-nav-fade);
+    }
+    html body[data-screen] > header.site-header .vt-nav .brand img {
+        transition: filter var(--vt-nav-fade);
+    }
+    html body[data-screen] > header.site-header .vt-nav :is(.vt-primary a, .nav-actions button) {
+        transition: color var(--vt-nav-fade), background-color var(--vt-nav-fade),
+                    border-color var(--vt-nav-fade), transform 180ms ease;
+    }
+}
