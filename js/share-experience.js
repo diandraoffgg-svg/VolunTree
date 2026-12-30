@@ -4,10 +4,6 @@ import { bucket, formats, maxBytes } from "./story-media.js";
 
 import { audience, editorTools, myCode, say, inviteError } from './circles.js';
 
-document.querySelector('.story-editor h1').textContent = say('Share your story','Bagikan ceritamu');
-document.querySelector('.story-editor > p').textContent = say(
-    'Share a volunteering experience for moderation.',
-    'Bagikan pengalaman relawan untuk ditinjau.');
 const form = document.getElementById("story-form");
 const fields = document.getElementById("editor-fields");
 const action = document.getElementById("editor-action");

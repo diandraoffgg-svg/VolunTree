@@ -213,15 +213,13 @@
 </dialog>
     <main id="content" class="story-editor" tabindex="-1">
         <a href="./community.html">Community stories</a>
-        <h1>Share an experience</h1>
-        <p>Tell the community what you did, what surprised you, or what you’d pass on.</p>
-        <section id="vt-private-editor"
-         aria-labelledby="draft-heading">
-    <h2 id="draft-heading" data-en="Story draft" data-id="Naskah pengalaman">Story draft</h2>
-    <p class="vt-draft-description" data-en="Tell the moderators about your volunteer experience and what you learned." data-id="Bagikan pengalaman dan pelajaran dari kegiatan relawan kepada moderator.">Tell the moderators about your volunteer experience and what you learned.</p>
+        <h1 data-en="Share your story" data-id="Bagikan ceritamu">Share your story</h1>
+        <p data-en="What did you do as a volunteer? Share what you learned." data-id="Apa yang kamu lakukan sebagai relawan? Bagikan pelajaran yang kamu dapat.">What did you do as a volunteer? Share what you learned.</p>
+        <section id="vt-private-editor" aria-labelledby="draft-heading">
     <aside class="vt-draft-notice">
-        <strong data-en="Draft privacy" data-id="Privasi naskah">Draft privacy</strong>
-        <p data-en="Your draft goes privately to moderators for review before publication. Leave out full names, schools, exact locations, contact details, social media accounts, links and invitations." data-id="Naskah dikirim secara privat kepada moderator dan tidak langsung dipublikasikan. Jangan sertakan nama lengkap, sekolah, lokasi spesifik, informasi kontak, akun media sosial, tautan atau undangan.">Your draft goes privately to moderators for review before publication. Leave out full names, schools, exact locations, contact details, social media accounts, links and invitations.</p>
+        <h2 id="draft-heading" data-en="Before you write" data-id="Sebelum menulis">Before you write</h2>
+        <p data-en="Only moderators review your draft before publication." data-id="Hanya moderator yang meninjau drafmu sebelum diterbitkan.">Only moderators review your draft before publication.</p>
+        <p data-en="Leave out full names, schools, exact locations, contact details, social media accounts, links and invitations." data-id="Jangan cantumkan nama lengkap, sekolah, lokasi persis, kontak, akun media sosial, tautan, atau undangan.">Leave out full names, schools, exact locations, contact details, social media accounts, links and invitations.</p>
     </aside>
     <p id="draft-status"
        role="status"
@@ -244,50 +242,31 @@
                    maxlength="120"
                    required>
             <label for="vt-draft-content" data-en="Your story" data-id="Isi naskah">Your story</label>
-            <textarea id="vt-draft-content"
+            <textarea id="vt-draft-content" aria-describedby="vt-originality"
                       minlength="30"
                       maxlength="2000"
                       required></textarea>
-            <section class="vt-community-guidelines"
-         style="padding:20px;
-                margin:16px 0;
-                border:1px solid rgba(120,140,90,.4);
-                border-radius:16px;
-                background:rgba(160,180,110,.12);">
-    <h3 style="margin-bottom:12px" data-en="VolunTree community guidelines" data-id="Pedoman Komunitas VolunTree">VolunTree community guidelines</h3>
-    <p data-en="Share your volunteer experience in a positive, safe and responsible way." data-id="Bagikan pengalaman relawan secara positif, aman, dan bertanggung jawab.">Share your volunteer experience in a positive, safe and responsible way.</p>
-    <ul style="padding-left:22px;
-               margin:14px 0;
-               line-height:1.8;
-               list-style:disc;">
-        <li data-en="Do not bully, discriminate or use hate speech." data-id="Tidak mengandung perundungan, diskriminasi atau ujaran kebencian.">Do not bully, discriminate or use hate speech.</li>
-        <li data-en="Leave out sexual content, violence and dangerous activities." data-id="Tidak mengandung konten seksual, kekerasan atau aktivitas berbahaya.">Leave out sexual content, violence and dangerous activities.</li>
-        <li data-en="Do not post spam, scams or false information." data-id="Tidak mengandung spam, penipuan, atau informasi palsu.">Do not post spam, scams or false information.</li>
-        <li data-en="Do not share personal or contact details, schools, exact locations, links or invitations." data-id="Tidak membagikan informasi pribadi, kontak, sekolah, lokasi spesifik, tautan atau undangan.">Do not share personal or contact details, schools, exact locations, links or invitations.</li>
-    </ul>
-    <p data-en="Moderators may reject drafts or remove stories that violate these guidelines." data-id="Moderator berhak menolak naskah atau menarik cerita yang melanggar pedoman.">Moderators may reject drafts or remove stories that violate these guidelines.</p>
-    <label style="display:flex;
-                  align-items:flex-start;
-                  gap:12px;
-                  margin-top:18px;
-                  cursor:pointer;">
-        <input type="checkbox"
-               name="community_guidelines"
-               required
-               style="width:20px;
-                      height:20px;
-                      flex:none;
-                      margin-top:4px;
-                      accent-color:#52734a;">
-        <span data-en="I understand and agree to the VolunTree community guidelines." data-id="Saya memahami dan menyetujui pedoman komunitas VolunTree.">I understand and agree to the VolunTree community guidelines.</span>
-    </label>
-</section>
-<button id="vt-draft-submit" type="submit" data-en="Submit for review" data-id="Kirim kepada moderator">Submit for review</button>
+            <p id="vt-originality" data-en="You can reuse a topic or category, but write a new story each time." data-id="Topik atau kategori boleh sama, tetapi isi cerita harus baru.">You can reuse a topic or category, but write a new story each time.</p>
+            <section class="vt-community-guidelines" aria-labelledby="vt-rules-title">
+                <h2 id="vt-rules-title" data-en="Community guidelines" data-id="Pedoman komunitas">Community guidelines</h2>
+                <ul>
+                    <li data-en="No bullying, discrimination or hate speech." data-id="Hindari perundungan, diskriminasi, dan ujaran kebencian.">No bullying, discrimination or hate speech.</li>
+                    <li data-en="No sexual content, violence or dangerous activities." data-id="Jangan sertakan konten seksual, kekerasan, atau aktivitas berbahaya.">No sexual content, violence or dangerous activities.</li>
+                    <li data-en="No spam, scams or false information." data-id="Jangan sebarkan spam, penipuan, atau informasi palsu.">No spam, scams or false information.</li>
+                    <li data-en="Keep personal details private. Omit links and invitations." data-id="Jaga kerahasiaan data pribadi. Hindari tautan dan undangan.">Keep personal details private. Omit links and invitations.</li>
+                </ul>
+                <p data-en="Moderators may reject drafts or remove stories that break these rules." data-id="Moderator dapat menolak draf atau menghapus cerita yang melanggar aturan ini.">Moderators may reject drafts or remove stories that break these rules.</p>
+                <label>
+                    <input type="checkbox" name="community_guidelines" required>
+                    <span data-en="I understand and agree to VolunTree’s community guidelines." data-id="Saya memahami dan menyetujui pedoman komunitas VolunTree.">I understand and agree to VolunTree’s community guidelines.</span>
+                </label>
+            </section>
+            <button id="vt-draft-submit" type="submit" data-en="Submit for review" data-id="Kirim kepada moderator">Submit for review</button>
         </form>
 </section>
 <details id="vt-community-access">
     <summary data-en="Community access status" data-id="Status akses komunitas">Community access status</summary>
-    <p data-en="Membership verification applies to community posts and interactions. Sending a private draft is a separate process." data-id="Verifikasi keanggotaan berlaku untuk posting dan fitur interaksi komunitas. Pengiriman naskah privat merupakan proses yang terpisah.">Membership verification applies to community posts and interactions. Sending a private draft is a separate process.</p>
+    <p data-en="Membership verification applies to community posts and interactions, separately from private drafts." data-id="Verifikasi keanggotaan untuk unggahan dan interaksi komunitas terpisah dari pengiriman draf pribadi.">Membership verification applies to community posts and interactions, separately from private drafts.</p>
     <p id="editor-status" role="status">Checking sign-in…</p>
     <button id="editor-action" type="button" class="ink-button" hidden></button>
 </details>

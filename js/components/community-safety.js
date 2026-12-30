@@ -8,10 +8,10 @@ const COPY = {
         guest: "Sign in to check community eligibility.",
 
         incomplete:
-            "Community eligibility requires further verification.",
+            "Verification needed for community access.",
 
         inconsistent:
-            "Your eligibility information could not be confirmed.",
+            "We couldn’t confirm your eligibility.",
 
         youth: "Youth Circle",
 
@@ -21,7 +21,7 @@ const COPY = {
 
         membership: "Circle membership",
 
-        discussion: "Community discussion",
+        discussion: "Discussion",
 
         complete: "Complete",
 
@@ -34,10 +34,10 @@ const COPY = {
         unavailable: "Unavailable",
 
         privacy:
-            "Protect personal information and report inappropriate content.",
+            "Keep personal details private and report inappropriate content.",
 
         disclaimer:
-            "Mission achievements do not replace age or membership requirements."
+            "Age and membership rules still apply after you complete missions."
 
     },
 
@@ -49,7 +49,7 @@ const COPY = {
             "Masuk untuk memeriksa kelayakan komunitas.",
 
         incomplete:
-            "Kelayakan komunitas membutuhkan verifikasi lebih lanjut.",
+            "Akses komunitas memerlukan verifikasi.",
 
         inconsistent:
             "Informasi kelayakan belum dapat dikonfirmasi.",
@@ -62,7 +62,7 @@ const COPY = {
 
         membership: "Keanggotaan komunitas",
 
-        discussion: "Diskusi komunitas",
+        discussion: "Diskusi",
 
         complete: "Lengkap",
 
@@ -78,7 +78,7 @@ const COPY = {
             "Lindungi informasi pribadi dan laporkan konten yang tidak pantas.",
 
         disclaimer:
-            "Pencapaian misi tidak menggantikan persyaratan usia atau keanggotaan."
+            "Syarat usia dan keanggotaan tetap berlaku setelah misi selesai."
 
     }
 

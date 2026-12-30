@@ -169,7 +169,7 @@ async function initialize() {
         requestId = crypto.randomUUID();
 
         announce(
-            say("Only moderators can review your draft.", "Naskah hanya dapat ditinjau oleh moderator.")
+            document.getElementById("vt-private-editor") ? "" : say("Only moderators can review your draft.", "Naskah hanya dapat ditinjau oleh moderator.")
         );
 
         form.hidden = false;
@@ -455,7 +455,8 @@ initialize();
     feedback.id = "vt-submission-feedback";
     feedback.hidden = true;
 
-    submit.before(notice, feedback);
+    if (!form.querySelector("#vt-originality")) submit.before(notice);
+    submit.before(feedback);
 
     function classify(message) {
 
