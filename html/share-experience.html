@@ -1,30 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <script src="../js/appearance.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Discover meaningful volunteering opportunities and grow your positive impact with VolunTree.">
-
     <title>Share an experience | VolunTree</title>
-
     <link rel="icon" href="../assets/logos/bird.webp">
-
-
-
-
     <link rel="stylesheet" href="../css/voluntree-utilities.css">
-
     <link rel="stylesheet" href="../css/style.css">
-
     <link rel="stylesheet" href="../css/community.css">
     <link rel="stylesheet" href="../css/theme.css">
     <link rel="stylesheet" href="../css/circles.css">
     <script type="module" src="../js/preferences.js"></script>
     <script type="module" src="../js/share-experience.js?v=merge-20261228-211646"></script>
     <script type="module" src="../js/voluntree-motion.js?v=willow11"></script>
-
     <link rel="stylesheet" href="../css/connect.css">
     <script defer src="../js/vendor/gsap@3.13.0/dist/gsap.min.js"></script>
     <script type="module" src="../js/connect.js"></script>
@@ -181,42 +171,59 @@
 
 </style>
 </head>
-
 <body data-screen="share-experience" class="directory-page">
     <a class="skip-link" href="#content">Skip to content</a>
-
-    <!-- Navigation -->
-    <nav class="navbar vt-nav" aria-label="Main navigation"><a href="./index.html#home" class="brand"><img src="../assets/logos/bird.webp" width="400" height="243" alt="VolunTree"/></a><div class="vt-primary"><a href="./volunteers.html" data-en="Search" data-id="Cari">Search</a><a href="./community.html" data-en="Community" data-id="Komunitas">Community</a><a href="./missions.html" data-en="Missions" data-id="Misi">Missions</a></div><ul class="nav-actions"><li><button type="button" data-language-button="" aria-label="Switch language">ID</button></li><li><button type="button" data-theme-button="" aria-label="Dark mode"><span aria-hidden="true"></span></button></li><li data-account="" hidden=""><a href="./passport.html" class="account-avatar" aria-label="Open my profile">P</a></li><li><button type="button" class="btn btn-primary" data-auth="">Sign in</button></li><li><button type="button" data-menu="" aria-expanded="false" aria-controls="nav-list" aria-label="Open menu"><span aria-hidden="true"></span></button></li></ul><ul class="nav-links" id="nav-list" data-lenis-prevent=""><li><a href="./volunteers.html" data-en="Search" data-id="Cari">Search</a></li><li><a href="./community.html" data-en="Community" data-id="Komunitas">Community</a></li><li><a href="./missions.html" data-en="Missions" data-id="Misi">Missions</a></li><li><a href="./teams.html" data-en="Teams" data-id="Tim">Teams</a></li><li><a href="./global-phrases.html" data-en="Global Phrases" data-id="Ungkapan Global">Global Phrases</a></li><li><a href="./passport.html" data-en="Passport" data-id="Paspor">Passport</a></li><li><a href="./bookmarks.html" data-en="Bookmarks" data-id="Tersimpan">Bookmarks</a></li><li><a href="./quiz.html" data-en="Quiz" data-id="Kuis">Quiz</a></li><li><a href="./contribute.html" data-en="Contribute" data-id="Kontribusi">Contribute</a></li><li><a href="./share-experience.html" data-en="Share a story" data-id="Bagikan cerita">Share a story</a></li><li><a href="./index.html#about" data-en="About" data-id="Tentang">About</a></li><li><a href="./index.html#resources" data-en="Resources" data-id="Sumber daya">Resources</a></li><li><a href="./contact.html" data-en="Contact" data-id="Kontak">Contact</a></li></ul></nav>
+    <nav class="navbar vt-nav" aria-label="Main navigation"><a href="./index.html#home" class="brand"><img src="../assets/logos/bird.webp" width="400" height="243" alt="VolunTree"/></a>
+      <div class="vt-primary">
+        <a href="./index.html#home" data-en="Home" data-id="Beranda">Home</a>
+        <a href="./volunteers.html" data-en="Search" data-id="Cari">Search</a>
+        <a href="./community.html" data-en="Community" data-id="Komunitas">Community</a>
+        <a href="./missions.html" data-en="Missions" data-id="Misi">Missions</a>
+      </div>
+      <ul class="nav-actions">
+        <li><button type="button" data-language-button="" aria-label="Switch language">ID</button></li>
+        <li><button type="button" data-theme-button="" aria-label="Dark mode"><span aria-hidden="true"></span></button></li>
+        <li data-account="" hidden=""><a href="./passport.html" class="account-avatar" aria-label="Open my profile">P</a></li>
+        <li><button type="button" class="btn btn-primary" data-auth="">Sign in</button></li>
+        <li><button type="button" data-menu="" aria-expanded="false" aria-controls="nav-list" aria-label="Open menu"><span aria-hidden="true"></span></button></li>
+      </ul>
+      <ul class="nav-links" id="nav-list" data-lenis-prevent="">
+        <li><a href="./index.html#home" data-en="Home" data-id="Beranda">Home</a></li>
+        <li><a href="./volunteers.html" data-en="Search" data-id="Cari">Search</a></li>
+        <li><a href="./community.html" data-en="Community" data-id="Komunitas">Community</a></li>
+        <li><a href="./missions.html" data-en="Missions" data-id="Misi">Missions</a></li>
+        <li><a href="./teams.html" data-en="Teams" data-id="Tim">Teams</a></li>
+        <li><a href="./global-phrases.html" data-en="Global Phrases" data-id="Ungkapan Global">Global Phrases</a></li>
+        <li><a href="./passport.html" data-en="Passport" data-id="Paspor">Passport</a></li>
+        <li><a href="./bookmarks.html" data-en="Bookmarks" data-id="Tersimpan">Bookmarks</a></li>
+        <li><a href="./quiz.html" data-en="Quiz" data-id="Kuis">Quiz</a></li>
+        <li><a href="./contribute.html" data-en="Contribute" data-id="Kontribusi">Contribute</a></li>
+        <li><a href="./share-experience.html" data-en="Share a story" data-id="Bagikan cerita">Share a story</a></li>
+        <li><a href="./index.html#about" data-en="About" data-id="Tentang">About</a></li>
+        <li><a href="./index.html#resources" data-en="Resources" data-id="Sumber daya">Resources</a></li>
+        <li><a href="./contact.html" data-en="Contact" data-id="Kontak">Contact</a></li>
+      </ul>
+    </nav>
 <aside id="vt-safety" hidden data-en="Under 18? People online may not be who they say they are. Keep your school, location and contact details private. Stay on the platform, check activities with a trusted adult before joining or meeting anyone, and tell them if someone pressures you." data-id="Belum 18 tahun? Identitas orang di internet bisa palsu. Rahasiakan sekolah, lokasi, dan kontakmu. Tetap di platform ini. Periksa kegiatan bersama orang dewasa tepercaya sebelum bergabung atau bertemu siapa pun. Beri tahu mereka jika kamu ditekan.">Under 18? Protect your privacy.</aside><dialog id="vt-check" aria-label="Account">
 <p role="status" data-en="Checking your account…" data-id="Memeriksa akun…">Checking your account…</p>
 <button class="btn" hidden data-en="Retry" data-id="Coba lagi">Retry</button>
 <button class="btn" data-exit data-en="Sign out" data-id="Keluar">Sign out</button>
 </dialog>
-
-
     <main id="content" class="story-editor" tabindex="-1">
         <a href="./community.html">Community stories</a>
         <h1>Share an experience</h1>
         <p>Tell the community what you did, what surprised you, or what you’d pass on.</p>
-
-
         <section id="vt-private-editor"
          aria-labelledby="draft-heading">
-
     <h2 id="draft-heading" data-en="Story draft" data-id="Naskah pengalaman">Story draft</h2>
-
     <p class="vt-draft-description" data-en="Tell the moderators about your volunteer experience and what you learned." data-id="Bagikan pengalaman dan pelajaran dari kegiatan relawan kepada moderator.">Tell the moderators about your volunteer experience and what you learned.</p>
-
     <aside class="vt-draft-notice">
         <strong data-en="Draft privacy" data-id="Privasi naskah">Draft privacy</strong>
-
         <p data-en="Your draft goes privately to moderators for review before publication. Leave out full names, schools, exact locations, contact details, social media accounts, links and invitations." data-id="Naskah dikirim secara privat kepada moderator dan tidak langsung dipublikasikan. Jangan sertakan nama lengkap, sekolah, lokasi spesifik, informasi kontak, akun media sosial, tautan atau undangan.">Your draft goes privately to moderators for review before publication. Leave out full names, schools, exact locations, contact details, social media accounts, links and invitations.</p>
     </aside>
-
     <p id="draft-status"
        role="status"
        aria-live="polite" data-en="Checking your account…" data-id="Memeriksa akun...">Checking your account…</p>
-
     <form id="private-story-form" hidden>
             <label for="vt-draft-post-type" data-en="Story type" data-id="Jenis cerita">Story type</label>
             <select id="vt-draft-post-type" required>
@@ -225,58 +232,43 @@
                     Tips
                 </option>
             </select>
-
             <label for="vt-draft-category" data-en="Category" data-id="Kategori">Category</label>
             <select id="vt-draft-category" required>
                 <option value="" data-en="Choose a category" data-id="Pilih kategori">Choose a category</option>
             </select>
-
             <label for="vt-draft-title" data-en="Title" data-id="Judul">Title</label>
             <input id="vt-draft-title"
                    minlength="5"
                    maxlength="120"
                    required>
-
             <label for="vt-draft-content" data-en="Your story" data-id="Isi naskah">Your story</label>
             <textarea id="vt-draft-content"
                       minlength="30"
                       maxlength="2000"
                       required></textarea>
-
             <section class="vt-community-guidelines"
          style="padding:20px;
                 margin:16px 0;
                 border:1px solid rgba(120,140,90,.4);
                 border-radius:16px;
                 background:rgba(160,180,110,.12);">
-
     <h3 style="margin-bottom:12px" data-en="VolunTree community guidelines" data-id="Pedoman Komunitas VolunTree">VolunTree community guidelines</h3>
-
     <p data-en="Share your volunteer experience in a positive, safe and responsible way." data-id="Bagikan pengalaman relawan secara positif, aman, dan bertanggung jawab.">Share your volunteer experience in a positive, safe and responsible way.</p>
-
     <ul style="padding-left:22px;
                margin:14px 0;
                line-height:1.8;
                list-style:disc;">
-
         <li data-en="Do not bully, discriminate or use hate speech." data-id="Tidak mengandung perundungan, diskriminasi atau ujaran kebencian.">Do not bully, discriminate or use hate speech.</li>
-
         <li data-en="Leave out sexual content, violence and dangerous activities." data-id="Tidak mengandung konten seksual, kekerasan atau aktivitas berbahaya.">Leave out sexual content, violence and dangerous activities.</li>
-
         <li data-en="Do not post spam, scams or false information." data-id="Tidak mengandung spam, penipuan, atau informasi palsu.">Do not post spam, scams or false information.</li>
-
         <li data-en="Do not share personal or contact details, schools, exact locations, links or invitations." data-id="Tidak membagikan informasi pribadi, kontak, sekolah, lokasi spesifik, tautan atau undangan.">Do not share personal or contact details, schools, exact locations, links or invitations.</li>
-
     </ul>
-
     <p data-en="Moderators may reject drafts or remove stories that violate these guidelines." data-id="Moderator berhak menolak naskah atau menarik cerita yang melanggar pedoman.">Moderators may reject drafts or remove stories that violate these guidelines.</p>
-
     <label style="display:flex;
                   align-items:flex-start;
                   gap:12px;
                   margin-top:18px;
                   cursor:pointer;">
-
         <input type="checkbox"
                name="community_guidelines"
                required
@@ -285,26 +277,17 @@
                       flex:none;
                       margin-top:4px;
                       accent-color:#52734a;">
-
         <span data-en="I understand and agree to the VolunTree community guidelines." data-id="Saya memahami dan menyetujui pedoman komunitas VolunTree.">I understand and agree to the VolunTree community guidelines.</span>
-
     </label>
-
 </section>
 <button id="vt-draft-submit" type="submit" data-en="Submit for review" data-id="Kirim kepada moderator">Submit for review</button>
         </form>
-
 </section>
 <details id="vt-community-access">
-
     <summary data-en="Community access status" data-id="Status akses komunitas">Community access status</summary>
-
     <p data-en="Membership verification applies to community posts and interactions. Sending a private draft is a separate process." data-id="Verifikasi keanggotaan berlaku untuk posting dan fitur interaksi komunitas. Pengiriman naskah privat merupakan proses yang terpisah.">Membership verification applies to community posts and interactions. Sending a private draft is a separate process.</p>
-
     <p id="editor-status" role="status">Checking sign-in…</p>
-
     <button id="editor-action" type="button" class="ink-button" hidden></button>
-
 </details>
 <form id="story-form" hidden inert>
             <fieldset id="editor-fields">
@@ -325,59 +308,41 @@
         </form>
     </main>
     <footer class="site-footer">
-
         <section class="footer-container page-container">
-
-            <!-- Brand and social media -->
             <section class="footer-brand">
-
-                <!-- Footer logo -->
                 <a href="./index.html#home" class="footer-logo">
-
                     <img src="../assets/logos/bird.webp"
                          alt="VolunTree"
                          loading="lazy">
                 </a>
-
-                <!-- Social media icons -->
                 <nav class="footer-socials" aria-label="Social media">
-
-                    <!-- X -->
                     <button type="button"
                             aria-label="X"
                             title="X — coming soon"
                             disabled>
-
                         <svg viewBox="0 0 24 24"
                              fill="none"
                              stroke="currentColor"
                              stroke-width="1.5"
                              aria-hidden="true">
-
                             <path d="M3 3h4l14 18h-4L3 3Z"/>
                             <path d="M21 3L3 21"/>
                         </svg>
                     </button>
-
-                    <!-- Instagram -->
                     <button type="button"
                             aria-label="Instagram"
                             title="Instagram — coming soon"
                             disabled>
-
                         <svg viewBox="0 0 24 24"
                              fill="none"
                              stroke="currentColor"
                              stroke-width="1.7"
                              aria-hidden="true">
-
                             <rect x="3" y="3"
                                   width="18"
                                   height="18"
                                   rx="5"/>
-
                             <circle cx="12" cy="12" r="4"/>
-
                             <circle cx="17.5"
                                     cy="6.5"
                                     r="1"
@@ -385,120 +350,91 @@
                                     stroke="none"/>
                         </svg>
                     </button>
-
-                    <!-- YouTube -->
                     <button type="button"
                             aria-label="YouTube"
                             title="YouTube — coming soon"
                             disabled>
-
                         <svg viewBox="0 0 24 24"
                              fill="currentColor"
                              aria-hidden="true">
-
                             <rect x="2" y="5"
                                   width="20"
                                   height="14"
                                   rx="4"/>
-
                             <path d="M10 9l6 3-6 3Z"
                                   fill="white"/>
                         </svg>
                     </button>
-
-                    <!-- LinkedIn -->
                     <button type="button"
                             aria-label="LinkedIn"
                             title="LinkedIn — coming soon"
                             disabled>
-
                         <svg viewBox="0 0 24 24"
                              fill="currentColor"
                              aria-hidden="true">
-
                             <rect x="2" y="2"
                                   width="20"
                                   height="20"
                                   rx="3"/>
-
                             <circle cx="7"
                                     cy="7"
                                     r="1.4"
                                     fill="white"/>
-
                             <path d="M5.7 10h2.6v8H5.7Zm5 0h2.5v1.2c.7-1 1.5-1.4 2.7-1.4 2.3 0 3.3 1.5 3.3 4V18h-2.7v-4c0-1.3-.4-2-1.5-2s-1.7.8-1.7 2v4h-2.6Z"
                                   fill="white"/>
                         </svg>
                     </button>
                 </nav>
             </section>
-
-            <!-- Resources -->
             <nav class="footer-links" aria-label="Resources">
-
                 <h3>Resources</h3>
-
                 <ul>
-
                     <li>
                         <a href="./index.html#resources">
                             Find your passion
                         </a>
                     </li>
-
                     <li>
                         <span>Volunteer guide</span>
                     </li>
-
                     <li>
                         <a href="./index.html#resources">
                             Interest quiz
                         </a>
                     </li>
-
                     <li>
                         <a href="./index.html#shared-experiences">
                             Tips and advice
                         </a>
                     </li>
-
                     <li>
                         <span>Frequently asked questions</span>
                     </li>
                 </ul>
             </nav>
-
-            <!-- Volunteer categories -->
             <nav class="footer-links" aria-label="Volunteering categories">
-
                 <h3>Volunteering</h3>
-
                 <ul>
-
                     <li>
                         <a href="./volunteers.html?category=environment">
                             Environment
                         </a>
                     </li>
-
                     <li>
                         <a href="./volunteers.html?category=education">
                             Education
                         </a>
                     </li>
-
                     <li>
                         <a href="./volunteers.html?category=health">
                             Health &amp; Wellbeing
                         </a>
                     </li>
-
                     <li>
                         <a href="./volunteers.html?category=animals">
                             Animal Welfare
                         </a>
                     </li>
-
                     <li>
                         <a href="./volunteers.html?category=humanitarian">
                             Humanitarian Aid
@@ -506,64 +442,46 @@
                     </li>
                 </ul>
             </nav>
-
-            <!-- Contact and information -->
             <nav class="footer-links" aria-label="Contact and information">
-
                 <h3>Contact</h3>
-
                 <ul>
-
                     <li>
                         <a href="./index.html#about">
                             About us
                         </a>
                     </li>
-
                     <li>
                         <a href="./community.html">
                             Our community
                         </a>
                     </li>
-
                     <li>
                         <a href="./contact.html">Get in touch</a>
                     </li>
-
                     <li>
                         <span>Privacy policy</span>
                     </li>
-
                     <li>
                         <span>Terms of use</span>
                     </li>
                 </ul>
             </nav>
         </section>
-
-        <!-- Footer bottom -->
         <section class="footer-bottom page-container">
-
-            <!-- Copyright -->
             <p>
                 &copy; <span id="footer-year">2026</span>
                 VolunTree. All rights reserved.
             </p>
-
-            <!-- Language indicator -->
             <span class="footer-language">
-
                 <svg viewBox="0 0 24 24"
                      fill="none"
                      stroke="currentColor"
                      stroke-width="1.5"
                      aria-hidden="true">
-
                     <circle cx="12" cy="12" r="9"/>
                     <ellipse cx="12" cy="12" rx="4" ry="9"/>
                     <path d="M3 12h18"/>
                 </svg>
-
                 English
             </span>
         </section>

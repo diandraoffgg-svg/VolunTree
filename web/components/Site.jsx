@@ -1,6 +1,6 @@
 import { Branch } from "./Branch";
-// These links preserve the existing .html routes and the sign-in return URLs.
 
+const home = ["index#home", "Home", "Beranda"];
 const links=[
  ["volunteers","Search","Cari"],["community","Community","Komunitas"],["missions","Missions","Misi"],
  ["teams","Teams","Tim"],["global-phrases","Global Phrases","Ungkapan Global"],
@@ -15,7 +15,9 @@ function NavLink({item:[page,en,id]}) {
 export function Navigation(){
  return <nav className="navbar vt-nav" aria-label="Main navigation">
   <a href="./index.html#home" className="brand"><img src="../assets/logos/bird.webp" width="400" height="243" alt="VolunTree"/></a>
-  <div className="vt-primary">{links.slice(0,3).map(item=><NavLink key={item[0]} item={item}/>)}</div>
+  <div className="vt-primary">
+   <NavLink item={home}/>
+   {links.slice(0,3).map(item=><NavLink key={item[0]} item={item}/>)}</div>
   <ul className="nav-actions">
    <li><button type="button" data-language-button="" aria-label="Switch language">ID</button></li>
    <li><button type="button" data-theme-button="" aria-label="Dark mode"><span aria-hidden="true"/></button></li>
@@ -23,7 +25,9 @@ export function Navigation(){
    <li><button type="button" className="btn btn-primary" data-auth="">Sign in</button></li>
    <li><button type="button" data-menu="" aria-expanded="false" aria-controls="nav-list" aria-label="Open menu"><span aria-hidden="true"/></button></li>
   </ul>
-  <ul className="nav-links" id="nav-list" data-lenis-prevent="">{links.map(item=><li key={item[0]}><NavLink item={item}/></li>)}</ul>
+  <ul className="nav-links" id="nav-list" data-lenis-prevent="">
+   <li><NavLink item={home}/></li>
+   {links.map(item=><li key={item[0]}><NavLink item={item}/></li>)}</ul>
  </nav>;
 }
 export function Banner(){
@@ -73,7 +77,6 @@ export function Needs(){
  </section>;
 }
 
-// A short, keyboard-accessible route to the most used tools.
 export function Pathways(){
  return <nav className="pathways grid grid-cols-2 md:grid-cols-4" aria-label="Volunteer tools">
   {[[2,"M3 12h18M12 3v18M4 4l16 16M4 20 20 4"],[3,"M2 21v-2a6 6 0 0 1 12 0v2M20 21v-2a6 6 0 0 0-4-6M12 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M16 3a4 4 0 0 1 0 8"],[4,"M3 4h18v13H9l-6 4ZM7 9h10M7 13h6"],[5,"M5 2h14v20H5zM8 17h8M16 10a4 4 0 1 1-8 0 4 4 0 1 1 8 0"]].map(([i,path])=>

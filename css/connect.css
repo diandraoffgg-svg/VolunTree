@@ -1,4 +1,3 @@
-/* Public navigation */
 body .site-header .vt-nav { position:relative; width:min(92%,1280px); display:flex; flex-wrap:nowrap; gap:clamp(12px,3vw,48px); min-height:76px; padding:10px 0 }
 .vt-nav .brand img { height:46px; width:auto }
 .vt-primary,.vt-nav .nav-actions { display:flex; align-items:center; gap:clamp(18px,3vw,46px) }
@@ -21,7 +20,7 @@ body .vt-nav #nav-list.is-open { display:grid; grid-template-columns:repeat(3,mi
 body .vt-nav #nav-list a { display:flex; align-items:center; min-height:46px; padding:10px 12px; font:600 .93rem/1.4 var(--font-body); color:var(--forest); border-radius:10px; white-space:normal; text-decoration:none; transition:background .18s }
 .vt-nav #nav-list a::after { display:none }
 body .vt-nav #nav-list a:is(:hover,[aria-current]) { background:var(--sage) }
-@media(min-width:901px){.vt-nav #nav-list li:nth-child(-n+3){display:none}}
+@media(min-width:901px){.vt-nav #nav-list li:nth-child(-n+4){display:none}}
 @media(max-width:900px){
     .vt-primary { display:none }
     body .site-header .vt-nav { min-height:64px; gap:4px }
@@ -33,7 +32,6 @@ body .vt-nav #nav-list a:is(:hover,[aria-current]) { background:var(--sage) }
     body .vt-nav .nav-actions :is([data-menu],[data-language-button],[data-theme-button]) { min-width:36px; width:36px }
     body .vt-nav .nav-actions [data-auth] { padding:0 12px; font-size:.82rem }
 }
-/* Passport and account checks */
 #vt-safety,.setup-warning { font-size:.91rem; line-height:1.6; background:#fff1b9; color:#233e31; padding:14px 5%; text-align:left }
 #vt-check,#vt-editor { margin:auto; position:fixed; inset:0; width:min(94vw,920px); max-height:92dvh; overflow:auto; border:1px solid var(--border); border-radius:22px; background:var(--surface); color:var(--text); padding:clamp(16px,3vw,32px); overscroll-behavior:contain }
 #vt-check { max-width:420px }
@@ -48,7 +46,6 @@ body:has(#vt-editor[open],#vt-check[open]) { overflow:hidden }
 .vt-guide { padding:6px 0 16px 24px; font-size:.94rem }
 #edit-passport { margin-bottom:16px }
 #vt-check [hidden],#vt-editor [hidden],.vt-journey [hidden],.vt-nav [hidden],#vt-safety[hidden] { display:none!important }
-/* Journey */
 body.vt-journey .vt-container { max-width:1180px; padding-top:clamp(20px,3vw,40px) }
 .vt-journey :is(.vt-icon,.vt-stamp-icon) { display:none!important }
 body.vt-journey .vt-hero { min-height:230px; border-radius:22px; padding:clamp(24px,4vw,52px); margin-bottom:24px; background-position:center 44%; overflow-wrap:anywhere }
@@ -86,7 +83,6 @@ body.vt-journey .vt-card { border-radius:18px; padding:clamp(18px,2.1vw,28px); b
     .vt-journey .vt-stamp-grid { grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr)) }
     .vt-journey .vt-toolbar>* { min-width:0; width:100% }
 }
-/* Quiz */
 body.interest-quiz-page { background:var(--ivory) }
 .interest-quiz .interest-intro { padding-block:clamp(26px,4vw,52px) 24px; max-width:760px }
 .interest-quiz .interest-intro h1 { color:var(--forest); text-wrap:balance; font-size:clamp(1.9rem,3.6vw,2.85rem) }
