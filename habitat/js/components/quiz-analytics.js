@@ -1,7 +1,9 @@
+import { isID53 as isID531 } from "../habitat-id53.js";
+const category531 = c => isID531 ? c?.name_id ?? c?.name_en : c?.name_en ?? c?.name_id;
 
 import { supabase } from "../../../js/supabase.js";
 
-const format = new Intl.NumberFormat("id-ID", {
+const format = new Intl.NumberFormat((isID531 ? "id-ID" : "en-US"), {
     maximumFractionDigits: 2
 });
 
@@ -64,20 +66,20 @@ function renderData(panel, data) {
 
     const items = [
         [
-            "Total hasil",
+            (isID531 ? "Total hasil" : "Total results"),
             format.format(data.total_results)
         ],
         [
-            "Peserta unik",
+            (isID531 ? "Peserta unik" : "Unique participants"),
             format.format(data.unique_participants)
         ],
         [
-            "30 hari terakhir",
+            (isID531 ? "30 hari terakhir" : "Last 30 days"),
             format.format(data.last_30_days)
         ],
         [
-            "Terbanyak direkomendasikan",
-            recommended?.name_id ?? "—"
+            (isID531 ? "Terbanyak direkomendasikan" : "Most recommended"),
+            category531(recommended) ?? "—"
         ]
     ];
 
@@ -99,7 +101,7 @@ function renderData(panel, data) {
         node(
             "h3",
             "qa-subtitle",
-            "Distribusi rekomendasi"
+            (isID531 ? "Distribusi rekomendasi" : "Recommendation distribution")
         )
     );
 
@@ -121,7 +123,7 @@ function renderData(panel, data) {
         );
 
         info.append(
-            node("span", "", category.name_id),
+            node("span", "", category531(category)),
 
             node(
                 "span",
@@ -143,7 +145,7 @@ function renderData(panel, data) {
 
         bar.setAttribute(
             "aria-label",
-            category.name_id
+            category531(category)
         );
 
         row.append(info, bar);
@@ -157,7 +159,7 @@ function renderData(panel, data) {
             node(
                 "p",
                 "qa-label",
-                "Belum ada peserta yang menyelesaikan quiz."
+                (isID531 ? "Belum ada peserta yang menyelesaikan kuis." : "No participants have completed the quiz yet.")
             )
         );
     }
@@ -185,7 +187,7 @@ export async function renderQuizAnalytics(container) {
         node(
             "h2",
             "qa-title",
-            "Quiz Analytics"
+            (isID531 ? "Statistik kuis" : "Quiz Analytics")
         )
     );
 
@@ -193,7 +195,7 @@ export async function renderQuizAnalytics(container) {
 
     panel.setAttribute("aria-live", "polite");
 
-    panel.textContent = "Memuat statistik quiz…";
+    panel.textContent = (isID531 ? "Memuat statistik kuis…" : "Loading quiz statistics…");
 
     section.append(panel);
 
@@ -214,12 +216,12 @@ export async function renderQuizAnalytics(container) {
         console.error("Quiz Analytics:", error);
 
         panel.textContent =
-            "Statistik quiz gagal dimuat.";
+            (isID531 ? "Statistik kuis gagal dimuat." : "Unable to load quiz statistics.");
 
         const retry = node(
             "button",
             "qa-retry",
-            "Coba lagi"
+            (isID531 ? "Coba lagi" : "Try again")
         );
 
         retry.type = "button";

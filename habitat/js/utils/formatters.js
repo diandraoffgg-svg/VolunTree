@@ -1,3 +1,4 @@
+import { isID53 as isID531 } from "../habitat-id53.js";
 export function formatNumber(value) {
     if (value === null || value === undefined) {
         return "—";
@@ -22,7 +23,7 @@ export function formatDate(value) {
         return "—";
     }
 
-    return new Intl.DateTimeFormat("en-GB", {
+    return new Intl.DateTimeFormat((isID531 ? "id-ID" : "en-GB"), {
         day: "numeric",
         month: "short",
         year: "numeric",
@@ -39,7 +40,7 @@ export function formatDateTime(value) {
         return "—";
     }
 
-    return new Intl.DateTimeFormat("en-GB", {
+    return new Intl.DateTimeFormat((isID531 ? "id-ID" : "en-GB"), {
         day: "numeric",
         month: "short",
         year: "numeric",

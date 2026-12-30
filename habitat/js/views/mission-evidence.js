@@ -6,6 +6,7 @@ import {
     createPrivateEvidencePreview
 } from "./mission-evidence-preview.js?v=final40";
 
+const t533=(en,id)=>document.documentElement.lang==="id"?id:en;
 import { supabase } from "../../../js/supabase.js";
 
 // VT_MISSION_EVIDENCE_INSPECTOR_V1
@@ -15,13 +16,13 @@ const UUID =
 
 const TYPES = {
 
-    original_work: "Original work",
+    original_work: t533("Original work", "Karya asli"),
 
-    learning_material: "Learning material",
+    learning_material: t533("Learning material", "Materi pembelajaran"),
 
-    activity_result: "Activity result",
+    activity_result: t533("Activity result", "Hasil kegiatan"),
 
-    action_plan: "Action plan"
+    action_plan: t533("Action plan", "Rencana aksi")
 
 };
 
@@ -96,7 +97,7 @@ export function createMissionEvidenceInspector(
 
     const load = element(
         "button",
-        "Load evidence",
+        t533("Load evidence", "Muat bukti"),
         "vt-button"
     );
 
@@ -216,6 +217,9 @@ export function createMissionEvidenceInspector(
     function renderEvidence(data) {
 
         const records = data.items;
+        const guide = element("div", "", "vt-notice");
+        guide.style.cssText="padding:12px 16px;margin:12px 0;border:1px solid currentColor;border-radius:14px";
+        guide.setAttribute("role","status");
 
         const accepted = records.filter(
 
@@ -246,18 +250,31 @@ export function createMissionEvidenceInspector(
 
             ui.metrics([
 
-                ["Registered", records.length],
+                [t533("Registered","Terdaftar"), records.length],
 
-                ["Accepted", accepted],
+                [t533("Accepted", "Diterima"), accepted],
 
-                ["Pending", pending],
+                [t533("Pending", "Menunggu"), pending],
 
-                ["Rejected", rejected]
+                [t533("Rejected", "Ditolak"), rejected]
 
             ])
 
         );
 
+
+        if (item.review_status === "pending") {
+            const allChecked = records.length > 0 && records.every(r => r.review_status === "accepted" && r.privacy_checked);
+            const hint = rejected
+                ? t533("Rejected evidence. Check whether a revision is needed.", "Ada bukti yang ditolak. Periksa apakah perlu meminta revisi.")
+                : pending
+                ? t533("Open each pending file and check privacy and relevance.", "Buka setiap bukti yang menunggu. Periksa privasi dan kesesuaiannya.")
+                : allChecked
+                ? t533("All listed files accepted. Check the mission requirements before deciding.", "Semua berkas yang tampil sudah diterima. Periksa syarat misi sebelum memutuskan.")
+                : t533("Check the evidence requirements for this mission.", "Periksa persyaratan bukti untuk misi ini.");
+            guide.append(element("strong", t533("Evidence reviewed: ", "Bukti ditinjau: ") + (accepted+rejected) + "/" + records.length), element("p",hint));
+            content.prepend(guide);
+        }
 
         if (!records.length) {
 
@@ -265,7 +282,7 @@ export function createMissionEvidenceInspector(
 
                 element(
                     "p",
-                    "No evidence files have been registered.",
+                    t533("No evidence files have been registered.", "Belum ada bukti yang terdaftar."),
                     "vt-muted"
                 )
 
@@ -284,6 +301,7 @@ export function createMissionEvidenceInspector(
                 "vt-card"
             );
 
+            card.dataset.pending533 = String(record.review_status === "pending");
             card.style.marginTop = "0.75rem";
 
             card.style.padding = "0.75rem";
@@ -313,7 +331,7 @@ export function createMissionEvidenceInspector(
 
                     "p",
 
-                    `Status: ${record.review_status}`
+                    `Status: ${t533(record.review_status, {accepted:"Diterima",pending:"Menunggu",rejected:"Ditolak"}[record.review_status])}`
 
                 ),
 
@@ -323,9 +341,9 @@ export function createMissionEvidenceInspector(
 
                     record.privacy_checked === true
 
-                        ? "Privacy checked"
+                        ? t533("Privacy checked", "Privasi diperiksa")
 
-                        : "Privacy check required"
+                        : t533("Privacy check required", "Privasi perlu diperiksa")
 
                 ),
 
@@ -333,7 +351,7 @@ export function createMissionEvidenceInspector(
 
                     "p",
 
-                    `Registered: ${
+                    `${t533("Registered","Terdaftar")}: ${
                         ui.dateLabel(record.created_at)
                     }`,
 
@@ -369,6 +387,7 @@ export function createMissionEvidenceInspector(
 
         const ticket = ++revision;
 
+        root.dataset.started533 = "1";
         loading = true;
 
         load.disabled = true;
@@ -464,12 +483,25 @@ export function createMissionEvidenceInspector(
 
 
             renderEvidence(data);
+            if (item.review_status === "pending" && item.can_review === true) {
+                const next = content.querySelector('[data-pending533="true"]');
+                const go = element("button", next ? t533("Go to next pending file", "Ke bukti yang menunggu") : t533("Go to mission decision", "Ke keputusan misi"),"vt-button");
+                go.type="button";
+                go.onclick=()=>{
+                    const target=next || root.closest("details")?.querySelector(".vt-mission-review-decision");
+                    if (!target) return;
+                    target.tabIndex=-1;
+                    target.focus({preventScroll:true});
+                    target.scrollIntoView({block:"center"});
+                };
+                content.querySelector(".vt-notice")?.append(go);
+            }
 
             status.textContent =
                 (document.documentElement.lang==="id"?`${data.items.length} bukti terdaftar.`:`${data.items.length} registered evidence files.`);
 
             load.textContent =
-                "Refresh evidence";
+                t533("Refresh evidence", "Perbarui bukti");
 
 
         } catch (error) {
@@ -486,7 +518,7 @@ export function createMissionEvidenceInspector(
             content.replaceChildren();
 
             status.textContent =
-                "Unable to load evidence. Reload before continuing.";
+                t533("Unable to load evidence. Reload before continuing.", "Gagal memuat bukti. Muat ulang sebelum melanjutkan.");
 
 
         } finally {

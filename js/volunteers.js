@@ -3,6 +3,22 @@ import { availability } from "./availability.js";
 import { t, locale } from "./i18n.js";
 import { categoryLabel, optionLabel, client, connectNavigation, readCategories, readOpportunities, scopeOf, signIn } from "./data.js";
 
+// R53.5: describe organizer requirements without inferring personal eligibility.
+function ageInfo55(item) {
+    const id = locale.startsWith("id");
+    const parse = x => x == null || String(x).trim()==="" ? null :
+        /^\d+$/.test(String(x).trim()) && Number.isSafeInteger(Number(x)) ? Number(x) : NaN;
+    const lo = parse(item.min_age ?? item.minimum_age);
+    const hi = parse(item.max_age ?? item.maximum_age);
+    const unknown = Number.isNaN(lo) || Number.isNaN(hi) ||
+        (lo == null && hi == null) || (lo != null && hi != null && lo > hi);
+    if (unknown) return {unknown:true, label:id?"Cek syarat usia":"Check age limits"};
+    const label = lo == null ? (id?"Maks. ":"Max. ")+hi :
+        hi == null ? "Min. "+lo :
+        (id?"Usia ":"Ages ")+(lo===hi ? String(lo) : lo+"–"+hi);
+    return {lo,hi,label,unknown:false};
+}
+
 const byId = id => document.getElementById(id);
 const list = byId("results");
 const dialog = byId("filters");
@@ -37,9 +53,21 @@ function announce(message) {
     status.textContent = message;
 }
 connectNavigation(announce);
+const teen55 = form.querySelector('input[name="age"][value="teen"]');
+if (teen55) {
+    const hint = document.createElement("small");
+    hint.id = "age-filter-hint55";
+    hint.style.cssText = "display:block;line-height:1.55;margin-top:8px;max-width:42ch";
+    hint.textContent = locale.startsWith("id")
+        ? "Filter remaja mencakup kegiatan untuk sebagian atau seluruh usia 13–17 tahun. Periksa batas usia setiap kegiatan."
+        : "This filter includes activities for some or all ages 13–17. Check the exact limits on each listing.";
+    teen55.closest("fieldset")?.append(hint);
+    teen55.setAttribute("aria-describedby",hint.id);
+}
 
 function eligibility(item) {
-    const { min_age: min, max_age: max } = item;
+    const { lo:min, hi:max, unknown } = ageInfo55(item);
+    if (unknown) return "";
     if (min >= 18) return "adult";
     if ((min != null || max != null) && (min ?? 0) <= 17 && (max ?? Infinity) >= 13) return "teen";
     return "";
@@ -82,15 +110,13 @@ function createCard(item) {
     find(".date").textContent = Number.isNaN(date.getTime()) ? t("Date to be announced") : dateFormat.format(date);
 
     const age = find(".age-label");
-    const bounds = [
-        item.min_age != null ? t("Minimum age ") + item.min_age : "",
-        item.max_age != null ? t("Maximum age ") + item.max_age : ""
-    ].filter(Boolean).join(", ");
-    age.textContent = item.min_age != null && item.max_age != null
-        ? t("Ages") + " " + item.min_age + "–" + item.max_age
-        : bounds || t("Age requirements unknown");
-    age.hidden = !age.textContent;
-    age.title = bounds;
+    const info55 = ageInfo55(item);
+    age.hidden = false;
+    age.textContent = info55.label;
+    age.title = info55.unknown
+        ? (locale.startsWith("id") ? "Konfirmasi batas usia kepada penyelenggara." : "Confirm age limits with the organizer.")
+        : info55.label + (locale.startsWith("id") ? " tahun" : " years");
+    age.style.cssText += ";max-width:calc(100% - 16px);box-sizing:border-box;white-space:normal;overflow-wrap:anywhere";
 
     const tags = find(".tags");
     const category = categories.get(item.category_id);

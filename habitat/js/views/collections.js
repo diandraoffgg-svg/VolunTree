@@ -1,3 +1,4 @@
+import { ui53 } from "../habitat-id53.js";
 
 import {
     getCollectionRecords,
@@ -72,13 +73,13 @@ const COLLECTIONS = {
         label: "Volunteers",
         icon: "hand-heart",
         columns: [
-            { key: "title", label: "Title" },
-            { key: "organization_name", label: "Organization" },
-            { key: "scope", label: "Scope" },
-            { key: "funding_type", label: "Funding" },
+            { key: "title", label: ui53("Title") },
+            { key: "organization_name", label: ui53("Organization") },
+            { key: "scope", label: ui53("Scope") },
+            { key: "funding_type", label: ui53("Funding") },
             { key: "status", label: "Status" },
-            { key: "archived_at", label: "Archived at" },
-            { key: "created_at", label: "Created at" }
+            { key: "archived_at", label: ui53("Archived at") },
+            { key: "created_at", label: ui53("Created at") }
         ]
     },
 
@@ -86,10 +87,10 @@ const COLLECTIONS = {
         label: "Experiences",
         icon: "book-open",
         columns: [
-            { key: "title", label: "Title" },
-            { key: "post_type", label: "Type" },
+            { key: "title", label: ui53("Title") },
+            { key: "post_type", label: ui53("Type") },
             { key: "status", label: "Status" },
-            { key: "created_at", label: "Created at" }
+            { key: "created_at", label: ui53("Created at") }
         ]
     },
 
@@ -97,23 +98,23 @@ const COLLECTIONS = {
         label: "Categories",
         icon: "layers",
         columns: [
-            { key: "name_en", label: "English name" },
-            { key: "name_id", label: "Indonesian name" },
+            { key: "name_en", label: ui53("English name") },
+            { key: "name_id", label: ui53("Indonesian name") },
             { key: "slug", label: "Slug" },
-            { key: "is_protected", label: "Protected" }
+            { key: "is_protected", label: ui53("Protected") }
         ]
     },
 
     users: {
-        label: "Users",
+        label: ui53("Users"),
         icon: "users",
         columns: [
-            { key: "display_name", label: "Name" },
-            { key: "role", label: "Role" },
+            { key: "display_name", label: ui53("Name") },
+            { key: "role", label: ui53("Role") },
             { key: "total_submissions", label: "Submissions" },
             { key: "total_experiences", label: "Experiences" },
             { key: "total_bookmarks", label: "Bookmarks" },
-            { key: "joined_at", label: "Joined at" }
+            { key: "joined_at", label: ui53("Joined at") }
         ]
     },
 
@@ -121,37 +122,37 @@ const COLLECTIONS = {
         label: "Bookmarks",
         icon: "bookmark",
         columns: [
-            { key: "title", label: "Opportunity" },
-            { key: "category_name", label: "Category" },
-            { key: "scope", label: "Scope" },
+            { key: "title", label: ui53("Opportunity") },
+            { key: "category_name", label: ui53("Category") },
+            { key: "scope", label: ui53("Scope") },
             { key: "status", label: "Status" },
-            { key: "is_archived", label: "Archived" },
+            { key: "is_archived", label: ui53("Archived") },
             { key: "total_bookmarks", label: "Bookmarks" },
-            { key: "latest_bookmark_at", label: "Latest bookmark" }
+            { key: "latest_bookmark_at", label: ui53("Latest bookmark") }
         ]
     },
 
     moderation: {
-        label: "Moderation",
+        label: ui53("Moderation"),
         icon: "shield-check",
         columns: [
-            { key: "target_type", label: "Target" },
-            { key: "previous_status", label: "Previous status" },
-            { key: "new_status", label: "New status" },
-            { key: "reason", label: "Reason" },
-            { key: "created_at", label: "Created at" }
+            { key: "target_type", label: ui53("Target") },
+            { key: "previous_status", label: ui53("Previous status") },
+            { key: "new_status", label: ui53("New status") },
+            { key: "reason", label: ui53("Reason") },
+            { key: "created_at", label: ui53("Created at") }
         ]
     },
 
     activity: {
-        label: "Activity",
+        label: ui53("Activity"),
         icon: "activity",
         columns: [
-            { key: "target_label", label: "Record" },
-            { key: "action", label: "Action" },
+            { key: "target_label", label: ui53("Record") },
+            { key: "action", label: ui53("Action") },
             { key: "admin_name", label: "Administrator" },
-            { key: "target_type", label: "Target type" },
-            { key: "created_at", label: "Created at" }
+            { key: "target_type", label: ui53("Target type") },
+            { key: "created_at", label: ui53("Created at") }
         ]
     }
 };
@@ -167,7 +168,7 @@ function formatValue(value, key) {
     }
 
     if (typeof value === "boolean") {
-        return value ? "Yes" : "No";
+        return value ? ui53("Yes") : ui53("No");
     }
 
     if (
@@ -210,7 +211,7 @@ function getRecordTitle(record) {
         record.name_en ||
         record.display_name ||
         record.target_label ||
-        formatLabel(record.target_type || "Record")
+        formatLabel(record.target_type || ui53("Record"))
     );
 }
 
@@ -304,17 +305,17 @@ export async function renderCollections(
         createElement(
             "p",
             "page-breadcrumb",
-            "Habitat / Collections"
+            ui53("Habitat / Collections")
         ),
         createElement(
             "h1",
             "",
-            "Explore your collections."
+            ui53("Explore your collections.")
         ),
         createElement(
             "p",
             "page-description",
-            "Browse, inspect and manage your ecosystem data."
+            ui53("Browse, inspect and manage your ecosystem data.")
         )
     );
 
@@ -324,7 +325,7 @@ export async function renderCollections(
     );
 
     const refreshButton = createButton(
-        "Refresh",
+        ui53("Refresh"),
         "btn btn-outline",
         "refresh-cw"
     );
@@ -339,7 +340,7 @@ export async function renderCollections(
     if (collection === "volunteers") {
 
         const newButton = createButton(
-            "New opportunity",
+            ui53("New opportunity"),
             "btn btn-primary",
             "plus"
         );
@@ -356,7 +357,7 @@ export async function renderCollections(
 
                 } catch (error) {
                     toast.error(
-                        "Unable to open editor",
+                        ui53("Unable to open editor"),
                         reportError(error, "Volunteer Editor")
                     );
                 }
@@ -369,7 +370,7 @@ export async function renderCollections(
     if (collection === "categories") {
 
         const newButton = createButton(
-            "New category",
+            ui53("New category"),
             "btn btn-primary",
             "plus"
         );
@@ -386,7 +387,7 @@ export async function renderCollections(
 
                 } catch (error) {
                     toast.error(
-                        "Unable to open editor",
+                        ui53("Unable to open editor"),
                         reportError(error, "Category Editor")
                     );
                 }
@@ -412,7 +413,7 @@ export async function renderCollections(
 
     tabs.setAttribute(
         "aria-label",
-        "Data collections"
+        ui53("Data collections")
     );
 
     Object.entries(COLLECTIONS).forEach(
@@ -468,7 +469,7 @@ export async function renderCollections(
     const recordCount = createElement(
         "p",
         "collection-record-count",
-        "Loading records..."
+        ui53("Loading records...")
     );
 
     recordCount.setAttribute(
@@ -537,10 +538,10 @@ export async function renderCollections(
     ) {
 
         const statusOptions = [
-            { value: "all", label: "All statuses" },
-            { value: "approved", label: "Approved" },
-            { value: "pending", label: "Pending" },
-            { value: "rejected", label: "Rejected" }
+            { value: "all", label: ui53("All statuses") },
+            { value: "approved", label: ui53("Approved") },
+            { value: "pending", label: ui53("Pending") },
+            { value: "rejected", label: ui53("Rejected") }
         ];
 
         if (
@@ -548,15 +549,15 @@ export async function renderCollections(
             collection === "bookmarks"
         ) {
             statusOptions.push(
-                { value: "archived", label: "Archived" },
-                { value: "active", label: "Not archived" }
+                { value: "archived", label: ui53("Archived") },
+                { value: "active", label: ui53("Not archived") }
             );
         }
 
         statusSelect = createSelect(
             statusOptions,
             "all",
-            "Filter by status"
+            ui53("Filter by status")
         );
 
         statusSelect.addEventListener(
@@ -582,7 +583,7 @@ export async function renderCollections(
             { value: "50", label: "50 per page" }
         ],
         state.pageSize,
-        "Records per page"
+        ui53("Records per page")
     );
 
     pageSizeSelect.addEventListener(
@@ -606,13 +607,13 @@ export async function renderCollections(
     );
 
     const tableButton = createButton(
-        "Table",
+        ui53("Table"),
         "btn btn-outline active",
         "table"
     );
 
     const cardButton = createButton(
-        "Cards",
+        ui53("Cards"),
         "btn btn-outline",
         "layout-grid"
     );
@@ -721,7 +722,7 @@ export async function renderCollections(
 
         showLoading(
             inspector.body,
-            "Loading record..."
+            ui53("Loading record...")
         );
 
         let actionPending = false;
@@ -789,7 +790,7 @@ export async function renderCollections(
                     }
 
                     actionStatus.textContent =
-                        "Processing action...";
+                        ui53("Processing action...");
 
                     await action();
 
@@ -806,13 +807,13 @@ export async function renderCollections(
 
                     const message = reportError(
                         error,
-                        "Collection Action"
+                        ui53("Collection Action")
                     );
 
                     actionStatus.textContent = message;
 
                     toast.error(
-                        "Unable to complete action",
+                        ui53("Unable to complete action"),
                         message
                     );
 
@@ -827,7 +828,7 @@ export async function renderCollections(
             if (collection === "volunteers") {
 
                 const editButton = createButton(
-                    "Edit opportunity",
+                    ui53("Edit opportunity"),
                     "btn btn-primary",
                     "pencil"
                 );
@@ -850,10 +851,10 @@ export async function renderCollections(
                         } catch (error) {
 
                             toast.error(
-                                "Unable to open editor",
+                                ui53("Unable to open editor"),
                                 reportError(
                                     error,
-                                    "Volunteer Editor"
+                                    ui53("Volunteer Editor")
                                 )
                             );
 
@@ -869,8 +870,8 @@ export async function renderCollections(
 
                 const archiveButton = createButton(
                     archived
-                        ? "Restore"
-                        : "Archive",
+                        ? ui53("Restore")
+                        : ui53("Archive"),
 
                     "btn btn-outline",
 
@@ -885,16 +886,16 @@ export async function renderCollections(
 
                         confirmation: {
                             title: archived
-                                ? "Restore this opportunity?"
-                                : "Archive this opportunity?",
+                                ? ui53("Restore this opportunity?")
+                                : ui53("Archive this opportunity?"),
 
                             message: archived
-                                ? "Approved opportunities can appear on the public website again."
-                                : "This opportunity will be hidden from public browsing. You can restore it later.",
+                                ? ui53("Approved opportunities can appear on the public website again.")
+                                : ui53("This opportunity will be hidden from public browsing. You can restore it later."),
 
                             confirmText: archived
-                                ? "Restore opportunity"
-                                : "Archive opportunity",
+                                ? ui53("Restore opportunity")
+                                : ui53("Archive opportunity"),
 
                             icon: archived
                                 ? "archive-restore"
@@ -907,11 +908,11 @@ export async function renderCollections(
                         ),
 
                         successTitle: archived
-                            ? "Opportunity restored"
-                            : "Opportunity archived",
+                            ? ui53("Opportunity restored")
+                            : ui53("Opportunity archived"),
 
                         successMessage:
-                            "The archive status has been updated."
+                            ui53("The archive status has been updated.")
                     })
                 );
 
@@ -931,7 +932,7 @@ export async function renderCollections(
             if (collection === "categories") {
 
                 const editButton = createButton(
-                    "Edit category",
+                    ui53("Edit category"),
                     "btn btn-primary",
                     "pencil"
                 );
@@ -954,10 +955,10 @@ export async function renderCollections(
                         } catch (error) {
 
                             toast.error(
-                                "Unable to open editor",
+                                ui53("Unable to open editor"),
                                 reportError(
                                     error,
-                                    "Category Editor"
+                                    ui53("Category Editor")
                                 )
                             );
 
@@ -978,7 +979,7 @@ export async function renderCollections(
                         createElement(
                             "p",
                             "collection-notice",
-                            "This is a protected core category. Its slug cannot be changed and it cannot be deleted."
+                            ui53("This is a protected core category. Its slug cannot be changed and it cannot be deleted.")
                         );
 
                     inspector.body.append(
@@ -988,7 +989,7 @@ export async function renderCollections(
                 } else {
 
                     const deleteButton = createButton(
-                        "Delete category",
+                        ui53("Delete category"),
                         "btn btn-danger",
                         "trash-2"
                     );
@@ -998,13 +999,13 @@ export async function renderCollections(
                         () => performAction({
 
                             confirmation: {
-                                title: "Delete this category?",
+                                title: ui53("Delete this category?"),
 
                                 message:
-                                    "This action cannot be undone. Categories connected to other records cannot be deleted.",
+                                    ui53("This action cannot be undone. Categories connected to other records cannot be deleted."),
 
                                 confirmText:
-                                    "Delete category",
+                                    ui53("Delete category"),
 
                                 danger: true,
 
@@ -1015,10 +1016,10 @@ export async function renderCollections(
                                 deleteCategory(detail.id),
 
                             successTitle:
-                                "Category deleted",
+                                ui53("Category deleted"),
 
                             successMessage:
-                                "The category has been removed successfully."
+                                ui53("The category has been removed successfully.")
                         })
                     );
 
@@ -1040,7 +1041,7 @@ export async function renderCollections(
                 inspector.body,
                 reportError(
                     error,
-                    "Record Inspector"
+                    ui53("Record Inspector")
                 ),
                 () => inspectRecord(record)
             );
@@ -1240,12 +1241,12 @@ export async function renderCollections(
                 createElement(
                     "h3",
                     "",
-                    "No records found"
+                    ui53("No records found")
                 ),
                 createElement(
                     "p",
                     "",
-                    "Try adjusting your search or filters."
+                    ui53("Try adjusting your search or filters.")
                 )
             );
 
@@ -1255,7 +1256,7 @@ export async function renderCollections(
             ) {
 
                 const clearButton = createButton(
-                    "Clear filters",
+                    ui53("Clear filters"),
                     "btn btn-outline",
                     "filter-x"
                 );
@@ -1333,7 +1334,7 @@ export async function renderCollections(
         refreshButton.disabled = true;
 
         recordCount.textContent =
-            "Loading records...";
+            ui53("Loading records...");
 
         notice.hidden = true;
 
@@ -1341,7 +1342,7 @@ export async function renderCollections(
 
         showLoading(
             resultsContainer,
-            "Loading collection records..."
+            ui53("Loading collection records...")
         );
 
         try {
@@ -1367,7 +1368,7 @@ export async function renderCollections(
             if (state.truncated) {
 
                 notice.textContent =
-                    "This collection exceeds the current retrieval limit. Search and filters apply only to the loaded records.";
+                    ui53("This collection exceeds the current retrieval limit. Search and filters apply only to the loaded records.");
 
                 notice.hidden = false;
             }
@@ -1377,7 +1378,7 @@ export async function renderCollections(
             if (notify) {
 
                 toast.success(
-                    "Collection refreshed",
+                    ui53("Collection refreshed"),
                     `${config.label} are up to date.`
                 );
             }
@@ -1394,7 +1395,7 @@ export async function renderCollections(
             loading = false;
 
             recordCount.textContent =
-                "Unable to load records";
+                ui53("Unable to load records");
 
             showError(
                 resultsContainer,

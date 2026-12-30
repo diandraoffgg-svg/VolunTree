@@ -1,3 +1,4 @@
+import { ui53 } from "../habitat-id53.js";
 import { supabase } from "../../../js/supabase.js";
 import { requireAdmin } from "../auth.js";
 
@@ -25,12 +26,12 @@ export function reportedExperiences() {
 
     const heading = element(
         "h2",
-        "Reported Experiences"
+        ui53("Reported Experiences")
     );
 
     const description = element(
         "p",
-        "Review community reports and remove harmful published experiences."
+        ui53("Review community reports and remove harmful published experiences.")
     );
 
     const summary = element("p");
@@ -39,20 +40,20 @@ export function reportedExperiences() {
 
     filter.setAttribute(
         "aria-label",
-        "Report status"
+        ui53("Report status")
     );
 
     filter.style.cssText =
         "padding:10px;margin-right:12px;";
 
     filter.append(
-        new Option("Pending reports", "pending"),
-        new Option("Resolved reports", "resolved"),
-        new Option("Dismissed reports", "dismissed")
+        new Option(ui53("Pending reports"), "pending"),
+        new Option(ui53("Resolved reports"), "resolved"),
+        new Option(ui53("Dismissed reports"), "dismissed")
     );
 
     const refresh = button(
-        "Load reports",
+        ui53("Load reports"),
         "btn btn-outline"
     );
 
@@ -134,7 +135,7 @@ export function reportedExperiences() {
 
         const title = element(
             "h3",
-            report.post_title || "Untitled experience"
+            report.post_title || ui53("Untitled experience")
         );
 
         const reason = element(
@@ -150,12 +151,12 @@ export function reportedExperiences() {
 
         const reportDetails = element(
             "p",
-            report.details || "No additional details."
+            report.details || ui53("No additional details.")
         );
 
         const storyHeading = element(
             "strong",
-            "Reported story"
+            ui53("Reported story")
         );
 
         const story = element(
@@ -181,7 +182,7 @@ export function reportedExperiences() {
                 element(
                     "p",
                     report.review_notes ||
-                    "Report already reviewed."
+                    ui53("Report already reviewed.")
                 )
             );
 
@@ -194,11 +195,11 @@ export function reportedExperiences() {
         notes.maxLength = 500;
 
         notes.placeholder =
-            "Explain your moderation decision...";
+            ui53("Explain your moderation decision...");
 
         notes.setAttribute(
             "aria-label",
-            "Moderation notes"
+            ui53("Moderation notes")
         );
 
         notes.style.cssText = `
@@ -218,7 +219,7 @@ export function reportedExperiences() {
         );
 
         const remove = button(
-            "Remove experience",
+            ui53("Remove experience"),
             "btn btn-danger"
         );
 
@@ -245,8 +246,8 @@ export function reportedExperiences() {
 
             const confirmed = window.confirm(
                 action === "remove"
-                    ? "Remove the reported experience?"
-                    : "Dismiss this report?"
+                    ? ui53("Remove the reported experience?")
+                    : ui53("Dismiss this report?")
             );
 
             if (!confirmed) return;
@@ -254,7 +255,7 @@ export function reportedExperiences() {
             lock(true);
 
             message.textContent =
-                "Processing moderation decision...";
+                ui53("Processing moderation decision...");
 
             let success = false;
 
@@ -299,33 +300,33 @@ export function reportedExperiences() {
                 if (code.includes("ADMIN_REQUIRED")) {
 
                     message.textContent =
-                        "Administrator access is required.";
+                        ui53("Administrator access is required.");
 
                 } else if (
                     code.includes("CONFLICT_OF_INTEREST")
                 ) {
 
                     message.textContent =
-                        "A different administrator must review this report.";
+                        ui53("A different administrator must review this report.");
 
                 } else if (
                     code.includes("REPORT_ALREADY_REVIEWED")
                 ) {
 
                     message.textContent =
-                        "This report has already been reviewed. Refresh the queue.";
+                        ui53("This report has already been reviewed. Refresh the queue.");
 
                 } else if (
                     code.includes("POST_NOT_PUBLISHED")
                 ) {
 
                     message.textContent =
-                        "The story is no longer published.";
+                        ui53("The story is no longer published.");
 
                 } else {
 
                     message.textContent =
-                        "Review failed. Check the request response.";
+                        ui53("Review failed. Check the request response.");
 
                 }
 
@@ -338,7 +339,7 @@ export function reportedExperiences() {
             if (success && panel.isConnected) {
 
                 offset = 0;
-                await load("Report reviewed successfully.");
+                await load(ui53("Report reviewed successfully."));
 
             }
 
@@ -374,7 +375,7 @@ export function reportedExperiences() {
         pagination.hidden = true;
 
         status.textContent =
-            "Loading reports...";
+            ui53("Loading reports...");
 
         try {
 
@@ -411,14 +412,14 @@ export function reportedExperiences() {
                 " | Dismissed: " + data.summary.dismissed;
 
             status.textContent =
-                successMessage || "Reports loaded.";
+                successMessage || ui53("Reports loaded.");
 
             if (!data.items.length) {
 
                 list.append(
                     element(
                         "p",
-                        "No reports in this queue."
+                        ui53("No reports in this queue.")
                     )
                 );
 
@@ -441,7 +442,7 @@ export function reportedExperiences() {
             summary.textContent = "";
 
             status.textContent =
-                "Unable to load reports.";
+                ui53("Unable to load reports.");
 
         } finally {
 

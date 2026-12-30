@@ -1,3 +1,4 @@
+import { ui53 } from "../habitat-id53.js";
 const copy29=(en,id)=>document.documentElement.lang==="id"?id:en;
 import {
     getDashboardOverview,
@@ -63,66 +64,48 @@ function createStatCard(label, value, iconName, href) {
    ATTENTION QUEUE
    ========================================== */
 
-function createAttentionQueue(overview) {
-    const volunteers =
-        overview.volunteers.pending_review;
+function action5321(value) {
+    const original = formatLabel(value);
+    const words = {reject:"Ditolak",rejected:"Ditolak",approve:"Disetujui",approved:"Disetujui",
+        create:"Dibuat",update:"Diperbarui",delete:"Dihapus",archive:"Diarsipkan",
+        restore:"Dipulihkan",publish:"Diterbitkan",verify:"Diverifikasi",remove:"Dihapus",
+        request_revision:"Revisi diminta",unpublish:"Publikasi dibatalkan"};
+    const key = String(value).trim().toLowerCase();
+    return copy29(original, Object.hasOwn(words,key) ? words[key] : original);
+}
 
-    const experiences =
-        overview.experiences.pending;
-
-    const total = Number(volunteers) + Number(experiences);
-
-    const section = createElement(
-        "section",
-        "dashboard-attention"
-    );
-
-    const content = createElement("article");
-
-    content.append(
-        createElement(
-            "p",
-            "dashboard-eyebrow",
-            copy29("Community review","Tinjauan komunitas")
-        ),
-
-        createElement(
-            "h2",
-            "",
-            total === 0
-                ? copy29("No community submissions pending.","Tidak ada kiriman komunitas yang menunggu.")
-                : copy29(`${total} contribution${total === 1 ? "" : "s"} to review`,`${total} kiriman perlu ditinjau`)
-        ),
-
-        createElement(
-            "p",
-            "",
-            copy29(`${volunteers} volunteer submissions · ${experiences} experience posts`,`${volunteers} kegiatan · ${experiences} cerita`)
-        ),
-
-        createLink(
-            copy29("Open review workspace","Buka tinjauan"),
-            "#review",
-            "btn btn-primary",
-            "clipboard-check"
-        )
-    );
-
-    const illustration = createElement(
-        "span",
-        "attention-icon"
-    );
-
-    illustration.append(
-        createIcon(
-            total === 0
-                ? "check-circle"
-                : "clipboard-list"
-        )
-    );
-
-    section.append(content, illustration);
-
+function createAttentionQueue(overview, draftCount) {
+    const t = copy29;
+    const section = createElement("section", "card");
+    section.style.cssText = "padding:clamp(16px,2vw,26px);min-width:0;align-self:start";
+    section.append(createElement("h2", "", t("Action center", "Pusat tindakan")),
+        createElement("p", "form-help", draftCount === null
+            ? t("Draft count unavailable. Open the draft queue to check.", "Jumlah draf tidak tersedia. Buka antrean draf untuk memeriksanya.")
+            : draftCount === undefined
+                ? t("Counting drafts…", "Menghitung draf…")
+                : t("Pending submissions include opportunities, stories and private drafts.", "Pengajuan menunggu mencakup kegiatan, cerita pengalaman, dan draf pribadi.")));
+    const nav = createElement("nav");
+    nav.setAttribute("aria-label", t("Review shortcuts", "Pintasan tinjauan"));
+    nav.style.cssText = "display:grid;gap:8px;margin-top:14px";
+    const entries = [
+        ["#review/volunteers", t("Volunteer opportunities","Kegiatan relawan"), overview.volunteers.pending_review],
+        ["#review/experiences", t("Experience posts","Cerita pengalaman"), overview.experiences.pending],
+        ["#review/drafts", t("Private story drafts","Draf cerita pribadi"), draftCount],
+        ["#explorer/missions", t("Mission evidence","Bukti misi")],
+        ["#inbox/membership", t("Membership requests","Permintaan keanggotaan")],
+        ["#inbox/reports", t("Team chat reports","Laporan obrolan tim")],
+        ["#inbox", t("Contact messages","Pesan kontak")],
+        ["./team-activities.html", t("Team verification","Verifikasi tim")]
+    ];
+    for (const [href,label,count] of entries) {
+        const link = createElement("a","btn btn-outline");
+        link.href = href;
+        link.style.cssText = "display:flex;justify-content:space-between;gap:12px;white-space:normal;text-align:left;height:auto;min-height:42px;padding:9px 14px";
+        const number = count != null && /^\d+$/.test(String(count)) ? formatNumber(count) : "";
+        link.append(createElement("span","",label),createElement("strong","", number ? number + "\u2003→" : href === "#review/drafts" ? "—  →" : "→"));
+        nav.append(link);
+    }
+    section.append(nav);
     return section;
 }
 
@@ -425,7 +408,7 @@ function createRecentActivity(logs) {
             createElement(
                 "strong",
                 "",
-                `${formatLabel(log.action)} · ${log.target_label || formatLabel(log.target_type)}`
+                `${action5321(log.action)} · ${log.target_label || formatLabel(log.target_type)}`
             ),
 
             createElement(
@@ -470,7 +453,7 @@ export async function renderWorkspace(container) {
         createElement(
             "p",
             "breadcrumb",
-            "Habitat / Workspace"
+            ui53("Habitat / Workspace")
         ),
 
         createElement(
@@ -526,6 +509,10 @@ export async function renderWorkspace(container) {
                 currentRequest !== requestId
             ) return;
 
+            const baseCount = Number(overview.volunteers.pending_review) + Number(overview.experiences.pending);
+            const pendingCard = createStatCard(
+                copy29("Pending submissions","Pengajuan menunggu"), null, "clipboard-check", "#review"
+            );
             const stats = createElement(
                 "section",
                 "dashboard-stats"
@@ -553,12 +540,7 @@ export async function renderWorkspace(container) {
                     "#collections/experiences"
                 ),
 
-                createStatCard(
-                    copy29("Pending contributions","Kiriman tertunda"),
-                    Number(overview.volunteers.pending_review) + Number(overview.experiences.pending),
-                    "clipboard-check",
-                    "#review"
-                )
+                pendingCard
             );
 
             const grid = createElement(
@@ -586,6 +568,18 @@ export async function renderWorkspace(container) {
             );
 
             refreshIcons();
+
+            // Do not block the dashboard or retain draft bodies in the DOM or storage.
+            import("../services/moderation.js")
+                .then(module => module.getPrivateStoryDrafts())
+                .then(rows => Array.isArray(rows) ? rows.length : null)
+                .catch(() => null)
+                .then(count => {
+                    if (!content.isConnected || currentRequest !== requestId) return;
+                    const total = count === null ? "—" : formatNumber(baseCount + count);
+                    pendingCard.querySelector(".dashboard-stat-value").textContent = total;
+                    priority.firstElementChild.replaceWith(createAttentionQueue(overview, count));
+                });
 
         } catch (error) {
             console.error(error);

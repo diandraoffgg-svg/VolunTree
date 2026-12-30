@@ -166,6 +166,8 @@
     </main>
 
     <script type="module">
+import { ui53 } from "./js/habitat-id53.js";
+
 
         import {
             checkAdminAccess,
@@ -199,7 +201,7 @@
             loginButton.disabled = true;
             accountActions.hidden = true;
 
-            showStatus("Checking authentication...");
+            showStatus(ui53("Checking authentication..."));
 
             try {
                 const access = await checkAdminAccess();
@@ -211,7 +213,7 @@
 
                 if (access.isAuthenticated) {
                     showStatus(
-                        "Access denied. This account does not have administrator permissions.",
+                        ui53("Access denied. This account does not have administrator permissions."),
                         "error"
                     );
 
@@ -226,7 +228,7 @@
                 console.error(error);
 
                 showStatus(
-                    "Unable to verify authentication. Please refresh and try again.",
+                    ui53("Unable to verify authentication. Please refresh and try again."),
                     "error"
                 );
             }
@@ -235,7 +237,7 @@
         loginButton.addEventListener("click", async () => {
             loginButton.disabled = true;
 
-            showStatus("Connecting to Google...");
+            showStatus(ui53("Connecting to Google..."));
 
             try {
                 await signInWithGoogle();
@@ -244,7 +246,7 @@
                 console.error(error);
 
                 showStatus(
-                    "Sign in failed. Please try again.",
+                    ui53("Sign in failed. Please try again."),
                     "error"
                 );
 
@@ -265,7 +267,7 @@
                 await initializeLogin();
 
                 showStatus(
-                    "Unable to switch account. Please try again.",
+                    ui53("Unable to switch account. Please try again."),
                     "error"
                 );
 

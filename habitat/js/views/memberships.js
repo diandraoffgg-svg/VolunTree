@@ -1,3 +1,32 @@
+import { isID53 as isID531 } from "../habitat-id53.js";
+const statusLabels531 = {
+    "unverified": "Belum terverifikasi",
+    "youth": "Remaja",
+    "adult": "Dewasa",
+    "suspended": "Ditangguhkan",
+    "expired": "Kedaluwarsa",
+    "review_required": "Perlu ditinjau",
+    "incomplete_profile": "Profil belum lengkap",
+    "ready_for_review": "Siap ditinjau",
+    "pending": "Menunggu",
+    "under_review": "Sedang ditinjau",
+    "closed": "Ditutup",
+    "verified": "Terverifikasi",
+    "renewed": "Diperpanjang",
+    "restored": "Dipulihkan",
+    "blocked": "Diblokir",
+    "approved": "Disetujui",
+    "rejected": "Ditolak",
+    "active": "Aktif",
+    "completed": "Selesai",
+    "cancelled": "Dibatalkan",
+    "proposed": "Diusulkan",
+    "submitted": "Diajukan",
+    "draft": "Draf",
+    "recovered": "Dipulihkan",
+    "recovery_required": "Perlu pemulihan"
+};
+const display531 = value => isID531 && Object.hasOwn(statusLabels531,value) ? statusLabels531[value] : value;
 import {
     getAccessRequests,
     getMembershipDirectory,
@@ -32,11 +61,11 @@ export function createMembershipView(ui) {
     let requestFilter = null;
 
     const tabs = [
-        ["directory", "Directory"],
-        ["requests", "Access Requests"],
-        ["recovery", "Recovery candidates"],
-        ["history", "Audit history"],
-        ["simulation", "Simulation"]
+        ["directory", (isID531 ? "Direktori" : "Directory")],
+        ["requests", (isID531 ? "Permintaan akses" : "Access Requests")],
+        ["recovery", (isID531 ? "Kandidat pemulihan" : "Recovery candidates")],
+        ["history", (isID531 ? "Riwayat audit" : "Audit history")],
+        ["simulation", (isID531 ? "Simulasi" : "Simulation")]
     ];
 
     for (const [id, title] of tabs) {
@@ -55,12 +84,12 @@ export function createMembershipView(ui) {
         const bar = el("div", "", "vt-toolbar");
 
         const previous = button(
-            "Previous",
+            (isID531 ? "Sebelumnya" : "Previous"),
             () => change(Math.max(0, current - 20))
         );
 
         const next = button(
-            "Next",
+            (isID531 ? "Berikutnya" : "Next"),
             () => change(current + 20)
         );
 
@@ -69,7 +98,7 @@ export function createMembershipView(ui) {
 
         bar.append(
             previous,
-            el("span", `${data.total ?? 0} records`),
+            el("span", `${data.total ?? 0} ${isID531 ? "data" : "records"}`),
             next
         );
 
@@ -80,17 +109,17 @@ export function createMembershipView(ui) {
 
         const state = simulation.getState();
 
-        const box = panel("Synthetic recovery simulation", [
+        const box = panel((isID531 ? "Simulasi pemulihan akun" : "Synthetic recovery simulation"), [
 
             notice(
-                "Fictional account only. No actual membership changes."
+                (isID531 ? "Hanya menggunakan akun fiktif. Keanggotaan asli tidak berubah." : "Fictional account only. No actual membership changes.")
             ),
 
             metrics([
-                ["Membership", state.status],
-                ["Verification", "Expired"],
-                ["Community access", "Blocked"],
-                ["Database writes", 0]
+                [(isID531 ? "Keanggotaan" : "Membership"), display531(state.status)],
+                [(isID531 ? "Verifikasi" : "Verification"), (isID531 ? "Kedaluwarsa" : "Expired")],
+                [(isID531 ? "Akses komunitas" : "Community access"), (isID531 ? "Diblokir" : "Blocked")],
+                [(isID531 ? "Perubahan basis data" : "Database writes"), 0]
             ])
         ]);
 
@@ -98,10 +127,10 @@ export function createMembershipView(ui) {
 
             const reason = el("textarea");
             reason.maxLength = 480;
-            reason.placeholder = "Fictional administrative reason";
+            reason.placeholder = (isID531 ? "Contoh alasan administratif" : "Fictional administrative reason");
 
             reason.setAttribute(
-                "aria-label", "Simulation reason"
+                "aria-label", (isID531 ? "Alasan simulasi" : "Simulation reason")
             );
 
             const reviewed = el("input");
@@ -112,13 +141,13 @@ export function createMembershipView(ui) {
             label.append(
                 reviewed,
                 document.createTextNode(
-                    " Suspension review completed (simulation)"
+                    (isID531 ? " Peninjauan penangguhan selesai (simulasi)" : " Suspension review completed (simulation)")
                 )
             );
 
             const feedback = el("p");
 
-            const confirm = button("Simulate recovery", () => {
+            const confirm = button((isID531 ? "Simulasikan pemulihan" : "Simulate recovery"), () => {
 
                 try {
 
@@ -147,7 +176,7 @@ export function createMembershipView(ui) {
                 );
 
                 feedback.textContent =
-                    `${length}/480 characters`;
+                    `${length}/480 ${isID531 ? "karakter" : "characters"}`;
             }
 
             reason.addEventListener("input", update);
@@ -161,15 +190,15 @@ export function createMembershipView(ui) {
 
             box.append(
                 notice(
-                    "Suspension removed in simulation. " +
-                    "Membership remains expired. " +
-                    "Independent reverification required."
+                    (isID531 ? "Penangguhan dicabut dalam simulasi. " : "Suspension removed in simulation. ") +
+                    (isID531 ? "Keanggotaan tetap kedaluwarsa. " : "Membership remains expired. ") +
+                    (isID531 ? "Perlu verifikasi ulang secara independen." : "Independent reverification required.")
                 )
             );
         }
 
         box.append(
-            button("Reset simulation", () => {
+            button((isID531 ? "Ulangi simulasi" : "Reset simulation"), () => {
                 simulation.reset();
                 load("simulation");
             })
@@ -177,11 +206,11 @@ export function createMembershipView(ui) {
 
         box.append(
             table(
-                ["Action", "Previous", "Current", "Access restored"],
+                [(isID531 ? "Tindakan" : "Action"), (isID531 ? "Sebelumnya" : "Previous"), (isID531 ? "Saat ini" : "Current"), (isID531 ? "Akses dipulihkan" : "Access restored")],
                 state.history.map(item => [
-                    item.action,
-                    item.previous_status,
-                    item.new_status,
+                    display531(item.action),
+                    display531(item.previous_status),
+                    display531(item.new_status),
                     item.access_restored
                 ])
             )
@@ -199,7 +228,7 @@ export function createMembershipView(ui) {
         content.dataset.status = "loading";
 
         content.replaceChildren(
-            notice("Loading membership module...")
+            notice((isID531 ? "Memuat modul keanggotaan…" : "Loading membership module..."))
         );
 
         navigation.querySelectorAll("button")
@@ -232,28 +261,28 @@ export function createMembershipView(ui) {
                 const input = el("input");
                 input.type = "search";
                 input.value = search;
-                input.placeholder = "Search member";
+                input.placeholder = (isID531 ? "Cari anggota" : "Search member");
 
                 input.setAttribute(
-                    "aria-label", "Search membership"
+                    "aria-label", (isID531 ? "Cari keanggotaan" : "Search membership")
                 );
 
                 const select = el("select");
 
                 select.setAttribute(
-                    "aria-label", "Membership status"
+                    "aria-label", (isID531 ? "Status keanggotaan" : "Membership status")
                 );
 
                 const options = [
-                    ["", "All statuses"],
-                    ["unverified", "Unverified"],
-                    ["youth", "Youth"],
-                    ["adult", "Adult"],
-                    ["suspended", "Suspended"],
-                    ["expired", "Expired"],
-                    ["review_required", "Review required"],
-                    ["incomplete_profile", "Incomplete profile"],
-                    ["ready_for_review", "Ready for review"]
+                    ["", (isID531 ? "Semua status" : "All statuses")],
+                    ["unverified", (isID531 ? "Belum terverifikasi" : "Unverified")],
+                    ["youth", (isID531 ? "Remaja" : "Youth")],
+                    ["adult", (isID531 ? "Dewasa" : "Adult")],
+                    ["suspended", (isID531 ? "Ditangguhkan" : "Suspended")],
+                    ["expired", (isID531 ? "Kedaluwarsa" : "Expired")],
+                    ["review_required", (isID531 ? "Perlu ditinjau" : "Review required")],
+                    ["incomplete_profile", (isID531 ? "Profil belum lengkap" : "Incomplete profile")],
+                    ["ready_for_review", (isID531 ? "Siap ditinjau" : "Ready for review")]
                 ];
 
                 for (const [value, label] of options) {
@@ -283,7 +312,7 @@ export function createMembershipView(ui) {
                 controls.append(
                     input,
                     select,
-                    button("Search", apply)
+                    button((isID531 ? "Cari" : "Search"), apply)
                 );
 
                 output = [
@@ -291,24 +320,24 @@ export function createMembershipView(ui) {
                     controls,
 
                     metrics([
-                        ["Accounts", data.total],
-                        ["Unverified", data.summary?.unverified],
-                        ["Ready for review",
+                        [(isID531 ? "Akun" : "Accounts"), data.total],
+                        [(isID531 ? "Belum terverifikasi" : "Unverified"), data.summary?.unverified],
+                        [(isID531 ? "Siap ditinjau" : "Ready for review"),
                             data.summary?.ready_for_review],
-                        ["Recovery required",
+                        [(isID531 ? "Perlu pemulihan" : "Recovery required"),
                             data.summary?.suspended_and_expired]
                     ]),
 
-                    panel("Membership directory", [
+                    panel((isID531 ? "Direktori anggota" : "Membership directory"), [
 
                         table(
-                            ["Member", "Status", "Age profile", "Expiry"],
+                            [(isID531 ? "Anggota" : "Member"), "Status", (isID531 ? "Data usia" : "Age profile"), (isID531 ? "Berlaku hingga" : "Expiry")],
 
                             data.items.map(item => [
                                 item.display_name,
-                                item.membership_status,
+                                display531(item.membership_status),
                                 item.valid_age_profile
-                                    ? "Available" : "Incomplete",
+                                    ? (isID531 ? "Tersedia" : "Available") : (isID531 ? "Belum lengkap" : "Incomplete"),
                                 dateLabel(item.expires_at)
                             ])
                         ),
@@ -331,14 +360,14 @@ export function createMembershipView(ui) {
                 const select = el("select");
 
                 select.setAttribute(
-                    "aria-label", "Access request status"
+                    "aria-label", (isID531 ? "Status permintaan akses" : "Access request status")
                 );
 
                 const options = [
-                    ["", "All statuses"],
-                    ["pending", "Pending"],
-                    ["under_review", "Under review"],
-                    ["closed", "Closed"]
+                    ["", (isID531 ? "Semua status" : "All statuses")],
+                    ["pending", (isID531 ? "Menunggu" : "Pending")],
+                    ["under_review", (isID531 ? "Sedang ditinjau" : "Under review")],
+                    ["closed", (isID531 ? "Ditutup" : "Closed")]
                 ];
 
                 for (const [value, label] of options) {
@@ -357,39 +386,39 @@ export function createMembershipView(ui) {
 
                 controls.append(
                     select,
-                    button("Refresh", () => load("requests"))
+                    button((isID531 ? "Perbarui" : "Refresh"), () => load("requests"))
                 );
 
                 output = [
 
                     notice(
-                        "Requests do not grant community access. " +
-                        "Independent verification is required. " +
-                        "Do not collect identity documents here."
+                        (isID531 ? "Permintaan tidak langsung memberikan akses ke komunitas. " : "Requests do not grant community access. ") +
+                        (isID531 ? "Verifikasi independen diperlukan. " : "Independent verification is required. ") +
+                        (isID531 ? "Jangan kumpulkan dokumen identitas di sini." : "Do not collect identity documents here.")
                     ),
 
                     controls,
 
                     metrics([
-                        ["Pending", data.summary.pending],
-                        ["Under review", data.summary.under_review],
-                        ["Closed", data.summary.closed]
+                        [(isID531 ? "Menunggu" : "Pending"), data.summary.pending],
+                        [(isID531 ? "Sedang ditinjau" : "Under review"), data.summary.under_review],
+                        [(isID531 ? "Ditutup" : "Closed"), data.summary.closed]
                     ]),
 
-                    panel("Community access requests", [
+                    panel((isID531 ? "Permintaan akses komunitas" : "Community access requests"), [
 
                         data.items.length
                             ? table(
-                                ["Member", "Status", "Age profile", "Submitted"],
+                                [(isID531 ? "Anggota" : "Member"), "Status", (isID531 ? "Data usia" : "Age profile"), (isID531 ? "Diajukan" : "Submitted")],
                                 data.items.map(item => [
-                                    item.display_name ?? "Unknown",
-                                    item.status,
+                                    item.display_name ?? (isID531 ? "Tidak diketahui" : "Unknown"),
+                                    display531(item.status),
                                     item.age_profile_available
-                                        ? "Available" : "Incomplete",
+                                        ? (isID531 ? "Tersedia" : "Available") : (isID531 ? "Belum lengkap" : "Incomplete"),
                                     dateLabel(item.created_at)
                                 ])
                             )
-                            : notice("No access requests found."),
+                            : notice((isID531 ? "Belum ada permintaan akses." : "No access requests found.")),
 
                         pagination(data, requestOffset, value => {
                             requestOffset = value;
@@ -405,30 +434,30 @@ export function createMembershipView(ui) {
                 output = [
 
                     notice(
-                        "Live recovery is disabled. " +
-                        "Recovery never renews verification automatically."
+                        (isID531 ? "Pemulihan akun asli dinonaktifkan. " : "Live recovery is disabled. ") +
+                        (isID531 ? "Pemulihan tidak memperpanjang verifikasi secara otomatis." : "Recovery never renews verification automatically.")
                     ),
 
                     metrics([
-                        ["Scanned", data.scanned],
-                        ["Candidates", data.total],
-                        ["Complete scan", data.scan_complete]
+                        [(isID531 ? "Diperiksa" : "Scanned"), data.scanned],
+                        [(isID531 ? "Kandidat" : "Candidates"), data.total],
+                        [(isID531 ? "Pemeriksaan selesai" : "Complete scan"), data.scan_complete]
                     ]),
 
-                    panel("Recovery candidates", [
+                    panel((isID531 ? "Kandidat pemulihan" : "Recovery candidates"), [
 
                         table(
-                            ["Member", "Status", "Expiry"],
+                            [(isID531 ? "Anggota" : "Member"), "Status", (isID531 ? "Berlaku hingga" : "Expiry")],
 
                             data.items.map(item => [
                                 item.display_name,
-                                item.membership_status,
+                                display531(item.membership_status),
                                 dateLabel(item.expires_at)
                             ])
                         ),
 
                         button(
-                            "Open simulation",
+                            (isID531 ? "Buka simulasi" : "Open simulation"),
                             () => load("simulation")
                         )
                     ])
@@ -443,20 +472,20 @@ export function createMembershipView(ui) {
                 output = [
 
                     metrics([
-                        ["Audit actions", data.total],
-                        ["Verified", data.summary?.verified],
-                        ["Renewed", data.summary?.renewed],
-                        ["Restored", data.summary?.restored]
+                        [(isID531 ? "Tindakan audit" : "Audit actions"), data.total],
+                        [(isID531 ? "Terverifikasi" : "Verified"), data.summary?.verified],
+                        [(isID531 ? "Diperpanjang" : "Renewed"), data.summary?.renewed],
+                        [(isID531 ? "Dipulihkan" : "Restored"), data.summary?.restored]
                     ]),
 
-                    panel("Membership audit history", [
+                    panel((isID531 ? "Riwayat audit keanggotaan" : "Membership audit history"), [
 
                         table(
-                            ["Member", "Action", "Date"],
+                            [(isID531 ? "Anggota" : "Member"), (isID531 ? "Tindakan" : "Action"), (isID531 ? "Tanggal" : "Date")],
 
                             data.items.map(item => [
                                 item.member_name,
-                                item.action,
+                                display531(item.action),
                                 dateLabel(item.created_at)
                             ])
                         ),
@@ -489,7 +518,7 @@ export function createMembershipView(ui) {
             }
 
             content.replaceChildren(
-                notice(`Membership error: ${error.message}`)
+                notice(`${isID531 ? "Kesalahan keanggotaan" : "Membership error"}: ${error.message}`)
             );
 
             content.dataset.status = "error";

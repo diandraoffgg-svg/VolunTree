@@ -1,3 +1,4 @@
+const t533=(en,id)=>document.documentElement.lang==="id"?id:en;
 import { supabase } from "../../../js/supabase.js";
 
 // VT_RAPID_MISSION_DECISION_V1
@@ -17,7 +18,7 @@ export function createMissionReviewDecision(item) {
     root.className = "vt-mission-review-decision";
     root.style.marginTop = "20px";
 
-    root.append(el("h4", "Mission decision"));
+    root.append(el("h4", t533("Mission decision", "Keputusan misi")));
 
     const status = el("p");
     status.setAttribute("role", "status");
@@ -48,7 +49,7 @@ export function createMissionReviewDecision(item) {
 
     const reasonLabel = el(
         "label",
-        "Moderator decision reason"
+        t533("Moderator decision reason", "Alasan keputusan admin")
     );
 
     const reason = el("textarea");
@@ -61,7 +62,8 @@ export function createMissionReviewDecision(item) {
     reason.style.cssText =
         "display:block;width:100%;margin:8px 0";
 
-    reasonLabel.append(reason);
+    const counter533 = el("small");
+    reasonLabel.append(reason,counter533);
     root.append(reasonLabel);
 
     const confirmation = el("label");
@@ -85,9 +87,9 @@ export function createMissionReviewDecision(item) {
         "display:flex;gap:8px;flex-wrap:wrap;margin:12px 0";
 
     const decisions = [
-        ["approved", "Approve mission"],
-        ["revision_required", "Request revision"],
-        ["rejected", "Reject mission"]
+        ["approved", t533("Approve mission", "Setujui misi")],
+        ["revision_required", t533("Request revision", "Minta revisi")],
+        ["rejected", t533("Reject mission", "Tolak misi")]
     ];
 
     let busy = false;
@@ -112,7 +114,7 @@ export function createMissionReviewDecision(item) {
     root.append(actions);
 
     function eligible() {
-        const length = reason.value.trim().length;
+        const length = Array.from(reason.value.trim()).length;
 
         return (
             LIVE_MISSION_DECISIONS &&
@@ -127,6 +129,8 @@ export function createMissionReviewDecision(item) {
     }
 
     function refresh() {
+        const count = Array.from(reason.value.trim()).length;
+        counter533.textContent = count + "/500 " + t533("characters","karakter") + (count < 10 ? t533(" · minimum 10"," · minimal 10") : "");
         buttons.forEach(button => {
             button.disabled = !eligible();
         });
@@ -143,14 +147,16 @@ export function createMissionReviewDecision(item) {
         )) return;
 
         if (!window.confirm(
-            "Submit this mission decision?"
+            ({approved:t533("Approve this mission and award XP?","Setujui misi ini dan berikan XP?"),
+              rejected:t533("Reject this mission without awarding XP?","Tolak misi ini tanpa memberikan XP?"),
+              revision_required:t533("Request a revision without awarding XP?","Minta revisi tanpa memberikan XP?")})[decision]
         )) return;
 
         busy = true;
         refresh();
 
         status.textContent =
-            "Submitting decision...";
+            t533("Submitting decision...", "Mengirim keputusan…");
 
         try {
             const auth =
@@ -174,21 +180,22 @@ export function createMissionReviewDecision(item) {
                     }
                 );
 
-            if (error || data?.success !== true) {
+            if (error || data?.success !== true || data.request_id !== item.request_id ||
+                data.review_status !== decision || data.reward_granted !== (decision === "approved")) {
                 throw new Error("DECISION_UNCONFIRMED");
             }
 
             finished = true;
 
             status.textContent =
-                "Decision submitted. Refresh the review list to confirm the final result.";
+                t533("Decision saved. Updating queue…", "Keputusan tersimpan. Memperbarui antrean…");
             root.dispatchEvent(new CustomEvent("vt-review-saved",{bubbles:true}));
 
         } catch {
             finished = true;
 
             status.textContent =
-                "Decision could not be confirmed. Refresh the review list before retrying.";
+                t533("Decision could not be confirmed. Refresh the review list before retrying.", "Keputusan belum terkonfirmasi. Perbarui daftar sebelum mencoba lagi.");
 
         } finally {
             busy = false;

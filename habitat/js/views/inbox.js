@@ -2,7 +2,7 @@ const copy29=(en,id)=>document.documentElement.lang==="id"?id:en;
 import {supabase} from "../../../js/supabase.js";
 import {createElement,createButton} from "../utils/dom.js";
 
-export function inbox() {
+export function inbox(initial = "feedback") {
     const section=createElement("section","vt-inbox");
 
     const toolbar=createElement("div","vt-inbox-tools");
@@ -10,6 +10,7 @@ export function inbox() {
     select.setAttribute("aria-label",copy29("Review queue","Antrean tinjauan"));
     for(const [key,label] of Object.entries({feedback:copy29("Private feedback","Pesan kontak"),reports:copy29("Team chat reports","Laporan obrolan tim")}))
         select.add(new Option(label,key));
+    if(initial==="reports") select.value="reports";
     const rows=createElement("div","vt-inbox-rows");
     const status=createElement("p");
     status.role="status";
@@ -64,7 +65,8 @@ export function inbox() {
     return section;
 }
 
-export function renderInbox(container){
+export function renderInbox(container,route){
+    const tab532=route?.segments?.[0];
     const id=document.documentElement.lang==="id";
     const t=(en,indo)=>id?indo:en;
     const progress=createElement("section","vt-inbox");
@@ -74,7 +76,7 @@ export function renderInbox(container){
     progress.append(createElement("h2","",t("Individual missions","Misi individu")),
         createElement("p","",t("Started includes completed missions. Team activities are tracked separately.","Jumlah mulai mencakup misi yang selesai. Kegiatan tim dicatat terpisah.")),refresh,teams,list);
     const verify=verificationQueue34(t);
-    const feedback=inbox();
+    const feedback=inbox(tab532);
     const shortcuts=createElement("div","vt-shortcuts");
     const cards=[verify,feedback,progress];
     function selectTab(i){
@@ -94,7 +96,7 @@ export function renderInbox(container){
         const a=Object.assign(createElement("a","btn btn-outline",label),{href});
         shortcuts.append(a);
     }
-    selectTab(1);
+    selectTab(tab532==="membership"?0:1);
     container.replaceChildren(createElement("h1","",t("Inbox & progress","Kotak masuk dan progres")),shortcuts,...cards);
     async function load(){
         refresh.disabled=true;

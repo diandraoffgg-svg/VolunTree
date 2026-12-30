@@ -1,3 +1,5 @@
+import { isID53 as isID531 } from "../habitat-id53.js";
+import { ui53 } from "../habitat-id53.js";
 import {
     renderQuizAnalytics
 } from "../components/quiz-analytics.js";
@@ -111,22 +113,22 @@ function createOverview(overview) {
         {
             label: "Community members",
             value: overview.users?.members,
-            description: "Registered member accounts"
+            description: ui53("Registered member accounts")
         },
         {
             label: "Active opportunities",
             value: overview.volunteers?.active_approved,
-            description: "Approved and not archived"
+            description: ui53("Approved and not archived")
         },
         {
-            label: "Approved experiences",
+            label: ui53("Approved experiences"),
             value: overview.experiences?.approved,
-            description: "Published community stories"
+            description: ui53("Published community stories")
         },
         {
-            label: "Total bookmarks",
+            label: ui53("Total bookmarks"),
             value: overview.bookmarks?.total,
-            description: "Currently saved opportunities"
+            description: ui53("Currently saved opportunities")
         }
     ];
 
@@ -148,14 +150,14 @@ function createOverview(overview) {
 
 function createTrends(timeSeries) {
     const { card, body } = createChartCard(
-        "Activity over time",
+        ui53("Activity over time"),
         `${timeSeries.start_date ?? "—"} to ${timeSeries.end_date ?? "—"} · Asia/Jakarta`
     );
 
     const series = [
         {
             key: "new_users",
-            label: "New users"
+            label: ui53("New users")
         },
         {
             key: "new_volunteers",
@@ -171,11 +173,11 @@ function createTrends(timeSeries) {
         },
         {
             key: "moderation_reviews",
-            label: "Reviews"
+            label: ui53("Reviews")
         },
         {
             key: "admin_activities",
-            label: "Admin actions"
+            label: ui53("Admin actions")
         }
     ];
 
@@ -188,7 +190,7 @@ function createTrends(timeSeries) {
         createElement(
             "p",
             "analytics-note",
-            "Trends are calculated from currently retained database records. Deleted records may no longer appear in historical totals."
+            ui53("Trends are calculated from currently retained database records. Deleted records may no longer appear in historical totals.")
         )
     );
 
@@ -207,8 +209,8 @@ function createVolunteerSection(data) {
 
     section.append(
         createSectionTitle(
-            "Volunteer ecosystem",
-            "Understand the opportunities available to your community."
+            ui53("Volunteer ecosystem"),
+            ui53("Understand the opportunities available to your community.")
         )
     );
 
@@ -219,39 +221,39 @@ function createVolunteerSection(data) {
 
     grid.append(
         createDistributionCard(
-            "Opportunity scope",
-            "Local and global active opportunities.",
+            ui53("Opportunity scope"),
+            ui53("Local and global active opportunities."),
             data.scope
         ),
 
         createDistributionCard(
-            "Participation mode",
-            "Online, offline and hybrid opportunities.",
+            ui53("Participation mode"),
+            ui53("Online, offline and hybrid opportunities."),
             data.participation_mode
         ),
 
         createDistributionCard(
-            "Funding distribution",
-            "Financial accessibility of opportunities.",
+            ui53("Funding distribution"),
+            ui53("Financial accessibility of opportunities."),
             data.funding
         ),
 
         createDistributionCard(
-            "Age accessibility",
-            "Teenager-friendly and adult opportunities.",
+            ui53("Age accessibility"),
+            ui53("Teenager-friendly and adult opportunities."),
             data.age
         ),
 
         createDistributionCard(
-            "Content sources",
-            "Origin of all opportunity records.",
+            ui53("Content sources"),
+            ui53("Origin of all opportunity records."),
             data.source
         )
     );
 
     const categories = createChartCard(
-        "Category distribution",
-        "Active approved opportunities by category."
+        ui53("Category distribution"),
+        ui53("Active approved opportunities by category.")
     );
 
     const categoryItems = (
@@ -260,7 +262,7 @@ function createVolunteerSection(data) {
         label:
             category.name_en ||
             category.slug ||
-            "Unknown category",
+            ui53("Unknown category"),
 
         value: category.active_volunteers
     }));
@@ -287,8 +289,8 @@ function createCommunitySection(data) {
 
     section.append(
         createSectionTitle(
-            "Community participation",
-            "Explore how members contribute to VolunTree."
+            ui53("Community participation"),
+            ui53("Explore how members contribute to VolunTree.")
         )
     );
 
@@ -298,49 +300,49 @@ function createCommunitySection(data) {
     );
 
     const participation = createChartCard(
-        "Community participation rate",
-        "Members who have submitted content or saved opportunities."
+        ui53("Community participation rate"),
+        ui53("Members who have submitted content or saved opportunities.")
     );
 
     participation.body.append(
         createDonutChart([
             {
-                label: "Participating members",
+                label: ui53("Participating members"),
                 value: data.participating_members
             },
             {
-                label: "Non-participating members",
+                label: ui53("Non-participating members"),
                 value: data.non_participating_members
             }
         ]),
 
         createProgressIndicator(
             data.participation_rate,
-            "Participation rate"
+            ui53("Participation rate")
         )
     );
 
     const contributions = createChartCard(
-        "Member contributions",
-        "A member may belong to multiple contribution groups."
+        ui53("Member contributions"),
+        ui53("A member may belong to multiple contribution groups.")
     );
 
     contributions.body.append(
         createBarChart([
             {
-                label: "Volunteer contributors",
+                label: ui53("Volunteer contributors"),
                 value: data.volunteer_contributors
             },
             {
-                label: "Experience contributors",
+                label: ui53("Experience contributors"),
                 value: data.experience_contributors
             },
             {
-                label: "Members with bookmarks",
+                label: ui53("Members with bookmarks"),
                 value: data.members_with_bookmarks
             },
             {
-                label: "Unique content contributors",
+                label: ui53("Unique content contributors"),
                 value: data.content_contributors
             }
         ])
@@ -351,8 +353,8 @@ function createCommunitySection(data) {
         contributions.card,
 
         createDistributionCard(
-            "Experience content types",
-            "Community experiences and practical tips.",
+            ui53("Experience content types"),
+            ui53("Community experiences and practical tips."),
             data.experience_types
         )
     );
@@ -374,8 +376,8 @@ function createEngagementSection(data) {
 
     section.append(
         createSectionTitle(
-            "Opportunity engagement",
-            "Understand how users discover and save opportunities."
+            ui53("Opportunity engagement"),
+            ui53("Understand how users discover and save opportunities.")
         )
     );
 
@@ -386,24 +388,24 @@ function createEngagementSection(data) {
 
     [
         {
-            label: "Active bookmarks",
+            label: ui53("Active bookmarks"),
             value: formatNumber(data.active_bookmarks),
-            description: "Bookmarks on active opportunities"
+            description: ui53("Bookmarks on active opportunities")
         },
         {
-            label: "Unique bookmark users",
+            label: ui53("Unique bookmark users"),
             value: formatNumber(data.unique_bookmark_users),
-            description: "Users with saved opportunities"
+            description: ui53("Users with saved opportunities")
         },
         {
-            label: "Bookmark coverage",
+            label: ui53("Bookmark coverage"),
             value: percent(data.bookmark_coverage_rate),
-            description: "Active opportunities with bookmarks"
+            description: ui53("Active opportunities with bookmarks")
         },
         {
-            label: "Unavailable bookmarks",
+            label: ui53("Unavailable bookmarks"),
             value: formatNumber(data.unavailable_bookmarks),
-            description: "Saved opportunities no longer active"
+            description: ui53("Saved opportunities no longer active")
         }
     ].forEach(metric => {
         metrics.append(
@@ -417,26 +419,26 @@ function createEngagementSection(data) {
     );
 
     const coverage = createChartCard(
-        "Bookmark coverage",
-        "Distribution across active opportunities."
+        ui53("Bookmark coverage"),
+        ui53("Distribution across active opportunities.")
     );
 
     coverage.body.append(
         createDonutChart([
             {
-                label: "Bookmarked",
+                label: ui53("Bookmarked"),
                 value: data.bookmarked_opportunities
             },
             {
-                label: "Not bookmarked",
+                label: ui53("Not bookmarked"),
                 value: data.unbookmarked_opportunities
             }
         ])
     );
 
     const popular = createChartCard(
-        "Most bookmarked opportunities",
-        "Top active opportunities by saved count."
+        ui53("Most bookmarked opportunities"),
+        ui53("Top active opportunities by saved count.")
     );
 
     const top = data.top_opportunities ??
@@ -480,8 +482,8 @@ function createModerationSection(data) {
 
     section.append(
         createSectionTitle(
-            "Moderation performance",
-            "Monitor review decisions and pending contributions."
+            ui53("Moderation performance"),
+            ui53("Monitor review decisions and pending contributions.")
         )
     );
 
@@ -501,27 +503,27 @@ function createModerationSection(data) {
 
     [
         {
-            label: "Total reviews",
+            label: ui53("Total reviews"),
             value: formatNumber(data.total_reviews),
-            description: "Recorded moderation decisions"
+            description: ui53("Recorded moderation decisions")
         },
         {
-            label: "Approval rate",
+            label: ui53("Approval rate"),
             value: percent(data.approval_rate),
-            description: "Share of approved decisions"
+            description: ui53("Share of approved decisions")
         },
         {
-            label: "Pending reviews",
+            label: ui53("Pending reviews"),
             value: formatNumber(
                 Number(data.pending_volunteers ?? 0) +
                 Number(data.pending_experiences ?? 0)
             ),
-            description: "Contributions awaiting review"
+            description: ui53("Contributions awaiting review")
         },
         {
-            label: "Average review time",
+            label: ui53("Average review time"),
             value: hours(average),
-            description: "Based on eligible reviewed records"
+            description: ui53("Based on eligible reviewed records")
         }
     ].forEach(metric => {
         metrics.append(
@@ -535,36 +537,36 @@ function createModerationSection(data) {
     );
 
     const decisions = createChartCard(
-        "Review decisions",
-        "Approved and rejected moderation records."
+        ui53("Review decisions"),
+        ui53("Approved and rejected moderation records.")
     );
 
     decisions.body.append(
         createDonutChart([
             {
-                label: "Approved",
+                label: ui53("Approved"),
                 value: data.approvals
             },
             {
-                label: "Rejected",
+                label: ui53("Rejected"),
                 value: data.rejections
             }
         ])
     );
 
     const queue = createChartCard(
-        "Pending review queue",
-        "Current contributions requiring attention."
+        ui53("Pending review queue"),
+        ui53("Current contributions requiring attention.")
     );
 
     queue.body.append(
         createBarChart([
             {
-                label: "Volunteer opportunities",
+                label: ui53("Volunteer opportunities"),
                 value: data.pending_volunteers
             },
             {
-                label: "Experience posts",
+                label: ui53("Experience posts"),
                 value: data.pending_experiences
             }
         ])
@@ -592,19 +594,19 @@ export async function renderInsights(container) {
         createElement(
             "p",
             "breadcrumb",
-            "Habitat / Insights"
+            ui53("Habitat / Insights")
         ),
 
         createElement(
             "h1",
             "page-title",
-            "Understand your impact."
+            ui53("Understand your impact.")
         ),
 
         createElement(
             "p",
             "page-description",
-            "Turn community data into meaningful insights."
+            ui53("Turn community data into meaningful insights.")
         )
     );
 
@@ -614,7 +616,7 @@ export async function renderInsights(container) {
     );
 
     const refreshButton = createButton(
-        "Refresh",
+        ui53("Refresh"),
         "btn btn-outline",
         "refresh-cw"
     );
@@ -647,7 +649,7 @@ export async function renderInsights(container) {
 
         showLoading(
             target,
-            "Loading activity trends..."
+            ui53("Loading activity trends...")
         );
 
         try {
@@ -677,7 +679,7 @@ export async function renderInsights(container) {
             showError(
                 target,
                 error.message ||
-                    "Unable to load activity trends.",
+                    ui53("Unable to load activity trends."),
                 loadTrends
             );
         }
@@ -698,7 +700,7 @@ export async function renderInsights(container) {
 
         showLoading(
             content,
-            "Gathering ecosystem insights..."
+            ui53("Gathering ecosystem insights...")
         );
 
         try {
@@ -732,8 +734,8 @@ export async function renderInsights(container) {
 
             trendHeader.append(
                 createSectionTitle(
-                    "Growth and activity",
-                    "Daily activity within the selected date range."
+                    ui53("Growth and activity"),
+                    ui53("Daily activity within the selected date range.")
                 )
             );
 
@@ -745,7 +747,7 @@ export async function renderInsights(container) {
 
             rangeSelect.setAttribute(
                 "aria-label",
-                "Activity date range"
+                ui53("Activity date range")
             );
 
             [7, 30, 90, 180, 365]
@@ -808,7 +810,7 @@ export async function renderInsights(container) {
                     createElement(
                         "p",
                         "analytics-updated",
-                        `Last updated: ${formatDateTime(
+                        `${isID531 ? "Terakhir diperbarui" : "Last updated"}: ${formatDateTime(
                             new Date().toISOString()
                         )}`
                     )
@@ -831,7 +833,7 @@ export async function renderInsights(container) {
             showError(
                 content,
                 error.message ||
-                    "Unable to load analytics.",
+                    ui53("Unable to load analytics."),
                 loadInsights
             );
 

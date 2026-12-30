@@ -1,3 +1,32 @@
+import { isID53 as isID531 } from "../habitat-id53.js";
+const statusLabels531 = {
+    "unverified": "Belum terverifikasi",
+    "youth": "Remaja",
+    "adult": "Dewasa",
+    "suspended": "Ditangguhkan",
+    "expired": "Kedaluwarsa",
+    "review_required": "Perlu ditinjau",
+    "incomplete_profile": "Profil belum lengkap",
+    "ready_for_review": "Siap ditinjau",
+    "pending": "Menunggu",
+    "under_review": "Sedang ditinjau",
+    "closed": "Ditutup",
+    "verified": "Terverifikasi",
+    "renewed": "Diperpanjang",
+    "restored": "Dipulihkan",
+    "blocked": "Diblokir",
+    "approved": "Disetujui",
+    "rejected": "Ditolak",
+    "active": "Aktif",
+    "completed": "Selesai",
+    "cancelled": "Dibatalkan",
+    "proposed": "Diusulkan",
+    "submitted": "Diajukan",
+    "draft": "Draf",
+    "recovered": "Dipulihkan",
+    "recovery_required": "Perlu pemulihan"
+};
+const display531 = value => isID531 && Object.hasOwn(statusLabels531,value) ? statusLabels531[value] : value;
 // VT_NATIVE_TEAM_VERIFICATION_V1
 
 import { supabase } from "../../../js/supabase.js";
@@ -19,16 +48,16 @@ export function createTeamVerificationPanel(ui, current) {
     root.id = "vt-team-verification-center";
     root.dataset.status = "idle";
 
-    const heading = el("h3", "Team Verification");
+    const heading = el("h3", (isID531 ? "Verifikasi tim" : "Team Verification"));
 
     const description = el(
         "p",
-        "Review supervised volunteering and verified team contributions."
+        (isID531 ? "Tinjau kegiatan relawan dengan pendampingan dan kontribusi tim yang sudah diverifikasi." : "Review supervised volunteering and verified team contributions.")
     );
 
     const mode = el(
         "p",
-        "Read-only review. Verification and badge awards remain locked.",
+        (isID531 ? "Hanya dapat dilihat. Verifikasi dan pemberian lencana masih terkunci." : "Read-only review. Verification and badge awards remain locked."),
         "vt-team-review-notice"
     );
 
@@ -40,17 +69,17 @@ export function createTeamVerificationPanel(ui, current) {
 
     const recordCount = el(
         "strong",
-        "Not loaded"
+        (isID531 ? "Belum dimuat" : "Not loaded")
     );
 
     summary.append(
-        el("span", "Activity records"),
+        el("span", (isID531 ? "Catatan kegiatan" : "Activity records")),
         recordCount
     );
 
     const status = el(
         "p",
-        "Load activities to review available records.",
+        (isID531 ? "Pilih Muat kegiatan untuk meninjau catatan yang tersedia." : "Load activities to review available records."),
         "vt-team-review-status"
     );
 
@@ -65,13 +94,13 @@ export function createTeamVerificationPanel(ui, current) {
 
     host.setAttribute(
         "aria-label",
-        "Team activity records"
+        (isID531 ? "Catatan kegiatan tim" : "Team activity records")
     );
 
     let requestVersion = 0;
 
     const refresh = button(
-        "Load activities",
+        (isID531 ? "Muat kegiatan" : "Load activities"),
         load
     );
 
@@ -89,7 +118,7 @@ export function createTeamVerificationPanel(ui, current) {
 
         const title = el(
             "h4",
-            item.title || "Team activity"
+            item.title || (isID531 ? "Kegiatan tim" : "Team activity")
         );
 
         const organization = el(
@@ -99,12 +128,12 @@ export function createTeamVerificationPanel(ui, current) {
 
         const activityStatus = el(
             "p",
-            `Status: ${item.status ?? "Unknown"}`
+            `Status: ${display531(item.status) ?? (isID531 ? "Tidak diketahui" : "Unknown")}`
         );
 
         const agreements = el(
             "p",
-            `Agreements: ${item.agreed_count ?? "Unknown"}/4`
+            `${isID531 ? "Persetujuan" : "Agreements"}: ${item.agreed_count ?? (isID531 ? "Tidak diketahui" : "Unknown")}/4`
         );
 
         card.append(
@@ -129,7 +158,7 @@ export function createTeamVerificationPanel(ui, current) {
 
             progress.setAttribute(
                 "aria-label",
-                "Recorded team agreements"
+                (isID531 ? "Persetujuan tim yang tercatat" : "Recorded team agreements")
             );
 
             card.append(progress);
@@ -139,18 +168,18 @@ export function createTeamVerificationPanel(ui, current) {
             el(
                 "p",
                 item.configuration_current === true
-                    ? "Configuration current"
+                    ? (isID531 ? "Konfigurasi sesuai" : "Configuration current")
                     : item.configuration_current === false
-                        ? "Configuration changed"
-                        : "Configuration status unavailable"
+                        ? (isID531 ? "Konfigurasi berubah" : "Configuration changed")
+                        : (isID531 ? "Status konfigurasi tidak tersedia" : "Configuration status unavailable")
             ),
             el(
                 "p",
                 item.participation_verified === true
-                    ? "Participation verified"
+                    ? (isID531 ? "Partisipasi terverifikasi" : "Participation verified")
                     : item.participation_verified === false
-                        ? "Participation not verified"
-                        : "Participation status unavailable"
+                        ? (isID531 ? "Partisipasi belum terverifikasi" : "Participation not verified")
+                        : (isID531 ? "Status partisipasi tidak tersedia" : "Participation status unavailable")
             )
         );
 
@@ -163,19 +192,19 @@ export function createTeamVerificationPanel(ui, current) {
         checklist.disabled = true;
 
         checklist.append(
-            el("legend", "Verification requirements"),
+            el("legend", (isID531 ? "Syarat verifikasi" : "Verification requirements")),
             el(
                 "p",
-                "Requirements only. Unchecked boxes do not indicate a failed review."
+                (isID531 ? "Ini daftar persyaratan. Kotak kosong tidak berarti tinjauan gagal." : "Requirements only. Unchecked boxes do not indicate a failed review.")
             )
         );
 
         const requirements = [
-            "Organizer independently confirmed",
-            "Appropriate supervision confirmed",
-            "All member eligibility revalidated",
-            "Guardian requirements satisfied where applicable",
-            "Actual participation independently verified"
+            (isID531 ? "Penyelenggara dikonfirmasi secara independen" : "Organizer independently confirmed"),
+            (isID531 ? "Pendampingan yang sesuai telah dikonfirmasi" : "Appropriate supervision confirmed"),
+            (isID531 ? "Kelayakan semua anggota telah diperiksa ulang" : "All member eligibility revalidated"),
+            (isID531 ? "Persyaratan wali dipenuhi jika berlaku" : "Guardian requirements satisfied where applicable"),
+            (isID531 ? "Partisipasi nyata diverifikasi secara independen" : "Actual participation independently verified")
         ];
 
         for (const requirement of requirements) {
@@ -196,7 +225,7 @@ export function createTeamVerificationPanel(ui, current) {
 
         const verify = el(
             "button",
-            "Verify contribution"
+            (isID531 ? "Verifikasi kontribusi" : "Verify contribution")
         );
 
         verify.type = "button";
@@ -206,7 +235,7 @@ export function createTeamVerificationPanel(ui, current) {
             checklist,
             el(
                 "p",
-                "Read-only review. Badge awards remain locked."
+                (isID531 ? "Hanya dapat dilihat. Pemberian lencana masih terkunci." : "Read-only review. Badge awards remain locked.")
             ),
             verify
         );
@@ -232,8 +261,8 @@ export function createTeamVerificationPanel(ui, current) {
         root.dataset.status = "loading";
         root.setAttribute("aria-busy", "true");
 
-        recordCount.textContent = "Loading";
-        status.textContent = "Loading activities...";
+        recordCount.textContent = (isID531 ? "Memuat" : "Loading");
+        status.textContent = (isID531 ? "Memuat kegiatan…" : "Loading activities...");
 
         host.replaceChildren();
 
@@ -289,11 +318,11 @@ export function createTeamVerificationPanel(ui, current) {
                 empty.append(
                     el(
                         "strong",
-                        "No activity records yet."
+                        (isID531 ? "Belum ada catatan kegiatan." : "No activity records yet.")
                     ),
                     el(
                         "p",
-                        "Team activity records will appear here when available."
+                        (isID531 ? "Catatan kegiatan tim akan muncul di sini jika tersedia." : "Team activity records will appear here when available.")
                     )
                 );
 
@@ -308,7 +337,7 @@ export function createTeamVerificationPanel(ui, current) {
                 String(data.length);
 
             status.textContent =
-                `${data.length} activity records`;
+                `${data.length} ${isID531 ? "catatan kegiatan" : "activity records"}`;
 
             root.dataset.status = "ready";
 
@@ -319,10 +348,10 @@ export function createTeamVerificationPanel(ui, current) {
             host.replaceChildren();
 
             recordCount.textContent =
-                "Unavailable";
+                (isID531 ? "Tidak tersedia" : "Unavailable");
 
             status.textContent =
-                "Activity records unavailable. Confirm administrator access and retry.";
+                (isID531 ? "Catatan kegiatan tidak tersedia. Periksa akses administrator lalu coba lagi." : "Activity records unavailable. Confirm administrator access and retry.");
 
             root.dataset.status = "error";
 

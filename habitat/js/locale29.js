@@ -128,9 +128,31 @@ Object.assign(labels,{
   "Visible records": "Data ditampilkan"
 });
 if(id){
+    Object.assign(labels, {
+    "Welcome to your data management workspace.": "Selamat datang di ruang pengelolaan data.",
+    "Your workspace dashboard will be available here.": "Dasbor akan tersedia di sini.",
+    "Your moderation workspace will be available here.": "Ruang moderasi akan tersedia di sini.",
+    "Habitat / Workspace": "Habitat / Beranda",
+    "Sign out and switch account": "Keluar dan ganti akun",
+    "VolunTree Habitat · Administrator Workspace": "VolunTree Habitat · Ruang kerja administrator",
+    "Open command palette": "Buka menu perintah",
+    "Search Habitat (Ctrl + K)": "Cari di Habitat (Ctrl + K)",
+    "Main navigation": "Navigasi utama",
+    "Habitat workspace": "Ruang kerja Habitat",
+    "Sign out": "Keluar",
+    "Sign In | VolunTree Habitat": "Masuk | VolunTree Habitat",
+    "Workspace | VolunTree Habitat": "Beranda | VolunTree Habitat"
+});
+    if (Object.hasOwn(labels,document.title)) document.title=labels[document.title];
+    for (const el of document.querySelectorAll('header [aria-label], header [title], nav[aria-label], .header-actions [title], #sign-out-btn')) {
+        for (const attr of ['aria-label','title']) {
+            const value=el.getAttribute(attr);
+            if(value && Object.hasOwn(labels,value)) el.setAttribute(attr,labels[value]);
+        }
+    }
     function translate(node){
         if(node.nodeType!==3||node.parentElement?.closest("script,style,textarea,pre,code,[translate=no],#admin-name,td,tbody,.vt-inbox-rows article h3,.vt-inbox-rows article p"))return;
-        if(!node.parentElement?.closest("button,a,option,h1,h2,h3,h4,th,summary,label,.vt-hero,.vt-notice,.vt-muted,.page-header,.navigation-link,.app-loading,.dashboard-header,.login-form,[role=status],.btn,.vt-mission-evidence-inspector,.vt-evidence-decision,.vt-mission-review-decision,.vt-evidence-preview,[data-ui-label]"))return;
+        if(!node.parentElement?.closest(".login-brand-content p,.login-brand-footer,button,a,option,h1,h2,h3,h4,th,summary,label,.vt-hero,.vt-notice,.vt-muted,.page-header,.navigation-link,.app-loading,.dashboard-header,.login-form,[role=status],.btn,.vt-mission-evidence-inspector,.vt-evidence-decision,.vt-mission-review-decision,.vt-evidence-preview,[data-ui-label]"))return;
         const key=node.data.trim().replace(/\s+/g," ");
         if(Object.hasOwn(labels,key)&&key!==labels[key])node.data=node.data.replace(node.data.trim(),labels[key]);
     }

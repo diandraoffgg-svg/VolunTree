@@ -1,3 +1,4 @@
+import { ui53 } from "./habitat-id53.js";
 
 
 import "./locale29.js?v=final40";
@@ -102,50 +103,50 @@ const workspacePages = {
         name: "Workspace",
         title: "Your ecosystem, at a glance.",
         description:
-            "Welcome to your data management workspace.",
+            ui53("Welcome to your data management workspace."),
         icon: "layout-dashboard",
         message:
-            "Your workspace dashboard will be available here."
+            ui53("Your workspace dashboard will be available here.")
     },
 
     collections: {
         name: "Collections",
-        title: "Explore your collections.",
+        title: ui53("Explore your collections."),
         description:
-            "Manage the data behind your ecosystem.",
+            ui53("Manage the data behind your ecosystem."),
         icon: "layers",
         message:
-            "Your database collections will be available here."
+            ui53("Your database collections will be available here.")
     },
 
     review: {
         name: "Review",
-        title: "Make every contribution count.",
+        title: ui53("Make every contribution count."),
         description:
             "Review and moderate community contributions.",
         icon: "clipboard-check",
         message:
-            "Your moderation workspace will be available here."
+            ui53("Your moderation workspace will be available here.")
     },
 
     insights: {
         name: "Insights",
-        title: "Understand your impact.",
+        title: ui53("Understand your impact."),
         description:
-            "Discover meaningful insights from your data.",
+            ui53("Discover meaningful insights from your data."),
         icon: "chart-no-axes-combined",
         message:
-            "Your analytics dashboard will be available here."
+            ui53("Your analytics dashboard will be available here.")
     },
 
     system: {
         name: "System",
-        title: "Keep your ecosystem healthy.",
+        title: ui53("Keep your ecosystem healthy."),
         description:
-            "Monitor database health and system activity.",
+            ui53("Monitor database health and system activity."),
         icon: "server",
         message:
-            "Your system monitoring tools will be available here."
+            ui53("Your system monitoring tools will be available here.")
     }
 };
 
@@ -498,7 +499,7 @@ logoutButton.addEventListener("click", async () => {
     } catch (error) {
         console.error(error);
 
-        alert("Unable to sign out. Please try again.");
+        alert(ui53("Unable to sign out. Please try again."));
 
         logoutButton.disabled = false;
     }
@@ -528,7 +529,7 @@ async function initializeApplication() {
         }
 
         loadingMessage.textContent =
-            "Loading administrator profile...";
+            ui53("Loading administrator profile...");
 
         const profile = access.profile;
 
@@ -559,7 +560,7 @@ async function initializeApplication() {
         console.error(error);
 
         showApplicationError(
-            "Unable to initialize Habitat. Please sign in again."
+            ui53("Unable to initialize Habitat. Please sign in again.")
         );
     }
 }

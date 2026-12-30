@@ -1,3 +1,4 @@
+import { ui53 } from "../habitat-id53.js";
 import { connectHealth } from "../services/connect-health.js";
 
 import {
@@ -63,10 +64,10 @@ function createHealthCheck(label, passed) {
         "span",
         "system-check-status",
         !known
-            ? "Unknown"
+            ? ui53("Unknown")
             : passed
-                ? "Passed"
-                : "Needs attention"
+                ? ui53("Passed")
+                : ui53("Needs attention")
     );
 
     status.classList.add(
@@ -127,23 +128,23 @@ function createHealthBanner(data) {
         createElement(
             "p",
             "system-health-eyebrow",
-            "DATABASE STRUCTURAL HEALTH"
+            ui53("DATABASE STRUCTURAL HEALTH")
         ),
 
         createElement(
             "h2",
             "",
             passed === true
-                ? "Your ecosystem is healthy."
+                ? ui53("Your ecosystem is healthy.")
                 : passed === false
-                    ? "Your ecosystem needs attention."
-                    : "Health status unavailable."
+                    ? ui53("Your ecosystem needs attention.")
+                    : ui53("Health status unavailable.")
         ),
 
         createElement(
             "p",
             "analytics-description",
-            "Structural checks cover application tables, RLS activation, validated constraints and valid indexes."
+            ui53("Structural checks cover application tables, RLS activation, validated constraints and valid indexes.")
         )
     );
 
@@ -175,39 +176,39 @@ function createArchitecture(data) {
 
     const metrics = [
         {
-            label: "Application tables",
+            label: ui53("Application tables"),
             value: architecture.total_tables,
-            description: "Database application tables"
+            description: ui53("Database application tables")
         },
         {
-            label: "Columns",
+            label: ui53("Columns"),
             value: architecture.total_columns,
-            description: "Application table columns"
+            description: ui53("Application table columns")
         },
         {
-            label: "Database functions",
+            label: ui53("Database functions"),
             value: architecture.total_functions,
-            description: "Database functions and RPCs"
+            description: ui53("Database functions and RPCs")
         },
         {
-            label: "Constraints",
+            label: ui53("Constraints"),
             value: architecture.total_constraints,
-            description: "Database integrity rules"
+            description: ui53("Database integrity rules")
         },
         {
-            label: "RLS policies",
+            label: ui53("RLS policies"),
             value: architecture.total_policies,
-            description: "Row-level access rules"
+            description: ui53("Row-level access rules")
         },
         {
-            label: "Indexes",
+            label: ui53("Indexes"),
             value: architecture.total_indexes,
-            description: "Database access structures"
+            description: ui53("Database access structures")
         },
         {
-            label: "Application triggers",
+            label: ui53("Application triggers"),
             value: architecture.active_application_triggers,
-            description: "Active application triggers"
+            description: ui53("Active application triggers")
         }
     ];
 
@@ -238,8 +239,8 @@ function createSecuritySection(data) {
     const architecture = data.architecture ?? {};
 
     const securityCard = createChartCard(
-        "Security coverage",
-        "Application-level database protection."
+        ui53("Security coverage"),
+        ui53("Application-level database protection.")
     );
 
     const coverage =
@@ -256,54 +257,54 @@ function createSecuritySection(data) {
         securityCard.body.append(
             createProgressIndicator(
                 coverage,
-                "RLS coverage"
+                ui53("RLS coverage")
             )
         );
     }
 
     securityCard.body.append(
         createHealthCheck(
-            "Row Level Security enabled",
+            ui53("Row Level Security enabled"),
             checks.all_tables_rls_enabled
         ),
 
         createHealthCheck(
-            "Expected application tables present",
+            ui53("Expected application tables present"),
             checks.all_tables_present
         ),
 
         createElement(
             "p",
             "analytics-note",
-            "RLS activation does not verify that every policy is correctly configured."
+            ui53("RLS activation does not verify that every policy is correctly configured.")
         )
     );
 
     const integrity = createChartCard(
-        "Database integrity",
-        "Structural validation of database objects."
+        ui53("Database integrity"),
+        ui53("Structural validation of database objects.")
     );
 
     integrity.body.append(
         createHealthCheck(
-            "All constraints validated",
+            ui53("All constraints validated"),
             checks.all_constraints_validated
         ),
 
         createHealthCheck(
-            "All indexes valid",
+            ui53("All indexes valid"),
             checks.all_indexes_valid
         ),
 
         createHealthCheck(
-            "All structural checks passed",
+            ui53("All structural checks passed"),
             checks.structural_checks_passed
         )
     );
 
     const tableCount = createChartCard(
-        "Application table coverage",
-        "Expected and detected database tables."
+        ui53("Application table coverage"),
+        ui53("Expected and detected database tables.")
     );
 
     const expected = Number(
@@ -318,7 +319,7 @@ function createSecuritySection(data) {
         tableCount.body.append(
             createProgressIndicator(
                 actual / expected * 100,
-                "Expected table count coverage"
+                ui53("Expected table count coverage")
             )
         );
     }
@@ -386,8 +387,8 @@ function formatBytes(value) {
 
 function createStorage(data) {
     const { card, body } = createChartCard(
-        "Database storage",
-        "Current application and database size."
+        ui53("Database storage"),
+        ui53("Current application and database size.")
     );
 
     const storage = data.storage ?? {};
@@ -411,11 +412,11 @@ function createStorage(data) {
 
     [
         {
-            label: "Application storage",
+            label: ui53("Application storage"),
             value: appSize
         },
         {
-            label: "Total database size",
+            label: ui53("Total database size"),
             value: databaseSize
         }
     ].forEach(item => {
@@ -449,7 +450,7 @@ function createStorage(data) {
         createElement(
             "p",
             "analytics-note",
-            "Database size is not the same as Supabase plan usage or storage quota."
+            ui53("Database size is not the same as Supabase plan usage or storage quota.")
         )
     );
 
@@ -462,8 +463,8 @@ function createStorage(data) {
 
 function createDatabaseTables(data) {
     const { card, body } = createChartCard(
-        "Application tables",
-        "Inspect individual database table metadata."
+        ui53("Application tables"),
+        ui53("Inspect individual database table metadata.")
     );
 
     const tables = Array.isArray(data.tables)
@@ -475,7 +476,7 @@ function createDatabaseTables(data) {
             createElement(
                 "p",
                 "analytics-empty",
-                "No table metadata available."
+                ui53("No table metadata available.")
             )
         );
 
@@ -497,7 +498,7 @@ function createDatabaseTables(data) {
             table.table_name ??
             table.name ??
             table.table ??
-            "Application table";
+            ui53("Application table");
 
         const heading = createElement(
             "section",
@@ -515,15 +516,15 @@ function createDatabaseTables(data) {
                 "p",
                 "analytics-description",
                 table.rls_enabled === true
-                    ? "RLS enabled"
+                    ? ui53("RLS enabled")
                     : table.rls_enabled === false
-                        ? "RLS disabled"
-                        : "Inspect table metadata"
+                        ? ui53("RLS disabled")
+                        : ui53("Inspect table metadata")
             )
         );
 
         const inspect = createButton(
-            "Inspect",
+            ui53("Inspect"),
             "btn btn-outline",
             "panel-right"
         );
@@ -533,7 +534,7 @@ function createDatabaseTables(data) {
             () => {
                 const inspector = openInspector({
                     title: name,
-                    subtitle: "DATABASE TABLE"
+                    subtitle: ui53("DATABASE TABLE")
                 });
 
                 inspector.body.replaceChildren(
@@ -590,8 +591,8 @@ function createFilter(label, options) {
 
 function createActivityWorkspace() {
     const { card, body } = createChartCard(
-        "Administrator activity",
-        "Review recorded administrator changes."
+        ui53("Administrator activity"),
+        ui53("Review recorded administrator changes.")
     );
 
     const toolbar = createElement(
@@ -600,11 +601,11 @@ function createActivityWorkspace() {
     );
 
     const actionSelect = createFilter(
-        "Filter by action",
+        ui53("Filter by action"),
         [
             {
                 value: "",
-                label: "All actions"
+                label: ui53("All actions")
             },
             ...[
                 "create",
@@ -622,29 +623,29 @@ function createActivityWorkspace() {
     );
 
     const targetSelect = createFilter(
-        "Filter by target",
+        ui53("Filter by target"),
         [
             {
                 value: "",
-                label: "All targets"
+                label: ui53("All targets")
             },
             {
                 value: "volunteer_opportunity",
-                label: "Volunteer opportunities"
+                label: ui53("Volunteer opportunities")
             },
             {
                 value: "experience_post",
-                label: "Experience posts"
+                label: ui53("Experience posts")
             },
             {
                 value: "volunteer_category",
-                label: "Volunteer categories"
+                label: ui53("Volunteer categories")
             }
         ]
     );
 
     const refreshButton = createButton(
-        "Refresh logs",
+        ui53("Refresh logs"),
         "btn btn-outline",
         "refresh-cw"
     );
@@ -667,7 +668,7 @@ function createActivityWorkspace() {
 
     pagination.setAttribute(
         "aria-label",
-        "Activity log pagination"
+        ui53("Activity log pagination")
     );
 
     body.append(
@@ -678,7 +679,7 @@ function createActivityWorkspace() {
         createElement(
             "p",
             "analytics-note",
-            "Activity logs contain recorded administrator changes. They do not include every login, read operation or SQL Editor action."
+            ui53("Activity logs contain recorded administrator changes. They do not include every login, read operation or SQL Editor action.")
         )
     );
 
@@ -737,7 +738,7 @@ function createActivityWorkspace() {
                 "",
                 `${formatLabel(record.action)} · ${
                     record.admin_name ||
-                    "Unknown administrator"
+                    ui53("Unknown administrator")
                 }`
             ),
 
@@ -749,7 +750,7 @@ function createActivityWorkspace() {
         );
 
         const inspect = createButton(
-            "Inspect",
+            ui53("Inspect"),
             "btn btn-outline",
             "panel-right"
         );
@@ -760,9 +761,9 @@ function createActivityWorkspace() {
                 const inspector = openInspector({
                     title:
                         record.target_label ||
-                        "Administrator activity",
+                        ui53("Administrator activity"),
 
-                    subtitle: "ACTIVITY LOG"
+                    subtitle: ui53("ACTIVITY LOG")
                 });
 
                 inspector.body.replaceChildren(
@@ -795,7 +796,7 @@ function createActivityWorkspace() {
 
         showLoading(
             results,
-            "Loading administrator activity..."
+            ui53("Loading administrator activity...")
         );
 
         try {
@@ -834,13 +835,13 @@ function createActivityWorkspace() {
                     createElement(
                         "h2",
                         "",
-                        "No matching activity."
+                        ui53("No matching activity.")
                     ),
 
                     createElement(
                         "p",
                         "",
-                        "Recorded administrator changes will appear here."
+                        ui53("Recorded administrator changes will appear here.")
                     )
                 );
 
@@ -916,7 +917,7 @@ function createActivityWorkspace() {
             showError(
                 results,
                 error.message ||
-                    "Unable to load activity logs.",
+                    ui53("Unable to load activity logs."),
                 loadActivity
             );
 
@@ -973,24 +974,24 @@ export async function renderSystem(container) {
         createElement(
             "p",
             "breadcrumb",
-            "Habitat / System"
+            ui53("Habitat / System")
         ),
 
         createElement(
             "h1",
             "page-title",
-            "Keep your ecosystem healthy."
+            ui53("Keep your ecosystem healthy.")
         ),
 
         createElement(
             "p",
             "page-description",
-            "Monitor database integrity and administrator activity."
+            ui53("Monitor database integrity and administrator activity.")
         )
     );
 
     const refreshButton = createButton(
-        "Refresh health",
+        ui53("Refresh health"),
         "btn btn-outline",
         "refresh-cw"
     );
@@ -1033,7 +1034,7 @@ export async function renderSystem(container) {
 
         showLoading(
             healthContent,
-            "Checking database health..."
+            ui53("Checking database health...")
         );
 
         try {
@@ -1079,7 +1080,7 @@ export async function renderSystem(container) {
             showError(
                 healthContent,
                 error.message ||
-                    "Unable to check database health.",
+                    ui53("Unable to check database health."),
                 loadHealth
             );
 

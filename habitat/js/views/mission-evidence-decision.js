@@ -1,3 +1,4 @@
+const t533=(en,id)=>document.documentElement.lang==="id"?id:en;
 import { supabase } from "../../../js/supabase.js";
 
 // VT_EVIDENCE_DECISION_V1
@@ -219,9 +220,9 @@ function refresh() {
 
             decision === "accepted"
 
-                ? "Accept this evidence? This does not award XP."
+                ? t533("Accept this evidence? This does not award XP.", "Terima bukti ini? Langkah ini belum memberikan XP.")
 
-                : "Reject this evidence?"
+                : t533("Reject this evidence?", "Tolak bukti ini?")
 
         );
 
@@ -334,7 +335,7 @@ function refresh() {
 
             status.textContent =
 
-                `Evidence ${decision}. Refresh evidence list to load the updated record.`;
+                t533("Evidence saved. Updating the list…","Keputusan bukti tersimpan. Memperbarui daftar…");
             root.dispatchEvent(new CustomEvent("vt-evidence-saved",{bubbles:true}));
 
         } catch (error) { console.error("VT_EVIDENCE_DECISION_ERROR", error);
@@ -345,7 +346,7 @@ function refresh() {
 
             status.textContent =
 
-                "Decision could not be confirmed. Refresh the evidence list before attempting another decision.";
+                t533("Decision could not be confirmed. Refresh the evidence list before attempting another decision.", "Keputusan belum terkonfirmasi. Perbarui daftar bukti sebelum mencoba lagi.");
 
         } finally {
 

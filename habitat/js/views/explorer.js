@@ -1,3 +1,5 @@
+import { isID53 as isID531 } from "../habitat-id53.js";
+import { ui53 } from "../habitat-id53.js";
 import {
     explorerModules,
     explorerRead,
@@ -20,15 +22,15 @@ import {
 } from "./team-verification-panel.js";
 
 const tabs = [
-    ["overview", "Overview"],
-    ["missions", "Missions"],
-    ["students", "Students"],
-    ["teams", "Teams"],
-    ["memberships", "Memberships"],
-    ["community", "Community"],
-    ["reports", "Reports"],
-    ["activity", "Activity"],
-    ["performance", "Performance"]
+    ["overview", ui53("Overview")],
+    ["missions", ui53("Missions")],
+    ["students", ui53("Students")],
+    ["teams", ui53("Teams")],
+    ["memberships", ui53("Memberships")],
+    ["community", ui53("Community")],
+    ["reports", ui53("Reports")],
+    ["activity", ui53("Activity")],
+    ["performance", ui53("Performance")]
 ];
 
 function el(tag, text, className) {
@@ -57,7 +59,7 @@ function button(text, action) {
 function format(value) {
 
     if (value === null || value === undefined) return "—";
-    if (typeof value === "boolean") return value ? "Yes" : "No";
+    if (typeof value === "boolean") return value ? ui53("Yes") : ui53("No");
     if (typeof value === "object") return "—";
 
     return String(value);
@@ -108,7 +110,7 @@ function metrics(items) {
 function table(headers, records) {
 
     if (!records.length) {
-        return el("p", "No records available.", "vt-empty");
+        return el("p", ui53("No records available."), "vt-empty");
     }
 
     const wrapper = el("div", "", "vt-table-wrap");
@@ -184,14 +186,14 @@ export async function renderExplorer(initialTab) {
 
     hero.append(
         el("p", "VOLUNTREE / HABITAT"),
-        el("h1", "Explorer Administration"),
+        el("h1", ui53("Explorer Administration")),
         el("p", "Choose a section to review activity.")
     );
 
     const toolbar = el("nav", "", "vt-toolbar");
 
     toolbar.setAttribute(
-        "aria-label", "Explorer modules"
+        "aria-label", ui53("Explorer modules")
     );
 
     const content = el("section");
@@ -214,7 +216,7 @@ export async function renderExplorer(initialTab) {
         toolbar.append(control);
     }
 
-    const refresh = button("Refresh", () => {
+    const refresh = button(ui53("Refresh"), () => {
 
         clearExplorerCache();
 
@@ -237,7 +239,7 @@ export async function renderExplorer(initialTab) {
         content.dataset.tab = tab;
         content.dataset.status = "loading";
 
-        content.replaceChildren(notice("Loading..."));
+        content.replaceChildren(notice(ui53("Loading...")));
 
         for (const control of toolbar.querySelectorAll(
             "button[data-tab]"
@@ -275,30 +277,30 @@ export async function renderExplorer(initialTab) {
                 output = [
 
                     metrics([
-                        ["Profiles", s.total_profiles],
-                        ["Students", s.total_students],
-                        ["Missions", s.published_missions],
+                        [ui53("Profiles"), s.total_profiles],
+                        [ui53("Students"), s.total_students],
+                        [ui53("Missions"), s.published_missions],
                         ["Submissions", s.total_submissions],
-                        ["Available XP", s.available_points],
-                        ["Awarded XP", s.total_awarded_points],
-                        ["Stamps", s.earned_stamps],
-                        ["Teams", s.total_teams],
+                        [ui53("Available XP"), s.available_points],
+                        [ui53("Awarded XP"), s.total_awarded_points],
+                        [ui53("Stamps"), s.earned_stamps],
+                        [ui53("Teams"), s.total_teams],
                         ["Opportunities",
                             data.general.volunteers?.active_approved],
-                        ["Verified members",
+                        [ui53("Verified members"),
                             data.community.verified_members]
                     ]),
 
-                    panel("Mission activity", [
+                    panel(ui53("Mission activity"), [
 
                         table(
-                            ["Indicator", "Value"],
+                            [ui53("Indicator"), ui53("Value")],
                             [
-                                ["Completed", s.completed_submissions],
-                                ["In progress", s.in_progress_submissions],
-                                ["Discussions",
+                                [ui53("Completed"), s.completed_submissions],
+                                [ui53("In progress"), s.in_progress_submissions],
+                                [ui53("Discussions"),
                                     data.community.discussions_enabled
-                                        ? "ON" : "OFF"]
+                                        ? ui53("ON") : ui53("OFF")]
                             ]
                         )
                     ])
@@ -331,23 +333,23 @@ export async function renderExplorer(initialTab) {
 
                     notice(
                         data.discussions_enabled
-                            ? "Discussion activation requires review."
-                            : "Community discussions are disabled."
+                            ? ui53("Discussion activation requires review.")
+                            : ui53("Community discussions are disabled.")
                     ),
 
                     metrics([
-                        ["Memberships", data.total_memberships],
-                        ["Verified", data.verified_members],
-                        ["Youth", data.youth_members],
-                        ["Adult", data.adult_members],
-                        ["Comments", data.total_comments],
-                        ["Reports", data.total_reports],
-                        ["Pending reports", data.pending_reports],
-                        ["Blocks", data.total_blocks]
+                        [ui53("Memberships"), data.total_memberships],
+                        [ui53("Verified"), data.verified_members],
+                        [ui53("Youth"), data.youth_members],
+                        [ui53("Adult"), data.adult_members],
+                        [ui53("Comments"), data.total_comments],
+                        [ui53("Reports"), data.total_reports],
+                        [ui53("Pending reports"), data.pending_reports],
+                        [ui53("Blocks"), data.total_blocks]
                     ]),
 
-                    panel("Community safety", [
-                        notice("Read-only administrative access.")
+                    panel(ui53("Community safety"), [
+                        notice(ui53("Read-only administrative access."))
                     ])
                 ];
 
@@ -360,19 +362,19 @@ export async function renderExplorer(initialTab) {
                 output = [
 
                     metrics([
-                        ["Data requests", m.network_requests],
-                        ["Authorization requests",
+                        [ui53("Data requests"), m.network_requests],
+                        [ui53("Authorization requests"),
                             m.authorization_requests],
-                        ["Cache hits", m.cache_hits],
-                        ["Deduplicated", m.deduplicated_requests],
-                        ["Average RPC", `${m.average_rpc_ms ?? "—"} ms`],
-                        ["Failures", m.failed_requests]
+                        [ui53("Cache hits"), m.cache_hits],
+                        [ui53("Deduplicated"), m.deduplicated_requests],
+                        [ui53("Average RPC"), `${m.average_rpc_ms ?? "—"} ms`],
+                        [ui53("Failures"), m.failed_requests]
                     ]),
 
-                    panel("RPC performance", [
+                    panel(ui53("RPC performance"), [
 
                         table(
-                            ["RPC", "Duration", "Result"],
+                            ["RPC", ui53("Duration"), ui53("Result")],
 
                             m.samples.slice(-20).map(item => [
                                 item.rpc,
@@ -388,9 +390,9 @@ export async function renderExplorer(initialTab) {
                 const definitions = {
 
                     missions: {
-                        title: "Mission directory",
+                        title: ui53("Mission directory"),
                         headers: [
-                            "Mission", "Status", "Points", "Duration"
+                            ui53("Mission"), "Status", ui53("Points"), ui53("Duration")
                         ],
                         map: item => [
                             item.title_id || item.title_en || item.slug,
@@ -401,10 +403,10 @@ export async function renderExplorer(initialTab) {
                     },
 
                     students: {
-                        title: "Student progress",
+                        title: ui53("Student progress"),
                         headers: [
-                            "Student", "Completed", "In progress",
-                            "Points", "Stamps"
+                            ui53("Student"), ui53("Completed"), ui53("In progress"),
+                            ui53("Points"), ui53("Stamps")
                         ],
                         map: item => [
                             item.display_name,
@@ -416,8 +418,8 @@ export async function renderExplorer(initialTab) {
                     },
 
                     teams: {
-                        title: "Team administration",
-                        headers: ["Team", "Members", "Points", "Active"],
+                        title: ui53("Team administration"),
+                        headers: [ui53("Team"), ui53("Members"), ui53("Points"), ui53("Active")],
                         map: item => [
                             item.name,
                             item.member_count,
@@ -427,8 +429,8 @@ export async function renderExplorer(initialTab) {
                     },
 
                     reports: {
-                        title: "Community reports",
-                        headers: ["Post", "Reason", "Status", "Date"],
+                        title: ui53("Community reports"),
+                        headers: [ui53("Post"), ui53("Reason"), "Status", ui53("Date")],
                         map: item => [
                             item.post_title,
                             item.reason,
@@ -438,8 +440,8 @@ export async function renderExplorer(initialTab) {
                     },
 
                     activity: {
-                        title: "Administrative activity",
-                        headers: ["Module", "Action", "Date"],
+                        title: ui53("Administrative activity"),
+                        headers: [ui53("Module"), ui53("Action"), ui53("Date")],
                         map: item => [
                             item.module,
                             item.action,
@@ -459,8 +461,8 @@ export async function renderExplorer(initialTab) {
                 output = [
 
                     metrics([
-                        ["Total records", data.total],
-                        ["Visible records", rows(data).length]
+                        [(isID531 ? "Total data" : "Total records"), data.total],
+                        [(isID531 ? "Data yang ditampilkan" : "Visible records"), rows(data).length]
                     ]),
 
                     panel(definition.title, [

@@ -35,6 +35,96 @@ async function rpc(name, args = {}) {
     return data;
 }
 
+function label54(code){
+    const options={
+        pending_screening:["Awaiting safety review","Menunggu pemeriksaan keamanan"],
+        agreement_open:["Member decision stage","Tahap keputusan anggota"],
+        verified:["Verified","Terverifikasi"], rejected:["Rejected","Ditolak"],
+        cancelled:["Cancelled","Dibatalkan"], invalidated:["No longer valid","Tidak berlaku lagi"],
+        agreed:["Agreed","Setuju"],declined:["Declined","Menolak"],withdrawn:["Withdrawn","Ditarik"],
+        pending:["No decision yet","Belum memutuskan"]
+    };
+    return Object.hasOwn(options,code)?copy29(...options[code]):String(code||"—");
+}
+
+function journey54(state,earned){
+    const t=copy29;
+    const card=el("section","","vt-card");
+    card.id="vt-journey54";
+    card.style.cssText="min-width:0;overflow-wrap:anywhere;box-sizing:border-box";
+    const joined=state.has_team===true;
+    const count=joined?Number(state.member_count):0;
+    const full=count===4;
+    const open=state.live_proposals===true;
+    const consent=state.live_agreements===true;
+    const eligible=state.eligibility?.eligible===true;
+    const active=(state.activities||[]).find(x=>["pending_screening","agreement_open"].includes(x.status));
+    const heading=el("h3",t("Lead Together · Team journey","Lead Together · Perjalanan tim"));
+    card.append(heading);
+    const list=el("dl");
+    list.style.cssText="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:12px;margin:16px 0";
+    function tile(name,value){
+        const box=el("div");
+        box.style.cssText="padding:13px;border-radius:14px;background:rgba(116,154,88,.12);min-width:0";
+        const title=el("dt",name),desc=el("dd",value);
+        title.style.fontSize=".88em";
+        desc.style.cssText="font-weight:650;margin:4px 0 0";
+        box.append(title,desc);list.append(box);
+    }
+    tile(t("Team members","Anggota tim"),joined?(Number.isInteger(count)?count+"/4":"—"):t("No team","Belum ada tim"));
+    tile(t("Your membership","Keanggotaanmu"),eligible?t("Eligible","Memenuhi syarat"):t("Check status","Periksa status"));
+    tile(t("New proposals","Usulan baru"),open?t("Open","Dibuka"):t("Paused","Dijeda"));
+    tile(t("Member agreements","Persetujuan anggota"),consent?t("Open","Dibuka"):t("Paused","Dijeda"));
+    card.append(list);
+    const summary=!joined?t("Create or join a team.","Buat tim atau bergabung dengan tim yang sudah ada."):
+        !full?t("A team needs four members.","Lengkapi tim hingga empat anggota."):
+        !open?t("Your team is full. New proposals are paused for everyone. You can still explore activities and discuss them with your team.","Tim kamu sudah lengkap. Pengajuan baru sedang dijeda untuk semua tim. Kamu tetap bisa mencari kegiatan dan berdiskusi dengan anggota."):
+        t("Your team is full. Check each member’s eligibility and the organizer’s requirements.","Tim sudah lengkap. Periksa kelayakan tiap anggota dan persyaratan penyelenggara.");
+    card.append(el("p",summary));
+    if(!eligible){
+        const hints={
+            membership_suspended:t("Membership suspended. Contact the administrator.","Keanggotaan ditangguhkan. Hubungi admin."),
+            membership_expired:t("Your membership has expired. Request a review.","Keanggotaanmu kedaluwarsa. Minta peninjauan ulang."),
+            complete_profile:t("Complete your profile in Passport.","Lengkapi profilmu di Paspor."),
+            verification_required:t("Your membership needs verification.","Keanggotaanmu perlu diverifikasi."),
+            membership_review_required:t("Your membership needs another review.","Keanggotaanmu perlu ditinjau ulang.")
+        };
+        card.append(el("p",hints[state.eligibility?.reason]||t("Check your membership in Passport.","Periksa keanggotaanmu di Paspor.")));
+    }
+    if(active)card.append(el("p",t("Latest open proposal: ","Usulan aktif terbaru: ")+label54(active.status)));
+    const actions=el("div");
+    actions.style.cssText="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0";
+    const link=(href,label)=>{
+        const a=el("a",label,"vt-button secondary");a.href=href;
+        a.style.cssText="white-space:normal;max-width:100%;box-sizing:border-box;text-align:center";
+        actions.append(a);
+    };
+    if(page!=="teams.html")link("./teams.html",t("Manage team","Kelola tim"));
+    if(joined){
+        link("./volunteers.html",t("Explore activities","Jelajahi kegiatan"));
+        link(page==="teams.html"?"#team-chat":"./teams.html#team-chat",t("Team chat","Obrolan tim"));
+    }else if(page==="teams.html"){
+        const go=button(t("Find team forms","Ke formulir tim"),()=>{
+            const form=document.querySelector("#create-team-form, #join-team-form, #team-app, #journey-content");
+            form?.scrollIntoView({block:"center"});
+        });actions.append(go);
+    }
+    if(earned||!eligible)link("./passport.html",t("View Passport","Lihat Paspor"));
+    card.append(actions);
+    const guide=el("details");
+    guide.append(el("summary",t("How to earn Team Changemaker","Cara mendapatkan Team Changemaker")));
+    const steps=el("ol");
+    steps.style.cssText="padding-inline-start:1.5em;line-height:1.6";
+    for(const line of [
+        t("Form a team of four and check each member’s eligibility.","Bentuk tim berisi empat orang dan periksa kelayakan setiap anggota."),
+        t("Choose a suitable activity. Propose it once submissions are open.","Pilih kegiatan yang sesuai. Ajukan saat pengajuan dibuka."),
+        t("Wait for safety screening. Each member decides independently when agreements open.","Tunggu pemeriksaan keamanan. Setiap anggota memutuskan sendiri saat persetujuan dibuka."),
+        t("Confirm organizer permission, supervision and any guardian requirements before participating.","Sebelum ikut, pastikan izin penyelenggara, pendampingan, dan izin wali jika diperlukan."),
+        t("An independent administrator must verify actual participation. Four agreements alone do not earn the badge.","Admin independen harus memverifikasi partisipasi nyata. Empat persetujuan saja belum menghasilkan lencana.")
+    ])steps.append(el("li",line));
+    guide.append(steps);card.append(guide);return card;
+}
+
 function mount() {
     if (!supported) return;
 
@@ -159,21 +249,7 @@ function mount() {
                 b => b.badge_code === "team-changemaker"
             );
 
-            if(page!=="passport.html"){
-                const action=el("section","","vt-card");
-                const count=Number(state.member_count)||0;
-                const next=!state.has_team?copy29("Create or join a team.","Buat atau gabung ke tim."):
-                    count!==4?copy29("Complete your team of four.","Lengkapi tim hingga empat anggota."):
-                    !state.live_proposals?copy29("New proposals are paused. Check existing proposals below.","Pengajuan baru dijeda. Periksa usulan yang sudah ada di bawah."):
-                    state.eligibility?.eligible!==true?copy29("Check the age, supervision and safety requirements below.","Cek syarat usia, pendampingan, dan keamanan di bawah."):
-                    copy29("Choose an eligible activity together and check the proposal status.","Pilih kegiatan yang memenuhi syarat bersama tim dan cek status usulan.");
-                const link=el("a",earned?copy29("View Passport","Lihat Paspor"):copy29("Manage team","Kelola tim"),"vt-button secondary");
-                link.href=earned?"./passport.html":"./teams.html";
-                action.append(el("h3",copy29("Lead Together · Next step","Lead Together · Langkah berikutnya")),el("p",earned?copy29("Team Changemaker earned.","Lencana Team Changemaker diraih."):next));
-                if(page!=="teams.html"||earned)action.append(link);
-                if(page==="teams.html"&&!state.has_team)action.append(button(copy29("Go to team forms","Ke formulir tim"),()=>document.querySelector("#create-team-form, #join-team-form")?.scrollIntoView({block:"center"})));
-                content.append(action);
-            }
+            if(page!=="passport.html") content.append(journey54(state,earned));
             if (page === "mission-detail.html") {
 
                 // VT_LEAD_TOGETHER_STATUS_V1
@@ -198,7 +274,7 @@ function mount() {
 // Presentation only. No changes to mission completion.
 
 const missionComplete = missionStatus.completed === true;
-if(!missionComplete && !state.live_proposals)content.append(el("p",copy29("Proposals are paused. You can check membership and eligibility now.","Pengajuan ditutup sementara. Kamu masih bisa memeriksa keanggotaan dan kelayakan.")));
+
 
 const missionPanel = el(
     "article",
@@ -470,13 +546,6 @@ content.append(missionPanel);
                 return;
             }
 
-            content.append(
-                el(
-                    "h3",
-                    `${copy29("Team members","Anggota tim")}: ${state.member_count}/4`
-                )
-            );
-
             // Activity selection.
 
             const proposal = el(
@@ -484,7 +553,7 @@ content.append(missionPanel);
             );
 
             proposal.append(
-                el("h3", "Volunteer Activities"),
+                el("h3", copy29("Volunteer activities","Kegiatan relawan")),
                 el(
                     "p",
                     copy29("Explore activities matching your eligibility. Team participation requires independent safety and organizer confirmation.","Pilih kegiatan sesuai syarat. Keamanan dan persetujuan penyelenggara harus dikonfirmasi secara independen.")
@@ -566,7 +635,7 @@ content.append(missionPanel);
                 );
             }
 
-            content.append(proposal);
+            if(state.live_proposals === true) content.append(proposal);
 
             // Agreement cards.
 
@@ -589,12 +658,12 @@ content.append(missionPanel);
 
                 card.append(
                     el("h3", item.title),
-                    el("p", `Status: ${item.status}`),
+                    el("p", `Status: ${label54(item.status)}`),
                     el("p", `${copy29("Member agreements","Persetujuan anggota")}: ${count}/4`),
                     progress,
                     el(
                         "p",
-                        `${copy29("Your decision","Keputusanmu")}: ${item.my_decision || "pending"}`
+                        `${copy29("Your decision","Keputusanmu")}: ${label54(item.my_decision || "pending")}`
                     )
                 );
 

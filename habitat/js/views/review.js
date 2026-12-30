@@ -1,3 +1,4 @@
+import { isID53, ui53 } from "../habitat-id53.js";
 import { aiModerationStatus } from "./ai-moderation-status.js";
 import { moderationAnalytics } from "./moderation-analytics.js";
 import { publicationStudio } from "./publication-studio.js?v=willow29";
@@ -56,17 +57,17 @@ import {
 const REVIEW_TYPES = {
 
     volunteers: {
-        label: "Volunteer opportunities",
+        label: ui53("Volunteer opportunities"),
         icon: "hand-heart"
     },
 
     experiences: {
-        label: "Experience posts",
+        label: ui53("Experience posts"),
         icon: "book-open"
     },
 
     drafts: {
-        label: "Private Story Drafts",
+        label: ui53("Private Story Drafts"),
         icon: "shield-check"
     }
 
@@ -134,7 +135,7 @@ function createExperienceImagePreview(post) {
         return createElement(
             "p",
             "form-help",
-            "No image attached to this experience."
+            ui53("No image attached to this experience.")
         );
 
     }
@@ -157,8 +158,8 @@ function createExperienceImagePreview(post) {
         "form-label",
 
         post.image_path
-            ? "Uploaded experience image"
-            : "External experience image"
+            ? ui53("Uploaded experience image")
+            : ui53("External experience image")
     );
 
     const status = createElement(
@@ -166,8 +167,8 @@ function createExperienceImagePreview(post) {
         "form-help",
 
         post.image_path
-            ? "Loading private image..."
-            : "This image is hosted externally. Select Load image preview to inspect it."
+            ? ui53("Loading private image...")
+            : ui53("This image is hosted externally. Select Load image preview to inspect it.")
     );
 
     status.setAttribute(
@@ -179,7 +180,7 @@ function createExperienceImagePreview(post) {
         document.createElement("img");
 
     image.alt =
-        "Image attached to the experience submission";
+        ui53("Image attached to the experience submission");
 
     image.referrerPolicy = "no-referrer";
 
@@ -197,7 +198,7 @@ function createExperienceImagePreview(post) {
     `;
 
     const button = createButton(
-        "Load image preview",
+        ui53("Load image preview"),
         "btn btn-outline"
     );
 
@@ -235,7 +236,7 @@ function createExperienceImagePreview(post) {
         image.removeAttribute("src");
 
         status.textContent =
-            "Loading image preview...";
+            ui53("Loading image preview...");
 
         try {
 
@@ -247,7 +248,7 @@ function createExperienceImagePreview(post) {
             if (!url) {
 
                 finish(
-                    "Image URL is unavailable. Check the attachment before approving.",
+                    ui53("Image URL is unavailable. Check the attachment before approving."),
                     false
                 );
 
@@ -258,8 +259,8 @@ function createExperienceImagePreview(post) {
             image.onload = () => finish(
 
                 post.image_path
-                    ? "Private image loaded. Inspect it before approving."
-                    : "External image loaded. Inspect it before approving.",
+                    ? ui53("Private image loaded. Inspect it before approving.")
+                    : ui53("External image loaded. Inspect it before approving."),
 
                 true
 
@@ -267,7 +268,7 @@ function createExperienceImagePreview(post) {
 
             image.onerror = () => finish(
 
-                "Unable to display image. Load the preview again before approving.",
+                ui53("Unable to display image. Load the preview again before approving."),
 
                 false
 
@@ -278,7 +279,7 @@ function createExperienceImagePreview(post) {
         } catch {
 
             finish(
-                "Unable to access image. Load the preview again before approving.",
+                ui53("Unable to access image. Load the preview again before approving."),
                 false
             );
 
@@ -317,14 +318,31 @@ function createExperienceImagePreview(post) {
    REVIEW VIEW
    ========================================== */
 
-export async function renderReview(container) {
+// R53.2: display hints only. Decisions still go through the existing validation and RPC.
+const t532 = (en,id) => isID53 ? id : en;
+const types532 = Object.keys(REVIEW_TYPES);
+function checkFields532(type, row) {
+    const missing = [];
+    const blank = value => typeof value !== "string" || !value.trim();
+    if (blank(row.title)) missing.push(t532("title","judul"));
+    if (type === "volunteers") {
+        if (blank(row.organization_name)) missing.push(t532("organization","penyelenggara"));
+        if ("description" in row && blank(row.description)) missing.push(t532("description","deskripsi"));
+    } else if (blank(row.content)) missing.push(t532("story text","isi cerita"));
+    return missing;
+}
+
+export async function renderReview(container, route) {
+    const requested532 = route?.segments?.[0];
+    let first532 = true;
+    let lastDecision532 = null;
 
     const state = {
 
         volunteers: [],
         experiences: [],
         drafts: [],
-        type: "volunteers",
+        type: types532.includes(requested532) ? requested532 : "volunteers",
         selectedId: null,
         busy: false,
         loading: false
@@ -354,25 +372,25 @@ export async function renderReview(container) {
         createElement(
             "p",
             "page-breadcrumb",
-            "Habitat / Review"
+            ui53("Habitat / Review")
         ),
 
         createElement(
             "h1",
             "",
-            "Make every contribution count."
+            ui53("Make every contribution count.")
         ),
 
         createElement(
             "p",
             "page-description",
-            "Review community submissions and maintain a trustworthy volunteering ecosystem."
+            ui53("Review community submissions and maintain a trustworthy volunteering ecosystem.")
         )
 
     );
 
     const refreshButton = createButton(
-        "Refresh queue",
+        ui53("Refresh queue"),
         "btn btn-outline",
         "refresh-cw"
     );
@@ -497,7 +515,7 @@ export async function renderReview(container) {
 
             createSummaryCard({
 
-                label: "Pending submissions",
+                label: ui53("Pending submissions"),
 
                 value:
                     state.volunteers.length +
@@ -510,7 +528,7 @@ export async function renderReview(container) {
 
             createSummaryCard({
 
-                label: "Volunteer opportunities",
+                label: ui53("Volunteer opportunities"),
 
                 value: state.volunteers.length,
 
@@ -520,7 +538,7 @@ export async function renderReview(container) {
 
             createSummaryCard({
 
-                label: "Experience posts",
+                label: ui53("Experience posts"),
 
                 value: state.experiences.length,
 
@@ -532,7 +550,7 @@ export async function renderReview(container) {
 
         summary.append(
             createSummaryCard({
-                label: "Private Story Drafts",
+                label: ui53("Private Story Drafts"),
                 value: state.drafts.length,
                 icon: "shield-check"
             })
@@ -547,7 +565,7 @@ export async function renderReview(container) {
 
         queueSwitch.setAttribute(
             "aria-label",
-            "Review queues"
+            ui53("Review queues")
         );
 
         Object.entries(REVIEW_TYPES).forEach(
@@ -630,7 +648,7 @@ export async function renderReview(container) {
             createElement(
                 "p",
                 "",
-                `${state[state.type].length} submission${state[state.type].length === 1 ? "" : "s"} awaiting review`
+                (isID53 ? `${state[state.type].length} pengajuan menunggu tinjauan` : `${state[state.type].length} submission${state[state.type].length === 1 ? "" : "s"} awaiting review`)
             )
 
         );
@@ -658,13 +676,13 @@ export async function renderReview(container) {
                 createElement(
                     "h3",
                     "",
-                    "You're all caught up."
+                    ui53("You're all caught up.")
                 ),
 
                 createElement(
                     "p",
                     "",
-                    "There are no pending submissions in this queue."
+                    ui53("There are no pending submissions in this queue.")
                 )
 
             );
@@ -728,7 +746,7 @@ export async function renderReview(container) {
                         "review-item-title",
 
                         record.title ||
-                            "Untitled submission"
+                            ui53("Untitled submission")
 
                     ),
 
@@ -741,7 +759,7 @@ export async function renderReview(container) {
                         state.type === "volunteers"
 
                             ? record.organization_name ||
-                                "Volunteer opportunity"
+                                ui53("Volunteer opportunity")
 
                             : formatLabel(
                                 record.post_type ||
@@ -764,6 +782,13 @@ export async function renderReview(container) {
 
                 );
 
+                const hints = checkFields532(state.type, record);
+                if (hints.length) {
+                    const hint = createElement("small","form-help",
+                        t532("Check: ","Periksa: ") + hints.join(", "));
+                    hint.style.display = "block";
+                    itemContent.append(hint);
+                }
                 button.append(
 
                     icon,
@@ -826,7 +851,7 @@ export async function renderReview(container) {
 
                     "",
 
-                    "No submission selected"
+                    ui53("No submission selected")
 
                 ),
 
@@ -836,7 +861,7 @@ export async function renderReview(container) {
 
                     "",
 
-                    "Select a pending submission to review its details."
+                    ui53("Select a pending submission to review its details.")
 
                 )
 
@@ -854,7 +879,7 @@ export async function renderReview(container) {
             const status = createElement(
                 "span",
                 "status-badge",
-                "Pending review"
+                ui53("Pending review")
             );
 
             status.dataset.status = "pending";
@@ -870,7 +895,7 @@ export async function renderReview(container) {
                     "",
 
                     selected.title ||
-                        "Untitled submission"
+                        ui53("Untitled submission")
 
                 ),
 
@@ -880,7 +905,7 @@ export async function renderReview(container) {
 
                     "",
 
-                    `Submitted ${formatDateTime(selected.created_at)}`
+                    `${isID53 ? "Diajukan" : "Submitted"} ${formatDateTime(selected.created_at)}`
 
                 )
 
@@ -895,7 +920,7 @@ export async function renderReview(container) {
                 const notice = createElement(
                     "p",
                     "form-help",
-                    "Private draft. Do not copy personal details, school names, locations, contact information or invitations into public content. Approval does not publish this draft."
+                    ui53("Private draft. Do not copy personal details, school names, locations, contact information or invitations into public content. Approval does not publish this draft.")
                 );
 
                 const body = document.createElement("p");
@@ -919,25 +944,25 @@ export async function renderReview(container) {
             let inspected;
             async function inspectCover() {
                 inspected = undefined;
-                caption.textContent = "Checking for a cover photo…";
+                caption.textContent = ui53("Checking for a cover photo…");
                 try {
                     const file = await reviewCover(supabase, selected.id);
                     if (!file) {
-                        caption.textContent = "No uploaded cover photo.";
+                        caption.textContent = ui53("No uploaded cover photo.");
                         inspected = null;
                         return;
                     }
                     const image = new Image();
-                    image.alt = "Submitted opportunity cover";
+                    image.alt = ui53("Submitted opportunity cover");
                     image.style.cssText = "max-width:100%;max-height:320px;object-fit:contain";
                     image.referrerPolicy = "no-referrer";
                     image.src = file.url;
                     await image.decode();
                     cover.prepend(image);
-                    caption.textContent = "Review this photo before approving the opportunity.";
+                    caption.textContent = ui53("Review this photo before approving the opportunity.");
                     inspected = file.version;
                 } catch {
-                    caption.textContent = "Could not check the cover. Refresh the queue before approving.";
+                    caption.textContent = ui53("Could not check the cover. Refresh the queue before approving.");
                 }
             }
 
@@ -951,7 +976,7 @@ export async function renderReview(container) {
             const reasonLabel = createElement(
                 "label",
                 "form-label",
-                "Review notes"
+                ui53("Review notes")
             );
 
             reasonLabel.htmlFor =
@@ -967,7 +992,7 @@ export async function renderReview(container) {
             reasonInput.rows = 4;
 
             reasonInput.placeholder =
-                "Provide a reason or additional feedback...";
+                ui53("Provide a reason or additional feedback...");
 
             reasonInput.disabled =
                 state.busy;
@@ -986,7 +1011,7 @@ export async function renderReview(container) {
 
                 "form-help",
 
-                "A reason is required when rejecting a submission."
+                ui53("A reason is required when rejecting a submission.")
 
             );
 
@@ -1009,7 +1034,7 @@ export async function renderReview(container) {
 
             const approveButton = createButton(
 
-                "Approve submission",
+                ui53("Approve submission"),
 
                 "btn btn-primary",
 
@@ -1019,7 +1044,7 @@ export async function renderReview(container) {
 
             const rejectButton = createButton(
 
-                "Reject submission",
+                ui53("Reject submission"),
 
                 "btn btn-danger",
 
@@ -1029,12 +1054,12 @@ export async function renderReview(container) {
 
             if (state.type === "drafts") {
                 approveButton.textContent =
-                    "Approve private draft";
+                    ui53("Approve private draft");
 
                 reasonInput.maxLength = 500;
 
                 reasonHelp.textContent =
-                    "Rejection requires at least 10 characters. Approval does not publish the draft.";
+                    ui53("Rejection requires at least 10 characters. Approval does not publish the draft.");
             }
 
             approveButton.disabled =
@@ -1087,7 +1112,7 @@ export async function renderReview(container) {
 
             async function handleReview(status) {
 
-                if (state.busy) return;
+                if (state.busy || state.loading || !preview.isConnected) return;
 
                 const reason =
                     reasonInput.value.trim();
@@ -1098,7 +1123,7 @@ export async function renderReview(container) {
                     reason.length < 10
                 ) {
                     actionStatus.textContent =
-                        "Provide at least 10 characters.";
+                        ui53("Provide at least 10 characters.");
 
                     reasonInput.focus();
                     return;
@@ -1134,7 +1159,7 @@ export async function renderReview(container) {
 
                     toast.warning(
 
-                        "Review incomplete",
+                        ui53("Review incomplete"),
 
                         message
 
@@ -1169,25 +1194,25 @@ export async function renderReview(container) {
 
                             title: approved
 
-                                ? "Approve this submission?"
+                                ? ui53("Approve this submission?")
 
-                                : "Reject this submission?",
+                                : ui53("Reject this submission?"),
 
                             message: approved
 
                                 ? (
                                     reviewType === "drafts"
-                                        ? "Confirm that you reviewed the draft for privacy and suitability. This does not publish it."
-                                        : "This submission will be approved."
+                                        ? ui53("Confirm that you reviewed the draft for privacy and suitability. This does not publish it.")
+                                        : ui53("This submission will be approved.")
                                 )
 
-                                : "This submission will be rejected with the provided reason.",
+                                : ui53("This submission will be rejected with the provided reason."),
 
                             confirmText: approved
 
-                                ? "Approve submission"
+                                ? ui53("Approve submission")
 
-                                : "Reject submission",
+                                : ui53("Reject submission"),
 
                             danger: !approved,
 
@@ -1214,12 +1239,12 @@ export async function renderReview(container) {
                     if (approved && reviewType === "volunteers" && !selected.image_url) {
                         const latest = await reviewCover(supabase, recordId);
                         if (inspected === undefined || (latest?.version ?? null) !== inspected) {
-                            actionStatus.textContent = "Refresh the queue and check the latest cover before approving.";
+                            actionStatus.textContent = ui53("Refresh the queue and check the latest cover before approving.");
                             return;
                         }
                     }
                     actionStatus.textContent =
-                        "Processing review...";
+                        ui53("Processing review...");
 
                     await reviewSubmission(
 
@@ -1235,19 +1260,19 @@ export async function renderReview(container) {
 
                     const message = approved
 
-                        ? "Submission approved successfully."
+                        ? ui53("Submission approved successfully.")
 
-                        : "Submission rejected successfully.";
+                        : ui53("Submission rejected successfully.");
 
                     toast.success(
 
                         approved
 
-                            ? "Submission approved"
+                            ? ui53("Submission approved")
 
-                            : "Submission rejected",
+                            : ui53("Submission rejected"),
 
-                        "The moderation status has been updated."
+                        ui53("The moderation status has been updated.")
 
                     );
 
@@ -1261,6 +1286,7 @@ export async function renderReview(container) {
 
                     );
 
+                    lastDecision532 = {type: reviewType, id: recordId};
                     state.selectedId = null;
 
                     setBusy(false);
@@ -1276,7 +1302,7 @@ export async function renderReview(container) {
 
                         error,
 
-                        "Submission Review"
+                        ui53("Submission Review")
 
                     );
 
@@ -1285,7 +1311,7 @@ export async function renderReview(container) {
 
                     toast.error(
 
-                        "Unable to complete review",
+                        ui53("Unable to complete review"),
 
                         message
 
@@ -1353,7 +1379,19 @@ export async function renderReview(container) {
 
             );
 
-            preview.append(previewHeader);
+            const missing532 = checkFields532(state.type,selected);
+            const tip532 = createElement("aside","form-help");
+            tip532.style.cssText = "padding:12px 16px;border:1px solid currentColor;border-radius:12px;margin:12px 0;line-height:1.55";
+            const guidance532 = {
+                volunteers: t532("Check the organizer, link, age requirements and cover.", "Periksa penyelenggara, tautan, syarat usia, dan sampul."),
+                experiences: t532("Check privacy, images and community guidelines.", "Periksa privasi, foto, dan kepatuhan pada pedoman komunitas."),
+                drafts: t532("Check privacy. Approving a draft does not publish it.", "Periksa privasi. Draf yang disetujui belum diterbitkan.")
+            };
+            tip532.append(createElement("strong","",missing532.length
+                ? t532("Missing or not shown: ","Kosong atau tidak ditampilkan: ") + missing532.join(", ")
+                : t532("Basic fields filled","Kolom dasar terisi")),
+                createElement("div","",guidance532[state.type]));
+            preview.append(previewHeader,tip532);
 
             if (state.type === "volunteers" && !selected.image_url) {
                 preview.append(cover);
@@ -1365,15 +1403,15 @@ export async function renderReview(container) {
                 const load = document.createElement("button");
                 load.type = "button";
                 load.className = "btn";
-                load.textContent = "Preview external cover";
-                caption.textContent = "External image. Check the source before loading.";
+                load.textContent = ui53("Preview external cover");
+                caption.textContent = ui53("External image. Check the source before loading.");
                 load.onclick = async () => {
                     load.disabled = true;
                     try {
                         const url = new URL(selected.image_url);
                         if (url.protocol !== "https:" || url.username || url.password) throw Error();
                         const img = new Image();
-                        img.alt = "Submitted opportunity cover";
+                        img.alt = ui53("Submitted opportunity cover");
                         img.referrerPolicy = "no-referrer";
                         img.style.cssText = "max-width:100%;max-height:320px;object-fit:contain";
                         img.src = url.href;
@@ -1381,7 +1419,7 @@ export async function renderReview(container) {
                         load.replaceWith(img);
                         caption.textContent = url.hostname;
                     } catch {
-                        caption.textContent = "Cover unavailable. Verify the image link before approving.";
+                        caption.textContent = ui53("Cover unavailable. Verify the image link before approving.");
                         load.disabled = false;
                     }
                 };
@@ -1475,7 +1513,7 @@ export async function renderReview(container) {
 
             content,
 
-            "Loading review queue..."
+            ui53("Loading review queue...")
 
         );
 
@@ -1505,6 +1543,23 @@ export async function renderReview(container) {
             state.drafts =
                 data.drafts ?? [];
 
+            // Only advance after a successful reload. Never auto-submit the next item.
+            const previous532 = lastDecision532;
+            lastDecision532 = null;
+            if (previous532 && state[previous532.type].some(row => row.id === previous532.id)) {
+                state[previous532.type] = state[previous532.type].filter(row => row.id !== previous532.id);
+                showNotification(t532("This item is still listed after submission. Refresh to confirm its status before retrying.",
+                    "Pengajuan masih tercantum setelah dikirim. Perbarui untuk memeriksa status sebelum mencoba lagi."), "error");
+            }
+            if ((first532 && !types532.includes(requested532) || previous532) && !state[state.type].length) {
+                const next = types532.find(key => state[key].length);
+                if (next) {
+                    state.type = next;
+                    state.selectedId = null;
+                    if (previous532) notification.textContent += t532(" Next queue: "," Antrean berikutnya: ") + REVIEW_TYPES[next].label;
+                }
+            }
+            first532 = false;
             ensureSelection();
 
             renderWorkspace();
@@ -1513,9 +1568,9 @@ export async function renderReview(container) {
 
                 toast.success(
 
-                    "Review queue refreshed",
+                    ui53("Review queue refreshed"),
 
-                    "Pending submissions are up to date."
+                    ui53("Pending submissions are up to date.")
 
                 );
 
@@ -1543,7 +1598,7 @@ export async function renderReview(container) {
 
                     error,
 
-                    "Review Queue"
+                    ui53("Review Queue")
 
                 ),
 

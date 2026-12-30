@@ -348,6 +348,15 @@ export async function createMissionReviewPanel(ui) {
 
                 disclosure.append(createMissionReviewDecision(item));
         disclosure.querySelectorAll(":scope > p").forEach(node=>node.translate=false);
+                if (item.review_status === "pending" && item.can_review === true) {
+                    function openEvidence533() {
+                        if (!disclosure.open || !disclosure.isConnected) return;
+                        disclosure.removeEventListener("toggle", openEvidence533);
+                        const list = disclosure.querySelector(".vt-mission-evidence-inspector");
+                        if (list && !list.dataset.started533) list.querySelector("button")?.click();
+                    }
+                    disclosure.addEventListener("toggle", openEvidence533);
+                }
                 details.append(disclosure);
 
             }

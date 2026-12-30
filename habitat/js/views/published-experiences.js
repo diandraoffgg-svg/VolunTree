@@ -1,3 +1,4 @@
+import { ui53 } from "../habitat-id53.js";
 import { supabase } from "../../../js/supabase.js";
 import { requireAdmin } from "../auth.js";
 
@@ -25,16 +26,16 @@ export function publishedExperiences() {
 
     const heading = element(
         "h2",
-        "Published Experiences"
+        ui53("Published Experiences")
     );
 
     const description = element(
         "p",
-        "Remove published stories that violate community guidelines."
+        ui53("Remove published stories that violate community guidelines.")
     );
 
     const refresh = button(
-        "Load published experiences",
+        ui53("Load published experiences"),
         "btn btn-outline"
     );
 
@@ -111,7 +112,7 @@ export function publishedExperiences() {
 
         const title = element(
             "h3",
-            post.title || "Untitled experience"
+            post.title || ui53("Untitled experience")
         );
 
         const type = element(
@@ -129,7 +130,7 @@ export function publishedExperiences() {
 
         const reasonLabel = element(
             "label",
-            "Removal reason"
+            ui53("Removal reason")
         );
 
         const reason = document.createElement("textarea");
@@ -138,11 +139,11 @@ export function publishedExperiences() {
         reason.maxLength = 500;
 
         reason.placeholder =
-            "Explain the community guideline violation...";
+            ui53("Explain the community guideline violation...");
 
         reason.setAttribute(
             "aria-label",
-            "Removal reason"
+            ui53("Removal reason")
         );
 
         reason.style.cssText = `
@@ -157,7 +158,7 @@ export function publishedExperiences() {
         `;
 
         const remove = button(
-            "Remove experience",
+            ui53("Remove experience"),
             "btn btn-danger"
         );
 
@@ -183,7 +184,7 @@ export function publishedExperiences() {
             }
 
             if (!window.confirm(
-                "Remove this experience from the public feed?"
+                ui53("Remove this experience from the public feed?")
             )) {
                 return;
             }
@@ -191,7 +192,7 @@ export function publishedExperiences() {
             lock(true);
 
             message.textContent =
-                "Removing experience...";
+                ui53("Removing experience...");
 
             let removed = false;
 
@@ -228,29 +229,29 @@ export function publishedExperiences() {
 
                 if (code.includes("ADMIN_REQUIRED")) {
                     message.textContent =
-                        "Administrator access is required.";
+                        ui53("Administrator access is required.");
 
                 } else if (
                     code.includes("POST_NOT_PUBLISHED")
                 ) {
                     message.textContent =
-                        "This story is no longer published. Refresh the list.";
+                        ui53("This story is no longer published. Refresh the list.");
 
                 } else if (
                     code.includes("SELF_REVIEW_NOT_ALLOWED")
                 ) {
                     message.textContent =
-                        "A different administrator must review your own story.";
+                        ui53("A different administrator must review your own story.");
 
                 } else if (
                     code.includes("POST_NOT_FOUND")
                 ) {
                     message.textContent =
-                        "Experience not found.";
+                        ui53("Experience not found.");
 
                 } else {
                     message.textContent =
-                        "Removal could not be confirmed. Check the request response.";
+                        ui53("Removal could not be confirmed. Check the request response.");
                 }
 
             } finally {
@@ -288,7 +289,7 @@ export function publishedExperiences() {
         list.replaceChildren();
 
         status.textContent =
-            "Loading published experiences...";
+            ui53("Loading published experiences...");
 
         pagination.hidden = true;
 
@@ -324,15 +325,15 @@ export function publishedExperiences() {
             }
 
             status.textContent = afterRemoval
-                ? "Experience removed successfully."
-                : "Published experiences loaded.";
+                ? ui53("Experience removed successfully.")
+                : ui53("Published experiences loaded.");
 
             if (!records.length) {
 
                 list.append(
                     element(
                         "p",
-                        "No published experiences available."
+                        ui53("No published experiences available.")
                     )
                 );
 
@@ -353,7 +354,7 @@ export function publishedExperiences() {
         } catch {
 
             status.textContent =
-                "Unable to load published experiences.";
+                ui53("Unable to load published experiences.");
 
         } finally {
 

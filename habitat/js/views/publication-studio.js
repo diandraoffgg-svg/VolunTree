@@ -1,3 +1,4 @@
+import { ui53 } from "../habitat-id53.js";
 import { supabase } from "../../../js/supabase.js";
 import { requireAdmin } from "../auth.js";
 
@@ -50,12 +51,12 @@ export function publicationStudio() {
 
     const heading = element(
         "h2",
-        "Publication Studio"
+        ui53("Publication Studio")
     );
 
     const description = element(
         "p",
-        "Keep the edited text anonymous. A contributor who opts in may show their profile photo alongside it."
+        ui53("Keep the edited text anonymous. A contributor who opts in may show their profile photo alongside it.")
     );
 
     const summary = element("p");
@@ -64,7 +65,7 @@ export function publicationStudio() {
     status.setAttribute("role", "status");
     status.setAttribute("aria-live", "polite");
 
-    const refresh = button("Load approved drafts");
+    const refresh = button(ui53("Load approved drafts"));
 
     const list = document.createElement("div");
 
@@ -99,11 +100,11 @@ export function publicationStudio() {
     const pageSize = 20;
 
     const checklist = [
-        "The material is anonymous and contains no personal identities.",
-        "No school names, specific locations, contact details or links.",
-        "No photos, invitations or requests to contact another user.",
-        "The material is educational and appropriate for all age groups.",
-        "The curated content has been reviewed against community guidelines."
+        ui53("The material is anonymous and contains no personal identities."),
+        ui53("No school names, specific locations, contact details or links."),
+        ui53("No photos, invitations or requests to contact another user."),
+        ui53("The material is educational and appropriate for all age groups."),
+        ui53("The curated content has been reviewed against community guidelines.")
     ];
 
     function lock(value) {
@@ -135,7 +136,7 @@ export function publicationStudio() {
 
         const draftTitle = element(
             "h3",
-            draft.title || "Untitled draft"
+            draft.title || ui53("Untitled draft")
         );
 
         const draftState = element(
@@ -148,7 +149,7 @@ export function publicationStudio() {
 
         const originalSummary = element(
             "summary",
-            "View private source material"
+            ui53("View private source material")
         );
 
         const originalContent = element(
@@ -166,11 +167,11 @@ export function publicationStudio() {
 
         const instruction = element(
             "p",
-            "Write a new anonymous educational version. Do not publish the original personal narrative."
+            ui53("Write a new anonymous educational version. Do not publish the original personal narrative.")
         );
 
         const title = field(
-            "Publication title",
+            ui53("Publication title"),
             "input",
             120
         );
@@ -178,10 +179,10 @@ export function publicationStudio() {
         title.control.type = "text";
 
         title.control.placeholder =
-            "Enter an anonymous educational title";
+            ui53("Enter an anonymous educational title");
 
         const content = field(
-            "Curated educational content",
+            ui53("Curated educational content"),
             "textarea",
             2000
         );
@@ -189,7 +190,7 @@ export function publicationStudio() {
         content.control.rows = 6;
 
         content.control.placeholder =
-            "Write the reviewed educational material...";
+            ui53("Write the reviewed educational material...");
 
         const counter = element(
             "p",
@@ -206,7 +207,7 @@ export function publicationStudio() {
 
         const legend = element(
             "legend",
-            "Privacy and safety checklist"
+            ui53("Privacy and safety checklist")
         );
 
         checks.append(legend);
@@ -247,12 +248,12 @@ export function publicationStudio() {
 
         const previewTitle = element(
             "h3",
-            "Publication title"
+            ui53("Publication title")
         );
 
         const previewContent = element(
             "p",
-            "Curated material will appear here."
+            ui53("Curated material will appear here.")
         );
 
         previewContent.style.cssText =
@@ -269,7 +270,7 @@ export function publicationStudio() {
         message.setAttribute("role", "status");
 
         const publish = button(
-            "Publish to Community",
+            ui53("Publish to Community"),
             "btn btn-primary"
         );
 
@@ -298,11 +299,11 @@ export function publicationStudio() {
 
             previewTitle.textContent =
                 title.control.value.trim() ||
-                "Publication title";
+                ui53("Publication title");
 
             previewContent.textContent =
                 content.control.value.trim() ||
-                "Curated material will appear here.";
+                ui53("Curated material will appear here.");
 
             publish.disabled = busy || !valid();
         }
@@ -342,7 +343,7 @@ export function publicationStudio() {
             }
 
             if (!window.confirm(
-                "Publish this reviewed text? A photo will appear only if the contributor opted in."
+                ui53("Publish this reviewed text? A photo will appear only if the contributor opted in.")
             )) {
                 return;
             }
@@ -356,7 +357,7 @@ export function publicationStudio() {
             lock(true);
 
             message.textContent =
-                "Publishing reviewed material...";
+                ui53("Publishing reviewed material...");
 
             let success = false;
 
@@ -416,40 +417,40 @@ export function publicationStudio() {
                 if (code.includes("ADMIN_REQUIRED")) {
 
                     message.textContent =
-                        "Administrator access is required.";
+                        ui53("Administrator access is required.");
 
                 } else if (
                     code.includes("SELF_PUBLICATION_NOT_ALLOWED")
                 ) {
 
                     message.textContent =
-                        "A different administrator must publish this material.";
+                        ui53("A different administrator must publish this material.");
 
                 } else if (
                     code.includes("DRAFT_NOT_APPROVED")
                 ) {
 
                     message.textContent =
-                        "The draft must be approved before publication.";
+                        ui53("The draft must be approved before publication.");
 
                 } else if (
                     code.includes("CONTENT_POLICY_VIOLATION")
                 ) {
 
                     message.textContent =
-                        "The curated material did not pass content screening.";
+                        ui53("The curated material did not pass content screening.");
 
                 } else if (
                     code.includes("PUBLICATION_ALREADY_WITHDRAWN")
                 ) {
 
                     message.textContent =
-                        "This material was previously withdrawn and cannot be republished here.";
+                        ui53("This material was previously withdrawn and cannot be republished here.");
 
                 } else {
 
                     message.textContent =
-                        "Publication could not be confirmed. Check the request response.";
+                        ui53("Publication could not be confirmed. Check the request response.");
 
                 }
 
@@ -474,7 +475,7 @@ export function publicationStudio() {
                 offset = 0;
 
                 await load(
-                    "Publication confirmed successfully."
+                    ui53("Publication confirmed successfully.")
                 );
 
             }
@@ -517,7 +518,7 @@ export function publicationStudio() {
         pagination.hidden = true;
 
         status.textContent =
-            "Loading approved drafts...";
+            ui53("Loading approved drafts...");
 
         try {
 
@@ -551,14 +552,14 @@ export function publicationStudio() {
                 "Ready for curation: " + data.total;
 
             status.textContent =
-                successMessage || "Publication queue loaded.";
+                successMessage || ui53("Publication queue loaded.");
 
             if (!data.items.length) {
 
                 list.append(
                     element(
                         "p",
-                        "No approved drafts are ready for publication."
+                        ui53("No approved drafts are ready for publication.")
                     )
                 );
 
@@ -584,7 +585,7 @@ export function publicationStudio() {
             summary.textContent = "";
 
             status.textContent =
-                "Unable to load publication queue.";
+                ui53("Unable to load publication queue.");
 
         } finally {
 
